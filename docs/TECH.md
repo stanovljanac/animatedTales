@@ -26,7 +26,8 @@ baze ni procesa u pozadini (Task Scheduler za Medium je ukinut 23. nov 2026; obj
                                                                 │  shots/partNN.mp4 · shots/shotNN.jpeg
                          assemble.mjs ──► final.mp4 + qc-report.md  (08)
                                                                 │
-        publish.mjs ─► subtitles.srt · publish.md ✓ · medium.md ✓
+        publish.mjs ─► subtitles.srt · publish.md ✓ · medium.md ✓ · community.md ✓
+        community.mjs ─► community.jpeg + tekst posta (vlasnik objavljuje kad je video javan)
         short.mjs / short-edit.mjs ─► short/            (09)
         medium.mjs ─► Medium (kad je video u YouTube feedu)   (10)
         compile.mjs ─► compile.json → assemble.mjs      (compilation iz delova serije)
@@ -70,7 +71,7 @@ docs/
   plan/       00-INDEX + C01…C15 (plan izgradnje i evidencija odstupanja)
   series/     greek-gods.md (registar zaključanih opisa, lanac outroa, plan compilationa)
   superpowers specs/plans: still-kadrovi, forma-image-prompta, medium-sweep-nedeljno
-  ideas.md · publish.md · shorts.md · medium.md      (promptovi/pravila po fazama)
+  ideas.md · publish.md · shorts.md · medium.md · community.md   (promptovi/pravila po fazama)
   PRD.md TECH.md DB.md AGENTS.md known_issues.md      (ovaj komplet)
 episodes/<slug>/   po jedna epizoda (vidi DB.md)
 assets/       banner, logo, audio (nije u gitu: medij)
@@ -97,7 +98,8 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `flow-images.mjs` | `storyboard.json` → Flow → `flow/index.html`, `flow/flow.json`; `--thumbnails`: `thumbnails.md` → `flow/thumbnails.html`, `flow/thumbnails.json` | `planShots`, hash prompta, `parseThumbnails` |
 | `assemble.mjs` | storyboard + klipovi + narracija + end kartica → `final.mp4`, `qc-report.md` | `planCuts`, filteri, recepti |
 | `compile.mjs` | `compile.json` (rečenice i kadrovi delova) → montažni storyboard/timing/titlovi | planiranje prozora |
-| `publish.mjs` | `timing.json` → `subtitles.srt`; provera chaptera, naslova, `medium.md` | da |
+| `publish.mjs` | `timing.json` → `subtitles.srt`; provera chaptera, naslova, `medium.md`, `community.md` | da |
+| `community.mjs` | `community.md` → provera, `community.jpeg` (kadar iz videa), tekst za paste sa linkom (`medium.json` ili feed), `posted:` | provera, `image:`, `posted:` |
 | `short.mjs` / `short-edit.mjs` | `final.mp4` → Short 9:16 (rez ili montaža) | izrez, titlovi |
 | `medium.mjs` | `medium.md` → Medium editor (CDP); feed kanala; sweep | provera, feed, stanje |
 | `disk.mjs` | izveštaj o veličini; čišćenje `.cache` javnih epizoda | da |

@@ -10,6 +10,7 @@
 //        episode.json.protagonists (izlaz 1 kad ne prolaze) i štampa PLAYLISTS (samo upozorenje)
 //     -> proverava i medium.md (Medium članak uz video, docs/medium.md): kad ga nema, samo
 //        podseća; kad postoji a ne prolazi pravila, izlaz 1
+//     -> isto za community.md (YouTube community post uz video, docs/community.md; od 27. nov 2026)
 //
 // Zašto SRT a ne JSON: YouTube Studio prima SRT, VTT, SBV i slične formate, JSON ne. SRT je
 // najjednostavniji i najmanje problematičan. Naracija u final.mp4 kreće od 0:00 (uvodni klip
@@ -23,6 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkEpisode as checkMedium } from './medium.mjs';
+import { checkEpisode as checkCommunity } from './community.mjs';
 
 export const SUB_DEFAULTS = { maxChars: 42, maxLines: 2, maxDur: 7, minDur: 1, tail: 0.4 };
 
@@ -296,7 +298,20 @@ function main(argv) {
     for (const e of medium.errors) console.log(`  GREŠKA ${e}`);
     if (!mediumErrors) console.log('  medium.md prolazi pravila iz docs/medium.md');
   }
-  return errors.length || titleErrors.length || mediumErrors ? 1 : 0;
+
+  const community = checkCommunity(dir);
+  let communityErrors = 0;
+  if (!community.exists) {
+    console.log('\ncommunity.md · nema ga — napiši YouTube community post po docs/community.md (vlasnik ga objavljuje kad video postane javan)');
+  } else {
+    communityErrors = community.errors.length;
+    const s = community.stats;
+    console.log(`\ncommunity.md · ${s.words} reči · linija za pretragu ${s.searchLen} znakova · ${s.posted ? `objavljen ${s.posted.date}` : 'još nije objavljen'}`);
+    for (const w of community.warnings) console.log(`  upozorenje ${w}`);
+    for (const e of community.errors) console.log(`  GREŠKA ${e}`);
+    if (!communityErrors) console.log('  community.md prolazi pravila iz docs/community.md');
+  }
+  return errors.length || titleErrors.length || mediumErrors || communityErrors ? 1 : 0;
 }
 
 if (process.argv[1]

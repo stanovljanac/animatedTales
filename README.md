@@ -24,6 +24,7 @@ Zato nijedan kadar ne može da „pojede" tuđe vreme, a zbir se poklapa sa narr
 | 08 | montaža u `final.mp4` | `tools/assemble.mjs` |
 | 09 | Shortovi (9:16) iz gotovog videa, u `episodes/<slug>/short/` | `tools/short.mjs`, [`docs/shorts.md`](docs/shorts.md) |
 | 10 | Medium članak uz video: piše se uz publish komplet (`medium.md`), a objavljuje se sam čim video postane javan na YouTube-u | `tools/medium.mjs`, [`docs/medium.md`](docs/medium.md) |
+| 11 | YouTube community post uz video: piše se uz publish komplet (`community.md`), vlasnik ga objavljuje kad video postane javan | `tools/community.mjs`, [`docs/community.md`](docs/community.md) |
 
 Slike pravi `flow-images.mjs`: kroz pravi Chrome otvori Flow projekat, podesi Image · 16:9 · x4
 i za svaki shot pošalje image prompt doslovno, pa ostavi četiri kandidata po shotu i pregled
@@ -76,6 +77,8 @@ node tools/assemble.mjs  episodes/<slug>
 node tools/compile.mjs   episodes/<slug>                # compilation: sklapa delove serije u jednu epizodu (compile.json), pa assemble
 node tools/short.mjs     episodes/<slug> short1 --sheet
 node tools/medium.mjs    episodes/<slug> --check        # medium.md prolazi pravila (isto proverava publish.mjs)
+node tools/community.mjs episodes/<slug> --image        # community.md prolazi pravila + slika posta community.jpeg
+node tools/community.mjs episodes/<slug> --print | Set-Clipboard   # video je javan: tekst posta sa pravim linkom
 node tools/medium.mjs    episodes/<slug> --watch        # čeka video u feedu kanala, pa objavi članak na Medium
 node tools/medium.mjs    --sweep                        # jedan prolaz kroz sve epizode (Task Scheduler: --install-task)
 node tools/disk.mjs      --report                       # veličina po epizodi, šta se sme očistiti (samo čita)
@@ -104,8 +107,9 @@ node tests/check-fixtures.mjs # izvršni oblik ugovora iz schemas.md
 | `episodes/<slug>/flow/` | `index.html` za izbor kandidata i `flow.json` stanje (slike samo uz `--download`) — ne komituje se |
 | `tools/` | ceo lanac, čist Node, bez zavisnosti |
 | `tests/` | testovi i fixture epizode koje definišu ugovor |
+| `docs/community.md` | YouTube community post uz video: linija za pretragu (prva rečenica), tekst, kadar iz videa, link, hashtagovi; vlasnik objavljuje |
 | `docs/medium.md` | Medium članak uz video: format `medium.md`, pravila (drugačiji od skripte, 1–2 linka ka videu), bio profila, šta se dešava posle objave videa |
-| `episodes/<slug>/` | `episode.json`, `script.md`, `timing.json`, `storyboard.json`, `notes.md`, `publish.md`, `medium.md`, `medium.json` (stanje objave), `thumbnails.md` |
+| `episodes/<slug>/` | `episode.json`, `script.md`, `timing.json`, `storyboard.json`, `notes.md`, `publish.md`, `medium.md`, `medium.json` (stanje objave), `community.md`, `thumbnails.md` |
 
 ## Ugovor i provere
 

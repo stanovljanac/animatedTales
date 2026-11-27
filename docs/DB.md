@@ -79,6 +79,8 @@ Ključne veze:
 | `thumbnails.md` | MD | A | L | da | 5 koncepata |
 | `medium.md` | MD | A | `medium`, `publish` | da | front matter `tags:` + placeholderi |
 | `medium.json` | JSON | T (`medium`) | `medium`, `disk` | da | stanje objave |
+| `community.md` | MD | A (+T `--posted`) | `community`, `publish` | da | YouTube community post; front matter `image:` + `posted:`; `{{VIDEO_URL}}` |
+| `community.jpeg` | slika | T (`community --image`) | L (upload uz post) | ne | kadar iz videa po `image:` |
 | `compile.json` | JSON | A | `compile` | da | samo compilation epizode |
 | `short/shorts.md`, `short/shorts.json` | MD, JSON | A | `short`, `short-edit` | da | starije epizode: `shorts.md` u korenu |
 | `short/shortN.mp4` · `.srt` | medij, SRT | T | L | mp4 ne | samo „montaža" se renderuje |
@@ -203,6 +205,7 @@ lines: [{ id, from?, to?, before? }], visuals: [{ shot, at, frame: [[cx, cy, z],
 | `publish.md` | 5 naslova (rangirani), description sa chapterima `m:ss`, hashtagovi, pin komentar, `PLAYLISTS` (ime i ID iz `data.js` sajta; `(new)` za plejlistu koja još ne postoji; `added` kad je video u njoj); `publish.mjs` proverava chaptere i `protagonists` u naslovima, a za plejliste samo upozorava |
 | `subtitles.srt` | ≤ 42 znaka po redu, ≤ 2 reda, 1–7 s po titlu |
 | `medium.md` | front matter `tags:` (3–5, ≤ 25 znakova) → jedan `# Naslov` → prvo thumbnail-link → 1–2 linka ka videu |
+| `community.md` | front matter `image:` (`final.mp4 @ m:ss` ili slika) i `posted:` (`GGGG-MM-DD [link posta]`) → linija za pretragu (1 rečenica, ≤ 100 znakova, svi `protagonists`, nije naslov) → pasusi (ukupno 50–150 reči) → red sa `{{VIDEO_URL}}` → 2–3 hashtaga sa `#AnimatedTales` |
 | `docs/ideas.md` tabela | `# · naslov · M1…M10 (0–5) · ukupno /100 · pojas · status`; skor = `Σ(težina·ocena)/95·100` |
 | `docs/series/greek-gods.md` §4 | registar `locked_description` po delu; mora znak-po-znak da odgovara `episode.json` (ručna provera) |
 
@@ -233,8 +236,8 @@ montaža zato uzima putanju iz `source_file`, a imena medija iz `episode.json`.
 | **Storyboard** | + popunjeni promptovi, `storyboard.md`, `qa-report.md` | BLOCKING = 0 |
 | **Mediji** | + `flow/`, `shots/` | svi klipovi/slike prisutni (nema montaže bez delova) |
 | **Montirano** | + `final.mp4`, `qc-report.md`, `.cache/` | `assemble.mjs` |
-| **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md` | `publish.mjs` prolazi |
-| **Javno** | + `medium.json`, `short/` | video u feedu → Medium sam; `status: "done"`; `disk.published` |
+| **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md`, `community.md` | `publish.mjs` prolazi |
+| **Javno** | + `medium.json`, `short/`, `posted:` u `community.md` | video u feedu → Medium; community post objavljuje vlasnik; `status: "done"`; `disk.published` |
 
 ## 7. Integritet i migracije
 

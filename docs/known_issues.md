@@ -28,4 +28,5 @@ Lagana lista **stvarno otvorenih** stavki, stanje 2026-11-22. Zatvoreno → obri
 
 - **Krediti**: rok obnove 1.000 kr/mes posle prelaska na Google AI Pro i cena dokupa u Srbiji nisu potvrđeni (`reference/google-ai-plus.md` §1–2).
 - **Flow-ov 1080p upscale** za Omni 1.2: cena nije proverena, a ni da li je bolji od lanczos-a u `assemble.mjs` (`google-ai-plus.md` §2).
+- **Community post na Google-u**: da post kanala rangira za reči iz prve rečenice je zapažanje SEO praktičara, ne YouTube dokumentacija; posle prvog objavljenog posta (mansa-musa) proveri pretragu za njegovu liniju za pretragu. Ograničenje dužine teksta posta i to da li je link u postu klikabilan nisu potvrđeni u YouTube pomoći (`docs/community.md`).
 - Planovi `plan/C01–C15` navode Veo i „max 10 s po shotu" — istorijski; važi `schemas.md` §5.14 (3–15 s, 3/6 kr/s).

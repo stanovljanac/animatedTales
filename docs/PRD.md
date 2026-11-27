@@ -36,7 +36,7 @@ bez ručnog računanja vremena, sa proverljivim kvalitetom promptova i bez izmi�
 | G2 | **Ponovljiv kvalitet promptova** bez ljudskog pregleda svakog kadra | BLOCKING sloj lintera = 0 nalaza |
 | G3 | **Kontinuitet likova** bez ulančavanja klipova | `C1`: `locked_description` doslovno u svakom promptu |
 | G4 | **Budžet kredita je poznat unapred** | čeklista `shotlist.mjs` + `R8` |
-| G5 | **Svaka epizoda dolazi sa kompletom za objavu** | `publish.mjs` prolazi; `subtitles.srt`, `publish.md`, `medium.md` |
+| G5 | **Svaka epizoda dolazi sa kompletom za objavu** | `publish.mjs` prolazi; `subtitles.srt`, `publish.md`, `medium.md`, `community.md` |
 | G6 | **Pokrivenost sveta**: svaka regija i epoha sajta bar jednom | `docs/ideas.md` → „Pokrivenost regiona i epoha" |
 | G7 | **Serija i compilation** kao drugi nivo proizvoda | `docs/series/greek-gods.md`, `tools/compile.mjs` |
 
@@ -68,6 +68,7 @@ bez ručnog računanja vremena, sa proverljivim kvalitetom promptova i bez izmi�
 | **Thumbnailovi** | `thumbnails.md` — 5 koncepata (A bez teksta, B sa tekstom) | `docs/reference/thumbnails.md` |
 | **Shortovi** (9:16, 1080×1920) | `short/shorts.md`, `shorts.json`, `shortN.mp4`, `shortN.srt` | faza 09 — `short.mjs`, `short-edit.mjs` |
 | **Medium članak** | `medium.md`, `medium.json` (stanje) | faza 10 — `medium.mjs` |
+| **YouTube community post** | `community.md` (tekst + `image:` + `posted:`), `community.jpeg` | uz publish komplet — `community.mjs`, `docs/community.md`; objavljuje vlasnik |
 | **Compilation** | `episodes/<slug>/compile.json` → `final.mp4` | `compile.mjs` + `assemble.mjs` |
 | **Unos na sajt kanala** | `public/data.js` u repou `Animated Tales Website` | ručno, uz objavu |
 
@@ -95,6 +96,7 @@ Faze su brojane kao u `README.md`. „Ko" je glavni izvršilac: **L** ljudski ko
 | FR-15 | Publish komplet: titlovi iz `timing.json`, provera chaptera i naslova prema `protagonists` | A+T | `publish.md`, `subtitles.srt` | `publish.mjs` |
 | FR-16 | Shortovi: rez ili montaža, izrez 9:16 prati likove, ugrađeni titlovi | A+T | `short/` | `short.mjs`, `short-edit.mjs`, `docs/shorts.md` |
 | FR-17 | Medium članak uz video; objavljuje se sam kad video postane javan (feed kanala, nedeljni prolaz) | A+T | `medium.md`, `medium.json` | `medium.mjs`, `docs/medium.md` |
+| FR-17a | Community post uz svaki video (od 27. nov 2026): linija za pretragu, kadar iz videa, link ka videu; vlasnik objavljuje ručno (API ne postoji) | A+T → L objavljuje | `community.md`, `community.jpeg` | `community.mjs`, `docs/community.md` |
 | FR-18 | Compilation sklapa delove serije bez generisanja ičega novog | T | `compile.json` → `final.mp4` | `compile.mjs`, `tests/compile.test.mjs` |
 | FR-19 | Higijena diska: izveštaj i čišćenje regenerabilnog keša javnih epizoda | T | `.cache/` | `disk.mjs` |
 | FR-20 | Budžet kredita u čeklisti; izuzeci (klip 11–15 s) prijavljeni kao R8 | T | zaglavlje `shotlist.mjs` | `contract.mjs` `GEN_COST` |
@@ -183,9 +185,9 @@ Odstupanja od izvornog plana (28 stavki, od `ffprobe` koji ne postoji do shema 2
 
 1. `node tools/lint.mjs episodes/<slug>` → BLOCKING 0 (sa medijem, bez `--no-media`);
 2. `node tools/assemble.mjs episodes/<slug>` je napravio `final.mp4`, a `qc-report.md` ne navodi shot za regeneraciju;
-3. `node tools/publish.mjs episodes/<slug>` prolazi (naslovi, chapteri, `medium.md`);
+3. `node tools/publish.mjs episodes/<slug>` prolazi (naslovi, chapteri, `medium.md`, `community.md`);
 4. `storyboard.md` nije stariji od `storyboard.json`;
-5. vlasnik je odobrio i otpremio video; tek tada ide Medium (sam) i unos na sajt.
+5. vlasnik je odobrio i otpremio video; tek tada idu Medium, community post (`community.mjs --print`) i unos na sajt.
 
 **Compilation je gotova** kad `compile.mjs` + `assemble.mjs` daju `final.mp4` bez ijednog novog klipa.
 

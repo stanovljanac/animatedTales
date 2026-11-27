@@ -171,9 +171,15 @@ Kad je video spreman za objavu:
    članak za Medium drugačiji od skripte (nove reči, dubina iz `research.md`), naslov ispod kog je
    thumbnail linkovan na video (`{{THUMBNAIL}}` / `{{VIDEO_URL}}`, popunjava ih alat), 1 link ka videu
    do 800 reči, 2 od 800, podnožje sa kanalom i sajtom. Video u tom trenutku još nije javan.
-4. Ponovo `node tools/publish.mjs episodes/<slug>` — mora da javi da chapteri, naslovi **i medium.md**
+4. Napravi `episodes/<slug>/community.md` po `docs/community.md` — **uvek uz publish.md, u istoj sesiji**:
+   YouTube community post; prva rečenica je linija za pretragu (jedna rečenica, ≤100 znakova, svi
+   `protagonists`, nije nijedan od 5 naslova), 50–150 reči, `{{VIDEO_URL}}` u redu pred 2–3 hashtaga
+   (`#AnimatedTales`), `image:` = kadar iz videa sa glavnim likom (`final.mp4 @ m:ss`).
+   `node tools/community.mjs episodes/<slug> --image` pa **pogledaj** `community.jpeg`.
+5. Ponovo `node tools/publish.mjs episodes/<slug>` — mora da javi da chapteri, naslovi, medium.md **i community.md**
    prolaze (isto možeš sa `node tools/medium.mjs episodes/<slug> --check`).
-5. Kad korisnik objavi video na YouTube-u, članak ide na Medium sam:
+6. Kad korisnik objavi video na YouTube-u, `node tools/community.mjs episodes/<slug> --print` daje tekst posta sa
+   pravim linkom i sliku; post objavljuje korisnik, a `--posted <link>` upisuje da je objavljen. Članak ide na Medium:
    `node tools/medium.mjs episodes/<slug> --watch` čeka da se video pojavi u feedu kanala i objavi
    ga; `node tools/medium.mjs --sweep` je jedan prolaz kroz sve epizode (Task Scheduler:
    `--install-task`). Rezultat je u `episodes/<slug>/medium.json`; isti članak se nikad ne
