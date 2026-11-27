@@ -42,7 +42,7 @@
 | 08 montaža | alat | `assemble.mjs`, čitati `qc-report.md`, imenovati shotove za regeneraciju | renderovati kad nešto fali |
 | publish komplet | agent + alat | `publish.md`, `medium.md`, `thumbnails.md`; `publish.mjs`; `flow-images --thumbnails` | objavljivati na YouTube; birati konačni thumbnail (predlaže, bira vlasnik) |
 | Medium | **vlasnik** pokreće objavu ručno (posle javnog videa); Task Scheduler ukinut 23. nov 2026 | `--check`, `--status`; `--post` samo na izričit zahtev | `--sweep`, `--install-task` (ne vraćati zadatak bez zahteva) |
-| Shortovi | agent + alat | `shorts.md`/`shorts.json`, renderovati **montažu** | renderovati običan rez (radi vlasnik u editoru) |
+| Shortovi | agent + alat | posle thumbnailova, bez zahteva: `shorts.md`/`shorts.json`, renderovati **montažu** | renderovati običan rez (radi vlasnik u editoru) |
 | sajt kanala | **vlasnik** | pripremiti unos za `data.js` | menjati zaseban repo bez zahteva |
 
 ## 3. Tvrda pravila (bez izuzetka dok vlasnik ne kaže drugačije)
@@ -111,8 +111,8 @@
 | **QA** | `lint` → pročitaj BLOCKING/ADVISORY → popravi **samo pale** shotove → `lint` → `render` |
 | **Slike** | posle QA: `flow-risk` → `flow-images` (Chrome, jedan profil) → vlasnik bira i animira → zatvori prozor |
 | **Montaža** | proveri sve delove (kontakt-lista) → `assemble` → `qc-report.md` → navedi shotove za regeneraciju |
-| **Publish** | `publish.md` + `medium.md` + `thumbnails.md` po `docs/` (thumbnail = **glavna slika videa**: junak velik i obučen kao obećanje + ime/najveća udica, nikad sporedna scena; prvo kontakt-lista kadrova) → `publish.mjs` dok ne prođe → **kraj:** `flow-images.mjs --thumbnails` (4 slike po promptu, pregled `flow/thumbnails.html`, provera `imena` i `flow/thumbnails.json`) → vlasnik bira |
-| **Short** | `shorts.md` + `shorts.json` u `short/`; `short.mjs --sheet`; renderuje se samo montaža |
+| **Publish** | `publish.md` + `medium.md` + `thumbnails.md` po `docs/` (thumbnail = **glavna slika videa**: junak velik i obučen kao obećanje + ime/najveća udica, nikad sporedna scena; prvo kontakt-lista kadrova) → `publish.mjs` dok ne prođe → **kraj:** `flow-images.mjs --thumbnails` (4 slike po promptu, pregled `flow/thumbnails.html`, provera `imena` i `flow/thumbnails.json`) → vlasnik bira → **posle thumbnailova: Shortovi** (red ispod), bez posebnog zahteva; publish nije gotov dok epizoda nema `short/` |
+| **Short** | odmah posle thumbnailova: `shorts.md` + `shorts.json` u `short/`; `short.mjs --sheet`; renderuje se samo montaža (el-dorado i mansa-musa su ostali bez Shortova jer je publish stao na thumbnailovima, 27. nov 2026) |
 | **Compilation** | `compile.json` → `compile --dry-run` → `compile` → `assemble` (nula kredita) |
 | **Izmena ugovora** | `schemas.md` + `contract.mjs` + fixture + test u istoj izmeni; sve potrošače proveri |
 | **Flow odbio klip** | tačna poruka → `flow-filter.md` → Plan B (`alternatives.md`) → Plan C (still) |

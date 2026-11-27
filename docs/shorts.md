@@ -1,6 +1,7 @@
 # Shortovi iz long videa
 
-Radi se **posle publish kompleta**, kad je `final.mp4` gotov. **Sve vezano za Shortove ide u folder
+Radi se **odmah posle thumbnailova** (`flow-images.mjs --thumbnails`, poslednji korak publish kompleta), bez posebnog
+zahteva: publish nije gotov dok epizoda nema `short/`. **Sve vezano za Shortove ide u folder
 `episodes/<slug>/short/`**, ništa u koren epizode, da se fajlovi lako razdvoje:
 
 ```
