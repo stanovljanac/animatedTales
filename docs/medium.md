@@ -50,7 +50,7 @@ Paragraph... [link text]({{VIDEO_URL}}).
 
 More paragraphs...
 
-More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTales-r4r) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)
+More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTalesHistory) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)
 ```
 
 Rules for the format (the tool rejects the file when they break):
@@ -193,10 +193,10 @@ Medium's short bio is plain text, 160 characters at most. Plain text cannot hold
 so the bio names the channel and the website, and the profile's About page carries the two real
 links. The exact texts live in `tools/medium.mjs` (`PROFILE`) and `--profile` writes them:
 
-- Short bio (128 characters): what the channel does and where to find it, with the YouTube handle
+- Short bio (131 characters; handle `@AnimatedTalesHistory` since 28 Nov 2026): what the channel does and where to find it, with the YouTube handle
   and the website as text. Medium turns the domain into a link on the profile page by itself.
 - About page: three short paragraphs; the YouTube channel
-  (`https://www.youtube.com/@AnimatedTales-r4r`) and the website
+  (`https://www.youtube.com/@AnimatedTalesHistory`) and the website
   (`https://animatedtales.mihailobuilds.com/`) are real links, each at the end of its paragraph
   (typing after a link in Medium's editor continues the link).
 

@@ -57,4 +57,4 @@ The sharpest moment in the whole story is Freyle's own confession. In the chapte
 
 The Spaniards wanted ground that paid out gold to anyone who dug. The Muisca, in Freyle's telling, had a lake that took it as a gift. If you would rather watch than read, the whole story is told start to finish in a [2D animated video on YouTube]({{VIDEO_URL}}).
 
-More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTales-r4r) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)
+More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTalesHistory) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)

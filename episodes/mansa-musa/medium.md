@@ -45,4 +45,4 @@ Notice the limit in that sentence. It compares him with the rulers of a region. 
 
 So the price of gold remains an open question. The eagerness of the people who told al-Umari about it does not. If you would like to see the story as well as read it, watch the [full 2D animated version on YouTube]({{VIDEO_URL}}).
 
-More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTales-r4r) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)
+More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTalesHistory) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)

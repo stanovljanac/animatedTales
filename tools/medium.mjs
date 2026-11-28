@@ -41,9 +41,9 @@ import { forms, label, nameRe, parseTitles } from './publish.mjs';
 // ------------------------------------------------------------------ konstante
 
 export const CHANNEL = {
-  handle: '@AnimatedTales-r4r',
+  handle: '@AnimatedTalesHistory',
   id: 'UCAd2G0YVuAuTTxGFsaYIsLw',
-  url: 'https://www.youtube.com/@AnimatedTales-r4r',
+  url: 'https://www.youtube.com/@AnimatedTalesHistory',
   feed: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCAd2G0YVuAuTTxGFsaYIsLw',
 };
 export const SITE = 'https://animatedtales.mihailobuilds.com/';

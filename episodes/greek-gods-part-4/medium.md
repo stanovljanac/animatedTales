@@ -55,4 +55,4 @@ Look at the story again from the end. Twice, Hephaestus builds a trap instead of
 
 The Greeks seem to have understood this. They told the story of the net as entertainment, sang it at feasts, and put the moral in the mouths of the gods themselves. Nobody in the *Odyssey* pretends the lame god was wrong to be angry. They just notice that being right, in front of everyone, is not the same as winning. If you would rather watch than read, the whole story is told in a [2D animated video on YouTube]({{VIDEO_URL}}).
 
-More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTales-r4r) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)
+More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTalesHistory) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)

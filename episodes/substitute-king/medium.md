@@ -53,4 +53,4 @@ The shape of the story never really changes. In every letter from Nineveh the st
 
 If you would rather watch than read, the whole story is told in a [2D animated video on YouTube]({{VIDEO_URL}}).
 
-More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTales-r4r) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)
+More animated stories: [Animated Tales on YouTube](https://www.youtube.com/@AnimatedTalesHistory) · [animatedtales.mihailobuilds.com](https://animatedtales.mihailobuilds.com/)
