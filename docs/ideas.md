@@ -13,19 +13,20 @@ ostaje u tabeli ali **ispada iz rangiranja**) · `rejected` (odbačena ili spoje
 
 ## Top 5 kandidata
 
-Najviše rangirane ideje koje **nisu** `done`. Ove četiri postojeće epizode su izuzete iz rangiranja:
-`marathon` (#2), `croesus` (#3), `night-when-rome-almost-fell` (#4), `polynesian-navigation` (#11).
+Najviše rangirane ideje koje **nisu** `done` (ni `re-aim`). Sve ideje sa statusom `done` su izuzete iz rangiranja.
+28. nov 2026: #26 (`tyr-and-fenrir`) i #16 (`antikythera-mechanism`) su bile ovde iako su objavljene; označene su
+`done`, a listu dopunjuju #6 i #25.
 
-1. **#26 — The God Who Lost His Hand to a Wolf** — **91.6** · radi odmah
-   Jedina ideja bez ocene ispod 4 — ista slika nosi i prvu rečenicu i tambnejl, a produkcija je nekoliko likova na jednoj lokaciji.
-2. **#16 — The Ancient Machine That Shouldn't Exist** — **90.0** · radi odmah
-   Materijalni dokaz koji se može pokazati u kadru, plus vizuelni uređaji koje nijedna druga ideja nema — ronioci, presek zupčanika, nebo.
-3. **#8 — The Corpse Put on Trial** — **89.5** · radi odmah
+1. **#8 — The Corpse Put on Trial** — **89.5** · radi odmah
    Najveći odnos šoka i cene: apsurd koji je doslovno tačan, odigran u jednoj prostoriji sa šačicom likova.
-4. **#28 — The Egyptian God Who Was Cut Into Pieces** — **88.9** · radi odmah
+2. **#28 — The Egyptian God Who Was Cut Into Pieces** — **88.9** · radi odmah
    Kompletan filmski luk (ubistvo → potraga → vaskrsenje) sa najširim rasponom kadrova u celoj listi.
-5. **#9 — The City That Danced Until People Collapsed** — **88.9** · radi odmah
+3. **#9 — The City That Danced Until People Collapsed** — **88.9** · radi odmah
    Premisa koju svako razume bez ijednog imena i datuma, sa preokretom iz apsurda u horor i nerešenim uzrokom koji drži do kraja.
+4. **#6 — The Emperor Who Was Killed by His Own Guards** — **86.8** · radi odmah
+   Protivrečnost „telohranitelji kao dželati" daje hook, naslov i tambnejl odjednom, a ubistvo je u hodniku sa šačicom likova.
+5. **#25 — Medusa Wasn't Always a Monster** — **84.2** · radi odmah
+   Naslov je hook, a payoff prevrće ono što gledalac misli da zna o najprepoznatljivijem čudovištu; slabost je zasićenost.
 
 ---
 
@@ -75,8 +76,8 @@ Legenda kolona: **M1** snaga hooka (×3) · **M2** naslov + tambnejl (×3) · **
 
 | # | Naslov | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | Ukupno /100 | Pojas | Status |
 |---:|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---|---|
-| 26 | The God Who Lost His Hand to a Wolf | 5 | 5 | 5 | 4 | 5 | 4 | 4 | 4 | 4 | 5 | **91.6** | radi odmah | `scored` |
-| 16 | The Ancient Machine That Shouldn't Exist | 5 | 5 | 5 | 5 | 3 | 5 | 3 | 4 | 5 | 4 | **90.0** | radi odmah | `scored` |
+| 26 | The God Who Lost His Hand to a Wolf | 5 | 5 | 5 | 4 | 5 | 4 | 4 | 4 | 4 | 5 | **91.6** | radi odmah | `done` |
+| 16 | The Ancient Machine That Shouldn't Exist | 5 | 5 | 5 | 5 | 3 | 5 | 3 | 4 | 5 | 4 | **90.0** | radi odmah | `done` |
 | 8 | The Corpse Put on Trial | 5 | 5 | 5 | 5 | 3 | 4 | 5 | 3 | 4 | 5 | **89.5** | radi odmah | `scored` |
 | 28 | The Egyptian God Who Was Cut Into Pieces | 5 | 5 | 4 | 4 | 5 | 5 | 4 | 3 | 4 | 4 | **88.9** | radi odmah | `scored` |
 | 9 | The City That Danced Until People Collapsed | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 5 | 3 | 2 | **88.9** | radi odmah | `scored` |
@@ -360,7 +361,7 @@ Zašto ovaj skor: Jeftina je i ima pošten obrt (uticaj je manji nego što legen
 
 #### #16 — The Ancient Machine That Shouldn't Exist
 
-`status: scored` · **90.0** · radi odmah · izvorna oznaka: kat. 2 #6
+`status: done` · **90.0** · radi odmah · izvorna oznaka: kat. 2 #6 · `episodes/antikythera-mechanism`
 
 Ocene M1–M10: 5 / 5 / 5 / 5 / 3 / 5 / 3 / 4 / 5 / 4 — sirovo 85.5 / 95.
 
@@ -541,7 +542,7 @@ Zašto ovaj skor: Naslov je hook, a payoff prevrće ono što gledalac misli da z
 
 #### #26 — The God Who Lost His Hand to a Wolf
 
-`status: scored` · **91.6** · radi odmah · izvorna oznaka: kat. 3 #6
+`status: done` · **91.6** · radi odmah · izvorna oznaka: kat. 3 #6 · `episodes/tyr-and-fenrir`
 
 Ocene M1–M10: 5 / 5 / 5 / 4 / 5 / 4 / 4 / 4 / 4 / 5 — sirovo 87 / 95.
 
