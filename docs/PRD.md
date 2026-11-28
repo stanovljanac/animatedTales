@@ -101,6 +101,7 @@ Faze su brojane kao u `README.md`. „Ko" je glavni izvršilac: **L** ljudski ko
 | FR-19 | Higijena diska: izveštaj i čišćenje regenerabilnog keša javnih epizoda | T | `.cache/` | `disk.mjs` |
 | FR-20 | Budžet kredita u čeklisti; izuzeci (klip 11–15 s) prijavljeni kao R8 | T | zaglavlje `shotlist.mjs` | `contract.mjs` `GEN_COST` |
 | FR-21 | Sajt kanala se ažurira uz svaku objavu (epizoda, plejliste, mapa) | L | `data.js` | zaseban repo |
+| FR-22 | Statistika kanala (od 28. nov 2026): snimak javnih brojeva svih videa po danu, spoj sa epizodama i ocenama rubrike, izveštaj šta publika gleda | T → A čita | `analytics/` | `yt-stats.mjs`, TECH §5.8 |
 
 ## 6. Nefunkcionalni zahtevi
 

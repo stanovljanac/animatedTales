@@ -44,6 +44,14 @@ tests/fixtures/*-episode/storyboard.md
 # --- Flow kandidati (tools/flow-images.mjs): slike, pregled i stanje jedne smene ---
 episodes/*/flow/
 
+# --- Statistika kanala (tools/yt-stats.mjs) ---
+# Snimci (analytics/snapshots/) i map.json SE komituju: istorija pregleda ne može ponovo da se skine.
+# report.md je izveden iz snimaka; komentari su tuđ tekst i uvek se mogu ponovo skinuti.
+# yt-analytics.json su privatni brojevi kanala (YouTube Analytics) i mogu se ponovo pročitati za bilo koji period.
+analytics/report.md
+analytics/comments/
+analytics/yt-analytics.json
+
 # --- Explicitly tracked despite the rules above ---
 !.gitignore
 

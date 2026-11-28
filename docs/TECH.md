@@ -31,6 +31,7 @@ baze ni procesa u pozadini (Task Scheduler za Medium je ukinut 23. nov 2026; obj
         short.mjs / short-edit.mjs ─► short/            (09)
         medium.mjs ─► Medium (kad je video u YouTube feedu)   (10)
         compile.mjs ─► compile.json → assemble.mjs      (compilation iz delova serije)
+        yt-stats.mjs ─► analytics/ (snimak kanala po danu + report.md: šta publika gleda)
 ```
 
 **Tri principa koja se vide u svakom modulu:**
@@ -52,6 +53,8 @@ baze ni procesa u pozadini (Task Scheduler za Medium je ukinut 23. nov 2026; obj
 | **Python 3.11** + `faster-whisper` | model `small.en` (rezerva `medium.en`) | `tools/whisper_words.py` — ASR sa vremenima po reči |
 | **Google Chrome** | zaseban profil `%LOCALAPPDATA%\AnimatedTales\flow-chrome` | Flow (`flow-images.mjs`) i Medium (`medium.mjs`) kroz CDP |
 | ~~Windows Task Scheduler~~ | `schtasks` | ukinut 23. nov 2026; `medium.mjs --post` pokreće se ručno |
+| **YouTube Data API v3** | API ključ (bez billinga) u `%LOCALAPPDATA%\AnimatedTales\yt-api-key.txt` ili `YT_API_KEY` | `yt-stats.mjs` — javni brojevi kanala (§5.8) |
+| **YouTube Analytics API** | OAuth „Desktop app" klijent + refresh token u `%LOCALAPPDATA%\AnimatedTales\yt-oauth-*.json` | `yt-stats.mjs` — privatni brojevi kanala (§5.9) |
 | **Git** | `.gitignore` izbacuje sve medije | repo drži samo ugovore, alate, tekstove |
 
 Nema `package.json`, `npm install`, bundlera ni CI-ja. Sve se pokreće sa `node tools/<alat>.mjs`.
@@ -74,6 +77,7 @@ docs/
   ideas.md · publish.md · shorts.md · medium.md · community.md   (promptovi/pravila po fazama)
   PRD.md TECH.md DB.md AGENTS.md known_issues.md      (ovaj komplet)
 episodes/<slug>/   po jedna epizoda (vidi DB.md)
+analytics/    snimci kanala (snapshots/), map.json; van gita: report.md, comments/, yt-analytics.json — yt-stats.mjs
 assets/       banner, logo, audio (nije u gitu: medij)
 .claude/      settings.json (dozvole) + skills/at-storyboard, at-qa, at-assemble
 ```
@@ -103,6 +107,7 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `short.mjs` / `short-edit.mjs` | `final.mp4` → Short 9:16 (rez ili montaža) | izrez, titlovi |
 | `medium.mjs` | `medium.md` → Medium editor (CDP); feed kanala; sweep | provera, feed, stanje |
 | `disk.mjs` | izveštaj o veličini; čišćenje `.cache` javnih epizoda | da |
+| `yt-stats.mjs` | YouTube Data API → `analytics/snapshots/<datum>.json`; YouTube Analytics (OAuth, `--login`) → `analytics/yt-analytics.json`; sve + epizode + `ideas.md` → `analytics/report.md`; `--comments` | snimak, spoj, PKCE, izvedene veličine, Spearman, izveštaj |
 | `whisper_words.py` | wav → JSON sa rečima; **na stdout samo jedna linija** | — |
 
 ### 4.1 Redosled komandi
@@ -121,6 +126,7 @@ node tools/publish.mjs    episodes/<slug>
 node tools/short.mjs      episodes/<slug> <id> [--sheet] [--srt-only] [--no-captions] [--out f.mp4]
 node tools/medium.mjs     episodes/<slug> --check | --post | --watch      ·  --sweep | --login | --profile | --install-task
 node tools/disk.mjs       --report | --clean [slug] [--yes]
+node tools/yt-stats.mjs   [--comments] [--no-analytics] | --report | --check-key | --login [--client f.json]
 node --test "tests/*.test.mjs"        node tests/check-fixtures.mjs
 ```
 
@@ -195,6 +201,82 @@ prompt → shot se ponovo generiše (`planShots`). Slike se ne skidaju (osim `--
 `<SLUG> THUMBNAILS`, imena `thumb1A-k`, stanje `flow/thumbnails.json`, pregled `flow/thumbnails.html` sa kopijom svake
 slike na 168×94 px. Ovde se slike **skidaju** podrazumevano (`--no-download` isključuje) i pretvaraju u JPEG 1280×720: izbor je poređenje svih kandidata,
 a izabrani ide na YouTube sa diska. Prazan red u promptu je greška parsera (doslovnost u ProseMirror polju).
+
+### 5.8 Statistika kanala (`yt-stats.mjs`, 28. nov 2026)
+
+**Šta meri.** YouTube Data API v3 (javni podaci, API ključ): za svaki javni video naslov, opis, tagove, thumbnail,
+trajanje, preglede, lajkove i broj komentara; za kanal pretplatnike i ukupne preglede. Short = video do 180 s (API nema
+polje „Short"; dugi videi kanala traju 5–16 min). Ceo snimak kanala košta ~3–5 jedinica od 10.000 dnevno; komentari
+1 jedinicu na 100, i skidaju se samo za videe kojima se broj komentara promenio.
+
+**Zašto snimci.** API daje samo današnji zbir, pa se rast (Δ) i pregledi u istoj starosti (d7, d28) dobijaju samo iz
+ranije sačuvanih snimaka: pokretati **jednom nedeljno** (ručno, bez Task Schedulera). Interpolacija ide samo između dva
+snimka razmaknuta ≤ 7 dana; tačka objave (0 pregleda) nije oslonac, jer su pregledi nagomilani na početku.
+
+**Spoj sa epizodama** (`matchVideos`): `analytics/map.json` → `medium.json` → naslov (episode.json + 5 iz `publish.md`)
+→ početak description-a. Nepovezani videi su na dnu `report.md`, sa uputstvom šta upisati u `map.json`.
+
+**Rubrika naspram rezultata.** Spearmanov ρ između ocena iz `docs/ideas.md` (ukupno i M1–M10) i pregleda na dan / d28.
+Ispod 15 videa ρ je pretežno šum: rubrika se ne menja zbog njega bez vlasnika (AGENTS §2, faza 01).
+
+**Šta NE meri.** Zadržavanje, izvore saobraćaja i publiku daje YouTube Analytics (§5.9). CTR i impresije thumbnaila
+ne daje nijedan od dva API-ja (spisak metrika proveren 28. nov 2026): za njih ostaje CSV izvoz iz YouTube Studija (Advanced mode).
+
+**Kako se pravi API ključ** (jednom, bez billinga i bez kartice):
+
+1. <https://console.cloud.google.com/> → prijava Google nalogom → *Select a project* → *New project* (npr. `animated-tales-stats`).
+   Ako konzola traži billing nalog — stani: YouTube Data API ga ne traži.
+2. *APIs & Services → Library* → „YouTube Data API v3" → **Enable**.
+3. *APIs & Services → Credentials → Create credentials → API key*. Zatim *Edit API key* → *API restrictions* →
+   *Restrict key* → samo **YouTube Data API v3** → *Save* (*Application restrictions* ostaje *None*: alat radi iz komandne linije).
+4. Ključ u fajl van repoa: `notepad "$env:LOCALAPPDATA\AnimatedTales\yt-api-key.txt"` (PowerShell), nalepi, sačuvaj.
+   Može i promenljiva okruženja `YT_API_KEY`. Ključ se nikad ne komituje i ne lepi u chat.
+5. `node tools/yt-stats.mjs --check-key` → „ključ radi: Animated Tales — N pretplatnika".
+
+Greške API-ja alat prevodi u uputstvo (neispravan ključ, API nije uključen, ključ ograničen na drugi API, kvota).
+Ključ ide u zaglavlje `X-Goog-Api-Key`, ne u URL, pa ga nema u porukama o grešci.
+
+### 5.9 YouTube Analytics (`yt-stats.mjs --login`, 28. nov 2026)
+
+**Šta čita** (po videu, od dana objave do danas, po pacifičkom vremenu kao i YouTube): pregledi, minuti gledanja,
+lajkovi, komentari, deljenja i pretplatnici **po danu** (pa su d1/d7/d28 tačni i za stare videe), **krivu zadržavanja**
+(`elapsedVideoTimeRatio` → `audienceWatchRatio`; izveštaj vadi „posle 30 s"), **izvore saobraćaja**
+(`insightTrafficSourceType`) i, kad ima pregleda iz pretrage, **reči iz pretrage** (top 25). Za kanal: uzrast/pol i
+top 15 zemalja. ~4 upita po videu, 4 u paraleli; greška jednog izveštaja se beleži na dnu `report.md`, a greška
+prijave (401/403) prekida čitanje — javni snimak i izveštaj se ipak napišu, izlazni kod je 1.
+
+**Zašto OAuth.** Privatni brojevi traže prijavu vlasnika; API ključ tu ne važi. Dozvola je samo
+`yt-analytics.readonly`. Kanal se zadaje ID-jem (`channel==UC…`), ne `MINE`: prijava pogrešnim nalogom daje 403, a ne
+tiho čitanje drugog kanala. Prijava je PKCE preko lokalnog servera na `127.0.0.1` (slučajan port); alat link ispisuje,
+ne otvara pregledač sam (AGENTS §3/27).
+
+**Kako se povezuje** (jednom; isti Cloud projekat kao ključ, YouTube Analytics API mora biti *Enabled*):
+
+1. *APIs & Services → OAuth consent screen* (u novijoj konzoli **Google Auth Platform**) → *Get started*: App name
+   (npr. `Animated Tales Stats`), User support email = tvoj, **Audience: External**, Contact email = tvoj → *Create*.
+2. *Audience* → **Publish app** → *In production*. Zašto: u režimu *Testing* Google gasi prijavu posle **7 dana**
+   (zvanična dokumentacija), pa bi `--login` morao pred svako nedeljno pokretanje. Verifikacija nije potrebna za
+   ličnu upotrebu; cena je ekran „Google hasn't verified this app" pri prijavi. (Ako ostaneš u *Testing*: *Audience →
+   Test users → Add users* = tvoj email, i `--login` svake nedelje.)
+3. *Data Access → Add or remove scopes* → filtriraj `yt-analytics.readonly` → čekiraj → *Update* → *Save*.
+4. *Clients → Create client* → Application type **Desktop app** → ime `yt-stats` → *Create* → **Download JSON** odmah u
+   tom prozoru (`client_secret_….json` u Downloads).
+5. `node tools/yt-stats.mjs --login` — nađe najnoviji `client_secret_*.json` u Downloads (ili `--client <fajl>`), kopira ga
+   u `%LOCALAPPDATA%\AnimatedTales\yt-oauth-client.json` i ispiše link. U pregledaču: nalog → **kanal Animated Tales** (ako
+   pita) → *Advanced → Go to … (unsafe)* → čekiraj dozvolu → *Continue*. Tab kaže „Prijava uspela"; refresh token ide u
+   `%LOCALAPPDATA%\AnimatedTales\yt-oauth-token.json`, a alat proveri prijavu jednim upitom (pregledi poslednjih 28 dana).
+6. Odsad svako `node tools/yt-stats.mjs` čita i Analytics (`--no-analytics` preskače). Prijava traje dok se ne opozove
+   (myaccount.google.com/permissions) ili dok se ne koristi 6 meseci.
+
+**„Access blocked: … has not completed the Google verification process" / `Error 403: access_denied`** (desilo se
+28. nov 2026, i ranije na drugom kanalu): aplikacija je još u *Testing*, a nalog kanala nije među test korisnicima.
+Rešenje: *Audience → Test users → Add users* sa nalogom kanala (`animatedtales1503@gmail.com`), ili korak 2. **Publish app
+je zaključan** dok *Branding* nema homepage URL i privacy policy URL (i domen u *Authorized domains*); stranice za to
+još nema (28. nov 2026), pa je trenutni put Testing + `--login` jednom nedeljno. Zatim Ctrl+C
+na `--login` koji čeka (Google ne vraća grešku alatu, pa bi on čekao 5 minuta) i `--login` ponovo. Ispravno stanje je
+ekran „Google hasn't verified this app" sa *Advanced → Go to …*, ne „Access blocked".
+
+Nijedan od ovih fajlova nije u repou, i ne lepe se u chat. Agent ih ne otvara.
 
 ## 6. Sistem provera
 

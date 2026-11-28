@@ -23,7 +23,7 @@
 | **Brojanje reči** | `countWords`: svaki niz između belina sa bar jednim slovom/cifrom; nazivi blokova se broje |
 | **„Doslovno"** | `normalize`: sažeta belina, bez razlike u veličini slova, sve ostalo mora da se poklopi |
 | **Verzionisanje** | `storyboard.schema_version` (1 \| 2); novo opciono polje sa podrazumevanom vrednošću ne diže verziju |
-| **Git** | komituju se tekstovi i JSON; **nikad** medij, `.cache/`, `flow/`, `storyboard.md`, `qa-report.md`, `qc-report.md` |
+| **Git** | komituju se tekstovi i JSON; **nikad** medij, `.cache/`, `flow/`, `storyboard.md`, `qa-report.md`, `qc-report.md`, `analytics/report.md`, `analytics/comments/`, `analytics/yt-analytics.json` |
 
 ## 2. Entiteti i veze
 
@@ -97,6 +97,11 @@ Globalno:
 | `docs/series/greek-gods.md` | registar `locked_description` serije, lanac outroa, plan compilationa |
 | `docs/reference/*.md` | ugovori sadržaja (stil, kamera, uređaji, šabloni promptova) |
 | `.claude/settings.json` | dozvole za Claude Code |
+| `analytics/snapshots/<GGGG-MM-DD>.json` | T (`yt-stats`), git **da**: snimak kanala tog dana (§4.11); ne može ponovo da se napravi |
+| `analytics/map.json` | A, git da: `{ "<video id>": "<slug>" \| null }` — ručni spoj videa i epizode (`null` = nije epizoda) |
+| `analytics/report.md` | T, git ne: DO-NOT-EDIT izveštaj iz svih snimaka + epizoda + `docs/ideas.md` |
+| `analytics/comments/<video id>.json` | T (`--comments`), git ne: komentari bez imena autora |
+| `analytics/yt-analytics.json` | T (posle `--login`), git ne: poslednje čitanje YouTube Analytics-a (§4.11); privatno, može se ponovo pročitati |
 
 ## 4. Šeme
 
@@ -208,6 +213,24 @@ lines: [{ id, from?, to?, before? }], visuals: [{ shot, at, frame: [[cx, cy, z],
 | `community.md` | front matter `image:` (`final.mp4 @ m:ss` ili slika) i `posted:` (`GGGG-MM-DD [link posta]`) → linija za pretragu (1 rečenica, ≤ 100 znakova, svi `protagonists`, nije naslov) → pasusi (ukupno 50–150 reči) → red sa `{{VIDEO_URL}}` → 2–3 hashtaga sa `#AnimatedTales` |
 | `docs/ideas.md` tabela | `# · naslov · M1…M10 (0–5) · ukupno /100 · pojas · status`; skor = `Σ(težina·ocena)/95·100` |
 | `docs/series/greek-gods.md` §4 | registar `locked_description` po delu; mora znak-po-znak da odgovara `episode.json` (ručna provera) |
+
+### 4.11 `analytics/`: snimci, komentari, Analytics
+
+Snimak: `{ version: 1, date, taken_at, channel: { id, title, subscribers, views, videos }, videos: [{ id, kind: "long"|"short",
+title, published_at, duration_s, views, likes, comments, privacy, captions, tags[], description, thumbnail }] }`. Brojevi su
+`number` (`null` kad ih kanal krije), videi poređani po `published_at`; ponovni snimak istog dana prepisuje fajl. Starost
+videa i Δ se ne čuvaju — računa ih izveštaj iz `taken_at` i `published_at`.
+
+Komentari: `{ version: 1, video_id, title, fetched_at, comment_count, disabled, comments: [{ published_at, likes, replies, own,
+text }] }`; `comment_count` je broj iz snimka u trenutku skidanja (po njemu se zna da li treba osvežiti), `own` = komentar kanala.
+
+Analytics: `{ version: 1, fetched_at, end_date, channel_id, audience: { start_date, age_gender: [{ ageGroup, gender,
+viewerPercentage }], countries: [{ country, views, estimatedMinutesWatched }] }, videos: { "<id>": { start_date, daily: [{ day,
+views, estimatedMinutesWatched, likes, comments, shares, subscribersGained, subscribersLost }], retention: [{ elapsedVideoTimeRatio,
+audienceWatchRatio, relativeRetentionPerformance }], traffic: [{ insightTrafficSourceType, views, estimatedMinutesWatched }],
+search: [{ insightTrafficSourceDetail, views }] } }, errors: [string] }`. Imena polja su doslovno imena kolona API-ja; `null` umesto
+niza = taj upit nije uspeo (razlog u `errors`). Datumi su po pacifičkom vremenu. Ukupno, prosek gledanja, d1/d7/d28 i udeli
+izvora se ne čuvaju — računa ih izveštaj.
 
 ## 5. Identifikatori i konvencije imena
 
