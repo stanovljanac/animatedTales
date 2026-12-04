@@ -38,10 +38,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { loadStoryboard } from './contract.mjs';
 import { run } from './ffmpeg.mjs';
 import { buildCues, chunkTokens, srtTime } from './publish.mjs';
-import { renderEdit } from './short-edit.mjs';
+import { loadShots, renderEdit } from './short-edit.mjs';
 
 /** Folder u epizodi u kome živi sve vezano za Shortove. */
 export const SHORT_DIR = 'short';
@@ -308,8 +307,7 @@ export async function renderShort(dir, id, { out, captions = true, sheet = false
   if (!spec) throw new Error(`shorts.json nema „${id}" (ima: ${Object.keys(all).join(', ')})`);
   if (spec.type === 'edit') return renderEdit(dir, id, spec, { out: out ?? path.join(shortDir, `${id}.mp4`), captions, srtOnly, sheet });
 
-  const { storyboard } = loadStoryboard(dir);
-  const shots = storyboard.beats.flatMap((b) => b.shots);
+  const shots = loadShots(dir);
   const timing = JSON.parse(fs.readFileSync(path.join(dir, 'timing.json'), 'utf8'));
   const video = path.resolve(dir, 'final.mp4');
   const narration = path.resolve(dir, 'narration.mp3');

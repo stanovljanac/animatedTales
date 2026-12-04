@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {
   EDIT, lineBounds, mapSrc, planLines, markerTime, planVisuals, interpExpr, framingCorners, editSrt,
+  shotsFromStoryboard,
 } from '../tools/short-edit.mjs';
 
 /** ffmpeg izraz po frejmu -> broj. Samo funkcije koje short-edit koristi. */
@@ -133,4 +134,32 @@ test('editSrt: titlovi prate pomerene tokene i ne prelaze trajanje', () => {
   assert.ok(/Four five six seven\./.test(srt.replace(/\n/g, ' ')));
   const ends = [...srt.matchAll(/--> (\d\d):(\d\d):(\d\d),(\d{3})/g)].map((m) => +m[3] + +m[4] / 1000);
   assert.ok(Math.max(...ends) <= end + 0.6 + 1e-9);
+});
+
+// Montažni storyboard kakav piše tools/compile.mjs: vremena i izvori, bez promptova i beat polja za prikaz.
+const MONTAGE = {
+  schema_version: '1.0',
+  episode: 'greek-gods-compilation',
+  narration_duration: 12,
+  fps: 24,
+  beats: [
+    { beat_id: 'B001', origin: { episode: 'greek-gods-part-3', beat_id: 'B47' }, start: 0, end: 5, shots: [
+      { shot_id: '347', t_in: 0, t_out: 5, use_in: 0, use_out: 5, use_len: 5, render_mode: 'still', source_file: 'shots/3/shot47.jpeg' },
+    ] },
+    { beat_id: 'B002', start: 5, end: 12, shots: [
+      { shot_id: '101', t_in: 5, t_out: 12, use_in: 0, use_out: 7, use_len: 7, render_mode: 'clip', source_file: 'shots/1/part01.mp4' },
+    ] },
+  ],
+};
+
+test('shotsFromStoryboard: montažni storyboard bez promptova prolazi, kadrovi u redosledu tajmlajna', () => {
+  const shots = shotsFromStoryboard(MONTAGE);
+  assert.deepEqual(shots.map((s) => s.shot_id), ['347', '101']);
+  assert.equal(shots[0].source_file, 'shots/3/shot47.jpeg');
+});
+
+test('shotsFromStoryboard: kadar bez source_file se odbija pre rendera', () => {
+  const broken = structuredClone(MONTAGE);
+  delete broken.beats[1].shots[0].source_file;
+  assert.throws(() => shotsFromStoryboard(broken), /shot 101: nedostaje source_file/);
 });

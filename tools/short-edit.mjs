@@ -41,7 +41,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { loadStoryboard } from './contract.mjs';
+import { assertAssemblable } from './assemble.mjs';
 import { probe, run } from './ffmpeg.mjs';
 import { SUB_DEFAULTS, chunkTokens, srtTime, wrapLines } from './publish.mjs';
 import { SHORT, SHORT_DIR, buildAss, captionTokens } from './short.mjs';
@@ -69,6 +69,27 @@ export const EDIT = {
 
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const r4 = (n) => Math.round(n * 10000) / 10000;
+
+// ---------------------------------------------------------------- kadrovi
+
+/**
+ * Kadrovi iz kojih se seče Short. Proverava se ugovor MONTAŽE (`assertAssemblable`), ne ugovor
+ * prikaza (`loadStoryboard`): Short je rez iz istih izvora iz kojih assemble.mjs sklapa video, pa mu
+ * trebaju ista polja (shot_id, source_file, vremena), a promptovi ne. Odluka 2026-12-03: montažni
+ * storyboard compilationa (tools/compile.mjs) nema promptove ni beat polja za prikaz, a final.mp4 je
+ * iz njega montiran; ugovor prikaza ga je odbijao, pa compilation nije mogao da dobije Short.
+ */
+export function shotsFromStoryboard(storyboard) {
+  assertAssemblable(storyboard);
+  return storyboard.beats.flatMap((b) => b.shots);
+}
+
+/** `shotsFromStoryboard` nad `<dir>/storyboard.json`. */
+export function loadShots(dir) {
+  const file = path.join(dir, 'storyboard.json');
+  if (!fs.existsSync(file)) throw new Error(`nema storyboard.json u ${dir}`);
+  return shotsFromStoryboard(JSON.parse(fs.readFileSync(file, 'utf8')));
+}
 const frame = (t, fps = EDIT.fps) => Math.round(t * fps) / fps;
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
 
@@ -383,8 +404,7 @@ export async function renderEdit(dir, id, spec, { out, captions = true, srtOnly 
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(srtFile, editSrt(plan.lines, total), 'utf8');
 
-  const { storyboard } = loadStoryboard(dir);
-  const shots = storyboard.beats.flatMap((b) => b.shots);
+  const shots = loadShots(dir);
   const visuals = planVisuals(spec, plan.lines, total, shots, dir);
   console.log(describePlan(plan.lines, visuals, total));
   if (srtOnly) return { outFile: null, srtFile, sheetFile: null, plan: { from: 0, to: total, duration: total, lead: 0 } };
