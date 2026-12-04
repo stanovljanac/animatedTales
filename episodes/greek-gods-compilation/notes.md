@@ -67,8 +67,7 @@ Hesiodovo ime se vraća u S49.
 - Tri spoja zvuka (3:33, 7:07, 11:26) su rezovi u digitalnoj tišini; slušaj ih jednom.
 - Pauze na spojevima: Part 1→2 1.2s, most→S10 0.8s, Part 2→3 0.7s, Part 3→4 0.9s, most→Part 4 telo 0.8s.
 - Titlovi: `subtitles.srt` je engleski. Part 3 ima es/fr/it prevode; za compilation nisu spajani.
-- `publish.md` i `medium.md` nisu pisani. `episode.json` nema `protagonists` (dvanaest bogova ne staje
-  u naslov); `publish.mjs` će to prijaviti dok se ne upiše grupa, npr. `[["12 Gods", "Twelve Gods"]]`.
+- `protagonists` je grupa `[["12 Greek Gods", "12 Gods", "Twelve Gods"]]`; publish komplet je opisan na kraju ovog fajla.
 
 ## Šta je popravljeno u alatima usput
 
@@ -122,3 +121,20 @@ HIS WIFE", `thumb3.jpg` „ONE FAMILY 12 THRONES". Natpisi se razlikuju od `thum
 naslove u `publish.md` treba pisati prema ovim.
 
 Thumbnailovi i naslovi za A/B test: `thumbnails.md` (tri koncepta, A i B), `publish.md` posle montaže.
+
+## Publish komplet (2026-12-03)
+
+Pregled pre kompleta: video se ne menja. Shot 348 (klip mreže, QC „kandidat za regeneraciju", 48%) je rez postojećeg klipa,
+ne sabijen pokret: generisan je za Part 3 outro i tamo iskorišćen ceo, a uvod uzima prvih 3.8s i reže usred leta zlatne niti,
+kao običan rez. Pauza 0.6s pred završnom rečenicom ostaje.
+
+- `publish.md`: 5 naslova (1–3 su parovi za Test & compare sa `shots/thumb3/1/2.jpg`), opis, 34 chaptera iz chaptera delova
+  prevedenih na vremena compilationa, plejlista Greek Mythology. Za upload su `thumb1-yt.jpg` … `thumb3-yt.jpg` (1280×720,
+  ispod 2 MB); originali su 2,7–3 MB, a YouTube prima najviše 2 MB.
+- `medium.md`: porodica u celini i mesta gde se Hesiod i Homer razilaze, iz `research.md` sva četiri dela. Compilation nema
+  `script.md`, pa alat ne meri prepisivanje; izmereno ručno prema skriptama sva četiri dela + `framing.md`: 0,6% (granica 12%).
+- `community.md`: slika `final.mp4 @ 1:21` (Zevs, petoro izbačenih i kamen); prema skriptama 2,3% (granica 20%).
+- `short/`: jedan Short, montaža „svih dvanaest" (42.8s). Ostale celine već imaju Shortove u delovima; razlog i spisak
+  ponovljenih rečenica su u `short/shorts.md`.
+- Thumbnailovi su vlasnikovi (22. nov), pa `flow-images --thumbnails` nije pokretan. Na thumbnailu 3 se prestoli na desnoj
+  ivici preklapaju, pa se tačan broj ne može prebrojati; na veličini thumbnaila to se ne vidi.

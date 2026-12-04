@@ -8,7 +8,6 @@ Lagana lista **stvarno otvorenih** stavki, stanje 2026-11-22. Zatvoreno → obri
 | ID | Problem | Sledeći korak |
 |---|---|---|
 | KI-01 | `main` zaostaje za radnom granom `fix/gen-len-i-qa-greek-gods-1` (broj: `git rev-list --count main..HEAD`; bilo 52 na dan 2026-11-22) | odluka vlasnika: merge ili PR |
-| KI-02 | Nekomitovano: `tools/compile.mjs`, `tests/compile.test.mjs`, `episodes/greek-gods-compilation/`, izmene `assemble.mjs` (filter graf u fajl kad je komanda preduga), `greek-gods.md` | commit kad vlasnik potvrdi |
 | KI-03 | `tools/config.json` → `ffmpegPath` je apsolutna putanja (`C:\Python311\…`); alati ne rade na drugoj mašini | detekcija: PATH → `imageio_ffmpeg` |
 | KI-04 | `plan/00-INDEX.md`: C13–C15 nisu štiklirani, a suvi hod je odrađen (tyr-and-fenrir, pa antikythera-mechanism) | ažurirati statuse |
 

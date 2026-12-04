@@ -154,7 +154,8 @@ postoji u repou" (bar skripta), ne „javno objavljena".**
 |---|---|
 | **Legacy** (pre lanca; manifest, a `marathon` i `croesus` i storyboard/Shortove) | `night-when-rome-almost-fell`, `polynesian-navigation`, `croesus`, `marathon` |
 | **Završeno + publish komplet** | `antikythera-mechanism`, `greek-gods-part-1…4`, `heavenly-horses`, `harem-conspiracy`, `substitute-king`, `el-dorado`, `hero-twins` |
-| **Završeno, bez publish kompleta** | `tyr-and-fenrir` (pilot „suvi hod"), `greek-gods-compilation` |
+| **Završeno + publish komplet, čeka objavu** | `greek-gods-compilation` (publish, Medium, community, 1 Short; 3. dec 2026) |
+| **Završeno, bez publish kompleta** | `tyr-and-fenrir` (pilot „suvi hod") |
 | **Storyboard gotov, čeka klipove/slike** | `three-underworlds` (+ publish), `buffalo-jump`, `emu-war`, `mansa-musa` |
 | **Samo skripta + research** | `ashoka-kalinga`, `la-navidad`, `rostam-and-sohrab` |
 
@@ -175,7 +176,7 @@ Status ideja (`done` / `scored` / `re-aim`) vodi `docs/ideas.md`. Plejliste kana
 | **M7 Serija i Shortovi** | 10-27 → 11-05 | `substitute-king`, `greek-gods-part-3/4`, `three-underworlds`; `short.mjs` + `short-edit.mjs`; provera `protagonists`; rekap prethodnih delova; pokrivenost regiona | `7a13835`, `e9cad47`, `6cb2929`, `411ad28` |
 | **M8 Flow alati** | 11-14 → 11-18 | `flow-images.mjs`; `flow-risk.mjs` + Plan A/B/C; audio tagovi; thumbnailovi; `el-dorado`, `hero-twins`, `emu-war`, `buffalo-jump` | `a9ea3a2`, `2039f04`, `f3bcd06`, `0713150` |
 | **M9 Medium i Omni 1.2** | 11-19 → 11-21 | `medium.mjs` + nedeljni sweep; `disk.mjs`; **Omni 1.2 Flash** (3–15 s, novi cenovnik, plafon 8 min); zvuk klipova 15% → 10,5% | `d2fe7ca`, `710ab41`, `969e984`, `8afd6e7`, `3858dca` |
-| **M10 Compilation** | 11-22 (nekomitovano) | `compile.mjs`, `greek-gods-compilation` (4 dela, ~15 min, nula kredita) | radno stablo |
+| **M10 Compilation** | 11-22 | `compile.mjs`, `greek-gods-compilation` (4 dela, 15:50 sa uvodom i završetkom, nula kredita) | `04a5ce3` |
 
 Odstupanja od izvornog plana (28 stavki, od `ffprobe` koji ne postoji do shema 2) su u
 `docs/plan/00-INDEX.md` i ne ponavljaju se ovde.
