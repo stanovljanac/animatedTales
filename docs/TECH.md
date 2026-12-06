@@ -15,6 +15,7 @@ baze ni procesa u pozadini (Task Scheduler za Medium je ukinut 23. nov 2026; obj
 ```
  ideja ─► research ─► script.md ──(ljudski: ElevenLabs)──► narration.mp3
  (01)      (03)         (04)                                    │
+        at-script: sources.mjs ─► claims.json ─► factcheck.mjs  │  (pre snimanja; BLOCKING 0 + pregled smisla)
                                                                 ▼
                                           align.mjs ──► timing.json          (05, merena činjenica)
                                                                 │
@@ -65,7 +66,7 @@ OS je Windows (putanje u JSON-u su ipak uvek `/`, relativne na folder epizode).
 ```
 CLAUDE.md     pokazivač: učitava docs/AGENTS.md u svaku Claude Code sesiju
 tools/        alati (.mjs, tabela u §4) + whisper_words.py + config.json
-tests/        po jedan <alat>.test.mjs + check-fixtures.mjs + fixtures/ (good, bad, linked, still, repetitive)
+tests/        po jedan <alat>.test.mjs + check-fixtures.mjs + fixtures/ (good, bad, linked, still, repetitive, factcheck-ok, factcheck-broken)
 docs/
   reference/  UGOVORI: schemas.md (izvor istine), prompt-templates, style-string, camera-language,
               visual-devices, scoring-rubric, channel-bible, flow-filter, flow-images, flow-board,
@@ -79,7 +80,7 @@ docs/
 episodes/<slug>/   po jedna epizoda (vidi DB.md)
 analytics/    snimci kanala (snapshots/), map.json; van gita: report.md, comments/, yt-analytics.json — yt-stats.mjs
 assets/       banner, logo, audio (nije u gitu: medij)
-.claude/      settings.json (dozvole) + skills/at-storyboard, at-qa, at-assemble
+.claude/      settings.json (dozvole) + skills/at-script, at-storyboard, at-qa, at-assemble
 ```
 
 ## 4. Alati (`tools/`)
@@ -91,6 +92,8 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `ffmpeg.mjs` | jedina tačka pristupa ffmpeg-u: `run`, `probe` (parsira stderr), `ffmpegPath` | — |
 | `contract.mjs` | rečnici + helperi ugovora (`countWords`, `normalize`, `q`, `GEN_TIERS`, `LIMITS`, `GEN_COST`, …) | ceo |
 | `audio-tags.mjs` | `[tag]` u skripti: skidanje, zabranjeni oblici (`sigh*`) | ceo |
+| `sources.mjs` | URL ili fajl → doslovan tekst u `.cache/sources/Sn.txt` + izvor u `claims.json` (`fetch`, `add`, `mark`, `list`); 403 → `curl`, PDF → pypdf | `htmlToText`, `toText`, `upsertSource` |
+| `factcheck.mjs` | `script.md` + `claims.json` + `.cache/sources/` → `factcheck-report.md`, exit 1 na BLOCKING (V1–V6); ADVISORY A1–A5. Meri vezu, ne smisao (schemas.md §6) | `checkEpisode`, `findElements`, `renderReport` |
 | `align.mjs` | `narration.mp3` + `script.md` → `timing.json` | `parseScript`, `needlemanWunsch`, `buildTiming` |
 | `timeline.mjs` | beat mapa → shotovi (`sliceBeat`, `planTimeline`) | ceo (bez CLI) |
 | `beatplan.mjs` | `timing.json` + `beats.json` → checkpoint; `--write` skelet `storyboard.json` (`--still`) | da |
@@ -113,6 +116,8 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 ### 4.1 Redosled komandi
 
 ```
+node tools/sources.mjs    fetch <url> --id S1 --kind tertiary <folder> | add --file f --id S2 … | mark --id S3 --status not_read … | list <folder>
+node tools/factcheck.mjs  episodes/<slug> [--no-write]
 node tools/align.mjs      episodes/<slug> [--model medium.en] [--force] [--asr-only] [--asr-script]
 node tools/beatplan.mjs   episodes/<slug> --beats episodes/<slug>/beats.json [--still] [--write]
 node tools/lint.mjs       episodes/<slug> [--no-media] [--no-write]

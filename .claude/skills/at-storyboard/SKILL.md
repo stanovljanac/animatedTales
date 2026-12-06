@@ -8,6 +8,10 @@ description: Use when turning a finished script.md + narration.mp3 into storyboa
 Od `script.md` + `narration.mp3` do `storyboard.json`. Ti donosiš kreativne odluke;
 vremena dolaze iz alata i ne diraju se rukom.
 
+**Pre ove faze je `at-script`.** Skripta je pre snimanja prošla proveru činjenica
+(`claims.json`, `factcheck.mjs` BLOCKING 0, pregled smisla). Kad nova epizoda nema `claims.json`,
+javi to vlasniku jednom rečenicom i nastavi; skriptu ne menjaš (pravilo ispod).
+
 ## Pravilo koje je iznad svih ostalih
 
 > **Skripta je zamrznuta posle renderovanja narracije.**

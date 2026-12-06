@@ -1,10 +1,11 @@
-# Data ugovori — `episode.json`, `timing.json`, `storyboard.json`
+# Data ugovori — `episode.json`, `timing.json`, `storyboard.json`, `claims.json`
 
 **Status:** zaključano u C01. Svaka izmena ovog fajla je izmena ugovora između alata i mora
 da prođe kroz sve potrošače.
 
 **Potrošači:** `tools/lint.mjs`, `tools/render.mjs`, `tools/shotlist.mjs`, `tools/assemble.mjs`,
-`tools/timeline.mjs`, `tools/align.mjs`, i skilovi `at-storyboard`, `at-qa`, `at-assemble`.
+`tools/timeline.mjs`, `tools/align.mjs`, `tools/factcheck.mjs`, `tools/sources.mjs`, i skilovi `at-storyboard`, `at-qa`,
+`at-assemble`, `at-script`.
 
 Ovaj fajl je **jedini izvor istine za oblik podataka**. `docs/reference/*.md` (C02) su izvor istine
 za *sadržaj* promptova; ovde se opisuje samo kako taj sadržaj stoji u JSON-u i koja polja postoje.
@@ -1375,3 +1376,80 @@ obrazloženje kao pri udvostručenju od 2026-10-10).
 **6. Račun kredita u `shotlist.mjs` stoji na `gen_len`-u svakog klipa.** Zaglavlje čekliste i
 Flow table ispisuje sekunde generisanja, ukupne kredite, dane od dnevnih 50 i klipove preko 10s.
 Mesečni budžet je 1.000 (Google AI Pro), plafon 2.500; stari Veo tierovi su uklonjeni.
+
+---
+
+## 6. `claims.json` — knjiga tvrdnji i registar izvora (od 2026-12-06)
+
+Stage 03–04, skil `at-script`. Do sada je research → skripta imao jedan mašinski ugovor (`## OUTRO`,
+5.10), pa je provera činjenica bila ručna. `claims.json` povezuje svaki proverljiv element skripte sa
+doslovnim citatom u sačuvanom tekstu izvora. Izvor istine za oblik je `tools/contract.mjs`
+(`claimsErrors`, rečnici); potrošači su `tools/factcheck.mjs`, `tools/sources.mjs` i
+`tests/check-fixtures.mjs`. Fixture: `tests/fixtures/factcheck-ok/`.
+
+### 6.1 Koren
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `sources` | `Source[]` | registar izvora |
+| `claims` | `Claim[]` | knjiga tvrdnji |
+| `terms` | `{ [ime]: claim_id }` | ime koje se ponavlja → stavka koja ga uvodi; prazan je `{}` |
+
+Sva tri polja su uvek prisutna (0.5).
+
+### 6.2 `Source`
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `id` | `S<broj>` | jedinstven |
+| `title` | string | |
+| `url` | string \| null | |
+| `kind` | `primary` · `secondary` · `tertiary` | tertiary = Wikipedia, popularni sajtovi |
+| `status` | `full` · `summary` · `not_read` | kako je izvor pročitan |
+| `cache` | string \| null | `.cache/sources/<id>.txt`, sa `/`; obavezan kad je `status: full` |
+
+### 6.3 `Claim`
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `id` | `C<broj>` | jedinstven |
+| `category` | `RECORD` · `TRADITION` · `INTERPRETATION` | vrsta tvrdnje (channel-bible §3), tačno jedna |
+| `weight` | `E` · `S` · `O` | trijaža iz `03-research.md` (Essential / Supporting / Optional) |
+| `text` | string | tvrdnja, rečima agenta |
+| `support` | `{source, quote}[]`, bar jedan | `quote` doslovno iz teksta izvora |
+| `variants` | `{value, source}[]` | broj koji se razlikuje između izvora ili prevoda; prazan je `[]` |
+| `script_says` | string[] | doslovni delovi `script.md`, bez audio tagova; prazan je `[]` |
+
+### 6.4 Odluke (obavezujuće)
+
+**1. `weight` nije snaga dokaza.** Snaga dokaza nema polje: `factcheck.mjs` je računa iz `support`
+(broj pročitanih izvora i njihov `kind`, A3). Da je polje postojalo, upisivao bi ga isti agent koji
+je tvrdnju i napisao.
+
+**2. `full` važi samo kad tekst postoji.** Ugovor traži `cache` putanju uz `full`; `factcheck.mjs`
+(V5) proverava i da fajl postoji. `full` upisuju samo `sources.mjs fetch` i `add`, tj. samo kad je
+tekst sačuvan; `mark` sme `summary` i `not_read`.
+
+**3. Tekst izvora stoji samo pod `.cache/sources/`.** `.cache/` je u `.gitignore`-u, pa tuđ tekst
+nikad ne ulazi u git (pravilo 8). Jedini izuzetak su fixture-i `tests/fixtures/factcheck-*/.cache/`,
+čiji je tekst sastavljen za test.
+
+**4. Veza skripta → stavka ide kroz podniz, ne kroz oznake u `script.md`-u.** Skripta ostaje jedan
+izvor za ElevenLabs i `align` (audio-tags.mjs), bez markera koje bi trebalo skidati pre lepljenja.
+Poređenje je po `canon` obliku: tipografski navodnici, crtice i razmaci svedeni na ASCII, veličina
+slova ignorisana. Za citat (V2) se dodatno brišu oznake referenci (`[12]`, `[citation needed]`).
+
+**5. Šta `factcheck.mjs` meri, a šta ne.** Meri element skripte koji se prepoznaje bez jezičkog
+modela: broj ciframa ili rečima, datum (mesec, era, vek), ime usred rečenice, navod pod navodnicima.
+Ne meri ime na početku rečenice, ime malim slovom, naziv događaja kao opštu imenicu, ni smisao —
+to je korak 5 skila. **BLOCKING 0 zato nije potvrda tačnosti**, i izveštaj to piše u prvom pasusu.
+Outro je izuzet od V1, V4 i A4 (formula kanala); meri ga samo V6.
+
+**6. Outro 30–42 reči (5.10) postaje mašinska provera** (`SCRIPT_LIMITS.outroWords`, V6).
+~1.160 reči je samo ADVISORY (A5): meri se trajanje snimka, nikad broj reči (pravilo 10).
+
+**7. Predanje se ne dokazuje (vlasnik, 2026-12-06).** Mit, legenda i usmena priča nemaju zvaničan
+zapis, samo prepričavanje. Zato za `TRADITION`: A3 ne važi (jedno prepričavanje je normalno), a
+stavka sme da stoji i na `summary` izvoru: umesto V5 dobija A3 i ide u „Nije provereno". `not_read`
+ostaje V5 i za predanje, jer bi to bila priča koju niko nije video. A3 za jedan izvor važi samo za
+`RECORD`; `INTERPRETATION` je po prirodi mišljenje jednog autora.

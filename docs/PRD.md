@@ -81,8 +81,8 @@ Faze su brojane kao u `README.md`. „Ko" je glavni izvršilac: **L** ljudski ko
 |---|---|---|---|---|
 | FR-01 | Pronaći i bodovati ideje po fiksnoj rubrici (10 metrika, 0–5, težine, skor /100, pojasevi) | A | `docs/ideas.md` | `scoring-rubric.md`, `prompts/01-idea-discovery.md` |
 | FR-02 | Izbor pobednika iz tabele (agent bira temu za still epizode; faze 01→04 pa stop) | L/A | status u `ideas.md` | README faza 02 |
-| FR-03 | Research i plan priče; svaka tvrdnja je HISTORICAL RECORD / TRADITION / INTERPRETATION | A | `research.md` | `prompts/03-research.md`, `channel-bible.md` §3 |
-| FR-04 | Skripta sa ElevenLabs audio tagovima; obavezan `## OUTRO` (30–42 reči); `[sighs]` zabranjen | A | `script.md` | `prompts/04-script.md`, `audio-tags.mjs` |
+| FR-03 | Research i plan priče; svaka tvrdnja je HISTORICAL RECORD / TRADITION / INTERPRETATION, sa doslovnim citatom iz sačuvanog izvora | A+T | `research.md`, `claims.json`, `.cache/sources/` | skil `at-script`, `prompts/03-research.md`, `channel-bible.md` §3, `sources.mjs`, `schemas.md` §6 |
+| FR-04 | Skripta sa ElevenLabs audio tagovima; obavezan `## OUTRO` (30–42 reči); `[sighs]` zabranjen; pre snimanja provera činjenica (veza skripta → stavka → izvor + pregled smisla; predanje se ne dokazuje) | A+T | `script.md`, `factcheck-report.md` | skil `at-script`, `prompts/04-script.md`, `audio-tags.mjs`, `factcheck.mjs` |
 | FR-05 | Narracija se snima i **skripta se zamrzava** | L | `narration.mp3` | `at-storyboard` SKILL |
 | FR-06 | Forced alignment: rečenice sa izmerenim granicama, `outro_start` | T | `timing.json` | `align.mjs`, C05, `tests/align.test.mjs` |
 | FR-07 | Beat mapa → skelet storyboard-a; checkpoint pre pisanja promptova | A+T | `beats.json`, `storyboard.json` | `beatplan.mjs`, `timeline.mjs` |

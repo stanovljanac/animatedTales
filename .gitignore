@@ -40,6 +40,8 @@ episodes/*/qc-report.md
 tests/fixtures/*-episode/qc-report.md
 episodes/*/storyboard.md
 tests/fixtures/*-episode/storyboard.md
+episodes/*/factcheck-report.md
+tests/fixtures/factcheck-*/factcheck-report.md
 
 # --- Flow kandidati (tools/flow-images.mjs): slike, pregled i stanje jedne smene ---
 episodes/*/flow/
@@ -59,6 +61,10 @@ analytics/yt-analytics.json
 # Bez njih se F1 ne može pustiti iz komandne linije nad fixture-om, a fixture koji
 # traži korak generisanja pre upotrebe nije fixture. Prava medija ostaje van gita.
 !tests/fixtures/*-episode/shots/*.mp4
+
+# Tekst izvora za factcheck fixture (tests/factcheck.test.mjs): par rečenica sastavljenih za test,
+# ne tuđ tekst. Bez njih V2 (citat u sačuvanom tekstu) nema nad čim da se pusti.
+!tests/fixtures/factcheck-*/.cache/
 
 # Iz istog razloga i slike still fixture-a: 64x36 testsrc, ~0.9 KB po fajlu.
 # Na still shotu je slika ono što F1 traži na disku, pa bez njih fixture ne postoji.

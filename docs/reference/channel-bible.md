@@ -58,6 +58,14 @@ predstavljanje kao utvrđene činjenice** — događaja, citata, datuma, likova,
 istorijskih detalja. Kad je dokaz nesiguran, ta nesigurnost se zadržava u tekstu, ali bez pretvaranja
 epizode u akademsko predavanje: jedna kratka ograda, ne fusnota.
 
+**Provera (od 6. dec 2026):** research i skripta se pišu i proveravaju kroz skil `at-script`
+(`claims.json`, `tools/factcheck.mjs`, pregled smisla) pre nego što vlasnik snimi narraciju.
+**Predanje se ne dokazuje.** Mnoge priče kanala su mit, legenda ili usmeno predanje bez zvaničnog
+zapisa: postoje samo kao prepričavanje sa kolena na koleno i ono što je od toga ostalo. Za njih je
+dovoljno da skripta verno prepričava verziju iz izvora koji je zaista viđen i da je jasno da je to
+priča („the story says“). Različite verzije nisu greška; greška je legenda izrečena kao istorija ili
+detalj koji ne postoji ni u jednom prepričavanju. Strogost provere je za HISTORICAL RECORD.
+
 Isto važi i za sliku: rekviziti, odeća, arhitektura i oružje prate stvarni period i kulturu priče.
 Ne pozajmljuju se dizajni iz nepovezanih epoha zato što „bolje izgledaju".
 

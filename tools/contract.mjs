@@ -519,3 +519,123 @@ export function plural(n, one, few, many) {
   if (b >= 2 && b <= 4 && (a < 12 || a > 14)) return few;
   return many;
 }
+
+// ---------------------------------------------------------------- claims.json (schemas.md §6)
+//
+// Knjiga tvrdnji i registar izvora jedne epizode (stage 03–04, skil `at-script`). Do 2026-12-06
+// research i skripta nisu imali nijedan mašinski ugovor osim `## OUTRO` (schemas.md 5.10), pa je
+// provera činjenica bila ručna: vlasnik je hvatao greške okom (la-navidad „first European
+// settlement", Hefest „ružan" umesto „hrom"). Ugovor postoji da bi `tools/factcheck.mjs` mogao da
+// izmeri vezu skripta → stavka → doslovan citat u sačuvanom tekstu izvora.
+
+/** Vrsta tvrdnje — channel-bible §3, tačno jedna po stavci. */
+export const CLAIM_CATEGORIES = ['RECORD', 'TRADITION', 'INTERPRETATION'];
+
+/**
+ * Trijaža iz `docs/prompts/03-research.md` (Essential / Supporting / Optional). **Nije snaga
+ * dokaza:** to je koliko priča zavisi od tvrdnje. Snagu dokaza agent ne upisuje — `factcheck.mjs`
+ * je računa iz `support` (broj izvora, `kind`, `status`), da je ne bi ocenjivao isti pisac koji
+ * je tvrdnju i napisao.
+ */
+export const CLAIM_WEIGHTS = ['E', 'S', 'O'];
+
+/** Udaljenost izvora od događaja; `tertiary` = Wikipedia, popularni sajtovi. */
+export const SOURCE_KINDS = ['primary', 'secondary', 'tertiary'];
+
+/**
+ * Kako je izvor pročitan. `full` = doslovan tekst sačuvan u `cache` fajlu (piše ga
+ * `tools/sources.mjs`); `summary` = viđen samo kroz sažetak fetch alata; `not_read` = poznat,
+ * nepročitan. `full` važi **samo kad `cache` fajl postoji** — alat to proverava (V5) i ne veruje
+ * upisu na reč.
+ */
+export const SOURCE_STATUSES = ['full', 'summary', 'not_read'];
+
+export const SOURCE_ID = /^S\d{1,3}$/;
+export const CLAIM_ID = /^C\d{1,3}$/;
+
+/**
+ * Tekst izvora stoji samo pod `.cache/sources/` epizode. `.cache/` je u `.gitignore`-u, pa tuđ
+ * (često zaštićen) tekst nikad ne ulazi u git — pravilo 8.
+ */
+export const SOURCE_CACHE_DIR = '.cache/sources/';
+
+/**
+ * Pragovi skripte. Outro 30–42 reči je mašinski ugovor iz schemas.md 5.10 koji do sada nijedan
+ * alat nije merio. `scriptWords` je procena plafona od 8 minuta (channel-bible §2) i zato je
+ * samo ADVISORY: meri se trajanje snimka, nikad broj reči (pravilo 10).
+ */
+export const SCRIPT_LIMITS = {
+  outroWords: { min: 30, max: 42 },
+  scriptWords: 1160,
+};
+
+/**
+ * Prekršaji ugovora `claims.json` (schemas.md §6.1–6.4), svi odjednom. Prazan niz = ispravan.
+ * Proverava samo oblik i reference; da li citat stoji u tekstu izvora meri `factcheck.mjs` (V2).
+ * @param {unknown} doc
+ * @returns {string[]}
+ */
+export function claimsErrors(doc) {
+  const errs = [];
+  const isObj = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
+  const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
+  if (!isObj(doc)) return ['claims.json: koren nije objekat'];
+  if (!Array.isArray(doc.sources)) errs.push('claims.json: nedostaje niz sources');
+  if (!Array.isArray(doc.claims)) errs.push('claims.json: nedostaje niz claims');
+  if (!isObj(doc.terms)) errs.push('claims.json: nedostaje objekat terms (prazan je {})');
+  if (errs.length) return errs;
+
+  const sourceIds = new Set();
+  doc.sources.forEach((s, i) => {
+    const at = isObj(s) && isStr(s.id) ? s.id : `sources[${i}]`;
+    if (!isObj(s)) return errs.push(`${at}: nije objekat`);
+    if (!SOURCE_ID.test(String(s.id))) errs.push(`${at}: id mora biti S<broj>`);
+    else if (sourceIds.has(s.id)) errs.push(`${at}: id nije jedinstven`);
+    sourceIds.add(s.id);
+    if (!isStr(s.title)) errs.push(`${at}: nema title`);
+    if (!('url' in s) || (s.url !== null && !isStr(s.url))) errs.push(`${at}: url je tekst ili null`);
+    if (!SOURCE_KINDS.includes(s.kind)) errs.push(`${at}: kind "${s.kind}" van ${SOURCE_KINDS.join('|')}`);
+    if (!SOURCE_STATUSES.includes(s.status)) errs.push(`${at}: status "${s.status}" van ${SOURCE_STATUSES.join('|')}`);
+    if (!('cache' in s) || (s.cache !== null && typeof s.cache !== 'string')) {
+      errs.push(`${at}: cache je putanja ili null`);
+    } else if (s.status === 'full' && s.cache === null) {
+      errs.push(`${at}: status full traži cache putanju`);
+    } else if (s.cache !== null && (!s.cache.startsWith(SOURCE_CACHE_DIR) || /\\/.test(s.cache) || s.cache.includes('..'))) {
+      errs.push(`${at}: cache mora biti pod ${SOURCE_CACHE_DIR}, sa / (sada "${s.cache}")`);
+    }
+  });
+
+  const claimIds = new Set();
+  doc.claims.forEach((c, i) => {
+    const at = isObj(c) && isStr(c.id) ? c.id : `claims[${i}]`;
+    if (!isObj(c)) return errs.push(`${at}: nije objekat`);
+    if (!CLAIM_ID.test(String(c.id))) errs.push(`${at}: id mora biti C<broj>`);
+    else if (claimIds.has(c.id)) errs.push(`${at}: id nije jedinstven`);
+    claimIds.add(c.id);
+    if (!CLAIM_CATEGORIES.includes(c.category)) errs.push(`${at}: category "${c.category}" van ${CLAIM_CATEGORIES.join('|')}`);
+    if (!CLAIM_WEIGHTS.includes(c.weight)) errs.push(`${at}: weight "${c.weight}" van ${CLAIM_WEIGHTS.join('|')}`);
+    if (!isStr(c.text)) errs.push(`${at}: nema text`);
+    if (!Array.isArray(c.support) || c.support.length === 0) {
+      errs.push(`${at}: support mora imati bar jedan izvor sa citatom — stavka bez citata nije stavka`);
+    } else {
+      c.support.forEach((sp, j) => {
+        if (!isObj(sp) || !isStr(sp.quote)) errs.push(`${at}: support[${j}] nema quote`);
+        if (!isObj(sp) || !sourceIds.has(sp.source)) errs.push(`${at}: support[${j}].source "${sp?.source}" nije u sources`);
+      });
+    }
+    if (!Array.isArray(c.variants)) errs.push(`${at}: variants je niz (prazan je [])`);
+    else c.variants.forEach((v, j) => {
+      if (!isObj(v) || !isStr(v.value)) errs.push(`${at}: variants[${j}] nema value`);
+      if (!isObj(v) || !sourceIds.has(v.source)) errs.push(`${at}: variants[${j}].source "${v?.source}" nije u sources`);
+    });
+    if (!Array.isArray(c.script_says) || c.script_says.some((t) => !isStr(t))) {
+      errs.push(`${at}: script_says je niz nepraznih tekstova (prazan je [])`);
+    }
+  });
+
+  for (const [term, id] of Object.entries(doc.terms)) {
+    if (!isStr(term)) errs.push(`terms: prazan ključ`);
+    if (!claimIds.has(id)) errs.push(`terms["${term}"]: "${id}" nije stavka u claims`);
+  }
+  return errs;
+}

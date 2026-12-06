@@ -20,7 +20,7 @@
 | Pišeš promptove | `reference/prompt-templates.md`, `style-string.md`, `camera-language.md`, `visual-devices.md`, skil `at-storyboard` |
 | QA | skil `at-qa`, `qa-report.md` |
 | Montaža | skil `at-assemble`, `qc-report.md` |
-| Skripta / research / ideje | `docs/prompts/01·03·04`, `reference/channel-bible.md`, `reference/scoring-rubric.md`, `docs/ideas.md` |
+| Skripta / research / ideje | skil `at-script` (izvori, `claims.json`, provera činjenica), `docs/prompts/01·03·04`, `reference/channel-bible.md`, `reference/scoring-rubric.md`, `docs/ideas.md` |
 | Publish / Shortovi / Medium / community post | `docs/publish.md`, `docs/shorts.md`, `docs/medium.md`, `docs/community.md`, `reference/thumbnails.md` |
 | Greek Gods serija | `docs/series/greek-gods.md` (registar lockova) |
 | Flow odbija klip | `reference/flow-filter.md`, `tools/flow-risk.mjs` |
@@ -32,8 +32,8 @@
 | Faza | Izvršilac | Agent sme | Agent **ne** sme |
 |---|---|---|---|
 | 01 ideje | agent | bodovati po rubrici, ažurirati `ideas.md` | menjati rubriku usput |
-| 02 izbor | **vlasnik** | predložiti; za *still* epizode agent bira temu (ne Greek Gods, ne top-5), faze 01→04 pa **stop** | tiho nastaviti dalje od skripte |
-| 03–04 research, skripta | agent | pisati po promptovima; tagovi `[thoughtful]`, `[chuckles]`, `[short pause]` | **`[sighs]`** i srodne oblike; izmišljati činjenice |
+| 02 izbor | **vlasnik** | predložiti; za *still* epizode agent bira temu (ne Greek Gods, ne top-5), faze 01→04 (03–04 kroz skil `at-script`) pa **stop** | tiho nastaviti dalje od skripte |
+| 03–04 research, skripta | agent | pisati po promptovima; tagovi `[thoughtful]`, `[chuckles]`, `[short pause]`; `sources.mjs`, `claims.json`, `factcheck.mjs` i pregled smisla (skil `at-script`, od 6. dec 2026) | **`[sighs]`** i srodne oblike; izmišljati činjenice; predati skriptu sa BLOCKING > 0 ili predstaviti BLOCKING 0 kao potvrdu tačnosti |
 | narracija | **vlasnik** (ElevenLabs) | — | — |
 | 05 align | alat | pokrenuti, pročitati signale | ručno menjati `timing.json` |
 | 06 beat plan | agent + alat | grupisati rečenice, birati uređaje, `beatplan --write` | računati vremena; menjati `script.md` |
@@ -72,6 +72,10 @@
 
 10. **Plafon 8 minuta** (~1.160 reči) je tvrd; dužinu bira tema. Meri se izmereno trajanje narracije, nikad broj reči.
 11. **Istorijski integritet**: svaka tvrdnja je HISTORICAL RECORD / TRADITION / INTERPRETATION; nesigurnost ostaje u tekstu kao jedna kratka ograda.
+    Research i skripta se pišu i proveravaju **samo kroz skil `at-script`**: skripta ide vlasniku na snimanje tek sa
+    `factcheck.mjs` BLOCKING 0 i pregledom smisla, a BLOCKING 0 se nikad ne predstavlja kao potvrda tačnosti.
+    **Predanje se ne dokazuje**: mit, legenda i usmena priča nemaju zvaničan zapis, pa je dovoljno verno prepričavanje
+    iz viđenog izvora, ograđeno u glasu; strogost je za RECORD (vlasnik, 6. dec 2026).
 12. **Mitski registar**: bog je veći od pejzaža, oružje gori, nebo odgovara. Kadar u kome bog stoji kao čovek u ogrtaču je promašen registar.
     Natprirodno je u razmeri/svetlu/sili, nikad u anahronom dizajnu.
 13. **Hard reset**: svaki klip od novog zasebnog startnog frejma; nikad `extend`/`continue` ni zadnji frejm kao startni.
@@ -109,7 +113,7 @@
 
 | Zadatak | Koraci |
 |---|---|
-| **Nova epizoda** (do skripte) | `episodes/<slug>/episode.json` → `research.md` (03) → `script.md` (04) → stani; registruj u `ideas.md` |
+| **Nova epizoda** (do skripte) | skil `at-script`: `episodes/<slug>/episode.json` → izvori (`sources.mjs`) → `research.md` + `claims.json` (03) → `script.md` (04) → `factcheck.mjs` + pregled smisla → izveštaj u tri dela → stani; registruj u `ideas.md` |
 | **Storyboard** | `align` → `beatplan` (checkpoint, pokaži vlasniku) → `beatplan --write` → promptovi → `lint --no-media` → `render` |
 | **QA** | `lint` → pročitaj BLOCKING/ADVISORY → popravi **samo pale** shotove → `lint` → `render` |
 | **Slike** | posle QA: `flow-risk` → `flow-images` (Chrome, jedan profil) → vlasnik bira i animira → zatvori prozor |
@@ -138,6 +142,7 @@ git status                              # šta je zaista promenjeno
 - **Svaka izmena ima test** (`tests/<alat>.test.mjs`); ugovor menja `contract.mjs` + `schemas.md` + fixture zajedno.
 - **Komentari na srpskom**, sa **obrazloženjem odluke** (zašto, ne šta) i datumom kad se prag menja.
 - **Determinizam**: bez `new Date()` u prikazima; isti ulaz → isti izlaz.
+node tools/factcheck.mjs episodes/<slug>  # BLOCKING 0 (ako si pisao research ili skriptu; skil at-script)
 - **ADVISORY nikad ne obara exit code**; novo pravilo je BLOCKING samo ako je jednoznačno merljivo.
 - **Commit poruke**: `feat:` · `fix:` · `docs:` · `chore:` + kratak opis na srpskom, jedan commit po zaokruženoj celini;
   na kraju atribucija koju zadaje okruženje.

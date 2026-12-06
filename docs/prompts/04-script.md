@@ -6,6 +6,12 @@ evidence categories; this prompt applies them without repeating them.
 
 **Output language: English**, even though the pasted reference file is in Serbian.
 
+> **In Claude Code this stage runs through the `at-script` skill** (`.claude/skills/at-script/SKILL.md`).
+> Every number, date, name and quotation in the script is linked to a claim in `claims.json`, and the
+> script goes to the owner for recording only after `node tools/factcheck.mjs episodes/<slug>` shows
+> BLOCKING 0 **and** the meaning review (skill step 5) is done. BLOCKING 0 alone is not proof of accuracy.
+> Legends are not proved, only retold faithfully and hedged in the voice ("the story says").
+
 ---
 
 ## Your role

@@ -15,8 +15,8 @@ Zato nijedan kadar ne može da „pojede" tuđe vreme, a zbir se poklapa sa narr
 |---|---|---|
 | 01 | pronalaženje i bodovanje ideja | `docs/prompts/01-idea-discovery.md` |
 | 02 | izbor pobednika iz tabele | **ljudski korak** — nema prompta |
-| 03 | research i plan priče | `docs/prompts/03-research.md` |
-| 04 | pisanje skripte — sa ElevenLabs audio tagovima u zagradama (`[thoughtful]`, `[chuckles]`, `[short pause]`; nikad `[sighs]`) | `docs/prompts/04-script.md` |
+| 03 | research i plan priče — izvori se čuvaju doslovno, svaka tvrdnja ide u `claims.json` | skil `at-script`, `docs/prompts/03-research.md`, `tools/sources.mjs` |
+| 04 | pisanje skripte — sa ElevenLabs audio tagovima u zagradama (`[thoughtful]`, `[chuckles]`, `[short pause]`; nikad `[sighs]`) — i provera činjenica pre snimanja | skil `at-script`, `docs/prompts/04-script.md`, `tools/factcheck.mjs` |
 | 05 | poravnanje narracije sa tekstom (Whisper) | `tools/align.mjs` → `timing.json` |
 | 06 | beat mapa i skelet storyboard-a | `tools/beatplan.mjs` → `storyboard.json` |
 | 07 | promptovi, QA i čitljiv prikaz | `tools/lint.mjs`, `tools/render.mjs`, `tools/shotlist.mjs` |

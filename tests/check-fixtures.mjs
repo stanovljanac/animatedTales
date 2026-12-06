@@ -1,7 +1,7 @@
 // tests/check-fixtures.mjs
 //
 // Izvršni oblik ugovora iz docs/reference/schemas.md.
-// Čita tests/fixtures/{episode,timing,storyboard}.sample.json i proverava svaku invarijantu
+// Čita tests/fixtures/{episode,timing,storyboard}.sample.json (i factcheck-ok/claims.json, §6) i proverava svaku invarijantu
 // iz sekcija 1–3, plus svaku BLOCKING proveru iz sekcije 4.
 //
 //   node tests/check-fixtures.mjs
@@ -20,7 +20,7 @@ const FIX = path.join(HERE, 'fixtures');
 // potrošača koji su ih uvozili odavde.
 import {
   DEVICES, EPS, LIMITS, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, SLUG, TAGS,
-  countWords, isFrameAligned, loadCameraLanguage, normalize, q, s1Violations,
+  claimsErrors, countWords, isFrameAligned, loadCameraLanguage, normalize, q, s1Violations,
 } from '../tools/contract.mjs';
 
 export { countWords, normalize, q, isFrameAligned };
@@ -204,6 +204,11 @@ for (const w of timing.words) {
   }
 }
 
+// ---- claims.json (schemas.md 6) ----
+// Jedna definicija ugovora: ista funkcija koju zove tools/factcheck.mjs (V6).
+const claims = JSON.parse(fs.readFileSync(path.join(FIX, 'factcheck-ok', 'claims.json'), 'utf8'));
+for (const e of claimsErrors(claims)) errs.push('claims.json: ' + e);
+
 // ---- izveštaj ----
 console.log(`episode.sample.json   ${entities.length} entiteta, locked_description: ` +
   entities.map((e) => `${e.id} ${countWords(e.locked_description)}`).join(' · '));
@@ -213,6 +218,8 @@ for (const s of shots)
 console.log(`timing.sample.json     ${timing.sentences.length} rečenica, ${timing.words.length} reči, ` +
   `duration=${timing.duration}, najveći gap=${maxGap.toFixed(3)}s, ` +
   `ispod 0.85: ${timing.sentences.filter((s) => s.confidence < 0.85).length}`);
+console.log(`claims.json (factcheck-ok) ${claims.sources.length} izvora, ${claims.claims.length} stavki, ` +
+  `${Object.keys(claims.terms).length} terms`);
 console.log(`T1  sum(use_len)=${sumUse.toFixed(3)}  narration_duration=${sb.narration_duration}` +
   `  drift=${(sb.narration_duration - sumUse).toFixed(3)}s`);
 

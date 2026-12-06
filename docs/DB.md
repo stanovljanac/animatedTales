@@ -61,6 +61,9 @@ Ključne veze:
 |---|---|---|---|---|---|
 | `episode.json` | JSON | A (+L) | svi alati | da | manifest + registar zaključanih opisa; imaju ga sve epizode |
 | `research.md` | MD | A | A | da | faza 03; tvrdnje kategorisane |
+| `claims.json` | JSON | A (+T `sources`) | `factcheck`, `sources` | da | knjiga tvrdnji + registar izvora (`schemas.md` §6); skil `at-script` |
+| `.cache/sources/Sn.txt` | TXT | T (`sources`) | `factcheck` V2, A | ne | doslovan tekst izvora; tuđ tekst, nikad u git |
+| `factcheck-report.md` | MD | T (`factcheck`) | A, L | ne | DO-NOT-EDIT; BLOCKING 0 nije potvrda tačnosti |
 | `script.md` | MD | A | `align`, `publish`, skilovi | da | sa `[tagovima]`; `## OUTRO`; zamrznut posle narracije |
 | `narration.mp3` | audio | L | `align`, `assemble` | ne | ElevenLabs; počinje na t≠0 (npr. 0.025057 s) |
 | `timing.json` | JSON | T (`align`) | `beatplan`, `lint` T1, `assemble`, `publish` | da | **nikad ručno** |
@@ -253,7 +256,7 @@ montaža zato uzima putanju iz `source_file`, a imena medija iz `episode.json`.
 | Stadijum | Prisutni fajlovi | Prelaz uslovljen |
 |---|---|---|
 | **Ideja** | red u `ideas.md` (`scored`) | izbor vlasnika |
-| **Skripta** | `episode.json`, `research.md`, `script.md` | zamrzavanje skripte |
+| **Skripta** | `episode.json`, `research.md`, `claims.json`, `script.md` | `factcheck.mjs` BLOCKING 0 + pregled smisla (`at-script`), pa zamrzavanje skripte |
 | **Izmereno** | + `narration.mp3`, `timing.json` | `align.mjs` bez upozorenja koja blokiraju |
 | **Skelet** | + `beats.json`, `storyboard.json` (prazni promptovi) | `beatplan --write` |
 | **Storyboard** | + popunjeni promptovi, `storyboard.md`, `qa-report.md` | BLOCKING = 0 |

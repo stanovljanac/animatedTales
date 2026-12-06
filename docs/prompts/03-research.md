@@ -11,6 +11,12 @@ lines are the starting point, not the conclusion.
 
 > Stage 02 is the human step — picking a winner from the scored table. There is no `02-` prompt.
 
+> **In Claude Code this stage runs through the `at-script` skill** (`.claude/skills/at-script/SKILL.md`).
+> Sources are saved word for word with `tools/sources.mjs` (a fetch tool's summary is not a source), and
+> every claim that may reach the script goes into `claims.json` while you research, with a verbatim quote.
+> Myths, legends and oral tradition are not proved: a faithful retelling from a source you actually saw,
+> labelled TRADITION, is enough.
+
 ---
 
 ## Your role

@@ -6,4 +6,7 @@ Pravila rada za AI agente (tvrda pravila, uloge, postupci, zamke okruženja) uč
 
 @docs/AGENTS.md
 
+Faze po skilovima, da se nijedna ne preskoči: research i skripta (03–04) → `at-script` · storyboard (05–06) →
+`at-storyboard` · QA (07) → `at-qa` · montaža (08) → `at-assemble`.
+
 Ostalo, po potrebi: `docs/PRD.md` (šta i zašto) · `docs/TECH.md` (arhitektura i alati) · `docs/DB.md` (model podataka) · `docs/known_issues.md` (otvoreno). Ugovor za podatke je `docs/reference/schemas.md`.

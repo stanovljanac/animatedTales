@@ -144,3 +144,64 @@ test('assertDisplayable: still_motion van enuma pada', () => {
   stillShot(sb).still_motion = 'zoom-out';
   assert.throws(() => assertDisplayable(sb), /still_motion/);
 });
+
+// ---------------------------------------------------------------- claims.json (schemas.md §6)
+//
+// Odluke koje ovi testovi čuvaju: `full` traži putanju teksta, a tekst sme samo pod
+// `.cache/sources/` (van gita, pravilo 8); `weight` je trijaža, ne snaga dokaza, pa za snagu
+// polje ne postoji; stavka bez citata nije stavka.
+
+import {
+  CLAIM_CATEGORIES, CLAIM_WEIGHTS, SCRIPT_LIMITS, SOURCE_KINDS, SOURCE_STATUSES, claimsErrors,
+} from '../tools/contract.mjs';
+
+const CLAIMS = path.join(HERE, 'fixtures', 'factcheck-ok', 'claims.json');
+const claimsDoc = () => JSON.parse(fs.readFileSync(CLAIMS, 'utf8'));
+
+test('claims.json: rečnici — tri vrste tvrdnje, trijaža E/S/O, tri vrste i tri statusa izvora', () => {
+  assert.deepEqual(CLAIM_CATEGORIES, ['RECORD', 'TRADITION', 'INTERPRETATION']);
+  assert.deepEqual(CLAIM_WEIGHTS, ['E', 'S', 'O']);
+  assert.deepEqual(SOURCE_KINDS, ['primary', 'secondary', 'tertiary']);
+  assert.deepEqual(SOURCE_STATUSES, ['full', 'summary', 'not_read']);
+  assert.deepEqual(SCRIPT_LIMITS.outroWords, { min: 30, max: 42 });
+});
+
+test('claims.json: fixture prolazi ugovor', () => {
+  assert.deepEqual(claimsErrors(claimsDoc()), []);
+});
+
+test('claims.json: koren bez terms, sources ili claims pada odmah', () => {
+  assert.match(claimsErrors({ sources: [], claims: [] }).join('\n'), /terms/);
+  assert.match(claimsErrors([]).join('\n'), /koren/);
+});
+
+test('claims.json: full bez putanje teksta i tekst van .cache/sources/ padaju', () => {
+  const a = claimsDoc();
+  a.sources[0].cache = null;
+  assert.match(claimsErrors(a).join('\n'), /S1: status full traži cache/);
+  const b = claimsDoc();
+  b.sources[0].cache = 'sources/S1.txt';
+  assert.match(claimsErrors(b).join('\n'), /S1: cache mora biti pod \.cache\/sources\//);
+});
+
+test('claims.json: stavka bez citata, sa nepostojećim izvorom ili van rečnika pada', () => {
+  const d = claimsDoc();
+  d.claims[0].support = [];
+  d.claims[1].support[0].source = 'S9';
+  d.claims[2].weight = 'HIGH';
+  d.claims[3].category = 'FACT';
+  const errs = claimsErrors(d).join('\n');
+  assert.match(errs, /C01: support mora imati bar jedan izvor/);
+  assert.match(errs, /C02: support\[0\]\.source "S9"/);
+  assert.match(errs, /C03: weight "HIGH"/);
+  assert.match(errs, /C04: category "FACT"/);
+});
+
+test('claims.json: duplirani id i terms ka nepostojećoj stavci padaju', () => {
+  const d = claimsDoc();
+  d.claims[1].id = 'C01';
+  d.terms.Campion = 'C99';
+  const errs = claimsErrors(d).join('\n');
+  assert.match(errs, /C01: id nije jedinstven/);
+  assert.match(errs, /terms\["Campion"\]: "C99"/);
+});
