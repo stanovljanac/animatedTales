@@ -39,6 +39,19 @@ export const round3 = (t) => Math.round(t * 1000) / 1000;
 /** Tolerancija na poređenja vremena; vrednosti su zaokružene na 3 decimale (schemas.md §3.7). */
 export const EPS = 0.0011;
 
+/**
+ * Pečat jednog pokretanja za ime foldera ili fajla: lokalno `GGGG-MM-DDTHHMMSS`. Bez dvotačke, jer je
+ * Windows ne prima u imenu; do sekunde, da dva pokretanja istog dana ne dele folder (6. dec 2026:
+ * `disk.mjs --backup` stavlja staru verziju fajla u `_stare/<pečat>/`, a `idea-scan.mjs` piše zapis
+ * pretrage po pečatu — pečat po danu bi drugo pokretanje istog dana prepisalo prvim). Sat zove CLI,
+ * jezgro dobija gotov pečat (determinizam).
+ */
+export const STAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{6}$/;
+export function fileStamp(d) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+}
+
 // ---------------------------------------------------------------- rečnici (schemas.md §3.5, §3.6, §4)
 
 /** Četiri zatvorene ose iz schemas.md §3.5. */

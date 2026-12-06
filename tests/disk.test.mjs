@@ -12,7 +12,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   dirSize, cacheTargets, regenProblems, newestMtimeMs, isActiveIn, isPublic, planClean, applyClean,
+  CACHE_ALLOW, BACKUP_EXTRA_EXCLUDES, backupExcludes, backupArgs, backupCount, mergeBackupState, backupTargets,
 } from '../tools/disk.mjs';
+import { fileStamp } from '../tools/contract.mjs';
 
 const okProbe = async () => ({ duration: 240 });
 
@@ -189,4 +191,86 @@ test('applyClean odbija putanju van .cache i van dozvoljenih imena (zaštita u d
   const evil2 = { ...plan, targets: [{ path: path.join(dir, '.cache', '..', 'final.mp4'), bytes: 1 }] };
   assert.throws(() => applyClean(evil2), /nije dozvoljen/);
   assert.equal(fs.existsSync(path.join(dir, 'final.mp4')), true);
+});
+
+// ------------------------------------------------------------------ --backup (rclone, Faza 1, 6. dec 2026)
+
+const CFG = { remote: 'gdrive:AnimatedTales', root: 'F:\\AI\\Animated Tales' };
+const STAMP = '2026-12-06T221500';
+
+test('fileStamp: lokalno vreme bez dvotačke (Windows ime foldera), do sekunde', () => {
+  assert.equal(fileStamp(new Date(2026, 11, 6, 9, 5, 7)), '2026-12-06T090507');
+  assert.doesNotMatch(fileStamp(new Date()), /:/);
+});
+
+test('backupArgs: rclone copy, nikad sync; izvor i odredište sa / putanjama', () => {
+  const a = backupArgs('episodes/emu-war', CFG, STAMP);
+  assert.equal(a[0], 'copy');
+  assert.ok(!a.includes('sync'));
+  assert.equal(a[1], 'F:/AI/Animated Tales/episodes/emu-war');
+  assert.equal(a[2], 'gdrive:AnimatedTales/episodes/emu-war');
+  for (const x of a) assert.doesNotMatch(x, /\\/, x);
+});
+
+test('backupArgs: remote bez foldera (gdrive:) ne dobija kosu crtu posle dvotačke', () => {
+  const a = backupArgs('assets', { ...CFG, remote: 'gdrive:' }, STAMP);
+  assert.equal(a[2], 'gdrive:assets');
+  assert.equal(a[a.indexOf('--backup-dir') + 1], `gdrive:_stare/${STAMP}/assets`);
+});
+
+test('backupArgs: --exclude za svaki deo CACHE_ALLOW (fajl i folder) + concat.txt + medium/*.png', () => {
+  const a = backupArgs('episodes/emu-war', CFG, STAMP);
+  const ex = a.flatMap((x, i) => (x === '--exclude' ? [a[i + 1]] : []));
+  for (const name of CACHE_ALLOW) {
+    assert.ok(ex.includes(`/.cache/${name}`), name);
+    assert.ok(ex.includes(`/.cache/${name}/**`), `${name}/**`);
+  }
+  assert.ok(ex.includes('/.cache/concat.txt'));
+  assert.ok(ex.includes('/medium/*.png'));
+  assert.deepEqual(ex, backupExcludes());
+  assert.deepEqual(BACKUP_EXTRA_EXCLUDES, ['/.cache/concat.txt', '/medium/*.png']);
+});
+
+test('backupArgs: --backup-dir je folder po pokretanju i po epizodi — dva stampa ili dve epizode se ne gaze', () => {
+  const dir = (rel, stamp) => { const a = backupArgs(rel, CFG, stamp); return a[a.indexOf('--backup-dir') + 1]; };
+  assert.equal(dir('episodes/emu-war', STAMP), `gdrive:AnimatedTales/_stare/${STAMP}/episodes/emu-war`);
+  assert.notEqual(dir('episodes/emu-war', '2026-12-06T221500'), dir('episodes/emu-war', '2026-12-06T221501'));
+  assert.notEqual(dir('episodes/emu-war', STAMP), dir('episodes/marathon', STAMP));
+});
+
+test('backupArgs odbija stamp sa dvotačkom i remote bez dvotačke', () => {
+  assert.throws(() => backupArgs('episodes/a', CFG, '2026-12-06T22:15:00'), /stamp/);
+  assert.throws(() => backupArgs('episodes/a', { ...CFG, remote: 'AnimatedTales' }, STAMP), /remote/);
+});
+
+test('backupTargets: bez sluga sve epizode + assets; sa slugovima samo njih', () => {
+  assert.deepEqual(backupTargets([], ['b', 'a']), ['episodes/a', 'episodes/b', 'assets']);
+  assert.deepEqual(backupTargets(['emu-war'], ['a', 'emu-war']), ['episodes/emu-war']);
+});
+
+test('backupCount broji ono što ide na Drive: regenerabilni keš i medium/*.png su izuzeti', () => {
+  const dir = makeEpisode();
+  fs.writeFileSync(path.join(dir, '.cache/concat.txt'), 'c');
+  fs.mkdirSync(path.join(dir, 'medium'));
+  fs.writeFileSync(path.join(dir, 'medium/a.png'), 'png');
+  fs.writeFileSync(path.join(dir, 'medium/keep.json'), '{}');
+  const c = backupCount(dir);
+  const rels = c.list.map((f) => f.replace(/\\/g, '/')).sort();
+  assert.ok(!rels.some((f) => /^\.cache\/(video\.mp4|ambient\.wav|seg\/|concat\.txt)/.test(f)), rels.join('|'));
+  assert.ok(!rels.includes('medium/a.png'));
+  assert.ok(rels.includes('.cache/asr-words.json'));
+  assert.ok(rels.includes('medium/keep.json'));
+  assert.ok(rels.includes('final.mp4'));
+  assert.equal(c.files, rels.length);
+  assert.equal(c.bytes, c.list.reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0));
+});
+
+test('mergeBackupState: upisuje jednu epizodu, ostale ostaju netaknute', () => {
+  const before = { marathon: { at: '2026-12-01T10:00:00.000Z', stamp: '2026-12-01T110000', files: 3, bytes: 10 } };
+  const entry = { at: '2026-12-06T21:15:00.000Z', stamp: STAMP, files: 40, bytes: 999 };
+  const after = mergeBackupState(before, 'episodes/emu-war', entry);
+  assert.deepEqual(after.marathon, before.marathon);
+  assert.deepEqual(after['emu-war'], entry);
+  assert.deepEqual(Object.keys(before), ['marathon']); // ulaz se ne menja
+  assert.deepEqual(mergeBackupState(after, 'assets', entry).assets, entry);
 });

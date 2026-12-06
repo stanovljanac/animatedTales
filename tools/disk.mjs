@@ -19,14 +19,27 @@
 //
 // Arhiviranje (`--archive` / `--restore`) nije ovde: dolazi tek pošto se čišćenje proveri na
 // jednoj epizodi.
+//
+//   node tools/disk.mjs --backup [slug ...] [--dry-run]
+//
+// Backup (6. dec 2026): ~14 GB nezamenljivog medija (klipovi, narracija, final) nije imao nijednu
+// kopiju. `rclone copy` šalje epizode (bez sluga: sve + assets/) na Google Drive vlasnika (5 TB uz AI
+// Pro). Pravila: (1) **copy, nikad sync** — brisanje na disku ne sme da obriše kopiju; (2) regenerabilni
+// keš (`CACHE_ALLOW`) i Medium slike se ne šalju; (3) fajl koji bi bio prepisan seli se u
+// `_stare/<pečat>/<epizoda>/` — pečat je po pokretanju, ne po danu, jer rclone fajl iste putanje u
+// backup folderu prepisuje, pa bi drugi backup istog dana izgubio staru verziju iz prvog.
+// Stanje poslednjeg uspešnog backupa: %LOCALAPPDATA%\AnimatedTales\backup.json. Kako se rclone
+// podešava (sopstveni OAuth klijent, drive.file): docs/TECH.md §5.10.
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { mediaNames, introClip } from './assemble.mjs';
 import { probe } from './ffmpeg.mjs';
 import { fetchFeed, matchEpisode } from './medium.mjs';
+import { STAMP_RE, fileStamp } from './contract.mjs';
+import { APP_DIR } from './yt-stats.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -176,6 +189,84 @@ export function applyClean(plan) {
   return freed;
 }
 
+// ------------------------------------------------------------------ backup (rclone → Google Drive)
+
+/**
+ * Šta osim `CACHE_ALLOW` ne ide na Drive: `concat.txt` je spisak segmenata koji `assemble` piše iznova,
+ * a `medium/*.png` su slike koje `medium.mjs` vadi iz final.mp4.
+ */
+export const BACKUP_EXTRA_EXCLUDES = ['/.cache/concat.txt', '/medium/*.png'];
+
+/** rclone filteri (od korena epizode): svaki deo `CACHE_ALLOW` i kao fajl i kao folder, pa dodaci. */
+export const backupExcludes = () => [
+  ...CACHE_ALLOW.flatMap((n) => [`/.cache/${n}`, `/.cache/${n}/**`]),
+  ...BACKUP_EXTRA_EXCLUDES,
+];
+
+/** rclone obrazac -> RegExp nad relativnom putanjom sa `/` (`*` bez kose crte, `**` bilo šta). */
+const globRe = (pattern) => new RegExp(`^${pattern.replace(/^\//, '')
+  .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+  .replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*')}$`);
+
+const EXCLUDE_RES = backupExcludes().map(globRe);
+
+/** rclone remote + delovi putanje. `gdrive:` (koren) ne dobija kosu crtu posle dvotačke. */
+function joinRemote(remote, ...parts) {
+  if (typeof remote !== 'string' || !/^[^:/\\]+:/.test(remote)) {
+    throw new Error(`backup.remote "${remote}" nije rclone remote (npr. gdrive:AnimatedTales) — config.json`);
+  }
+  const tail = parts.join('/');
+  return remote.endsWith(':') ? `${remote}${tail}` : `${remote.replace(/\/+$/, '')}/${tail}`;
+}
+
+/**
+ * Argumenti za `rclone` za jedan folder (`episodes/<slug>` ili `assets`). Čisto: sat i rclone su u CLI-ju.
+ * @param {string} rel  folder relativno prema korenu repoa, sa `/`
+ * @param {{remote: string, root: string}} cfg
+ * @param {string} stamp  `fileStamp()` ovog pokretanja
+ */
+export function backupArgs(rel, cfg, stamp) {
+  if (!STAMP_RE.test(String(stamp))) throw new Error(`stamp "${stamp}" nije GGGG-MM-DDTHHMMSS (bez dvotačke)`);
+  const root = String(cfg.root).replace(/\\/g, '/').replace(/\/+$/, '');
+  return [
+    'copy', `${root}/${rel}`, joinRemote(cfg.remote, rel),
+    '--backup-dir', joinRemote(cfg.remote, '_stare', stamp, rel),
+    ...backupExcludes().flatMap((x) => ['--exclude', x]),
+  ];
+}
+
+/** Folderi za backup: zadati slugovi, ili sve epizode (abecedno) + `assets`. */
+export function backupTargets(slugs, allSlugs) {
+  if (slugs.length) return slugs.map((s) => `episodes/${s}`);
+  return [...[...allSlugs].sort().map((s) => `episodes/${s}`), 'assets'];
+}
+
+/** Fajlovi koji idu na Drive (isti filteri kao rclone): `{ files, bytes, list }`, putanje sa `/`. */
+export function backupCount(dir) {
+  const list = [];
+  let bytes = 0;
+  const walk = (d, rel) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) walk(path.join(d, e.name), r);
+      else if (!EXCLUDE_RES.some((re) => re.test(r))) {
+        list.push(r);
+        bytes += fs.statSync(path.join(d, e.name)).size;
+      }
+    }
+  };
+  walk(dir, '');
+  return { files: list.length, bytes, list };
+}
+
+/** Novo stanje backupa: ključ je slug (ili `assets`); ostali unosi ostaju, ulaz se ne menja. */
+export function mergeBackupState(state, rel, entry) {
+  const key = rel.startsWith('episodes/') ? rel.slice('episodes/'.length) : rel;
+  return { ...(state ?? {}), [key]: entry };
+}
+
+export const BACKUP_STATE_FILE = path.join(APP_DIR, 'backup.json');
+
 // ------------------------------------------------------------------ CLI
 
 /** Komandne linije pokrenutih node/ffmpeg/python procesa (Windows). Baca grešku kad ne uspe. */
@@ -196,7 +287,50 @@ function usage() {
   console.log(`Upotreba:
   node tools/disk.mjs --report
   node tools/disk.mjs --clean [slug ...] [--yes]     (bez --yes je suvo pokretanje)
+  node tools/disk.mjs --backup [slug ...] [--dry-run] (bez sluga: sve epizode + assets/)
   --quiet-min N    koliko minuta bez izmene fajlova (podrazumevano 30)`);
+}
+
+const RCLONE_HELP = `rclone nije instaliran ili nije na PATH-u:
+  winget install Rclone.Rclone   pa   rclone config   (remote gdrive, sopstveni client_id, scope drive.file)
+Detaljnije: docs/TECH.md §5.10`;
+
+const quoteArg = (a) => (/[\s"]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a);
+
+/** Backup na Drive: jedan `rclone copy` po folderu; stanje se upisuje posle svakog uspeha. */
+function runBackup({ targets, remote, dryRun }) {
+  const stamp = fileStamp(new Date());
+  let rcloneOk = true;
+  try { execFileSync('rclone', ['version'], { stdio: 'ignore', timeout: 30_000 }); } catch { rcloneOk = false; }
+  if (!dryRun && !rcloneOk) { console.error(RCLONE_HELP); return 1; }
+
+  let state = readJson(BACKUP_STATE_FILE) ?? {};
+  let failed = 0;
+  let total = 0;
+  for (const rel of targets) {
+    const dir = path.join(ROOT, rel);
+    if (!exists(dir)) { console.log(`! ${rel}: folder ne postoji`); failed++; continue; }
+    const count = backupCount(dir);
+    const args = backupArgs(rel, { remote, root: ROOT }, stamp);
+    total += count.bytes;
+    if (dryRun) {
+      console.log(`${rel}: ${count.files} fajlova, ${mb(count.bytes)}\n  rclone ${args.map(quoteArg).join(' ')}`);
+      continue;
+    }
+    console.log(`\n${rel}: ${count.files} fajlova, ${mb(count.bytes)}`);
+    const r = spawnSync('rclone', [...args, '--stats-one-line', '--stats', '30s', '-v'], { stdio: 'inherit' });
+    if (r.status !== 0) { console.error(`! ${rel}: rclone je završio sa kodom ${r.status ?? r.error?.message} — stanje nije upisano`); failed++; continue; }
+    state = mergeBackupState(state, rel, { at: new Date().toISOString(), stamp, files: count.files, bytes: count.bytes });
+    fs.mkdirSync(path.dirname(BACKUP_STATE_FILE), { recursive: true });
+    fs.writeFileSync(BACKUP_STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
+  }
+  if (dryRun) {
+    console.log(`\nSUVO POKRETANJE: ništa nije poslato (${targets.length} foldera, ${mb(total)}; stare verzije bi išle u _stare/${stamp}/).`
+      + `${rcloneOk ? '' : `\n! ${RCLONE_HELP}`}`);
+    return 0;
+  }
+  console.log(`\nbackup: ${targets.length - failed}/${targets.length} foldera · stanje: ${BACKUP_STATE_FILE}`);
+  return failed ? 1 : 0;
 }
 
 async function main(argv) {
@@ -204,12 +338,19 @@ async function main(argv) {
   const qi = argv.indexOf('--quiet-min');
   const quietMin = qi >= 0 ? Number(argv[qi + 1]) : 30;
   const slugsArg = argv.filter((a, i) => !a.startsWith('--') && !(qi >= 0 && i === qi + 1));
-  if (!flags.has('--report') && !flags.has('--clean')) { usage(); return 1; }
+  if (!flags.has('--report') && !flags.has('--clean') && !flags.has('--backup')) { usage(); return 1; }
 
   const epsDir = path.join(ROOT, 'episodes');
-  const slugs = slugsArg.length ? slugsArg : fs.readdirSync(epsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  const allSlugs = fs.readdirSync(epsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  const slugs = slugsArg.length ? slugsArg : allSlugs;
   const config = readJson(path.join(HERE, 'config.json')) ?? {};
   const configPublished = config.disk?.published ?? [];
+
+  if (flags.has('--backup')) {
+    const remote = config.backup?.remote;
+    if (!remote) { console.error('config.json nema backup.remote (npr. "gdrive:AnimatedTales") — docs/TECH.md §5.10'); return 1; }
+    return runBackup({ targets: backupTargets(slugsArg, allSlugs), remote, dryRun: flags.has('--dry-run') });
+  }
 
   let feed = [];
   try { feed = await fetchFeed(); } catch (e) { console.log(`! feed kanala nije dostupan (${e.message}); javnost samo iz medium.json i config.json`); }
@@ -231,10 +372,12 @@ async function main(argv) {
   }
 
   if (flags.has('--report')) {
-    console.log('epizoda'.padEnd(30), 'ukupno'.padStart(8), 'keš'.padStart(8), 'shots'.padStart(8), 'short'.padStart(8), '  javna   čišćenje');
+    const backups = readJson(BACKUP_STATE_FILE) ?? {};
+    console.log('epizoda'.padEnd(30), 'ukupno'.padStart(8), 'keš'.padStart(8), 'shots'.padStart(8), 'short'.padStart(8), '  backup     javna   čišćenje');
     for (const p of plans.filter((x) => x.total > 50 * 1048576).sort((a, b) => b.total - a.total)) {
       console.log(p.slug.padEnd(30), mb(p.total).padStart(8), mb(p.bytes).padStart(8), mb(p.shots).padStart(8), mb(p.shorts).padStart(8),
-        ' ', (p.pub.public ? `da (${p.pub.via})` : 'ne').padEnd(14), p.eligible ? 'MOŽE' : `blokirano: ${p.reasons[0]}`);
+        ' ', (backups[p.slug]?.at?.slice(0, 10) ?? '—').padEnd(10),
+        (p.pub.public ? `da (${p.pub.via})` : 'ne').padEnd(14), p.eligible ? 'MOŽE' : `blokirano: ${p.reasons[0]}`);
     }
     const elig = plans.filter((p) => p.eligible);
     console.log(`\nza čišćenje: ${elig.length} epizoda, ${mb(elig.reduce((n, p) => n + p.bytes, 0))} · slobodno na disku: ${mb(freeBytes())}`);

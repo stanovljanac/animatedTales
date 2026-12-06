@@ -4,6 +4,9 @@
   "maxShot": 10,
   "minShot": 3,
   "targetShot": 8,
+  "backup": {
+    "remote": "gdrive:AnimatedTales"
+  },
   "disk": {
     "published": [
       "antikythera-mechanism", "greek-gods-part-1", "greek-gods-part-2", "greek-gods-part-3",
