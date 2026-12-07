@@ -144,6 +144,10 @@ pejzaž, dijagram, presek, vremenski skok. Direktno gađa problem ponavljanja is
 Meri koliko je **ovaj konkretan ugao** već obrađen u nišama istorije/mitologije na YouTube-u.
 Ne meri koliko je tema poznata — meri koliko je *ugao* potrošen.
 
+Pre ocene pokreni `node tools/idea-scan.mjs --query "<ime ili ugao>" --idea <N>` (jedan do tri upita) i red
+beleške koji ispiše prepiši u karticu ideje; ocenu i dalje daješ ti po sidrima ispod, jer je uzorak top 25 po
+relevantnosti, a ne cela niša (od 6. dec 2026).
+
 | Ocena | Deskriptor |
 |---|---|
 | 0 | Tema i ugao su standardni sadržaj kanala u niši; postoji desetine identičnih videa sa istim naslovom. |

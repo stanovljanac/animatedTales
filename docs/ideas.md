@@ -255,6 +255,8 @@ Zašto ovaj skor: Premisa i poenta („ptice su pobedile“) rade bez ikakvog ko
 
 **Proizvedena kao `episodes/emu-war` (2026-11-04)** u okviru cilja da se popuni svaka regija sajta (Australija). Kuka je prenesena doslovno; telo joj odgovara pitanjem „Ko je pobedio?" jer izvori ne daju jedinstven odgovor (novine iz 1953. kažu da su ptice pobedile, one iz 1935. da su mitraljezi ipak upalili, a ono što je stvarno proredilo emue bila je nagrada po glavi). **Izvori su samo sekundarni** — Wikipedia *Emu War* i tri lokalne ili popularne strane; Trove, Hansard i Meredithov izvestaj nisu mogli da se otvore, a brojke (50 do 500 ubijenih do 8. novembra; 986 koje tvrdi Meredith; 20.000 emua bez izvora) se ne slažu i u skripti su dati kao raspon ili kao tvrdnja. Meredithov citat o „diviziji sa nosivošću metaka kao ove ptice" potiče iz novina iz 1953. i u skripti stoji kao „is quoted as saying". Skor nije preračunat.
 
+M7 posle proizvodnje (prvo pokretanje `tools/idea-scan.mjs`, provera alata): Pretraga YouTube-a 2026-12-07 („emu war", top 25 po relevantnosti, `analytics/idea-scan/2026-12-07T100625-emu-war.json`): 21/25 videa > 100k pregleda · medijana top 10 697k · najnoviji u top 10 star 73 d · kanali > 1M 14/24. Brojke potvrđuju M7 = 2 (zasićena tema, veliki kanali na vrhu).
+
 #### #31 — The Pharaoh Whose Murder the Court Never Mentioned
 
 `status: done` · **87.9** · radi odmah · izvorna oznaka: dodata 2026-10-18, van originalnih 30 · `episodes/harem-conspiracy`

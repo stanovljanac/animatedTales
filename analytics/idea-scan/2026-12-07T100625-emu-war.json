@@ -1,0 +1,453 @@
+{
+  "fetched_at": "2026-12-07T09:06:25.559Z",
+  "query": "emu war",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "emu war"
+  },
+  "idea": 10,
+  "idea_title": "The War Against Birds",
+  "videos": [
+    {
+      "rank": 1,
+      "id": "QOPZQHTNUs0",
+      "title": "The Great Emu War",
+      "channel_id": "UC1DTYW241WD64ah5BFWn4JA",
+      "channel_title": "Sam O'Nella Academy",
+      "published_at": "2016-07-27T03:54:47Z",
+      "views": 9180429,
+      "likes": 239264,
+      "comments": 6938,
+      "duration_s": 265
+    },
+    {
+      "rank": 2,
+      "id": "ejiYxSWrkdY",
+      "title": "The Great Emu War: how it started and who won | ABC Australia",
+      "channel_id": "UC5iLnYoF4Ryb63YdGD9RfWQ",
+      "channel_title": "ABC Australia",
+      "published_at": "2022-12-29T19:00:13Z",
+      "views": 343021,
+      "likes": 2866,
+      "comments": 321,
+      "duration_s": 298
+    },
+    {
+      "rank": 3,
+      "id": "BXpu6tbFCsI",
+      "title": "Emu War - OverSimplified (Mini-Wars #4)",
+      "channel_id": "UCNIuvl7V8zACPpTmmNIqP2A",
+      "channel_title": "OverSimplified",
+      "published_at": "2018-11-15T20:00:51Z",
+      "views": 28967507,
+      "likes": 539301,
+      "comments": 30624,
+      "duration_s": 608
+    },
+    {
+      "rank": 4,
+      "id": "r7WdGPKq0xc",
+      "title": "Australia lost a war to EMUS",
+      "channel_id": "UCrhCgfKbpW-mhJVGFYGov-Q",
+      "channel_title": "More Parz",
+      "published_at": "2025-03-12T06:03:28Z",
+      "views": 10517984,
+      "likes": 848708,
+      "comments": 10127,
+      "duration_s": 178
+    },
+    {
+      "rank": 5,
+      "id": "8bolYS2qGFI",
+      "title": "The Great Emu War: What REALLY happened",
+      "channel_id": "UC_T3Zsw2257Ke-g3F20ZCRA",
+      "channel_title": "The Fat Electrician",
+      "published_at": "2022-10-21T20:16:22Z",
+      "views": 643307,
+      "likes": 34786,
+      "comments": 1220,
+      "duration_s": 317
+    },
+    {
+      "rank": 6,
+      "id": "9uI9IjmZ93M",
+      "title": "The Emu War | Official Trailer",
+      "channel_id": "UCadhU_V17tZia6mvQSYn-tg",
+      "channel_title": "Umbrella Entertainment",
+      "published_at": "2024-05-23T01:45:29Z",
+      "views": 128197,
+      "likes": 1061,
+      "comments": 111,
+      "duration_s": 91
+    },
+    {
+      "rank": 7,
+      "id": "f5GWQ3vyKgo",
+      "title": "The Emu War: How Emus Defeated The Australian Army",
+      "channel_id": "UCwg6_F2hDHYrqbNSGjmar4w",
+      "channel_title": "Animalogic",
+      "published_at": "2024-11-15T19:00:25Z",
+      "views": 158455,
+      "likes": 5807,
+      "comments": 353,
+      "duration_s": 698
+    },
+    {
+      "rank": 8,
+      "id": "iiRz52AQlMk",
+      "title": "The Great Emu War - Battlebirds - Australian History - Part 1 - Extra History",
+      "channel_id": "UCCODtTcd5M1JavPCOr_Uydg",
+      "channel_title": "Extra History",
+      "published_at": "2021-10-02T17:35:04Z",
+      "views": 750352,
+      "likes": 29145,
+      "comments": 1635,
+      "duration_s": 661
+    },
+    {
+      "rank": 9,
+      "id": "dyQ4lmAApKQ",
+      "title": "Australia Had a Full-Blown War Against Emus and Lost",
+      "channel_id": "UCRlICXvO4XR4HMeEB9JjDlA",
+      "channel_title": "Thoughty2",
+      "published_at": "2021-01-29T19:32:21Z",
+      "views": 974960,
+      "likes": 39761,
+      "comments": 3783,
+      "duration_s": 963
+    },
+    {
+      "rank": 10,
+      "id": "FP2NVWhkIoM",
+      "title": "The Great Emu War – How Flightless Birds Defeated the Australian Military",
+      "channel_id": "UCZjbZEUu24SLmiB4GrmP1yg",
+      "channel_title": "The Incredible Journey",
+      "published_at": "2026-09-25T08:30:10Z",
+      "views": 32616,
+      "likes": 225,
+      "comments": 35,
+      "duration_s": 1696
+    },
+    {
+      "rank": 11,
+      "id": "lPTIk7Kl_Is",
+      "title": "The story of the Great Emu War in Australia 🇦🇺 #history #story #vintage #australia",
+      "channel_id": "UCq7-Jdgw4NxokAuKjfoGdPg",
+      "channel_title": "TheDanocracy",
+      "published_at": "2024-09-10T14:27:48Z",
+      "views": 277552,
+      "likes": 8488,
+      "comments": 227,
+      "duration_s": 58
+    },
+    {
+      "rank": 12,
+      "id": "62H-CCh18-k",
+      "title": "The Emu War",
+      "channel_id": "UCU22SYUm7Z1COjASmmQG1aA",
+      "channel_title": "Potential History",
+      "published_at": "2018-08-10T19:30:39Z",
+      "views": 738339,
+      "likes": 36287,
+      "comments": 2349,
+      "duration_s": 348
+    },
+    {
+      "rank": 13,
+      "id": "n76hbNOO6z4",
+      "title": "Shut Up About The BLOODY Emu War : A Full History of Australia’s Worst Defeat",
+      "channel_id": "UCVVcFgllT0oMbEj5OtgzrTw",
+      "channel_title": "Animarchy History",
+      "published_at": "2025-04-25T13:46:06Z",
+      "views": 188290,
+      "likes": 11019,
+      "comments": 1643,
+      "duration_s": 4041
+    },
+    {
+      "rank": 14,
+      "id": "rbtmjLZgV5Q",
+      "title": "The Great Australian Emu War",
+      "channel_id": "UCry1ZVKLslbZXuQgsf-3TXg",
+      "channel_title": "Trash Taste Highlights",
+      "published_at": "2021-09-02T20:00:11Z",
+      "views": 408678,
+      "likes": 18557,
+      "comments": 705,
+      "duration_s": 322
+    },
+    {
+      "rank": 15,
+      "id": "qoadOPNy4Y0",
+      "title": "When Australia Lost a War Against Emus",
+      "channel_id": "UC0UpxtDnri_fa5fB_PoAYhw",
+      "channel_title": "Xevi",
+      "published_at": "2026-04-08T00:02:11Z",
+      "views": 608335,
+      "likes": 53052,
+      "comments": 1699,
+      "duration_s": 180
+    },
+    {
+      "rank": 16,
+      "id": "U51jj6-K0so",
+      "title": "The Great Emu War feat. Kate Peterman",
+      "channel_id": "UCTJLoRlQmeE05pXPeiXk3bg",
+      "channel_title": "Puppet History Inc",
+      "published_at": "2021-08-27T17:00:13Z",
+      "views": 2900330,
+      "likes": 103751,
+      "comments": 5945,
+      "duration_s": 2088
+    },
+    {
+      "rank": 17,
+      "id": "4-vA1dn92kI",
+      "title": "The Great Emu War",
+      "channel_id": "UCGmvI4a1fDkvFguDsz3jz-w",
+      "channel_title": "Yorak Hunt",
+      "published_at": "2024-09-14T00:00:23Z",
+      "views": 58902,
+      "likes": 3965,
+      "comments": 270,
+      "duration_s": 505
+    },
+    {
+      "rank": 18,
+      "id": "cg-q4Lkqaro",
+      "title": "Humans Lost The Emu War",
+      "channel_id": "UCZYTClx2T1of7BRZ86-8fow",
+      "channel_title": "SciShow",
+      "published_at": "2025-03-27T17:00:42Z",
+      "views": 176537,
+      "likes": 8703,
+      "comments": 728,
+      "duration_s": 865
+    },
+    {
+      "rank": 19,
+      "id": "5lbO2BnV3Ak",
+      "title": "The Great Emu War, 1932 (Weird Wars)",
+      "channel_id": "UC510QYlOlKNyhy_zdQxnGYw",
+      "channel_title": "Simple History",
+      "published_at": "2018-07-16T15:56:12Z",
+      "views": 2218656,
+      "likes": 56467,
+      "comments": 6467,
+      "duration_s": 279
+    },
+    {
+      "rank": 20,
+      "id": "p5qTX22petU",
+      "title": "The Great Emu War In Australia 🤯",
+      "channel_id": "UCiw3ocywxXvFGk8bp5Dq3Jw",
+      "channel_title": "The Outliners ",
+      "published_at": "2025-01-02T16:39:52Z",
+      "views": 1485174,
+      "likes": 100835,
+      "comments": 1592,
+      "duration_s": 60
+    },
+    {
+      "rank": 21,
+      "id": "xxvtYx2CKAU",
+      "title": "The Great Emu War - Beaks vs. Bullets - Australian History - Part 2 - Extra History",
+      "channel_id": "UCCODtTcd5M1JavPCOr_Uydg",
+      "channel_title": "Extra History",
+      "published_at": "2021-10-09T17:29:47Z",
+      "views": 534136,
+      "likes": 20948,
+      "comments": 1112,
+      "duration_s": 670
+    },
+    {
+      "rank": 22,
+      "id": "TW9b1v7PQ80",
+      "title": "The Great Emu War of 1932 | Forgotten History",
+      "channel_id": "UCJ5kKhnQUbZmABUeJJvj9aw",
+      "channel_title": "FORGOTTEN HISTORY",
+      "published_at": "2025-05-25T14:00:42Z",
+      "views": 33866,
+      "likes": 1650,
+      "comments": 248,
+      "duration_s": 505
+    },
+    {
+      "rank": 23,
+      "id": "dkmflJne_yU",
+      "title": "1932: The Great Emu War - Short Film",
+      "channel_id": "UCxoiexFajKbcMtuX0oL9Jag",
+      "channel_title": "Flightless Films",
+      "published_at": "2020-09-28T00:24:55Z",
+      "views": 181616,
+      "likes": 9161,
+      "comments": 705,
+      "duration_s": 1838
+    },
+    {
+      "rank": 24,
+      "id": "Qv5qQu0yMaU",
+      "title": "The Most Ridiculous War Humans Ever Fought",
+      "channel_id": "UCq8ZAAsI89IoJ-fn1gYpO3g",
+      "channel_title": "Nightshift – Kurzgesagt After Dark",
+      "published_at": "2026-07-21T14:00:12Z",
+      "views": 613040,
+      "likes": 35171,
+      "comments": 1068,
+      "duration_s": 376
+    },
+    {
+      "rank": 25,
+      "id": "oJJX4msaQ-o",
+      "title": "Australia's Emu War be like",
+      "channel_id": "UCFPeP6HuRmAr_Q2Vfbxnlww",
+      "channel_title": "MasterofRoflness",
+      "published_at": "2026-11-14T19:15:01Z",
+      "views": 18503,
+      "likes": 741,
+      "comments": 93,
+      "duration_s": 50
+    }
+  ],
+  "channels": {
+    "UCVVcFgllT0oMbEj5OtgzrTw": {
+      "title": "Animarchy History",
+      "subscribers": 225000
+    },
+    "UCadhU_V17tZia6mvQSYn-tg": {
+      "title": "Umbrella Entertainment",
+      "subscribers": 200000
+    },
+    "UCTJLoRlQmeE05pXPeiXk3bg": {
+      "title": "Puppet History Inc",
+      "subscribers": 98100
+    },
+    "UCZYTClx2T1of7BRZ86-8fow": {
+      "title": "SciShow",
+      "subscribers": 8430000
+    },
+    "UCrhCgfKbpW-mhJVGFYGov-Q": {
+      "title": "More Parz",
+      "subscribers": 3730000
+    },
+    "UCZjbZEUu24SLmiB4GrmP1yg": {
+      "title": "The Incredible Journey",
+      "subscribers": 414000
+    },
+    "UCwg6_F2hDHYrqbNSGjmar4w": {
+      "title": "Animalogic",
+      "subscribers": 2150000
+    },
+    "UC_T3Zsw2257Ke-g3F20ZCRA": {
+      "title": "The Fat Electrician",
+      "subscribers": 2400000
+    },
+    "UCU22SYUm7Z1COjASmmQG1aA": {
+      "title": "Potential History",
+      "subscribers": 477000
+    },
+    "UC510QYlOlKNyhy_zdQxnGYw": {
+      "title": "Simple History",
+      "subscribers": 5120000
+    },
+    "UCCODtTcd5M1JavPCOr_Uydg": {
+      "title": "Extra History",
+      "subscribers": 4640000
+    },
+    "UCJ5kKhnQUbZmABUeJJvj9aw": {
+      "title": "FORGOTTEN HISTORY",
+      "subscribers": 1130000
+    },
+    "UCq7-Jdgw4NxokAuKjfoGdPg": {
+      "title": "TheDanocracy",
+      "subscribers": 1650000
+    },
+    "UCFPeP6HuRmAr_Q2Vfbxnlww": {
+      "title": "MasterofRoflness",
+      "subscribers": 391000
+    },
+    "UCxoiexFajKbcMtuX0oL9Jag": {
+      "title": "Flightless Films",
+      "subscribers": 3790
+    },
+    "UCq8ZAAsI89IoJ-fn1gYpO3g": {
+      "title": "Nightshift – Kurzgesagt After Dark",
+      "subscribers": 1040000
+    },
+    "UCNIuvl7V8zACPpTmmNIqP2A": {
+      "title": "OverSimplified",
+      "subscribers": 9700000
+    },
+    "UCiw3ocywxXvFGk8bp5Dq3Jw": {
+      "title": "The Outliners ",
+      "subscribers": 1990000
+    },
+    "UC5iLnYoF4Ryb63YdGD9RfWQ": {
+      "title": "ABC Australia",
+      "subscribers": 490000
+    },
+    "UCry1ZVKLslbZXuQgsf-3TXg": {
+      "title": "Trash Taste Highlights",
+      "subscribers": 782000
+    },
+    "UC1DTYW241WD64ah5BFWn4JA": {
+      "title": "Sam O'Nella Academy",
+      "subscribers": 4810000
+    },
+    "UCRlICXvO4XR4HMeEB9JjDlA": {
+      "title": "Thoughty2",
+      "subscribers": 5700000
+    },
+    "UCGmvI4a1fDkvFguDsz3jz-w": {
+      "title": "Yorak Hunt",
+      "subscribers": 171000
+    },
+    "UC0UpxtDnri_fa5fB_PoAYhw": {
+      "title": "Xevi",
+      "subscribers": 1490000
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 21,
+    "medianTop10": 696829.5,
+    "newestTop10Days": 73,
+    "bigChannels": {
+      "big": 14,
+      "known": 24,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 9,
+        "title": "Australia Had a Full-Blown War Against Emus and Lost",
+        "score": 3
+      },
+      {
+        "rank": 10,
+        "title": "The Great Emu War – How Flightless Birds Defeated the Australian Military",
+        "score": 3
+      },
+      {
+        "rank": 15,
+        "title": "When Australia Lost a War Against Emus",
+        "score": 3
+      },
+      {
+        "rank": 1,
+        "title": "The Great Emu War",
+        "score": 2
+      },
+      {
+        "rank": 2,
+        "title": "The Great Emu War: how it started and who won | ABC Australia",
+        "score": 2
+      }
+    ]
+  }
+}
