@@ -158,14 +158,15 @@ export function captionPlan(tracks, ours, state = {}) {
 
 /**
  * Adresa sesije ide u PUT zajedno sa tokenom, a dolazi iz Location zaglavlja i iz .cache/upload.json koji se može
- * izmeniti rukom: prihvata se samo https na hostu i putanji YT_UPLOAD, inače bi token otišao na tuđ server
- * (bezbednosni nalaz, 7. dec 2026).
+ * izmeniti rukom: prihvata se samo https na hostu YT_UPLOAD i tačno putanja upload-a videa, inače bi token otišao
+ * na tuđ server (bezbednosni nalaz, 7. dec 2026). Potpis keša se ne dodaje: ko može da piše u folder epizode,
+ * već ima i final.mp4, pa podmetnuta Google sesija ne daje ništa što nema.
  */
 export function uploadSessionUri(uri) {
   if (typeof uri !== 'string') return false;
   try {
     const u = new URL(uri), base = new URL(YT_UPLOAD);
-    return u.protocol === 'https:' && u.origin === base.origin && !u.username && !u.password && u.pathname.startsWith(base.pathname);
+    return u.protocol === 'https:' && u.origin === base.origin && !u.username && !u.password && u.pathname === `${base.pathname}videos`;
   } catch {
     return false;
   }

@@ -139,6 +139,7 @@ test('uploadSessionUri: samo https adresa pod YT_UPLOAD (token ne sme na drugi h
   assert.equal(uploadSessionUri('https://www.googleapis.com@evil.example/upload/youtube/v3/videos'), false);
   assert.equal(uploadSessionUri('http://www.googleapis.com/upload/youtube/v3/videos?upload_id=AB'), false);
   assert.equal(uploadSessionUri('https://www.googleapis.com/youtube/v3/videos'), false, 'nije upload putanja');
+  assert.equal(uploadSessionUri('https://www.googleapis.com/upload/youtube/v3/captions?upload_id=AB'), false, 'samo upload videa');
   assert.equal(uploadSessionUri('nije adresa'), false);
   assert.equal(uploadSessionUri(undefined), false);
   const s = { uri: 'https://evil.example/x', size: 100, mtimeMs: 5, file: 'final.mp4' };
