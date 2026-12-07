@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { STAMP_RE, fileStamp } from './contract.mjs';
+import { STAMP_RE, fileStamp, safeLine } from './contract.mjs';
 import { KEY_HELP, ROOT, api, fmtInt, loadKey, looksLikeKey, parseDuration } from './yt-stats.mjs';
 
 /** Parametri pretrage, isti za svaki upit (zapisuju se u svaki fajl). */
@@ -141,16 +141,6 @@ export function summarize(record) {
   };
 }
 
-/**
- * Tuđ tekst (naslovi i kanali iz pretrage) za ispis: bez kontrolnih znakova (ANSI, novi red), jedan red,
- * najviše `max` znakova. Ispis čita i agent, pa naslov ne sme da izgleda kao nov red ili naslov u
- * markdownu (7. dec 2026). U JSON zapisu tekst ostaje doslovan — JSON ga escape-uje.
- */
-export const safeText = (s, max = 100) => {
-  const t = String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ').replace(/`/g, "'").replace(/\s+/g, ' ').trim();
-  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
-};
-
 const short = (n) => (n === null || n === undefined ? '—'
   : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n));
 
@@ -160,7 +150,7 @@ export function formatSummary(record) {
   const byRank = new Map(record.videos.map((v) => [v.rank, v]));
   return [
     SAMPLE_LINE,
-    `upit „${safeText(record.query)}" · ${record.fetched_at.slice(0, 10)} · ${s.sample} videa`,
+    `upit „${safeLine(record.query)}" · ${record.fetched_at.slice(0, 10)} · ${s.sample} videa`,
     `  > 100k pregleda: ${s.over100k}/${s.sample}`,
     `  medijana top 10: ${short(s.medianTop10)} pregleda`,
     `  najnoviji u top 10: star ${s.newestTop10Days ?? '—'} d`,
@@ -168,7 +158,7 @@ export function formatSummary(record) {
     '  najsličniji naslovi:',
     ...(s.similar.length ? s.similar.map((x) => {
       const v = byRank.get(x.rank);
-      return `    #${x.rank} ${safeText(x.title)} — ${safeText(v?.channel_title ?? '?', 40)}, ${short(v?.views)}`;
+      return `    #${x.rank} ${safeLine(x.title)} — ${safeLine(v?.channel_title ?? '?', 40)}, ${short(v?.views)}`;
     }) : ['    (nijedan naslov ne deli reč sa upitom)']),
   ];
 }
@@ -176,7 +166,7 @@ export function formatSummary(record) {
 /** Jedan red za karticu ideje u docs/ideas.md: datum, putanja zapisa, brojevi. */
 export function ideaNote(record, file) {
   const s = record.summary ?? summarize(record);
-  return `Pretraga YouTube-a ${record.fetched_at.slice(0, 10)} („${safeText(record.query)}", top 25 po relevantnosti, \`${file}\`): `
+  return `Pretraga YouTube-a ${record.fetched_at.slice(0, 10)} („${safeLine(record.query)}", top 25 po relevantnosti, \`${file}\`): `
     + `${s.over100k}/${s.sample} videa > 100k pregleda · medijana top 10 ${short(s.medianTop10)} · `
     + `najnoviji u top 10 star ${s.newestTop10Days ?? '—'} d · kanali > 1M ${s.bigChannels.big}/${s.bigChannels.known}.`;
 }

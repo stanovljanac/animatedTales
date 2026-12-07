@@ -12,6 +12,7 @@
 // S1 liste se NE drže ovde nego se čitaju iz docs/reference/camera-language.md
 // (zahtev iz docs/plan/C06-lint-blocking.md: „čitaj ih odatle, ne hardkoduj").
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -769,3 +770,24 @@ export function localizeMetaErrors(doc) {
   }
   return errs;
 }
+
+/**
+ * Otisak izvora prevoda (schemas.md §7.2): publish.md + subtitles.srt + izabrani broj naslova. Promena
+ * bilo čega od toga čini prevod zastarelim. Kraj reda se svodi na LF, da git (autocrlf) ne menja otisak.
+ */
+export function localizeSourceHash({ publishText, srt, titleN }) {
+  const lf = (s) => String(s).replace(/\r\n/g, '\n');
+  return crypto.createHash('sha256')
+    .update(`publish.md\0${lf(publishText)}\0subtitles.srt\0${lf(srt)}\0title_n\0${titleN}`)
+    .digest('hex');
+}
+
+/**
+ * Tuđ tekst za ispis u terminalu (naslovi iz pretrage, odgovor Gemini-ja, živi naslov sa YouTube-a): bez
+ * kontrolnih znakova (ANSI, novi red), bez backtickova, jedan red, najviše `max` znakova. Ispis čita i
+ * agent, pa tuđ tekst ne sme da izgleda kao nov red ili markdown (7. dec 2026). Fajlovi čuvaju doslovan tekst.
+ */
+export const safeLine = (s, max = 100) => {
+  const t = String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ').replace(/`/g, "'").replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+};
