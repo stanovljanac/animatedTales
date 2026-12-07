@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildCues, chunkTokens, wrapLines, srtTime, toSrt, parseChapters, validateChapters, clock, SUB_DEFAULTS,
-  parseTitles, validateTitles, parsePlaylists, validatePlaylists,
+  parseTitles, validateTitles, parsePlaylists, validatePlaylists, parseDescription, parseHashtags,
 } from '../tools/publish.mjs';
 
 /** Rečenica sa rečima od po 0.3s. */
@@ -179,4 +179,38 @@ test('validatePlaylists: odeljak fali, prazan ili stavka bez ID-ja i bez (new) s
   assert.match(validatePlaylists([])[0], /prazan/);
   assert.match(validatePlaylists([{ name: 'Kings', id: null, isNew: false, note: '' }])[0], /Kings/);
   assert.deepEqual(validatePlaylists([{ name: 'Kings, Crowns & Conspiracies', id: 'PLEBO7vEBCib8', isNew: false, note: 'primary' }]), []);
+});
+
+// ---------------------------------------------------------------- opis i hashtagovi za upload (Faza 4, 6. dec 2026)
+
+const PUB = `# Publish komplet — x
+
+TITLE OPTIONS:
+1. A Title — angle
+
+DESCRIPTION:
+First paragraph.
+
+Second paragraph.
+
+Chapters:
+0:00 Start
+0:24 Middle
+
+HASHTAGS:
+#AnimatedTales #EmuWar  #History
+
+PINNED COMMENT:
+pin
+`;
+
+test('parseDescription: ceo DESCRIPTION zajedno sa Chapters, bez HASHTAGS i bez belina na krajevima', () => {
+  assert.equal(parseDescription(PUB), 'First paragraph.\n\nSecond paragraph.\n\nChapters:\n0:00 Start\n0:24 Middle');
+  assert.equal(parseDescription('nema odeljka'), '');
+  assert.equal(parseDescription(PUB.replace(/\n/g, '\r\n')), 'First paragraph.\n\nSecond paragraph.\n\nChapters:\n0:00 Start\n0:24 Middle');
+});
+
+test('parseHashtags: hashtagovi iz odeljka HASHTAGS, redom, bez praznih', () => {
+  assert.deepEqual(parseHashtags(PUB), ['#AnimatedTales', '#EmuWar', '#History']);
+  assert.deepEqual(parseHashtags('DESCRIPTION:\nx'), []);
 });

@@ -1,10 +1,11 @@
-# Data ugovori — `episode.json`, `timing.json`, `storyboard.json`, `claims.json`
+# Data ugovori — `episode.json`, `timing.json`, `storyboard.json`, `claims.json`, `youtube.json`, `localize/`
 
 **Status:** zaključano u C01. Svaka izmena ovog fajla je izmena ugovora između alata i mora
 da prođe kroz sve potrošače.
 
 **Potrošači:** `tools/lint.mjs`, `tools/render.mjs`, `tools/shotlist.mjs`, `tools/assemble.mjs`,
-`tools/timeline.mjs`, `tools/align.mjs`, `tools/factcheck.mjs`, `tools/sources.mjs`, i skilovi `at-storyboard`, `at-qa`,
+`tools/timeline.mjs`, `tools/align.mjs`, `tools/factcheck.mjs`, `tools/sources.mjs`, `tools/localize.mjs`,
+`tools/yt-publish.mjs`, i skilovi `at-storyboard`, `at-qa`,
 `at-assemble`, `at-script`.
 
 Ovaj fajl je **jedini izvor istine za oblik podataka**. `docs/reference/*.md` (C02) su izvor istine
@@ -1453,3 +1454,61 @@ zapis, samo prepričavanje. Zato za `TRADITION`: A3 ne važi (jedno prepričavan
 stavka sme da stoji i na `summary` izvoru: umesto V5 dobija A3 i ide u „Nije provereno". `not_read`
 ostaje V5 i za predanje, jer bi to bila priča koju niko nije video. A3 za jedan izvor važi samo za
 `RECORD`; `INTERPRETATION` je po prirodi mišljenje jednog autora.
+
+---
+
+## 7. `youtube.json` i `localize/` — upload i prevodi (od 2026-12-06)
+
+Upload na YouTube (`tools/yt-publish.mjs`) i prevodi naslova, opisa i titlova na es/pt/hi
+(`tools/localize.mjs`, besplatan Gemini API ključ). Izvor istine za oblik je `tools/contract.mjs`
+(`youtubeStateErrors`, `localizeMetaErrors`, `ytTextErrors`, `YT_LANGS`, `YT_LIMITS`,
+`YT_SNIPPET_WRITABLE`); fixture-i: `tests/fixtures/youtube.sample.json`,
+`tests/fixtures/localize-meta.sample.json`; proverava ih `tests/check-fixtures.mjs`.
+
+### 7.1 `episodes/<slug>/youtube.json` — stanje upload-a (komituje se)
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `video_id` | string (11) | postoji → nov upload se odbija bez `--new-upload` |
+| `privacy` | `private` · `unlisted` · `public` · null | null kod dopune postojećeg videa (`--video`): alat ne šalje `status` |
+| `publish_at` | ISO vreme · null | samo uz `--at`, samo u budućnosti |
+| `title_n` | ceo broj ≥ 1 · null | broj izabranog naslova iz `publish.md` TITLE OPTIONS |
+| `thumbnail` | putanja sa `/` · null | relativno prema folderu epizode |
+| `thumbnail_sha` | sha256 hex · null | isti sha → `thumbnails.set` se preskače |
+| `ai_disclosure` | bool · null | `true` tek kad ga vrati **odgovor na insert**; `videos.list` ga ne vraća |
+| `captions` | `{ [en·es·pt·hi]: {id, sha} }` | id titl-traka na YouTube-u + sha poslatog SRT-a; prazan je `{}` |
+
+### 7.2 `episodes/<slug>/localize/` — prevodi (komituju se)
+
+`localize/meta.json`:
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `source_hash` | sha256 hex | `publish.md` + `subtitles.srt` + izabrani `title_n` (`localizeSourceHash`): promena naslova ili izvora = zastareo prevod |
+| `title_n` | ceo broj ≥ 1 | koji engleski naslov je preveden |
+| `title_en` | string | taj naslov doslovno; `yt-publish --video` ga poredi sa živim naslovom |
+| `model` | string | Gemini model (`config.json` → `gemini.model`) |
+| `prompt_version` | ceo broj ≥ 1 | promena modela ili verzije ne obara stare prevode |
+| `glossary` | `{ [ime]: {es, pt, hi} }` | rečnik imena iz prvog zahteva; prazan je `{}` |
+| `langs` | `{ es, pt, hi }` | po jeziku: `title`, `description` (sa chapterima), `cues` (broj titlova), `back` (povratni prevod `{title, description}` za oko vlasnika) |
+
+`localize/subtitles.<lang>.srt`: isti broj titlova, isti indeksi i ista vremena kao `subtitles.srt`;
+menja se samo tekst.
+
+### 7.3 Odluke (obavezujuće)
+
+**1. Payload snippet-a se gradi po allowlisti, nikad kao kopija odgovora.** `videos.update` briše svako
+postojeće polje poslatog dela (`part`) koje se ne pošalje; odgovor `videos.list` nosi i polja samo za
+čitanje. Jedna lista (`YT_SNIPPET_WRITABLE`) važi za insert i update.
+
+**2. Dopuna ne šalje `status`.** Deo koji nije u `part` ostaje netaknut, pa privatnost, AI oznaka i
+„za decu" postojećeg videa ne mogu da se promene slučajno.
+
+**3. Opis se meri u bajtovima.** YouTube prima 5000 bajtova; hindi je 3 bajta po slovu.
+
+**4. `youtube.json` nikad ne ide u `medium.json`.** Tamo `video_id` znači „video je javan"
+(`disk.mjs`, `community.mjs`, `medium.mjs`); privatan upload bi ga lažno objavio.
+
+**5. Gemini dobija samo ono što ionako postaje javno:** izabrani naslov, opis i `subtitles.srt`
+epizode koja se objavljuje. Nikad ključeve, tokene, `analytics/`, komentare, `research.md` ni
+skripte neobjavljenih epizoda.

@@ -20,6 +20,8 @@ import { fileURLToPath } from 'node:url';
 import {
   GEN_COST, GEN_TIERS, LIMITS, RENDER_MODES, STILL_MOTIONS, STILL_MOTION_CAMERA,
   animLimits, assertDisplayable, genCost, genLen, isStill, renderMode,
+  YT_LANGS, YT_LIMITS, YT_SNIPPET_WRITABLE, YT_CAPTION_NAMES, ytTagsLength, ytTextErrors,
+  youtubeStateErrors, localizeMetaErrors,
 } from '../tools/contract.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -204,4 +206,81 @@ test('claims.json: duplirani id i terms ka nepostojećoj stavci padaju', () => {
   const errs = claimsErrors(d).join('\n');
   assert.match(errs, /C01: id nije jedinstven/);
   assert.match(errs, /terms\["Campion"\]: "C99"/);
+});
+
+// ---------------------------------------------------------------- YouTube upis i prevodi (schemas.md §7)
+
+const fixture = (name) => JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', name), 'utf8'));
+
+test('YouTube rečnici: jezici es/pt/hi, granice API-ja, allowlista snippet-a za upis', () => {
+  assert.deepEqual(YT_LANGS, ['es', 'pt', 'hi']);
+  assert.deepEqual(YT_LIMITS, { title: 100, descriptionBytes: 5000, tags: 500 });
+  assert.deepEqual(YT_SNIPPET_WRITABLE, ['title', 'categoryId', 'description', 'tags', 'defaultLanguage', 'defaultAudioLanguage']);
+  for (const l of ['en', ...YT_LANGS]) assert.ok(YT_CAPTION_NAMES[l], l);
+});
+
+test('ytTagsLength: tag sa razmakom nosi navodnike, zarezi između tagova se broje', () => {
+  assert.equal(ytTagsLength([]), 0);
+  assert.equal(ytTagsLength(['History']), 7);
+  assert.equal(ytTagsLength(['a b', 'c']), 5 + 1 + 1);
+});
+
+test('ytTextErrors: naslov do 100 znakova, opis do 5000 bajtova (hindi je 3 bajta po slovu), bez < i >', () => {
+  assert.deepEqual(ytTextErrors({ title: 'Emu War', description: 'ok', tags: ['History'] }), []);
+  assert.match(ytTextErrors({ title: 'x'.repeat(101) }).join('\n'), /naslov.*101/);
+  assert.match(ytTextErrors({ title: '' }).join('\n'), /naslov je prazan/);
+  assert.match(ytTextErrors({ title: 'a <b>' }).join('\n'), /naslov.*< ili >/);
+  assert.deepEqual(ytTextErrors({ title: 'a', description: 'क'.repeat(1666) }), []); // 4998 bajtova
+  assert.match(ytTextErrors({ title: 'a', description: 'क'.repeat(1667) }).join('\n'), /opis.*5001 bajtova/);
+  assert.match(ytTextErrors({ title: 'a', description: 'x > y' }).join('\n'), /opis.*< ili >/);
+  assert.match(ytTextErrors({ title: 'a', tags: ['x'.repeat(501)] }).join('\n'), /tagovi.*501/);
+});
+
+test('youtube.json: fixture prolazi ugovor', () => {
+  assert.deepEqual(youtubeStateErrors(fixture('youtube.sample.json')), []);
+});
+
+test('youtube.json: video_id obavezan, privatnost iz rečnika, titlovi samo za en i YT_LANGS sa id i sha', () => {
+  const d = fixture('youtube.sample.json');
+  delete d.video_id;
+  d.privacy = 'secret';
+  d.captions.fr = { id: 'x', sha: 'ab' };
+  d.captions.es = { id: '', sha: 'nije-hex' };
+  d.ai_disclosure = 'yes';
+  d.title_n = 0;
+  const errs = youtubeStateErrors(d).join('\n');
+  assert.match(errs, /video_id/);
+  assert.match(errs, /privacy "secret"/);
+  assert.match(errs, /captions\.fr/);
+  assert.match(errs, /captions\.es: id/);
+  assert.match(errs, /captions\.es: sha/);
+  assert.match(errs, /ai_disclosure/);
+  assert.match(errs, /title_n/);
+  assert.match(youtubeStateErrors([]).join('\n'), /koren/);
+});
+
+test('youtube.json: dopuna postojećeg videa sme da nema privatnost, naslov ni thumbnail (null)', () => {
+  const d = { video_id: 'T1dXXCCkmfI', privacy: null, publish_at: null, title_n: null, thumbnail: null,
+    thumbnail_sha: null, ai_disclosure: null, captions: {} };
+  assert.deepEqual(youtubeStateErrors(d), []);
+});
+
+test('localize/meta.json: fixture prolazi ugovor', () => {
+  assert.deepEqual(localizeMetaErrors(fixture('localize-meta.sample.json')), []);
+});
+
+test('localize/meta.json: fali jezik, pogrešan hash, rečnik bez jezika i predug naslov padaju', () => {
+  const d = fixture('localize-meta.sample.json');
+  delete d.langs.hi;
+  d.source_hash = 'abc';
+  delete d.glossary.Meredith.pt;
+  d.langs.es.title = 'x'.repeat(101);
+  d.prompt_version = '1';
+  const errs = localizeMetaErrors(d).join('\n');
+  assert.match(errs, /langs\.hi/);
+  assert.match(errs, /source_hash/);
+  assert.match(errs, /glossary\["Meredith"\]\.pt/);
+  assert.match(errs, /langs\.es:.*naslov/);
+  assert.match(errs, /prompt_version/);
+  assert.match(localizeMetaErrors(null).join('\n'), /koren/);
 });

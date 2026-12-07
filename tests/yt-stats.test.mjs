@@ -22,6 +22,7 @@ import {
   parseClient, pkceChallenge, pkcePair, authUrl, parseCallback, tokenErrorMessage, accessToken, login,
   loadClient, findClientDownload, writeSecret, hintFor, rowsToObjects, analyticsQuery, mapLimit, ptDate, daysBetween, addDays,
   fetchAnalytics, analyticsFile, trafficShares, retentionAt, deriveVideo, searchTerms,
+  APP_DIR, TOKEN_FILE,
 } from '../tools/yt-stats.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -816,4 +817,29 @@ test('searchTerms: zbir po reči kroz videe, jača reč prva', () => {
     { term: 'zeus', views: 11, videos: ['`a`', 'B \\| x'] },
     { term: 'myth', views: 9, videos: ['`a`'] },
   ]);
+});
+
+test('login: drugi alat zadaje svoje dozvole i ime na stranici povratka (yt-publish, Faza 4)', async () => {
+  const FORCE = 'https://www.googleapis.com/auth/youtube.force-ssl';
+  let scope;
+  let html;
+  const f = fakeTokenFetch(() => ({ body: { access_token: 'a', refresh_token: '1//pub' } }));
+  const tok = await login({
+    client: CLIENT, fetch: f, scopes: [FORCE], title: 'yt-publish',
+    now: () => new Date('2026-12-06T10:00:00Z'),
+    onUrl: (url) => {
+      const u = new URL(url);
+      scope = u.searchParams.get('scope');
+      fetch(`${u.searchParams.get('redirect_uri')}/?state=${u.searchParams.get('state')}&code=c`).then((r) => r.text()).then((t) => { html = t; });
+    },
+  });
+  assert.equal(scope, FORCE);
+  assert.equal(tok.scope, FORCE, 'bez scope u odgovoru važi tražena dozvola, ne SCOPES analitike');
+  await new Promise((r) => setTimeout(r, 20));
+  assert.match(html, /yt-publish/);
+  assert.doesNotMatch(html, /yt-stats/);
+});
+
+test('APP_DIR je izvezen: drugi alati drže svoje tajne i stanje pored yt-stats fajlova', () => {
+  assert.equal(path.dirname(TOKEN_FILE), APP_DIR);
 });

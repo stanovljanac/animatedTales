@@ -398,15 +398,19 @@ export async function tokenRequest(params, { fetch: f = fetch } = {}) {
   return json;
 }
 
-const PAGE = (msg) => `<!doctype html><meta charset="utf-8"><title>Animated Tales — yt-stats</title>
-<body style="font:16px system-ui;margin:3em;max-width:40em"><h2>Animated Tales — yt-stats</h2><p>${msg}</p></body>`;
+const PAGE = (msg, title = 'yt-stats') => `<!doctype html><meta charset="utf-8"><title>Animated Tales — ${title}</title>
+<body style="font:16px system-ui;margin:3em;max-width:40em"><h2>Animated Tales — ${title}</h2><p>${msg}</p></body>`;
 
 /**
  * Jednokratna prijava: lokalni server na 127.0.0.1 (slučajan port) čeka povratak sa Google-a, pa se kod menja
  * za refresh token. `onUrl` dobija link (CLI ga ispisuje; alat ne otvara pregledač sam — AGENTS §3/27).
+ * `scopes` i `title` zadaje drugi alat (yt-publish.mjs, 6. dec 2026): ista prijava, zaseban token i uža
+ * ili šira dozvola; podrazumevano je čitanje analitike.
  * @returns {Promise<{refresh_token: string, scope: string, obtained_at: string}>}
  */
-export async function login({ client, fetch: f = fetch, onUrl, timeoutMs = 5 * 60_000, now = () => new Date() }) {
+export async function login({
+  client, fetch: f = fetch, onUrl, timeoutMs = 5 * 60_000, now = () => new Date(), scopes = SCOPES, title = 'yt-stats',
+}) {
   const { verifier, challenge } = pkcePair();
   const state = b64url(crypto.randomBytes(16));
   const server = http.createServer();
@@ -425,12 +429,12 @@ export async function login({ client, fetch: f = fetch, onUrl, timeoutMs = 5 * 6
         }
         const r = parseCallback(req.url, state);
         res.writeHead(r.code ? 200 : 400, { 'Content-Type': 'text/html; charset=utf-8', Connection: 'close' });
-        res.end(PAGE(r.code ? 'Prijava uspela. Zatvori ovaj tab i vrati se u terminal.' : `Prijava nije uspela: ${r.error}`));
+        res.end(PAGE(r.code ? 'Prijava uspela. Zatvori ovaj tab i vrati se u terminal.' : `Prijava nije uspela: ${r.error}`, title));
         clearTimeout(timer);
         if (r.code) resolve(r.code);
         else reject(new Error(r.error));
       });
-      onUrl(authUrl({ clientId: client.client_id, redirectUri, challenge, state }));
+      onUrl(authUrl({ clientId: client.client_id, redirectUri, challenge, state, scopes }));
     });
     const tok = await tokenRequest({
       client_id: client.client_id, client_secret: client.client_secret, code, code_verifier: verifier,
@@ -439,7 +443,7 @@ export async function login({ client, fetch: f = fetch, onUrl, timeoutMs = 5 * 6
     if (!tok.refresh_token) {
       throw new Error('Google nije vratio refresh token — ukloni pristup na https://myaccount.google.com/permissions i ponovi --login');
     }
-    return { refresh_token: tok.refresh_token, scope: tok.scope ?? SCOPES.join(' '), obtained_at: now().toISOString() };
+    return { refresh_token: tok.refresh_token, scope: tok.scope ?? scopes.join(' '), obtained_at: now().toISOString() };
   } finally {
     server.closeAllConnections?.();
     server.close();

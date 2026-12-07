@@ -1,0 +1,31 @@
+{
+  "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "title_n": 1,
+  "title_en": "The Emu War: Australia Sent Machine Guns Against Birds. Who Won?",
+  "model": "gemini-2.5-flash",
+  "prompt_version": 1,
+  "glossary": {
+    "Emu War": { "es": "Guerra del Emú", "pt": "Guerra dos Emus", "hi": "एमु युद्ध" },
+    "Meredith": { "es": "Meredith", "pt": "Meredith", "hi": "मेरेडिथ" }
+  },
+  "langs": {
+    "es": {
+      "title": "La Guerra del Emú: Australia envió ametralladoras contra aves. ¿Quién ganó?",
+      "description": "En 1932, Australia envió soldados con ametralladoras para derrotar a un ave.\n\nChapters:\n0:00 Ametralladoras contra un ave\n0:24 Y entonces llegaron los emús",
+      "cues": 57,
+      "back": { "title": "The Emu War: Australia sent machine guns against birds. Who won?", "description": "In 1932, Australia sent soldiers with machine guns to defeat a bird." }
+    },
+    "pt": {
+      "title": "A Guerra dos Emus: a Austrália mandou metralhadoras contra aves. Quem venceu?",
+      "description": "Em 1932, a Austrália enviou soldados com metralhadoras para derrotar uma ave.\n\nChapters:\n0:00 Metralhadoras contra uma ave\n0:24 E então vieram os emus",
+      "cues": 57,
+      "back": { "title": "The Emu War: Australia sent machine guns against birds. Who won?", "description": "In 1932, Australia sent soldiers with machine guns to defeat a bird." }
+    },
+    "hi": {
+      "title": "एमु युद्ध: ऑस्ट्रेलिया ने पक्षियों के खिलाफ मशीन गन भेजीं। कौन जीता?",
+      "description": "1932 में, ऑस्ट्रेलिया ने एक पक्षी को हराने के लिए मशीन गन के साथ सैनिक भेजे।\n\nChapters:\n0:00 एक पक्षी के खिलाफ मशीन गन\n0:24 और फिर आए एमु",
+      "cues": 57,
+      "back": { "title": "The Emu War: Australia sent machine guns against birds. Who won?", "description": "In 1932, Australia sent soldiers with machine guns to defeat a bird." }
+    }
+  }
+}

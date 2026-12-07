@@ -205,6 +205,24 @@ export function parsePlaylists(text) {
   return out;
 }
 
+/**
+ * Ceo DESCRIPTION iz publish.md, **sa** Chapters blokom — tačno ono što ide u opis videa
+ * (`medium.mjs` `descriptionOf` staje pre Chapters, jer mu trebaju samo pasusi). Do HASHTAGS:.
+ * 6. dec 2026: opis za upload (`yt-publish.mjs`) i prevod (`localize.mjs`) čitaju ovaj blok.
+ */
+export function parseDescription(text) {
+  const t = String(text).replace(/\r\n/g, '\n');
+  const m = t.match(/^DESCRIPTION:[ \t]*\n([\s\S]*?)(?=^HASHTAGS:|^PINNED COMMENT:|^PLAYLISTS:|^SUBTITLES:|(?![\s\S]))/m);
+  return m ? m[1].trim() : '';
+}
+
+/** Hashtagovi iz odeljka HASHTAGS, redom (`#AnimatedTales`, …). Nema odeljka → []. */
+export function parseHashtags(text) {
+  const t = String(text).replace(/\r\n/g, '\n');
+  const m = t.match(/^HASHTAGS:[ \t]*\n([\s\S]*?)(?:\n[ \t]*\n|(?![\s\S]))/m);
+  return m ? m[1].split(/\s+/).filter((h) => /^#[\p{L}\p{N}_]+$/u.test(h)) : [];
+}
+
 /** Upozorenja za PLAYLISTS (ADVISORY: ne menjaju izlazni kod). Vraća listu poruka. */
 export function validatePlaylists(playlists) {
   if (playlists === null) return ['nema PLAYLISTS — upiši u koje plejliste ide video (docs/publish.md → PLAYLISTS)'];

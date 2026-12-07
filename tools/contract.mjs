@@ -652,3 +652,120 @@ export function claimsErrors(doc) {
   }
   return errs;
 }
+
+// ---------------------------------------------------------------- YouTube upis i prevodi (schemas.md §7)
+//
+// 6. dec 2026: upload (`yt-publish.mjs`) i prevodi naslova, opisa i titlova (`localize.mjs`). Granice
+// su iz dokumentacije YouTube Data API-ja (videos#snippet): naslov 100 znakova, opis 5000 **bajtova**
+// (hindi je 3 bajta po slovu u UTF-8, pa se meri bajt, ne znak), nijedan ne sme `<` ni `>`; tagovi
+// ukupno 500 znakova, gde se zarezi između tagova broje, a tag sa razmakom nosi navodnike.
+
+/** Jezici prevoda (odluka vlasnika, 6. dec 2026: rast publike na španskom, portugalskom i hindiju). */
+export const YT_LANGS = ['es', 'pt', 'hi'];
+
+export const YT_LIMITS = { title: 100, descriptionBytes: 5000, tags: 500 };
+
+/**
+ * Jedina polja `snippet`-a koja alat ikad šalje — i u insert-u i u update-u. `videos.update` briše
+ * svako postojeće polje poslatog dela koje se ne pošalje, a odgovor `videos.list` nosi i polja samo za
+ * čitanje (`publishedAt`, `channelId`, `thumbnails`, `localized`…). Zato se payload gradi po ovoj listi,
+ * nikad kao kopija odgovora.
+ */
+export const YT_SNIPPET_WRITABLE = ['title', 'categoryId', 'description', 'tags', 'defaultLanguage', 'defaultAudioLanguage'];
+
+/** Ime titl-traka po jeziku (vidi ga gledalac u izboru titlova). */
+export const YT_CAPTION_NAMES = { en: 'English', es: 'Español', pt: 'Português', hi: 'हिन्दी' };
+
+export const YT_PRIVACY = ['private', 'unlisted', 'public'];
+export const SHA256_RE = /^[0-9a-f]{64}$/;
+export const YT_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/** Dužina tagova kako je YouTube broji: zarez između tagova, navodnici oko taga sa razmakom. */
+export const ytTagsLength = (tags) =>
+  tags.reduce((n, t, i) => n + (i ? 1 : 0) + String(t).length + (/\s/.test(t) ? 2 : 0), 0);
+
+/**
+ * Prekršaji granica YouTube-a za naslov, opis i tagove (sve što je zadato). Naslov je obavezan.
+ * @param {{title?: string, description?: string, tags?: string[]}} t
+ */
+export function ytTextErrors({ title, description, tags } = {}) {
+  const errs = [];
+  const angle = /[<>]/;
+  if (typeof title !== 'string' || !title.trim()) errs.push('naslov je prazan');
+  else {
+    if ([...title].length > YT_LIMITS.title) errs.push(`naslov ima ${[...title].length} znakova, YouTube prima ${YT_LIMITS.title}`);
+    if (angle.test(title)) errs.push('naslov sadrži < ili > (YouTube ih odbija)');
+  }
+  if (description !== undefined) {
+    const bytes = Buffer.byteLength(String(description), 'utf8');
+    if (bytes > YT_LIMITS.descriptionBytes) errs.push(`opis ima ${bytes} bajtova, YouTube prima ${YT_LIMITS.descriptionBytes}`);
+    if (angle.test(description)) errs.push('opis sadrži < ili > (YouTube ih odbija)');
+  }
+  if (tags !== undefined) {
+    const n = ytTagsLength(tags);
+    if (n > YT_LIMITS.tags) errs.push(`tagovi imaju ${n} znakova (sa zarezima i navodnicima), YouTube prima ${YT_LIMITS.tags}`);
+    if (tags.some((x) => angle.test(x))) errs.push('tag sadrži < ili >');
+  }
+  return errs;
+}
+
+const isObj = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
+const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
+const isPosInt = (n) => Number.isInteger(n) && n >= 1;
+
+/**
+ * Prekršaji ugovora `episodes/<slug>/youtube.json` (schemas.md §7.1). Prazan niz = ispravan.
+ * Dopuna postojećeg videa (`--video`) ne zna privatnost, naslov ni thumbnail: ta polja su `null`.
+ */
+export function youtubeStateErrors(doc) {
+  if (!isObj(doc)) return ['youtube.json: koren nije objekat'];
+  const errs = [];
+  if (!YT_VIDEO_ID.test(String(doc.video_id ?? ''))) errs.push(`video_id "${doc.video_id}" nije YouTube ID (11 znakova)`);
+  if (doc.privacy !== null && !YT_PRIVACY.includes(doc.privacy)) errs.push(`privacy "${doc.privacy}" van ${YT_PRIVACY.join('|')} ili null`);
+  if (doc.publish_at !== null && !(isStr(doc.publish_at) && Number.isFinite(Date.parse(doc.publish_at)))) {
+    errs.push(`publish_at "${doc.publish_at}" nije ISO vreme ni null`);
+  }
+  if (doc.title_n !== null && !isPosInt(doc.title_n)) errs.push(`title_n "${doc.title_n}" nije broj naslova (1…) ni null`);
+  if (doc.thumbnail !== null && !(isStr(doc.thumbnail) && !/\\/.test(doc.thumbnail))) errs.push('thumbnail je putanja sa / ili null');
+  if (doc.thumbnail_sha !== null && !SHA256_RE.test(String(doc.thumbnail_sha))) errs.push('thumbnail_sha je sha256 (hex) ili null');
+  if (doc.ai_disclosure !== null && typeof doc.ai_disclosure !== 'boolean') errs.push('ai_disclosure je true, false ili null');
+  if (!isObj(doc.captions)) errs.push('captions je objekat (prazan je {})');
+  else {
+    for (const [lang, c] of Object.entries(doc.captions)) {
+      if (!['en', ...YT_LANGS].includes(lang)) { errs.push(`captions.${lang}: jezik van en|${YT_LANGS.join('|')}`); continue; }
+      if (!isObj(c) || !isStr(c.id)) errs.push(`captions.${lang}: id traka je obavezan`);
+      if (!isObj(c) || !SHA256_RE.test(String(c.sha))) errs.push(`captions.${lang}: sha je sha256 (hex) poslatog SRT-a`);
+    }
+  }
+  return errs;
+}
+
+/** Prekršaji ugovora `episodes/<slug>/localize/meta.json` (schemas.md §7.2). Prazan niz = ispravan. */
+export function localizeMetaErrors(doc) {
+  if (!isObj(doc)) return ['localize/meta.json: koren nije objekat'];
+  const errs = [];
+  if (!SHA256_RE.test(String(doc.source_hash))) errs.push('source_hash je sha256 (hex)');
+  if (!isPosInt(doc.title_n)) errs.push(`title_n "${doc.title_n}" nije broj naslova (1…)`);
+  for (const e of ytTextErrors({ title: doc.title_en })) errs.push(`title_en: ${e}`);
+  if (!isStr(doc.model)) errs.push('model je obavezan');
+  if (!isPosInt(doc.prompt_version)) errs.push(`prompt_version "${doc.prompt_version}" nije ceo broj ≥ 1`);
+  if (!isObj(doc.glossary)) errs.push('glossary je objekat (prazan je {})');
+  else {
+    for (const [name, tr] of Object.entries(doc.glossary)) {
+      for (const l of YT_LANGS) if (!isObj(tr) || !isStr(tr[l])) errs.push(`glossary["${name}"].${l}: nema prevoda`);
+    }
+  }
+  if (!isObj(doc.langs)) return [...errs, 'langs je objekat sa jezicima'];
+  for (const l of Object.keys(doc.langs)) if (!YT_LANGS.includes(l)) errs.push(`langs.${l}: jezik van ${YT_LANGS.join('|')}`);
+  for (const l of YT_LANGS) {
+    const x = doc.langs[l];
+    if (!isObj(x)) { errs.push(`langs.${l}: nema prevoda`); continue; }
+    for (const e of ytTextErrors({ title: x.title, description: x.description ?? '' })) errs.push(`langs.${l}: ${e}`);
+    if (typeof x.description !== 'string') errs.push(`langs.${l}: description je tekst`);
+    if (!Number.isInteger(x.cues) || x.cues < 0) errs.push(`langs.${l}: cues je broj titlova`);
+    if (x.back !== undefined && !(isObj(x.back) && typeof x.back.title === 'string' && typeof x.back.description === 'string')) {
+      errs.push(`langs.${l}: back je {title, description}`);
+    }
+  }
+  return errs;
+}

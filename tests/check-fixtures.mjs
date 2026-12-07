@@ -21,6 +21,7 @@ const FIX = path.join(HERE, 'fixtures');
 import {
   DEVICES, EPS, LIMITS, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, SLUG, TAGS,
   claimsErrors, countWords, isFrameAligned, loadCameraLanguage, normalize, q, s1Violations,
+  youtubeStateErrors, localizeMetaErrors,
 } from '../tools/contract.mjs';
 
 export { countWords, normalize, q, isFrameAligned };
@@ -209,6 +210,13 @@ for (const w of timing.words) {
 const claims = JSON.parse(fs.readFileSync(path.join(FIX, 'factcheck-ok', 'claims.json'), 'utf8'));
 for (const e of claimsErrors(claims)) errs.push('claims.json: ' + e);
 
+// ---- youtube.json i localize/meta.json (schemas.md 7) ----
+// Iste funkcije koje zovu tools/yt-publish.mjs i tools/localize.mjs pre upisa.
+const ytState = JSON.parse(fs.readFileSync(path.join(FIX, 'youtube.sample.json'), 'utf8'));
+for (const e of youtubeStateErrors(ytState)) errs.push('youtube.json: ' + e);
+const locMeta = JSON.parse(fs.readFileSync(path.join(FIX, 'localize-meta.sample.json'), 'utf8'));
+for (const e of localizeMetaErrors(locMeta)) errs.push('localize/meta.json: ' + e);
+
 // ---- izveštaj ----
 console.log(`episode.sample.json   ${entities.length} entiteta, locked_description: ` +
   entities.map((e) => `${e.id} ${countWords(e.locked_description)}`).join(' · '));
@@ -220,6 +228,8 @@ console.log(`timing.sample.json     ${timing.sentences.length} rečenica, ${timi
   `ispod 0.85: ${timing.sentences.filter((s) => s.confidence < 0.85).length}`);
 console.log(`claims.json (factcheck-ok) ${claims.sources.length} izvora, ${claims.claims.length} stavki, ` +
   `${Object.keys(claims.terms).length} terms`);
+console.log(`youtube.sample.json    video ${ytState.video_id}, ${Object.keys(ytState.captions).length} titl-traka · ` +
+  `localize-meta.sample.json ${Object.keys(locMeta.langs).join('/')}, ${Object.keys(locMeta.glossary).length} imena u rečniku`);
 console.log(`T1  sum(use_len)=${sumUse.toFixed(3)}  narration_duration=${sb.narration_duration}` +
   `  drift=${(sb.narration_duration - sumUse).toFixed(3)}s`);
 
