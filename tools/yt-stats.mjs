@@ -398,8 +398,14 @@ export async function tokenRequest(params, { fetch: f = fetch } = {}) {
   return json;
 }
 
-const PAGE = (msg, title = 'yt-stats') => `<!doctype html><meta charset="utf-8"><title>Animated Tales — ${title}</title>
-<body style="font:16px system-ui;margin:3em;max-width:40em"><h2>Animated Tales — ${title}</h2><p>${msg}</p></body>`;
+/**
+ * Tekst u HTML-u stranice povratka. Greška dolazi iz `?error=` povratnog linka, a link može da otvori bilo
+ * ko dok server čeka (7. dec 2026), pa se nikad ne umeće sirov.
+ */
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const PAGE = (msg, title = 'yt-stats') => `<!doctype html><meta charset="utf-8"><title>Animated Tales — ${escHtml(title)}</title>
+<body style="font:16px system-ui;margin:3em;max-width:40em"><h2>Animated Tales — ${escHtml(title)}</h2><p>${escHtml(msg)}</p></body>`;
 
 /**
  * Jednokratna prijava: lokalni server na 127.0.0.1 (slučajan port) čeka povratak sa Google-a, pa se kod menja

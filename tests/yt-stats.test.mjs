@@ -843,3 +843,19 @@ test('login: drugi alat zadaje svoje dozvole i ime na stranici povratka (yt-publ
 test('APP_DIR je izvezen: drugi alati drže svoje tajne i stanje pored yt-stats fajlova', () => {
   assert.equal(path.dirname(TOKEN_FILE), APP_DIR);
 });
+
+test('login: tekst greške sa povratnog linka se escape-uje u HTML stranici (bezbednosna provera, 7. dec 2026)', async () => {
+  let html;
+  await assert.rejects(login({
+    client: CLIENT, fetch: fakeTokenFetch(() => ({ body: {} })), title: 'yt-<b>x</b>',
+    onUrl: (url) => {
+      const u = new URL(url);
+      const back = `${u.searchParams.get('redirect_uri')}/?state=${u.searchParams.get('state')}&error=${encodeURIComponent('<script>alert(1)</script>')}`;
+      fetch(back).then((r) => r.text()).then((t) => { html = t; });
+    },
+  }), /odbio prijavu/);
+  await new Promise((r) => setTimeout(r, 20));
+  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.doesNotMatch(html, /<b>x<\/b>/);
+});
