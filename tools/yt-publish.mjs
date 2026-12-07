@@ -156,8 +156,23 @@ export function captionPlan(tracks, ours, state = {}) {
   });
 }
 
-/** Sesija važi samo za isti fajl, iste veličine i vremena izmene. */
-export const sessionUsable = (s, stat, fileRel) => Boolean(s?.uri) && s.file === fileRel && s.size === stat.size && s.mtimeMs === stat.mtimeMs;
+/**
+ * Adresa sesije ide u PUT zajedno sa tokenom, a dolazi iz Location zaglavlja i iz .cache/upload.json koji se može
+ * izmeniti rukom: prihvata se samo https na hostu i putanji YT_UPLOAD, inače bi token otišao na tuđ server
+ * (bezbednosni nalaz, 7. dec 2026).
+ */
+export function uploadSessionUri(uri) {
+  if (typeof uri !== 'string') return false;
+  try {
+    const u = new URL(uri), base = new URL(YT_UPLOAD);
+    return u.protocol === 'https:' && u.origin === base.origin && !u.username && !u.password && u.pathname.startsWith(base.pathname);
+  } catch {
+    return false;
+  }
+}
+
+/** Sesija važi samo za isti fajl, iste veličine i vremena izmene, i samo sa adresom pod YT_UPLOAD. */
+export const sessionUsable = (s, stat, fileRel) => uploadSessionUri(s?.uri) && s.file === fileRel && s.size === stat.size && s.mtimeMs === stat.mtimeMs;
 
 /** Video istog naslova otpremljen u poslednja 24 h (stavke liste otpremanja kanala) ili null. */
 export function findRecentUpload(items, title, now) {
@@ -381,7 +396,9 @@ async function uploadVideo({ dir, fileRel, body, token, fetch: f, chunk, now, lo
   let session = readJson(sessFile);
   let offset = 0;
   if (session && !sessionUsable(session, stat, fileRel)) {
-    log(`  ${fileRel} je promenjen posle početka upload-a — stara sesija se odbacuje`);
+    log(uploadSessionUri(session.uri)
+      ? `  ${fileRel} je promenjen posle početka upload-a — stara sesija se odbacuje`
+      : '  .cache/upload.json nosi adresu van YouTube upload-a — sesija se odbacuje');
     fs.rmSync(sessFile, { force: true });
     session = null;
   }
@@ -414,6 +431,7 @@ async function uploadVideo({ dir, fileRel, body, token, fetch: f, chunk, now, lo
     }
     const uri = init.headers.get('location');
     if (!uri) throw new Error('videos.insert nije vratio adresu sesije (Location)');
+    if (!uploadSessionUri(uri)) throw new Error('videos.insert je vratio adresu sesije van YouTube upload-a — prekid, token se ne šalje dalje');
     session = { uri, file: fileRel, size: stat.size, mtimeMs: stat.mtimeMs, title: body.snippet.title, started_at: new Date(now).toISOString() };
     fs.mkdirSync(path.dirname(sessFile), { recursive: true });
     fs.writeFileSync(sessFile, `${JSON.stringify(session, null, 2)}\n`);

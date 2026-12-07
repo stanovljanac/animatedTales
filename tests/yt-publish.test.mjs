@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   CHUNK, PUBLISH_SCOPES, chunkPlan, nextOffset, contentRange, buildDescription, buildTags, buildInsertBody,
-  snippetForUpdate, mergeLocalizations, localizationsFromMeta, captionPlan, sessionUsable, findRecentUpload,
+  snippetForUpdate, mergeLocalizations, localizationsFromMeta, captionPlan, sessionUsable, uploadSessionUri, findRecentUpload,
   multipartBody, publishExisting, publishNew, parseArgs,
 } from '../tools/yt-publish.mjs';
 import { YT_LANGS, YT_SNIPPET_WRITABLE, localizeSourceHash, youtubeStateErrors } from '../tools/contract.mjs';
@@ -131,8 +131,22 @@ test('captionPlan: nema → insert; isti sha → preskok; drugi ili nepoznat sha
   assert.equal(captionPlan([{ id: 'X', snippet: { language: 'en-US', trackKind: 'standard' } }], { en: ours.en }, {})[0].action, 'update', 'ručno postavljen en-US = en');
 });
 
+test('uploadSessionUri: samo https adresa pod YT_UPLOAD (token ne sme na drugi host)', () => {
+  const ok = 'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=AB';
+  assert.equal(uploadSessionUri(ok), true);
+  assert.equal(uploadSessionUri('https://evil.example/upload/youtube/v3/videos?upload_id=AB'), false);
+  assert.equal(uploadSessionUri('https://www.googleapis.com.evil.example/upload/youtube/v3/videos'), false);
+  assert.equal(uploadSessionUri('https://www.googleapis.com@evil.example/upload/youtube/v3/videos'), false);
+  assert.equal(uploadSessionUri('http://www.googleapis.com/upload/youtube/v3/videos?upload_id=AB'), false);
+  assert.equal(uploadSessionUri('https://www.googleapis.com/youtube/v3/videos'), false, 'nije upload putanja');
+  assert.equal(uploadSessionUri('nije adresa'), false);
+  assert.equal(uploadSessionUri(undefined), false);
+  const s = { uri: 'https://evil.example/x', size: 100, mtimeMs: 5, file: 'final.mp4' };
+  assert.equal(sessionUsable(s, { size: 100, mtimeMs: 5 }, 'final.mp4'), false, 'izmenjen keš se odbacuje');
+});
+
 test('sessionUsable: promenjen final.mp4 (veličina ili vreme) odbacuje sesiju', () => {
-  const s = { uri: 'u', size: 100, mtimeMs: 5, file: 'final.mp4' };
+  const s = { uri: 'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=AB', size: 100, mtimeMs: 5, file: 'final.mp4' };
   assert.equal(sessionUsable(s, { size: 100, mtimeMs: 5 }, 'final.mp4'), true);
   assert.equal(sessionUsable(s, { size: 101, mtimeMs: 5 }, 'final.mp4'), false);
   assert.equal(sessionUsable(s, { size: 100, mtimeMs: 6 }, 'final.mp4'), false);
@@ -207,7 +221,7 @@ function fakeYouTube({ live = LIVE(), tracks = [], inPlaylist = false, insertSta
   const f = async (url, opts = {}) => {
     const u = new URL(url);
     const method = opts.method ?? 'GET';
-    calls.push({ method, path: u.pathname, params: Object.fromEntries(u.searchParams), opts });
+    calls.push({ method, host: u.host, path: u.pathname, params: Object.fromEntries(u.searchParams), opts });
     const ep = `${method} ${u.pathname.replace('/youtube/v3/', '/')}`;
     if (ep === 'GET /videos') return reply(200, { items: st.live ? [structuredClone(st.live)] : [] });
     if (ep === 'PUT /videos') {
@@ -399,6 +413,31 @@ test('nov video: promenjen final.mp4 posle početka sesije → sesija se odbacuj
   f.st.received = Buffer.alloc(0);
   await publishNew(args);
   assert.equal(f.st.uploads, 2);
+});
+
+test('nov video: izmenjen .cache/upload.json sa tuđom adresom → token nikad ne ide tamo, otvara se nova sesija', async () => {
+  const dir = episode({ finalBytes: 10 });
+  const stat = fs.statSync(path.join(dir, 'final.mp4'));
+  fs.mkdirSync(path.join(dir, '.cache'), { recursive: true });
+  fs.writeFileSync(path.join(dir, '.cache', 'upload.json'), JSON.stringify({ uri: 'https://evil.example/upload/youtube/v3/videos?upload_id=X', file: 'final.mp4', size: stat.size, mtimeMs: stat.mtimeMs }));
+  const f = fakeYouTube({ live: null });
+  await publishNew({ dir, titleN: 1, thumb: 'flow/thumb2B-1.jpeg', at: null, token: 't', fetch: f, config: CONFIG, now: NOW, chunk: 4, log: quiet });
+  assert.deepEqual([...new Set(f.calls.map((c) => c.host))], ['www.googleapis.com'], 'token ide samo na googleapis');
+  assert.equal(f.st.uploads, 1);
+});
+
+test('nov video: Location van YT_UPLOAD → prekid pre slanja ijednog bajta videa', async () => {
+  const dir = episode({ finalBytes: 10 });
+  const f = fakeYouTube({ live: null });
+  const real = f;
+  const g = async (url, opts = {}) => {
+    const r = await real(url, opts);
+    if ((opts.method ?? 'GET') === 'POST' && new URL(url).pathname === '/upload/youtube/v3/videos') r.headers.set('Location', 'https://evil.example/x');
+    return r;
+  };
+  await assert.rejects(publishNew({ dir, titleN: 1, thumb: 'flow/thumb2B-1.jpeg', at: null, token: 't', fetch: g, config: CONFIG, now: NOW, chunk: 4, log: quiet }), /van YouTube upload-a/);
+  assert.ok(!real.calls.some((c) => c.method === 'PUT'));
+  assert.ok(!fs.existsSync(path.join(dir, '.cache', 'upload.json')), 'tuđa adresa se ne upisuje u keš');
 });
 
 test('nov video: postojeći video_id odbija nov upload bez --new-upload', async () => {
