@@ -274,3 +274,15 @@ test('mergeBackupState: upisuje jednu epizodu, ostale ostaju netaknute', () => {
   assert.deepEqual(Object.keys(before), ['marathon']); // ulaz se ne menja
   assert.deepEqual(mergeBackupState(after, 'assets', entry).assets, entry);
 });
+
+test('backupTargets odbija slug koji nije epizoda ili izlazi iz episodes/ (bezbednosna provera, 7. dec 2026)', () => {
+  assert.throws(() => backupTargets(['../docs'], ['emu-war']), /nije epizoda/);
+  assert.throws(() => backupTargets(['nema-je'], ['emu-war']), /nije epizoda/);
+  assert.throws(() => backupTargets(['-v'], ['emu-war', '-v']), /nije epizoda/);
+});
+
+test('backupArgs odbija remote koji bi rclone pročitao kao opciju', () => {
+  assert.throws(() => backupArgs('episodes/a', { ...CFG, remote: '--config=x:' }, STAMP), /remote/);
+  assert.throws(() => backupArgs('episodes/a', { ...CFG, remote: '-x:AnimatedTales' }, STAMP), /remote/);
+  assert.equal(backupArgs('episodes/a', { ...CFG, remote: 'g drive.1_x:AT' }, STAMP)[2], 'g drive.1_x:AT/episodes/a');
+});

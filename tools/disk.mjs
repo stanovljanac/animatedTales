@@ -38,7 +38,7 @@ import { fileURLToPath } from 'node:url';
 import { mediaNames, introClip } from './assemble.mjs';
 import { probe } from './ffmpeg.mjs';
 import { fetchFeed, matchEpisode } from './medium.mjs';
-import { STAMP_RE, fileStamp } from './contract.mjs';
+import { SLUG, STAMP_RE, fileStamp } from './contract.mjs';
 import { APP_DIR } from './yt-stats.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -210,9 +210,12 @@ const globRe = (pattern) => new RegExp(`^${pattern.replace(/^\//, '')
 
 const EXCLUDE_RES = backupExcludes().map(globRe);
 
-/** rclone remote + delovi putanje. `gdrive:` (koren) ne dobija kosu crtu posle dvotačke. */
+/**
+ * rclone remote + delovi putanje. `gdrive:` (koren) ne dobija kosu crtu posle dvotačke. Ime remote-a po
+ * rclone gramatici (slova, cifre, `_ - . razmak`), ne sme da počne crtom: rclone bi ga pročitao kao opciju.
+ */
 function joinRemote(remote, ...parts) {
-  if (typeof remote !== 'string' || !/^[^:/\\]+:/.test(remote)) {
+  if (typeof remote !== 'string' || !/^[A-Za-z0-9_][A-Za-z0-9_. -]*:/.test(remote)) {
     throw new Error(`backup.remote "${remote}" nije rclone remote (npr. gdrive:AnimatedTales) — config.json`);
   }
   const tail = parts.join('/');
@@ -235,8 +238,13 @@ export function backupArgs(rel, cfg, stamp) {
   ];
 }
 
-/** Folderi za backup: zadati slugovi, ili sve epizode (abecedno) + `assets`. */
+/**
+ * Folderi za backup: zadati slugovi, ili sve epizode (abecedno) + `assets`. Slug mora biti postojeća
+ * epizoda u obliku SLUG: `../docs` bi poslao folder van episodes/ na Drive (bezbednosna provera, 7. dec 2026).
+ */
 export function backupTargets(slugs, allSlugs) {
+  const bad = slugs.filter((s) => !SLUG.test(s) || !allSlugs.includes(s));
+  if (bad.length) throw new Error(`nije epizoda: ${bad.join(', ')} (slug iz episodes/)`);
   if (slugs.length) return slugs.map((s) => `episodes/${s}`);
   return [...[...allSlugs].sort().map((s) => `episodes/${s}`), 'assets'];
 }
@@ -349,7 +357,9 @@ async function main(argv) {
   if (flags.has('--backup')) {
     const remote = config.backup?.remote;
     if (!remote) { console.error('config.json nema backup.remote (npr. "gdrive:AnimatedTales") — docs/TECH.md §5.10'); return 1; }
-    return runBackup({ targets: backupTargets(slugsArg, allSlugs), remote, dryRun: flags.has('--dry-run') });
+    let targets;
+    try { targets = backupTargets(slugsArg, allSlugs); } catch (e) { console.error(e.message); return 2; }
+    return runBackup({ targets, remote, dryRun: flags.has('--dry-run') });
   }
 
   let feed = [];
