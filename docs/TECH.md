@@ -56,6 +56,9 @@ baze ni procesa u pozadini (Task Scheduler za Medium je ukinut 23. nov 2026; obj
 | ~~Windows Task Scheduler~~ | `schtasks` | ukinut 23. nov 2026; `medium.mjs --post` pokreće se ručno |
 | **YouTube Data API v3** | API ključ (bez billinga) u `%LOCALAPPDATA%\AnimatedTales\yt-api-key.txt` ili `YT_API_KEY` | `yt-stats.mjs` — javni brojevi kanala (§5.8) |
 | **YouTube Analytics API** | OAuth „Desktop app" klijent + refresh token u `%LOCALAPPDATA%\AnimatedTales\yt-oauth-*.json` | `yt-stats.mjs` — privatni brojevi kanala (§5.9) |
+| **YouTube Data API v3 (upis)** | isti OAuth klijent, zaseban token `yt-publish-token.json` (dozvola `youtube.force-ssl`) | `yt-publish.mjs` — upload, titlovi, lokalizacije, plejliste, thumbnail (§5.12) |
+| **rclone** | `winget install Rclone.Rclone`; remote `gdrive` sa **sopstvenim** client_id, scope `drive.file` | `disk.mjs --backup` → Google Drive vlasnika (§5.10) |
+| **Gemini API** | besplatan ključ iz AI Studija (projekat **bez billinga**) u `%LOCALAPPDATA%\AnimatedTales\gemini-api-key.txt` ili `GEMINI_API_KEY`; model u `config.json` | `localize.mjs` — prevod es/pt/hi i povratna provera (§5.11) |
 | **Git** | `.gitignore` izbacuje sve medije | repo drži samo ugovore, alate, tekstove |
 
 Nema `package.json`, `npm install`, bundlera ni CI-ja. Sve se pokreće sa `node tools/<alat>.mjs`.
@@ -78,7 +81,7 @@ docs/
   ideas.md · publish.md · shorts.md · medium.md · community.md   (promptovi/pravila po fazama)
   PRD.md TECH.md DB.md AGENTS.md known_issues.md      (ovaj komplet)
 episodes/<slug>/   po jedna epizoda (vidi DB.md)
-analytics/    snimci kanala (snapshots/), map.json; van gita: report.md, comments/, yt-analytics.json — yt-stats.mjs
+analytics/    snimci kanala (snapshots/), map.json, idea-scan/ (uzorci pretrage); van gita: report.md, comments/, yt-analytics.json — yt-stats.mjs, idea-scan.mjs
 assets/       banner, logo, audio (nije u gitu: medij)
 .claude/      settings.json (dozvole) + skills/at-script, at-storyboard, at-qa, at-assemble
 ```
@@ -109,8 +112,11 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `community.mjs` | `community.md` → provera, `community.jpeg` (kadar iz videa), tekst za paste sa linkom (`medium.json` ili feed), `posted:` | provera, `image:`, `posted:` |
 | `short.mjs` / `short-edit.mjs` | `final.mp4` → Short 9:16 (rez ili montaža) | izrez, titlovi |
 | `medium.mjs` | `medium.md` → Medium editor (CDP); feed kanala; sweep | provera, feed, stanje |
-| `disk.mjs` | izveštaj o veličini; čišćenje `.cache` javnih epizoda | da |
+| `disk.mjs` | izveštaj o veličini (+ kolona backup); čišćenje `.cache` javnih epizoda; `--backup` → `rclone copy` na Drive (§5.10) | da (`backupArgs`, filteri, stanje) |
 | `yt-stats.mjs` | YouTube Data API → `analytics/snapshots/<datum>.json`; YouTube Analytics (OAuth, `--login`) → `analytics/yt-analytics.json`; sve + epizode + `ideas.md` → `analytics/report.md`; `--comments` | snimak, spoj, PKCE, izvedene veličine, Spearman, izveštaj |
+| `idea-scan.mjs` | upit → top 25 YouTube pretrage → `analytics/idea-scan/<pečat>-<upit>.json` + ispis brojeva za M7 (§5.8) | zapis, izvedene veličine, slični naslovi |
+| `localize.mjs` | naslov N iz `publish.md` + opis + `subtitles.srt` → Gemini → `localize/` (es/pt/hi, povratni prevod) (§5.11) | promptovi, provere brojeva/chaptera/rečnika, SRT |
+| `yt-publish.mjs` | epizoda → YouTube: nov video (privatan, AI oznaka) ili dopuna postojećeg; stanje u `youtube.json` (§5.12) | telo inserta, snippet po allowlisti, plan titlova, delovi upload-a |
 | `whisper_words.py` | wav → JSON sa rečima; **na stdout samo jedna linija** | — |
 
 ### 4.1 Redosled komandi
@@ -130,8 +136,12 @@ node tools/compile.mjs    episodes/<slug> [--dry-run] [--no-audio] [--no-link]
 node tools/publish.mjs    episodes/<slug>
 node tools/short.mjs      episodes/<slug> <id> [--sheet] [--srt-only] [--no-captions] [--out f.mp4]
 node tools/medium.mjs     episodes/<slug> --check | --post | --watch      ·  --sweep | --login | --profile | --install-task
-node tools/disk.mjs       --report | --clean [slug] [--yes]
+node tools/disk.mjs       --report | --clean [slug] [--yes] | --backup [slug ...] [--dry-run]
 node tools/yt-stats.mjs   [--comments] [--no-analytics] | --report | --check-key | --login [--client f.json]
+node tools/idea-scan.mjs  --query "<upit>" [--query …] [--idea N]
+node tools/localize.mjs   episodes/<slug> --title N [--force] | --check-key
+node tools/yt-publish.mjs episodes/<slug> --title N --thumb <putanja> [--at <ISO>] [--dry-run] [--new-upload]
+node tools/yt-publish.mjs episodes/<slug> --video <ID> [--thumb <putanja>] [--dry-run] | --inspect <ID> | --login
 node --test "tests/*.test.mjs"        node tests/check-fixtures.mjs
 ```
 
@@ -243,6 +253,16 @@ ne daje nijedan od dva API-ja (spisak metrika proveren 28. nov 2026): za njih os
 Greške API-ja alat prevodi u uputstvo (neispravan ključ, API nije uključen, ključ ograničen na drugi API, kvota).
 Ključ ide u zaglavlje `X-Goog-Api-Key`, ne u URL, pa ga nema u porukama o grešci.
 
+**Uzorak pretrage za M7** (`idea-scan.mjs`, 7. dec 2026). Isti ključ; `search.list` (type=video, order=relevance,
+relevanceLanguage=en, regionCode=US, maxResults=25) + `videos.list` + `channels.list` = **102 jedinice po upitu**.
+Svaka pretraga ide u `analytics/idea-scan/<GGGG-MM-DDTHHMMSS>-<upit>.json` (tačan upit, parametri, ID-jevi po redu,
+brojevi) i **komituje se**: isti rezultat se kasnije ne može ponovo dobiti. Alat ne prepisuje postojeći zapis. Ispis
+počinje rečenicom „uzorak: top 25 po relevantnosti, nije cela niša", pa: broj videa > 100k pregleda, medijana top 10,
+starost najnovijeg u top 10, udeo kanala > 1M pretplatnika (skriveni brojevi se ne računaju), 5 najsličnijih naslova.
+**Bez ocene**: M7 dodeljuje agent po sidrima rubrike. `--idea N` ubacuje naslov ideje N u poređenje i na kraju ispiše
+red beleške koji agent prepisuje u karticu u `ideas.md` (alat ne piše u `ideas.md`). Tuđi naslovi se pre ispisa čiste
+(`safeLine`: kontrolni znakovi, novi red, dužina).
+
 ### 5.9 YouTube Analytics (`yt-stats.mjs --login`, 28. nov 2026)
 
 **Šta čita** (po videu, od dana objave do danas, po pacifičkom vremenu kao i YouTube): pregledi, minuti gledanja,
@@ -278,12 +298,119 @@ ne otvara pregledač sam (AGENTS §3/27).
 **„Access blocked: … has not completed the Google verification process" / `Error 403: access_denied`** (desilo se
 28. nov 2026, i ranije na drugom kanalu): aplikacija je još u *Testing*, a nalog kanala nije među test korisnicima.
 Rešenje: *Audience → Test users → Add users* sa nalogom kanala (`animatedtales1503@gmail.com`), ili korak 2. **Publish app
-je zaključan** dok *Branding* nema homepage URL i privacy policy URL (i domen u *Authorized domains*); stranice za to
-još nema (28. nov 2026), pa je trenutni put Testing + `--login` jednom nedeljno. Zatim Ctrl+C
+je zaključan** dok *Branding* nema homepage URL i privacy policy URL (i domen u *Authorized domains*). Stranica postoji od
+7. dec 2026 u repou sajta (`public/privacy/index.html`, link „Privacy" u footeru; **objavljuje vlasnik**, posle upisa kontakt
+adrese). Posle objave: *Branding* → homepage `https://animatedtales.mihailobuilds.com/`, privacy
+`https://animatedtales.mihailobuilds.com/privacy/` (sa kosom crtom, bez preusmerenja), *Authorized domains*
+`mihailobuilds.com` (nalog mora biti vlasnik Cloud projekta), **bez logoa** (logo traži verifikaciju brenda) →
+*Audience* → **Publish app → In production** → `node tools/yt-stats.mjs --login` jednom i `rclone config reconnect gdrive:`.
+Provera: posle ≥ 8 dana `yt-stats.mjs` čita Analytics bez nove prijave. Do tada važi Testing + `--login` jednom nedeljno. Zatim Ctrl+C
 na `--login` koji čeka (Google ne vraća grešku alatu, pa bi on čekao 5 minuta) i `--login` ponovo. Ispravno stanje je
 ekran „Google hasn't verified this app" sa *Advanced → Go to …*, ne „Access blocked".
 
 Nijedan od ovih fajlova nije u repou, i ne lepe se u chat. Agent ih ne otvara.
+
+### 5.10 Backup medija (`disk.mjs --backup`, 7. dec 2026)
+
+**Zašto.** `episodes/` ima ~21,7 GB, od toga `.cache` 7,4 GB: ~14 GB nezamenljivog medija (klipovi, narracija, slike)
+bilo je bez ijedne kopije. Cilj je Google Drive vlasnika (5 TB uz AI Pro), kroz rclone.
+
+**Šta radi.** Po jedan `rclone copy episodes/<slug> <remote>/episodes/<slug>` po folderu (bez sluga: sve epizode +
+`assets/`), sa `--backup-dir <remote>/_stare/<pečat>/<folder>`: fajl koji se na Drive-u menja ili prepisuje prvo se
+premesti u `_stare/`. **`copy`, nikad `sync`**: brisanje na disku ne briše na Drive-u. Pečat (`GGGG-MM-DDTHHMMSS`, bez
+dvotačke zbog Windowsa) je po pokretanju, ne po danu: rclone prepisuje fajl iste putanje i u backup folderu, pa bi drugi
+backup istog dana pojeo staru verziju prvog. Izuzeto (sidreno na koren foldera, `/…`): sve iz `CACHE_ALLOW`
+(`video.mp4`, `seg`, `ambient.wav`, alat ih pravi ponovo) + `.cache/concat.txt` + `medium/*.png`.
+
+Stanje poslednjeg uspeha po folderu: `%LOCALAPPDATA%\AnimatedTales\backup.json` (`{at, stamp, files, bytes}`), upisuje se
+posle svakog foldera; `--report` ga prikazuje kao kolonu „backup". `--dry-run` ne zove rclone: ispisuje komande i
+lokalni zbir (7. dec 2026: 25 foldera, 14.652 MB). Slug mora biti postojeća epizoda, a remote ime po rclone gramatici
+(ne sme da počne crtom), da nijedan argument ne postane rclone opcija. Remote: `config.json` → `backup.remote`
+(`gdrive:AnimatedTales`).
+
+**Kako se povezuje** (vlasnik, jednom, ~10 min):
+
+1. Cloud konzola, isti projekat kao yt-stats: *Enable* **Google Drive API**; *Data Access* → `drive.file` (nije
+   osetljiv); *Clients* → Desktop client `rclone` → JSON.
+2. `winget install Rclone.Rclone` → `rclone config`: remote `gdrive`, tip `drive`, **sopstveni client_id/secret**
+   (deljeni rclone client_id se gasi tokom 2026), scope `drive.file`, prijava nalogom **koji nosi AI Pro (5 TB)**. Dok
+   je aplikacija u *Testing*, taj nalog mora biti test korisnik, a prijava traje 7 dana.
+3. Posle *Publish app* (§5.9): `rclone config reconnect gdrive:` jednom. `drive.file` vidi samo fajlove koje je napravio
+   **isti client_id**: client se bira jednom; nov client ne vidi stari backup.
+
+**Vraćanje:** `rclone copy gdrive:AnimatedTales/episodes/<slug> <folder>/<slug>` → `node tools/assemble.mjs <folder>/<slug>
+--dry-run`. Provera kopije: `rclone check --one-way episodes/<slug> gdrive:AnimatedTales/episodes/<slug>` (uz iste
+`--exclude`). Ni vraćanje ni `_stare/` nisu provereni na pravom Drive-u (rclone nije instaliran, 7. dec 2026).
+
+### 5.11 Prevodi naslova, opisa i titlova (`localize.mjs`, 7. dec 2026)
+
+**Jezici** es, pt, hi (odluka vlasnika, 6. dec 2026). YouTube kod `pt` je „Portuguese", a `pt-PT` je zaseban, pa se `pt`
+piše kao brazilski portugalski.
+
+**Ko prevodi.** Besplatan Gemini API ključ iz AI Studija, u projektu **bez billinga**: uključen billing gasi besplatan
+nivo. AI Pro nema programski pristup (prijava Gemini CLI-ja Pro nalogom ugašena 18. juna 2026), a Claude se za ovo ne
+troši. Na besplatnom nivou Google sme da koristi ulaz i izlaz za razvoj proizvoda i ljudi ih mogu čitati, zato alat šalje
+**fiksan skup polja** koji ionako postaje javan: izabrani naslov, opis (bez hashtagova) i tekst titlova. Nikad
+ključeve, tokene, `analytics/`, komentare, `research.md` ni skripte (schemas.md §7.3).
+
+**Tok.** `node tools/localize.mjs episodes/<slug> --title N` → pet zahteva: (1) naslov N + ceo opis → tri jezika +
+rečnik imena; (2–4) titlovi po jeziku kao niz `{i, text}` uz rečnik (vremena se ne šalju, vraćaju se iz originala);
+(5) povratni prevod naslova i opisa na engleski, za oko vlasnika. Svaki odgovor prolazi provere; kad padne, ide
+**jedan** popravni zahtev sa spiskom grešaka, a kad ni on ne prođe, ništa se ne upisuje.
+
+**Provere** (BLOCKING za alat): isti broj i indeksi titlova, bez praznih; granice YouTube-a (naslov 100 znakova, opis
+**5000 bajtova** — hindi je 3 bajta po slovu, tagovi 500); iste `m:ss` linije chaptera; rečnik dosledan; svaki broj
+zapisan ciframa u originalu postoji u prevodu po vrednosti (9,860 = 9.860 = 9 860; devanagari cifre se svode na 0–9).
+Smisao rečenice alat ne proverava: to je povratni prevod, za vlasnika.
+
+**Izlaz:** `localize/meta.json` (`source_hash`, `model`, `prompt_version`, `title_n`, `title_en`, `glossary`, `langs`) +
+`localize/subtitles.<lang>.srt` (najviše 42 znaka u redu), komituju se. `source_hash` je sha256 nad naslovom N,
+`publish.md` i `subtitles.srt` (CRLF → LF): kad se ijedno promeni, prevod je zastareo i `yt-publish` odbija upis.
+Ponovno pokretanje sa svežim prevodom ne zove Gemini (`--force` ga tera).
+
+**Kako se pravi ključ** (vlasnik, jednom): <https://aistudio.google.com/apikey> → *Create API key* u **novom projektu
+bez billinga** → ključ u `%LOCALAPPDATA%\AnimatedTales\gemini-api-key.txt` (ili `GEMINI_API_KEY`) → `node
+tools/localize.mjs --check-key`. Model je `config.json` → `gemini.model` (`gemini-2.5-flash`, pretpostavka bez ključa
+7. dec 2026); kad model ne postoji, `--check-key` ispiše dostupne flash modele.
+
+### 5.12 YouTube upload i dopuna (`yt-publish.mjs`, 7. dec 2026)
+
+**Zašto sad.** Google je 2. nov 2026 ukinuo zaključavanje uploada iz neverifikovanog projekta na „privatno" (YouTube
+revision history), a vlasnik je 6. dec 2026 odobrio automatski upload uz AI oznaku *Yes*.
+
+**Nov video** (`episodes/<slug> --title N --thumb <putanja> [--at <ISO>]`): resumable upload u delovima od 8 MiB;
+sesija se čuva u `.cache/upload.json` i ponovno pokretanje nastavlja od bajta koji je server potvrdio (adresa sesije
+mora biti tačno YouTube upload videa, inače se odbacuje). Video ide **privatan** (javnim ga čini samo vlasnik: u Studiju
+ili zakazano kroz `--at`), sa `containsSyntheticMedia: true` i `selfDeclaredMadeForKids: false` (`madeForKids` je samo za
+čitanje). Opis = DESCRIPTION iz `publish.md` sa chapterima + hashtagovi; tagovi = hashtagovi + `protagonists`. AI oznaka
+se potvrđuje **samo iz odgovora na insert** (`videos.list` je ne vraća); bez nje `youtube.json` nosi `ai_disclosure:
+null` i alat kaže da se proveri u Studiju. Posle upload-a ide isti put kao dopuna. Kada je istekla sesija, a na kanalu je
+video istog naslova iz poslednja 24 h, alat staje (moguć dupli upload). `youtube.json` sa `video_id` odbija drugi upload
+bez `--new-upload`.
+
+**Dopuna postojećeg videa** (`--video <ID>`): lokalizacije es/pt/hi (naslov i opis), titlovi en/es/pt/hi, plejliste iz
+`PLAYLISTS:` u `publish.md` (stavka bez ID-ja se preskače uz poruku), thumbnail kad je dat `--thumb`. Naslov, opis,
+tagovi i `status` se **ne menjaju**; `status` se uopšte ne šalje.
+
+**Zamka `videos.update`:** svako postojeće polje poslatog dela (`part`) koje se ne pošalje — briše se (opis, tagovi…).
+Zato se snippet gradi po allowlisti `YT_SNIPPET_WRITABLE` (contract.mjs) iz odgovora `videos.list`, nikad kao kopija
+odgovora; jedina namerna izmena je `defaultLanguage: en` kad fali (bez nje YouTube odbija lokalizacije). Lokalizacije se
+čitaju, spajaju i pišu: tuđi jezik (npr. ručno dodat `de`) ostaje.
+
+**Ponavljanje je bezbedno**, jer je YouTube izvor istine: titl istog jezika sa istim sha se preskače, drugi sadržaj ide
+kroz `captions.update`, a dva standard traka istog jezika zaustavljaju alat (višak se briše u Studiju); `en` se poklapa
+i sa `en-*`. Plejlista se gleda kroz `playlistItems.list`, thumbnail po sha. Sva čitanja i svi stopovi (živi naslov ≠
+preveden naslov, zastareo prevod, chapteri, granice) dolaze **pre prvog upisa**; `youtube.json` se piše posle svakog
+koraka. **Alat nema nijednu putanju za brisanje.** `--dry-run` čita i ispisuje plan sa povratnim prevodom, bez upisa.
+
+**Prijava** (vlasnik, jednom): *Data Access* → dodati `youtube.force-ssl` (titlovi traže baš nju) → `node
+tools/yt-publish.mjs --login` → token `%LOCALAPPDATA%\AnimatedTales\yt-publish-token.json`, odvojen od tokena za
+statistiku, koji ostaje samo za čitanje; isti OAuth klijent. `--inspect <ID poslednjeg videa>` ispiše `categoryId`,
+`license`, `embeddable`, `publicStatsViewable` za blok `"youtube"` u `config.json`; bez tog bloka nov upload staje.
+
+**Ko pokreće:** vlasnik, ili agent na izričit zahtev za tu epizodu (AGENTS §3, „Ne objavljuj ništa spolja"). Naslov (`--title N`) i thumbnail bira
+vlasnik. Kvotu (10.000 jedinica dnevno) najviše troše upload i četiri titla; tačne cene su u YouTube quota calculator-u
+i nisu izmerene na nalogu (7. dec 2026).
 
 ## 6. Sistem provera
 
@@ -323,6 +450,9 @@ negacijom · `R7` `still_motion` ≠ `camera_motion` · `R8` **cena** (klip > 10
 | `fps` | 24 | kvantizacija svih vremena shota |
 | `minShot` / `targetShot` / `maxShot` | 3 / 8 / 10 | planer reza |
 | `disk.published` | spisak slugova | epizode čiji se `.cache` sme čistiti |
+| `backup.remote` | `gdrive:AnimatedTales` | rclone remote i folder za `disk.mjs --backup` (§5.10) |
+| `gemini.model` | `gemini-2.5-flash` | model za `localize.mjs` (§5.11) |
+| `youtube` | `categoryId`, `license`, `embeddable`, `publicStatsViewable` (+ `selfDeclaredMadeForKids: false`) | podrazumevane vrednosti novog upload-a; upisuje se iz `yt-publish.mjs --inspect` (§5.12) |
 
 Cene i dužine generisanja žive u kodu (`contract.mjs`: `GEN_TIERS` = 3…15 s, `GEN_COST` = 3 kr/s do 10 s, 6 kr/s iznad),
 ne u konfigu — da bi ih lint i čeklista čitali iz iste definicije.
@@ -359,6 +489,9 @@ Pun tekst je u `schemas.md` §5 i `plan/00-INDEX.md`; ovde samo odluka → razlo
 | **Medium kroz editor, ne API** | tokeni se više ne izdaju | `docs/medium.md` |
 | **Compilation je rez, ne novo generisanje** | nula kredita; isti template kroz `assemble.mjs` | series §8 |
 | **ADVISORY ne obara** | šumni linter se uči da se ignoriše; kvote tek posle 3 epizode podataka | C07 |
+| **`videos.update` po allowlisti, `status` nikad u dopuni** | neposlato polje poslatog dela se briše | §5.12, schemas §7.3 |
+| **Gemini dobija samo javno** (besplatan ključ, bez billinga) | Google sme da koristi ulaz i izlaz besplatnog nivoa | §5.11 |
+| **Backup = `rclone copy` + `_stare/<pečat>/`** (nikad `sync`) | greška na disku ne sme da obriše kopiju | §5.10 |
 
 ## 10. Kako se proširuje
 

@@ -438,7 +438,13 @@ YouTube Studio accepts SRT, VTT, SBV and similar caption formats. It does NOT ac
 
 Do not write or edit subtitles by hand. If the text is wrong, the script or timing.json is wrong: fix it there and run the tool again.
 
-Upload: YouTube Studio → the video → Subtitles → Add language (English) → Add → Upload file → With timing → `subtitles.srt`.
+Upload: `node tools/yt-publish.mjs` uploads `subtitles.srt` as the English track, together with the Spanish, Portuguese and
+Hindi tracks that `node tools/localize.mjs episodes/<slug> --title N` writes to `localize/` (docs/TECH.md §5.11–5.12).
+Because the translations are made from this file and from the chosen title and description, any later change to
+`publish.md` or `subtitles.srt` makes them stale, and `yt-publish` refuses to upload until `localize` runs again.
+
+By hand, only when the tool is not used: YouTube Studio → the video → Subtitles → Add language (English) → Add → Upload file →
+With timing → `subtitles.srt`.
 
 ---
 
@@ -614,7 +620,9 @@ remembered later. The list of playlists with their IDs is `PLAYLISTS` in `data.j
 - A playlist that does not exist yet is written with `(new)` instead of an ID, and only when the owner wants it:
   `- Same Story, Different World (new) — create it first`.
 - Shorts from the episode go into the same playlists as the long video.
-- After the video is public, the owner adds it in YouTube Studio and the website entry (`videos`/`shorts` in `data.js`) follows.
+- `node tools/yt-publish.mjs` adds the long video to every listed playlist that has an ID; an entry with `(new)` is skipped
+  with a message until the owner creates the playlist and the ID is written here. Without the tool, the owner adds it in
+  YouTube Studio. After the video is public, the website entry (`videos`/`shorts` in `data.js`) follows.
   Then the note ends with `added`: `- Ancient Americas (PLA7y22Sz8NpI) — primary, added`.
 
 `node tools/publish.mjs episodes/<slug>` prints the playlists and warns when the section is missing or an entry has

@@ -9,8 +9,8 @@ Ovo je prvo jer je najskuplja pogrešna pretpostavka:
 
 | Ideja | Status |
 |---|---|
-| Gemini API ključ uz pretplatu | **Ne.** API se plaća odvojeno. Cloud krediti idu uz Pro ($10/mes) i Ultra ($100/mes), uz Plus ne idu. |
-| Gemini CLI sa višim kvotama | **Ne.** AI Plus je izričito nepodržan za CLI kvote. |
+| Gemini API ključ uz pretplatu | **Ne.** API se plaća odvojeno. Cloud krediti idu uz Pro ($10/mes) i Ultra ($100/mes), uz Plus ne idu. **Besplatan ključ iz AI Studija** (projekat bez billinga) postoji nezavisno od pretplate i od 7. dec 2026 ga koristi `localize.mjs` za prevode (TECH §5.11); uključen billing gasi besplatan nivo, a Google sme da koristi ulaz i izlaz, pa ključ dobija samo javan sadržaj. |
+| Gemini CLI sa višim kvotama | **Ne.** AI Plus je izričito nepodržan za CLI kvote, a prijava Gemini CLI-ja Pro nalogom je ugašena 18. juna 2026. |
 | Dokupiti Flow kredite | **Ponuđeno u Flow-u, cena nepoznata.** Za Plus je pisalo „AI credits aren't available for purchase"; Flow help page kaže da Plus, Pro i Ultra mogu da dokupe AI kredite u podržanim regionima, a kad krediti ponestanu Flow ispiše „You can wait until they refresh or top up" (viđeno 2026-11-21). Cena i dostupnost u Srbiji nisu proverene. |
 | Skriptovati Flow | **Ne.** Nema javnog API-ja; sve je ručno kroz UI. |
 
@@ -18,8 +18,9 @@ Iz toga sledi da `tools/` ostaje ono što jeste — čist Node bez zavisnosti. P
 dodaje nijedan alat u lanac; ona menja **ekonomiju faze 07** i otvara dve stvari koje su
 do sada bile odložene.
 
-> Gemini CLI ima besplatni nivo od 1.000 zahteva dnevno uz lični Google nalog. To postoji
-> nezavisno od pretplate i ne postaje bolje sa njom.
+> Jedini programski put ka Gemini-ju je besplatan API ključ iz AI Studija (iznad). On postoji
+> nezavisno od pretplate i ne postaje bolji sa njom. (Ranija beleška o besplatnom nivou Gemini
+> CLI-ja uz lični nalog ne važi za Pro nalog, 7. dec 2026.)
 
 ## 2. Krediti — model
 
@@ -169,9 +170,10 @@ komercijalnu upotrebu, dakle i na monetizaciju na YouTube-u. Izlaz nosi SynthID 
 Ovo je jedina stavka pretplate koja dodaje **novi sloj** epizodi umesto da pojeftini postojeći.
 
 **Arhiva.** Repo namerno ne prati medije: folder epizode je ~1,7 GB i skoro sav je video.
-Posledica je da za tih 1,7 GB po epizodi ne postoji nikakva kopija. Uz plan ide 400 GB
-(ili 2 TB na višem Plus nivou) — oko 230 epizoda na 400 GB. Rezervna kopija `episodes/<slug>/`
-je jedina upotreba pretplate koja štiti već obavljen posao.
+Posledica je bila da za taj medij ne postoji nikakva kopija (7. dec 2026: `episodes/` ~21,7 GB,
+od toga ~14 GB nezamenljivo). Uz Pro ide **5 TB** Drive-a; od 7. dec 2026 rezervnu kopiju pravi
+`disk.mjs --backup` kroz rclone (TECH §5.10). To je jedina upotreba pretplate koja štiti već
+obavljen posao.
 
 ## 6. Faze 01 i 03
 
@@ -192,4 +194,4 @@ citira. Faza 01 i dalje bolje stoji u chatu — bodovanje po rubrici traži jeda
 | 05–06 | ništa — Whisper i Node lokalno |
 | **07 promptovi** | **slike besplatne i neograničene; klipovi 3 kr/s do 10s, 6 kr/s iznad (Omni 1.2); 50/dan + 1.000/mesec (Pro)** |
 | 08 montaža | ništa u alatu; Flow Music otvara muzički sloj |
-| arhiva | 400 GB za medije koje git ne prati |
+| arhiva | 5 TB Drive-a (Pro) za medije koje git ne prati — `disk.mjs --backup` |

@@ -26,6 +26,7 @@
 | Flow odbija klip | `reference/flow-filter.md`, `tools/flow-risk.mjs` |
 | Krediti / budžet | `reference/google-ai-plus.md` |
 | Statistika kanala / šta publika gleda | `analytics/report.md` (posle `yt-stats.mjs`), `TECH.md` §5.8 |
+| Upload, prevodi, backup | `TECH.md` §5.10–5.12, `reference/schemas.md` §7 |
 
 ## 2. Uloge: ko radi šta
 
@@ -41,12 +42,15 @@
 | 07+ slike | alat (agent pokreće posle QA) | `flow-images.mjs` | birati najbolju sliku (to je vlasnik) |
 | klipovi | **vlasnik** u Flow-u | pripremiti čeklistu, `--board`, Plan B/C | generisati klipove, trošiti kredite |
 | 08 montaža | alat | `assemble.mjs`, čitati `qc-report.md`, imenovati shotove za regeneraciju | renderovati kad nešto fali |
-| publish komplet | agent + alat | `publish.md`, `medium.md`, `community.md`, `thumbnails.md`; `publish.mjs`; `flow-images --thumbnails` | objavljivati na YouTube; birati konačni thumbnail (predlaže, bira vlasnik) |
+| publish komplet | agent + alat | `publish.md`, `medium.md`, `community.md`, `thumbnails.md`; `publish.mjs`; `flow-images --thumbnails` | birati konačni thumbnail i naslov (predlaže, bira vlasnik) |
+| prevodi (es/pt/hi) | agent + alat (od 7. dec 2026) | `localize.mjs --title N` za naslov koji je vlasnik izabrao; pročitati povratni prevod | slati Gemini-ju išta osim izabranog naslova, opisa i titlova; uključiti billing na projektu ključa; otvarati ili ispisivati `gemini-api-key.txt` |
+| YouTube upload | **vlasnik**, ili agent na izričit zahtev za tu epizodu (od 7. dec 2026); prijavu (`--login`) radi vlasnik | `yt-publish.mjs --dry-run` i pokazati plan; posle OK-a vlasnika `yt-publish.mjs`; `--inspect` | činiti video javnim (alat otprema privatno, javnim ga čini vlasnik); otpremati bez zahteva; ručni `videos.update` mimo alata; otvarati `yt-publish-token.json` |
+| backup medija | agent + alat (od 7. dec 2026); rclone remote podešava **vlasnik** | `disk.mjs --backup [slug] [--dry-run]` posle upload-a | `rclone sync`, brisanje na Drive-u, menjanje client_id-ja |
 | community post | **vlasnik** objavljuje ručno kad video postane javan (od 27. nov 2026, za svaki video) | napisati `community.md` uz publish, `community.mjs` (provera, `--image`, `--print`, `--posted` kad vlasnik javi link) | objaviti ili zakazati post |
 | Medium | **vlasnik** pokreće objavu ručno (posle javnog videa); Task Scheduler ukinut 23. nov 2026 | `--check`, `--status`; `--post` samo na izričit zahtev | `--sweep`, `--install-task` (ne vraćati zadatak bez zahteva) |
 | Shortovi | agent + alat | posle thumbnailova, bez zahteva: `shorts.md`/`shorts.json`, renderovati **montažu** | renderovati običan rez (radi vlasnik u editoru) |
 | sajt kanala | **vlasnik** | pripremiti unos za `data.js` | menjati zaseban repo bez zahteva |
-| statistika kanala | agent + alat (od 28. nov 2026); OAuth prijavu za Analytics (`--login`) radi **vlasnik** | `yt-stats.mjs` (`--comments`, `--report`, `--check-key`), dopuniti `analytics/map.json`, pročitati izveštaj i komentare, predložiti šta iz toga sledi | menjati težine rubrike zbog ρ bez vlasnika; otvarati ili ispisivati API ključ i `yt-oauth-*.json`; komitovati `yt-analytics.json` |
+| statistika kanala | agent + alat (od 28. nov 2026); OAuth prijavu za Analytics (`--login`) radi **vlasnik** | `yt-stats.mjs` (`--comments`, `--report`, `--check-key`), dopuniti `analytics/map.json`, pročitati izveštaj i komentare, predložiti šta iz toga sledi; `idea-scan.mjs` za M7 (zapis se komituje, beleška u karticu ideje) | menjati težine rubrike zbog ρ bez vlasnika; otvarati ili ispisivati API ključ i `yt-oauth-*.json`; komitovati `yt-analytics.json` |
 
 ## 3. Tvrda pravila (bez izuzetka dok vlasnik ne kaže drugačije)
 
@@ -104,6 +108,9 @@
 
 27. **Zatvori svaki prozor/tab koji otvoriš** (Playwright, CDP, Chrome) na kraju posla; proveri `Get-Process chrome` i port 9333.
 28. **Ne objavljuj ništa spolja** (YouTube, community post, Medium, sajt) i ne troši kredite bez izričitog zahteva; Medium se objavljuje ručno na zahtev vlasnika (`--post`), bez Task Schedulera.
+    YouTube upload (`yt-publish.mjs`) pokreće vlasnik, ili agent na izričit zahtev za tu epizodu, i to tek posle `--dry-run`
+    koji je vlasnik video; naslov (`--title N`) i thumbnail bira vlasnik; video se otprema privatan, a **javnim ga čini samo
+    vlasnik** (7. dec 2026).
 29. **Slike u Flow-u moraju imati ime `shotNN-k`** (k = 1–4): vlasnik filtrira `shotN` i animira redom. `imena 0/4` u logu `flow-images`
     je kvar — prekini, popravi, proveri `flow/flow.json` (sve `renamed`) pre nego što javiš „gotovo". Ne gasi ni jedan prolaz lančano
     (`a; b`): kad prekineš prvi, drugi krene sam.
@@ -119,6 +126,7 @@
 | **Slike** | posle QA: `flow-risk` → `flow-images` (Chrome, jedan profil) → vlasnik bira i animira → zatvori prozor |
 | **Montaža** | proveri sve delove (kontakt-lista) → `assemble` → `qc-report.md` → navedi shotove za regeneraciju |
 | **Publish** | `publish.md` + `medium.md` + `community.md` + `thumbnails.md` po `docs/` (thumbnail = **glavna slika videa**: junak velik i obučen kao obećanje + ime/najveća udica, nikad sporedna scena; prvo kontakt-lista kadrova; community post = prva rečenica je linija za pretragu sa svim glavnim likovima, slika je kadar iz videa: `community.mjs --image` pa pogledaj sliku) → `publish.mjs` dok ne prođe → **kraj:** `flow-images.mjs --thumbnails` (4 slike po promptu, pregled `flow/thumbnails.html`, provera `imena` i `flow/thumbnails.json`) → vlasnik bira → **posle thumbnailova: Shortovi** (red ispod), bez posebnog zahteva; publish nije gotov dok epizoda nema `short/` |
+| **Upload i prevodi** | vlasnik izabrao naslov N i thumbnail → `localize.mjs episodes/<slug> --title N` → `yt-publish.mjs … --title N --thumb <putanja> --dry-run` (pokaži plan i povratni prevod) → OK vlasnika → `yt-publish.mjs` (agent samo na izričit zahtev, §3 „Ne objavljuj ništa spolja") → `disk.mjs --backup <slug>`. Postojeći video: `--video <ID>` (dopuna titlova, lokalizacija, plejlista; naslov, opis i status se ne diraju). TECH §5.10–5.12 |
 | **Short** | odmah posle thumbnailova: `shorts.md` + `shorts.json` u `short/`; `short.mjs --sheet`; renderuje se samo montaža (el-dorado i mansa-musa su ostali bez Shortova jer je publish stao na thumbnailovima, 27. nov 2026) |
 | **Compilation** | `compile.json` → `compile --dry-run` → `compile` → `assemble` (nula kredita) |
 | **Statistika kanala** | `yt-stats.mjs --comments` (jednom nedeljno, ručno) → `analytics/report.md` → nepovezane videe upiši u `analytics/map.json` → `--report` → kratak nalaz vlasniku (šta raste, šta stoji, šta traže komentari); snimak se komituje, izveštaj ne |
@@ -160,6 +168,11 @@ node tools/factcheck.mjs episodes/<slug>  # BLOCKING 0 (ako si pisao research il
 | Windows putanje | u JSON-u uvek `/`; u shell-u pazi na PowerShell vs Bash sintaksu |
 | `ffmpegPath` je apsolutan u `tools/config.json` | vezan za ovu mašinu (vidi known_issues) |
 | Pretplata je Google AI Pro (naziv fajla `google-ai-plus.md` je ostao) | 1.000 kr/mes + 50/dan; rok obnove nepotvrđen |
+| Gemini CLI prijava Pro nalogom ugašena (18. jun 2026) | AI Pro nema programski pristup; prevodi idu kroz besplatan AI Studio ključ (`localize.mjs`) |
+| Billing na projektu gasi besplatan Gemini nivo | ključ samo u projektu **bez billinga**; billing se ne uključuje (granica od 2. nov 2026) |
+| Besplatan Gemini nivo: Google sme da koristi ulaz i izlaz | Gemini dobija samo ono što ionako postaje javno (naslov, opis, titlovi, klipovi epizode koja se objavljuje); nikad ključeve, analitiku, komentare, research, neobjavljene skripte |
+| Deljeni rclone client_id se gasi tokom 2026 | remote `gdrive` sa sopstvenim client_id (`drive.file`); client se ne menja, jer nov ne vidi stari backup |
+| `videos.update` briše svako neposlato polje poslatog dela (opis, tagovi…) | menja se samo kroz `yt-publish.mjs` (allowlista `YT_SNIPPET_WRITABLE`); nikad ručni update kopijom odgovora |
 
 ## 8. Kad nisi siguran
 

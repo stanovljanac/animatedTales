@@ -82,6 +82,9 @@ Ključne veze:
 | `thumbnails.md` | MD | A | L | da | 5 koncepata |
 | `medium.md` | MD | A | `medium`, `publish` | da | front matter `tags:` + placeholderi |
 | `medium.json` | JSON | T (`medium`) | `medium`, `disk` | da | stanje objave |
+| `localize/meta.json`, `localize/subtitles.<lang>.srt` | JSON, SRT | T (`localize`) | `yt-publish`, L | da | prevod izabranog naslova, opisa i titlova na es/pt/hi (§4.12, `schemas.md` §7.2) |
+| `youtube.json` | JSON | T (`yt-publish`) | `yt-publish`, L | da | stanje upload-a i dopune (§4.12, `schemas.md` §7.1); `video_id` tu **ne** znači „javno" (to znači `medium.json`) |
+| `.cache/upload.json` | JSON | T (`yt-publish`) | `yt-publish` | ne | sesija resumable upload-a; briše se posle upisa `youtube.json` |
 | `community.md` | MD | A (+T `--posted`) | `community`, `publish` | da | YouTube community post; front matter `image:` + `posted:`; `{{VIDEO_URL}}` |
 | `community.jpeg` | slika | T (`community --image`) | L (upload uz post) | ne | kadar iz videa po `image:` |
 | `compile.json` | JSON | A | `compile` | da | samo compilation epizode |
@@ -95,7 +98,7 @@ Globalno:
 
 | Fajl | Sadržaj |
 |---|---|
-| `tools/config.json` | `ffmpegPath`, `fps`, `minShot/targetShot/maxShot`, `disk.published[]` |
+| `tools/config.json` | `ffmpegPath`, `fps`, `minShot/targetShot/maxShot`, `disk.published[]`, `backup.remote`, `gemini.model`, `youtube` (TECH §7) |
 | `docs/ideas.md` | bodovana lista ideja + pokrivenost regiona/epoha |
 | `docs/series/greek-gods.md` | registar `locked_description` serije, lanac outroa, plan compilationa |
 | `docs/reference/*.md` | ugovori sadržaja (stil, kamera, uređaji, šabloni promptova) |
@@ -105,6 +108,9 @@ Globalno:
 | `analytics/report.md` | T, git ne: DO-NOT-EDIT izveštaj iz svih snimaka + epizoda + `docs/ideas.md` |
 | `analytics/comments/<video id>.json` | T (`--comments`), git ne: komentari bez imena autora |
 | `analytics/yt-analytics.json` | T (posle `--login`), git ne: poslednje čitanje YouTube Analytics-a (§4.11); privatno, može se ponovo pročitati |
+| `analytics/idea-scan/<GGGG-MM-DDTHHMMSS>-<upit>.json` | T (`idea-scan`), git **da**: uzorak YouTube pretrage za M7 (§4.11); alat ga nikad ne prepisuje |
+| `%LOCALAPPDATA%\AnimatedTales\backup.json` | T (`disk --backup`), van repoa: `{ "<folder>": { at, stamp, files, bytes } }` poslednjeg uspešnog backupa |
+| Drive `gdrive:AnimatedTales/` | T (`disk --backup`, rclone), van repoa: `episodes/<slug>/`, `assets/`, `_stare/<pečat>/<folder>/` (stare verzije prepisanih fajlova) |
 
 ## 4. Šeme
 
@@ -235,6 +241,19 @@ search: [{ insightTrafficSourceDetail, views }] } }, errors: [string] }`. Imena 
 niza = taj upit nije uspeo (razlog u `errors`). Datumi su po pacifičkom vremenu. Ukupno, prosek gledanja, d1/d7/d28 i udeli
 izvora se ne čuvaju — računa ih izveštaj.
 
+Uzorak pretrage (`idea-scan`): `{ fetched_at, query, params: { part, type, order, relevanceLanguage, regionCode, maxResults, q },
+idea, idea_title, videos: [{ rank, id, title, channel_id, channel_title, published_at, views, likes, comments, duration_s }],
+channels: { "<id>": { title, … } }, summary }` — tačan upit, parametri i redosled (`buildRecord` u `tools/idea-scan.mjs`).
+Komituje se jer se isti rezultat pretrage kasnije ne može ponovo dobiti.
+
+### 4.12 `youtube.json` i `localize/`
+
+`youtube.json`: `{ video_id, privacy: "private" | null, publish_at, title_n, thumbnail, thumbnail_sha, ai_disclosure: true | null,
+captions: { "<lang>": { id, sha } } }` — `null` znači „alat to nije postavio ni potvrdio" (dopuna postojećeg videa ne dira
+`status`). `localize/meta.json`: `{ source_hash, model, prompt_version, title_n, title_en, glossary, langs: { es | pt | hi: {
+title, description, cues, back: { title, description } } } }`; `source_hash` zastareva sa svakom izmenom `publish.md` ili
+`subtitles.srt`. Invarijante i odluke: `schemas.md` §7.
+
 ## 5. Identifikatori i konvencije imena
 
 | Entitet | Konvencija | Primer |
@@ -263,6 +282,7 @@ montaža zato uzima putanju iz `source_file`, a imena medija iz `episode.json`.
 | **Mediji** | + `flow/`, `shots/` | svi klipovi/slike prisutni (nema montaže bez delova) |
 | **Montirano** | + `final.mp4`, `qc-report.md`, `.cache/` | `assemble.mjs` |
 | **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md`, `community.md` | `publish.mjs` prolazi |
+| **Otpremljeno** | + `localize/`, `youtube.json` (video privatan ili zakazan) | `localize.mjs` → `yt-publish --dry-run` → OK vlasnika → `yt-publish` |
 | **Javno** | + `medium.json`, `short/`, `posted:` u `community.md` | video u feedu → Medium; community post objavljuje vlasnik; `status: "done"`; `disk.published` |
 
 ## 7. Integritet i migracije
@@ -272,5 +292,6 @@ montaža zato uzima putanju iz `source_file`, a imena medija iz `episode.json`.
   vrednost koja opisuje zatečeno stanje (`render_mode` odsutno = `"clip"`).
 - **Promena `timing.json`** (novi `align` run) poništava sve nizvodno: `subtitles.srt`, chapteri u `publish.md`, a često i `beats.json`.
 - **JSON ↔ `.md` parnjaci** se osvežavaju u istoj sesiji: `storyboard.json` → `lint` + `render` (+ `notes.md` ručno); `timing.json` → `publish.mjs`.
-- **Backup**: git čuva tekst; medij (~1.7 GB) nema rezervnu kopiju u repou. `tools/disk.mjs --clean` briše samo regenerabilni `.cache`
-  javnih epizoda i ostavlja `asr-words.json` i `assemble.json`.
+- **Backup**: git čuva tekst; medij (7. dec 2026: `episodes/` ~21,7 GB, od toga `.cache` 7,4 GB) ide na Drive vlasnika kroz
+  `disk.mjs --backup` (`rclone copy`, nikad `sync`; stare verzije u `_stare/<pečat>/`, TECH §5.10). `tools/disk.mjs --clean`
+  briše samo regenerabilni `.cache` javnih epizoda i ostavlja `asr-words.json` i `assemble.json`.
