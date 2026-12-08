@@ -428,16 +428,16 @@ i nisu izmerene na nalogu (7. dec 2026).
 | **S3** | reči koje impliciraju rez u klipu (`then`, `later`, `cuts to`, `meanwhile`…) | — |
 | **S4** | blok `SCALE` kad shot nosi `scale_critical` entitet (shema 2) | — |
 | **S5** | PRIMARY lock u `SUBJECT`, ≤ 3 locka, `visual_priority` 3–5 stavki | — |
-| **P1** | dužina image prompta | shema 1: 90–160 · shema 2: 90–720 · end kartica 90–1200 |
-| **P2** | dužina animation prompta | 60–220 · 60–330 kad `gen_len` > 10 s · null na still |
+| **P1** | dužina image prompta | shema 1: 90–160 · shema 2 i end kartica: 90–1200 |
+| **P2** | dužina animation prompta | 60–600 · 60–900 kad `gen_len` > 10 s · null na still |
 | **C1** | `locked_description` doslovno (`normalize`) u `image_prompt` svakog shota gde lik učestvuje | — |
 | **F1** | izvor postoji i traje ≥ `use_out` (`probe()`); still: slika se čita | `--no-media` preskače |
 
 ### 6.2 ADVISORY (meri, ne obara)
 
 `R1` pravilo razlike (6 osa) · `R2` miks tipova · `R3` uređaji · `R4` n-gram > 12 reči (uz tri izuzeća: `locked_description`,
-style string, fiksne `PRESERVE`/`FORBID`) · `R5` meki opseg dužine (image 360–520, anim 150–210/200–320) · `R6` `SCREEN DIRECTION`
-negacijom · `R7` `still_motion` ≠ `camera_motion` · `R8` **cena** (klip > 10 s, višak `gen_len`) · `C2` multi-visual klipovi
+style string, fiksne `PRESERVE`/`FORBID`) · `R5` prekratak prompt (image < 360, anim < 150/200) · `R6` `SCREEN DIRECTION`
+negacijom · `R7` `still_motion` ≠ `camera_motion` · `R8` **cena** (klip > 10 s, višak `gen_len`) · `R9` dvosmislena reč (`or`, `either`, `/`) · `R10` glagol pokreta koji model čita doslovno (gomila koja `rises`, `climbs along`) · `C2` multi-visual klipovi
 (danas uvek 0 — šablon nema multi-visual oblik).
 
 ## 7. Konfiguracija

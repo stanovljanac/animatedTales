@@ -18,8 +18,8 @@
 //   S1  zabranjene prostorne fraze bez screen-position klauzule
 //   S2  pet obaveznih blokova u image promptu
 //   S3  reči koje impliciraju rez unutar klipa, u animation promptu (still: ne meri se)
-//   P1  image prompt 90–160 reči (shema 2: 90–720, end kartica 90–1200)
-//   P2  animation prompt 60–220 reči, 60–330 kad se generiše duže od 10s (still: mora da bude null)
+//   P1  image prompt 90–160 reči (shema 2 i end kartica: 90–1200)
+//   P2  animation prompt 60–600 reči, 60–900 kad se generiše duže od 10s (still: mora da bude null)
 //   T4  gen_len je cela sekunda 3–15s koja pokriva use_len; prompt imenuje istu brojku
 //   C1  locked_description doslovno u image promptu svakog shota gde entitet učestvuje
 //   F1  svaki shot ima svoj klip, izvor ≥ use_out (still: slika postoji i čita se)
@@ -38,6 +38,8 @@
 //   R6  SCREEN DIRECTION bez imenovanog pokreta (shema 2)
 //   R7  still_motion se ne slaže sa tags.camera_motion
 //   R8  cena generisanja: klip duži od 10s (6 kr/s umesto 3) ili gen_len veći od potrebnog
+//   R9  dvosmislene reči u promptu i locku: or, either, kosa crta
+//   R10 glagol pokreta koji model čita doslovno: gomila ili telo sa glagolom živog bića, climb za hod
 //   C2  broj multi-visual klipova
 //
 // Nalaz uvek nosi izmerenu i očekivanu vrednost. Bez izmerene vrednosti izveštaj je
@@ -50,10 +52,11 @@ import { fileURLToPath } from 'node:url';
 import { probe } from './ffmpeg.mjs';
 import {
   EPS, animLimits, genCost, genLen, GEN_TIERS, LIMITS, MULTI_VISUAL_MARKERS, R1_AXES, R1_ESCALATION_AXES, R1_MAX_DIFFERING,
-  R4_MIN_WORDS, RENDER_MODES, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, STILL_MOTIONS,
+  R4_MIN_WORDS, R10_AGENCY, R10_ALONG, R10_CLAUSE_BREAKS, R10_CLIMB, R10_INERT, R10_LIGHT,
+  RENDER_MODES, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, STILL_MOTIONS,
   STILL_MOTION_CAMERA, TAGS,
   countWords, isStill, loadCameraLanguage, loadFixedPromptLines, loadStyleString,
-  normalize, q, r4Tokens, renderMode, round3, s1Violations,
+  normalize, q, r4Tokens, renderMode, round3, s1Violations, segments,
 } from './contract.mjs';
 
 /**
@@ -64,7 +67,7 @@ import {
 export const CHECKS = ['M1', 'T1', 'T2', 'T3', 'T4', 'S1', 'S2', 'S3', 'S4', 'S5', 'P1', 'P2', 'C1', 'F1'];
 
 /** ADVISORY kodovi, redosledom ADVISORY tabele. Nikad ne ulaze u exit code. */
-export const ADVISORY = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'C2'];
+export const ADVISORY = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'C2'];
 
 const near = (a, b) => Math.abs(a - b) < EPS;
 const fmt = (t) => Number(t).toFixed(3).replace(/\.?0+$/, '');
@@ -931,6 +934,127 @@ function checkR7(storyboard) {
   return out;
 }
 
+// ---------------------------------------------------------------- R9
+
+/** `or`, `either` i kosa crta: reči kojima prompt nudi izbor umesto da kaže šta jeste. */
+const R9_RE = /\b(?:or|either)\b|\//gi;
+
+/**
+ * Pogoci R9 u jednom tekstu, sa kratkim kontekstom oko prvog. Naziv bloka na početku reda
+ * (`WEARING/PROPS:`) nije proza, pa se briše pre merenja.
+ */
+export function r9Hits(text) {
+  const body = String(text).split('\n')
+    .map((l) => l.replace(/^[A-Z][A-Z0-9 /]*:/, (h) => ' '.repeat(h.length))).join('\n');
+  const hits = [...body.matchAll(R9_RE)];
+  if (!hits.length) return null;
+  const m = hits[0];
+  const ctx = body.slice(Math.max(0, m.index - 30), m.index + m[0].length + 25)
+    .replace(/\s+/g, ' ').trim();
+  const words = hits.map((h) => h[0].toLowerCase());
+  return { count: hits.length, ctx, words: [...new Set(words)].join(', ') };
+}
+
+/**
+ * Dvosmislena reč u promptu (vlasnik, 2026-12-03). Generator ne bira između dve mogućnosti
+ * dosledno nego svaki put iznova, pa isti lik ili predmet izađe drugačiji od shota do shota.
+ * Prompt kaže tačno jedno: „any text, any letters", ne „any text or letters".
+ *
+ * Signal, a ne nalaz: 113 polja u postojećim epizodama već nosi ove reči, većinom u
+ * `NOT IN FRAME` listama, i BLOCKING bi oborio završene epizode i naterao izmenu shotova koje
+ * niko nije prijavio. Na shotu koji se piše ili prepisuje at-qa ga čita kao nalaz.
+ *
+ * `locked_description` se meri jednom, kao lock, a iz prompta se briše pre merenja: C1 ga
+ * traži doslovno, pa bi inače isti signal stajao na svakom shotu sa tim lockom.
+ */
+function checkR9(storyboard, episode) {
+  const out = [];
+  const locks = [...entityIndex(episode).values()];
+  for (const e of locks) {
+    const h = r9Hits(e.locked_description || '');
+    if (h) {
+      out.push(signal('R9', `lock ${e.id}`,
+        `locked_description: „…${h.ctx}…"`, `${h.count}× ${h.words}`));
+    }
+  }
+  const texts = locks.map((e) => e.locked_description).filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  for (const s of flatShots(storyboard)) {
+    const fields = isStill(s)
+      ? [['image', s.image_prompt]]
+      : [['image', s.image_prompt], ['animation', s.animation_prompt]];
+    for (const [field, text] of fields) {
+      let body = String(text);
+      for (const t of texts) body = body.split(t).join(' ');
+      const h = r9Hits(body);
+      if (h) {
+        out.push(signal('R9', `shot ${s.shot_id}`,
+          `${field} prompt: „…${h.ctx}…"`, `${h.count}× ${h.words}`));
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- R10
+
+/** Alternacija iz liste fraza, najduža prva, sa reči kao jedinicom (`rise` ne hvata `sunrise`). */
+const alt = (words) => words.slice().sort((a, b) => b.length - a.length)
+  .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')).join('|');
+
+/**
+ * Neživ subjekat, pa njegov glagol u istoj klauzi. Prozor ne prelazi zarez, tačku-zarez, dvotačku
+ * ni reč koja otvara novu klauzu („heap … as the figures keep walking" — hoda neko drugi).
+ */
+const R10_SUBJECT_RE = new RegExp(
+  `\\b(?:${alt(R10_INERT)})\\b` +
+  `(?:(?!\\b(?:${alt(R10_CLAUSE_BREAKS)})\\b)[^,;:.]){0,80}?` +
+  `\\b(?:${alt(R10_AGENCY)})\\b`, 'g');
+const R10_ALONG_RE = new RegExp(
+  `\\b(\\w+)\\s+(?:${alt(R10_CLIMB)})(?:\\s+on)?\\s+(?:${alt(R10_ALONG)})\\b|\\bboulder\\s+to\\s+boulder\\b`, 'g');
+
+/**
+ * Pogoci R10 u jednom animation promptu, svaki kao isečak koji ga nosi. Fiksne linije
+ * (`PRESERVE:`, `FORBID:`) se ne mere: „style shifts" u FORBID-u nije glagol pokreta.
+ * @returns {string[]}
+ */
+export function r10Hits(text) {
+  const body = String(text).split('\n').filter((l) => !/^(?:PRESERVE|FORBID):/.test(l)).join('\n');
+  const hits = [];
+  for (const seg of segments(body)) {
+    for (const m of seg.matchAll(R10_SUBJECT_RE)) hits.push(m[0]);
+    for (const m of seg.matchAll(R10_ALONG_RE)) {
+      if (m[1] && R10_LIGHT.includes(m[1])) continue;
+      hits.push(m[0]);
+    }
+  }
+  return hits.map((h) => h.replace(/\s+/g, ' '));
+}
+
+/**
+ * Glagol pokreta koji video model čita doslovno (vlasnik, 2026-12-08; buffalo-jump 43–44).
+ * Model glagolu daje najčešće značenje za subjekat: „the heap rises" su bizoni koji ustaju,
+ * „climbs on along the foot of the cliff" je penjanje uz zid. Pravila i rečnik zamena su u
+ * `prompt-templates.md`, „Glagol pokreta".
+ *
+ * Meri se samo animation prompt: u image promptu „the face rises across the frame" opisuje
+ * nepokretan oblik, a slika se ne animira iz njega. Signal, ne nalaz, jer smisao rečenice nije
+ * jednoznačno merljiv („the heap of gold shifts" pod rukom koja ga gura je legitiman pokret);
+ * na shotu koji se piše ili prepisuje at-qa ga čita kao nalaz.
+ */
+function checkR10(storyboard) {
+  const out = [];
+  for (const s of flatShots(storyboard)) {
+    if (isStill(s) || !s.animation_prompt) continue;
+    const hits = r10Hits(s.animation_prompt);
+    if (!hits.length) continue;
+    const shown = hits.map((h) => (h.length > 70 ? `${h.slice(0, 67)}…` : h));
+    out.push(signal('R10', `shot ${s.shot_id}`,
+      `animation prompt: „${shown.join('" · „')}"`, `${hits.length}×`));
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- R8
 
 /**
@@ -989,6 +1113,8 @@ export function advise(storyboard, episode, opts = {}) {
     ...checkR6(storyboard, lists),
     ...checkR7(storyboard),
     ...checkR8(storyboard),
+    ...checkR9(storyboard, episode),
+    ...checkR10(storyboard),
     ...checkC2(storyboard),
   ]);
 }
@@ -1054,6 +1180,8 @@ const ADVISORY_TITLES = {
   R6: 'SCREEN DIRECTION bez imenovanog pokreta',
   R7: 'still_motion se ne slaže sa camera_motion',
   R8: 'cena generisanja — klip duži od 10s ili sekunde viška',
+  R9: 'dvosmislene reči u promptu — or, either, kosa crta',
+  R10: 'glagol pokreta koji model čita doslovno — gomila ili telo sa glagolom živog bića, climb za hod',
   C2: 'multi-visual klipovi',
 };
 
@@ -1066,6 +1194,16 @@ const ADVISORY_NOTES = {
   R8: 'Legenda: Omni 1.2 Flash naplaćuje 3 kr po sekundi do 10s, a 6 kr po sekundi iznad toga ' +
     '(`contract.mjs` `GEN_COST`). Klip od 11–15s je dozvoljen kad ga scena traži; ovo je pitanje ' +
     'da li traži, ne zabrana. „Sekunde viška“ su gen_len iznad najmanjeg koji pokriva use_len.',
+  R9: 'Legenda: prompt kaže tačno jedno; generator između dve ponuđene mogućnosti bira svaki ' +
+    'put iznova, pa se isti lik ili predmet razlikuje od shota do shota. `locked_description` se meri ' +
+    'jednom (red `lock <id>`), a nazivi blokova (`WEARING/PROPS:`) se ne mere. Na shotu koji se piše ' +
+    'ili prepisuje ovo je nalaz (at-qa).',
+  R10: 'Legenda: neživo (gomila, tela, statua) se pomera samo gravitacijom ili spoljnom silom ' +
+    '(falls, drops, lands, slides down, is dragged); glagol živog bića (rises, climbs, shifts, ' +
+    'stirs, walks, reaches) model izvede kao životinju koja ustaje i hoda. `climbs along` vodi lik ' +
+    'uz zid umesto duž njega: hod po tlu je `walks along the level path`. Meri se samo animation ' +
+    'prompt. Rečnik zamena: `prompt-templates.md`, „Glagol pokreta". Na shotu koji se piše ili ' +
+    'prepisuje ovo je nalaz (at-qa).',
   C2: 'Legenda: meri se deklaracija u `animation_prompt`-u (`OPENING VISUAL`, `MIDDLE VISUAL`, …), ' +
     'ne posebno polje u `storyboard.json`.',
 };

@@ -325,6 +325,24 @@ najlakše zaboravi:
 - **Tih kadar se piše usporenim pokretom**, ne odsustvom pokreta: dah, plamen, prašina u svetlu,
   spor push kamere.
 
+## Glagol pokreta — model ga čita doslovno
+
+**Važi za clip shotove.** Pune odredbe i rečnik zamena su u `prompt-templates.md`, „Glagol
+pokreta" (AGENTS pravilo 29). Buffalo-jump 8. dec 2026: „the heap rises" je podiglo mrtve bizone
+na noge, a „climbs on along the foot of the cliff" je mladića popelo uz zid litice. Ukratko:
+
+- **Svaka rečenica proreza kaže ko se kreće, šta ga pokreće i po čemu ide.** Glagol se bira tako
+  da ima samo jedno fizičko čitanje za taj subjekat.
+- **Neživo i mrtvo samo pada, klizi, sipa se ili ga neko vuče**: `falls`, `drops`, `lands`,
+  `slides down`, `is dragged`. Nikad `rises`, `climbs`, `shifts`, `stirs`, `walks`, `reaches`
+  (R10). Rast gomile ima uzrok u kadru, a mrtvo telo je mlitavo već na slici, glave oborene.
+- **Lik ide kuda su mu okrenuti telo i stopala, po podlozi koja je nacrtana.** Hod duž zida:
+  telo niz stazu, `walks along the level path`, stopala ravno na zemlji. `climb` samo za stvarno
+  penjanje, uz hvat i cilj. Kamera je `locked` kad je geometrija poenta, jer push preko kamenja
+  tera model da dopisuje teren.
+- **Glagol iz naracije se ne prepisuje u prompt** („reached his hiding place" → `the top of the
+  heap is level with the mouth of the ledge`).
+
 ## Dužina klipa i cena (Omni 1.2)
 
 Flow generiše svaku celu sekundu od 3 do 15. Cena je **3 kr/s do 10s, 6 kr/s iznad** — klip od

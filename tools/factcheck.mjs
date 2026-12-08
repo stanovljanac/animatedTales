@@ -414,7 +414,7 @@ export function checkEpisode(dir) {
     }
   }
 
-  // ---- šta nije provereno (pravilo 32) ----
+  // ---- šta nije provereno (pravilo 33) ----
   for (const s of doc.sources) {
     if (read(s.id)) continue;
     const claims = doc.claims.filter((c) => c.support.some((sp) => sp.source === s.id)).map((c) => c.id);

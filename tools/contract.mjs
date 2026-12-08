@@ -118,6 +118,39 @@ export const S2_BLOCKS_V2 = [...S2_BLOCKS, 'SUBJECT', 'DETAIL'];
 /** S3: reči koje impliciraju rez unutar klipa (schemas.md §4). */
 export const S3_WORDS = ['then', 'later', 'afterwards', 'cuts to', 'meanwhile'];
 
+/**
+ * R10: glagol pokreta koji video model čita doslovno (vlasnik, 2026-12-08). Model glagolu daje
+ * najčešće značenje za subjekat koji ga nosi: „the heap rises" je za njega „bizoni ustaju", pa su
+ * mrtve životinje u buffalo-jump 44 ustale i krenule ka mladiću, a „climbs on along the foot of the
+ * cliff, from boulder to boulder" (43) je postalo penjanje uz vertikalan zid.
+ *
+ * Neživ subjekat (gomila, tela, statua) sme samo glagole gravitacije i spoljne sile (falls, drops,
+ * lands, slides down, is dragged); glagoli ispod pripadaju živom biću. Liste su namerno uske:
+ * široka verzija (svaki `climb`, svaka gomila u rečenici) je na jedanaest epizoda dala 62 pogotka,
+ * skoro sve lažne („the light climbs the wall", „the people reach the heap").
+ */
+export const R10_INERT = [
+  'heap', 'heaps', 'pile', 'piles', 'mound', 'mounds', 'bodies', 'carcass', 'carcasses',
+  'corpse', 'corpses', 'statue', 'statues', 'skeleton', 'skeletons', 'the dead',
+];
+export const R10_AGENCY = [
+  'rise', 'rises', 'rising', 'rose', 'climb', 'climbs', 'climbing',
+  'stand up', 'stands up', 'standing up', 'get up', 'gets up', 'getting up',
+  'shift', 'shifts', 'shifting', 'stir', 'stirs', 'stirring', 'wake', 'wakes', 'waking',
+  'walk', 'walks', 'walking', 'crawl', 'crawls', 'crawling',
+  'move toward', 'moves toward', 'moving toward', 'move forward', 'moves forward', 'moving forward',
+  'reach', 'reaches', 'reaching', 'come alive', 'comes alive', 'coming alive', 'comes toward',
+  'lifts its head', 'lift their heads', 'raises its head', 'raise their heads',
+  'turns its head', 'turn their heads',
+];
+/** Reči koje prekidaju vezu subjekta i glagola: posle njih glagol pripada drugoj klauzi. */
+export const R10_CLAUSE_BREAKS = ['as', 'while', 'when', 'where', 'who', 'which', 'that', 'and the', 'and a', 'and his', 'and her', 'and their'];
+/** Vertikalni glagol uz horizontalan pravac: lik koji „climbs along" ide uz zid, ne duž njega. */
+export const R10_CLIMB = ['climb', 'climbs', 'climbing', 'clambers', 'clambering', 'scrambles', 'scrambling'];
+export const R10_ALONG = ['along', 'across', 'sideways'];
+/** Svetlo, senka i dim smeju da „climb along": nemaju telo koje bi se penjalo. */
+export const R10_LIGHT = ['light', 'sunlight', 'moonlight', 'glow', 'shadow', 'shadows', 'sun', 'moon', 'flame', 'flames', 'fire', 'smoke', 'mist', 'haze'];
+
 /** Pragovi iz BLOCKING tabele (docs/plan/C06-lint-blocking.md). */
 export const LIMITS = {
   // T2, clip. Od Omni 1.2 Flash (2026-11-21) Flow generise 3-15s, pa je tvrdi plafon 15.
@@ -146,21 +179,31 @@ export const LIMITS = {
   // poslednji prorez je propisivao mirovanje, pa je klip stao pre kraja naracije. Novi
   // oblik (prompt-templates.md, „Animation template") opisuje svaki prorez do kraja
   // `gen_len`-a sa dve recenice, i to ne staje u 110.
-  animWords: { min: 60, max: 220 },
+  animWords: { min: 60, max: 600 },
   // P2 za generisanje duze od 10s (Omni 1.2, 2026-11-21). Pravilo proreza (nijedan duzi od
   // 2.5s, svaki sa dve recenice) daje 6-7 proreza na 13-15s: ~25 reci po prorezu plus ~77 reci
   // fiksnih linija je 230-260, sto ne staje u 220. Plafon raste srazmerno duzini (220 x 15/10),
   // a prompt se ne skracuje — isto obrazlozenje kao pri udvostrucenju od 2026-10-10.
-  animWordsLong: { min: 60, max: 330 },
-  imageWordsV2: { min: 90, max: 720 },  // P1, shema 2 — tvrd plafon
+  //
+  // 2026-12-03, vlasnik: „ne postoji limit, što bolje objasnimo, dobićemo sigurniji model".
+  // Plafoni su i dalje skraćivali prozu: buffalo-jump 17 je morao da izgubi pola proreza da stane
+  // u 220, a nastavak scene traži da se kostim, svetlo i kamera prepišu doslovno iz prethodnog
+  // shota, što košta reči. P1 shema 2: 720 -> 1200 (koliko end kartica, koja u Flow-u radi);
+  // P2: 220 -> 600, a preko 10s 330 -> 900 (isti odnos 15/10). Plafon ostaje samo kao zaštita
+  // od slučajno udvostručenog teksta; ako Flow ikad počne da seče prompt, ovde se spušta.
+  animWordsLong: { min: 60, max: 900 },
+  imageWordsV2: { min: 90, max: 1200 }, // P1, shema 2 — tvrd plafon
   // P1, shema 2, poslednji shot. End kartica je rekapitulacija cele priče na jednom posteru:
   // tri locka (~130 reči) + `TITLE` + `BUTTON` (~70) + raspored po trećinama. Uvedena je na
   // 600 kad je obican plafon bio 360 (heavenly-horses); od 2026-10-10 je i ona udvostrucena.
   // Pomera se plafon, ne proza.
   endCardWords: { min: 90, max: 1200 },
-  imageSoft: { min: 360, max: 520 },    // R5, shema 2 — meki ciljni opseg (ADVISORY), bez end kartice
-  animSoft: { min: 150, max: 210 },     // R5, shema 2 — meki ciljni opseg animation prompta (ADVISORY)
-  animSoftLong: { min: 200, max: 320 }, // R5, shema 2 — isto, za generisanje duze od 10s
+  // R5, shema 2 (ADVISORY). Od 2026-12-03 meri samo prekratak prompt: gornja granica je jednaka
+  // tvrdom plafonu, jer duži i precizniji prompt više nije signal (vidi P1/P2 iznad). Donja
+  // granica ostaje: kratak animation prompt je skoro uvek telegrafski prorez.
+  imageSoft: { min: 360, max: 1200 },   // bez end kartice
+  animSoft: { min: 150, max: 600 },
+  animSoftLong: { min: 200, max: 900 }, // generisanje duze od 10s
   maxLocks: 3,                          // S5 — PRIMARY + najviše dva SECONDARY
   t1Drift: 0.2,                      // T1
 };

@@ -27,7 +27,7 @@ Izlaz: `episodes/<slug>/qa-report.md` sa **dve strogo odvojene sekcije**. Exit c
 | S2 | obavezni blokovi u image promptu: `CAMERA`, `FRAME LAYOUT`, `FACING`, `SCREEN DIRECTION`, `NOT IN FRAME` | — |
 | S3 | reči koje impliciraju rez unutar klipa: `then`, `later`, `afterwards`, `cuts to`, `meanwhile` (u animation promptu) | — |
 | P1 | dužina image prompta | 90–160 reči |
-| P2 | dužina animation prompta | 60–100 reči *(važeće: 60–220; 60–330 kad je `gen_len` preko 10s)* |
+| P2 | dužina animation prompta | 60–100 reči *(važeće od 2026-12-03: 60–600; 60–900 kad je `gen_len` preko 10s)* |
 | C1 | `locked_description` iz `episode.json` prisutan **doslovno** u svakom shotu gde lik učestvuje | — |
 | F1 | svaki shot ima svoj `shots/partNN.mp4`, izvor ≥ `use_out` | — |
 

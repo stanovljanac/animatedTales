@@ -138,7 +138,7 @@ Izveštaj u tri odvojena dela, pa **stani** (narraciju snima vlasnik):
 
 - **Strukturne provere:** `factcheck.mjs` BLOCKING 0, ADVISORY N. Napiši da ovo nije potvrda tačnosti.
 - **Pregled smisla:** svaka `E` stavka sa presudom iz koraka 5; šta je ispravljeno i zašto.
-- **Nije provereno:** izvori `not_read` i `summary` i rečenice koje od njih zavise (pravilo 32).
+- **Nije provereno:** izvori `not_read` i `summary` i rečenice koje od njih zavise (pravilo 33).
   Reči: N / ~1.160.
 
 ## Šta ovaj skil ne radi

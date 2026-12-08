@@ -5,10 +5,9 @@ Redosled blokova nije preporuka — model čita s početka, pa ono što je front
 težine. Zato identitet lika ide gore, a isključenja dole.
 
 Dužine su BLOCKING: **P1 = 90–160 reči** za image (shema 1; shema 2 ima svoj plafon, niže) i
-**P2 = 60–220 reči** za animation (obe sheme; **60–330** kad se klip generiše duže od 10s), po kanonskom brojaču iz `schemas.md` §0.6. Taj
-brojač broji i nazive blokova (`FRAME LAYOUT:` = 2 reči) i vremenske oznake (`0–1s:` = 1 reč), pa
-je gornja granica uža nego što deluje: `STYLE` blok pojede 16 reči, a svaki `locked_description`
-još 25–40.
+**P2 = 60–600 reči** za animation (obe sheme; **60–900** kad se klip generiše duže od 10s), po kanonskom brojaču iz `schemas.md` §0.6.
+Od 2026-12-03 plafoni nisu budžet nego zaštita od greške (udvostručen tekst): prompt je onoliko dug
+koliko treba da bude jednoznačan i ništa se ne skraćuje da bi stalo (odeljak ispod).
 
 > **Namerno ponavljanje, tri dozvoljena izuzetka:** kanonski style string iz `style-string.md`,
 > `locked_description` iz `episode.json` i fiksne `PRESERVE`/`FORBID` linije animation šablona
@@ -16,6 +15,30 @@ još 25–40.
 > su fiksne linije, ne šablon za popunjavanje. R4 sva tri izuzima iz provere ponavljanja n-grama
 > (`schemas.md` §4.1 i §5.6 tačka 2). Sama `PRESERVE` linija nosi 13 reči, pa bi bez izuzeća
 > obarala prag „>12" na svakom paru shotova.
+
+## Jednoznačan prompt — tačno jedno, reč po reč
+
+Vlasnik, 2026-12-03. Generator ne bira između ponuđenih mogućnosti dosledno nego svaki put
+iznova, pa isti lik, kostim ili predmet izađe drugačiji od shota do shota, a u nastavku scene
+ispadne drugi čovek. Važi za image i animation prompt, za sve sheme.
+
+1. **Nikad „ovo ili ono".** U promptu nema `or`, `either` ni kose crte (`wolf hide/calf skin`).
+   Odluči šta je u kadru i napiši samo to. I u `NOT IN FRAME` listi: `any text, any letters`, ne
+   `any text or letters`. **R9** to meri; signal je ADVISORY jer ga završene epizode već nose, ali je
+   na shotu koji pišeš ili prepisuješ nalaz.
+2. **Ništa neodređeno što se može odrediti.** Ne `some animals`, `a few figures`, `something like`,
+   `maybe`, `various`, `a disguise`: reci koja vrsta, koliko, koje boje, koja strana tela, kojom
+   rukom, na kojoj trećini ekrana, u kom pravcu i kojom brzinom. Za tačan broj važi „Generator ne
+   broji predmete" (`AGENTS.md` §3).
+3. **Kostim i predmet su opisani do kraja**: materijal, boja, gde je na telu, kako se nosi, šta se
+   vidi a šta ne. `a grey wolf hide over his back and shoulders, the wolf head worn as a hood low over
+   his brow, his face visible under the snout`, ne `a wolf disguise`.
+4. **Više reči je bolje od dvosmislene reči.** Plafoni (P1 1200, P2 600, a 900 preko 10s) su samo
+   zaštita od greške. Prorez sme da ima i treću rečenicu kad mu treba da kaže tačno ko, čime, kuda
+   i koliko brzo.
+5. **Narracija koja nabraja varijante nije uputstvo za prompt.** „Wolf hides, or the skins of
+   bison calves" znači da je bilo i jednog i drugog, ne da kadar sme da bude bilo šta. Prompt bira
+   jednu varijantu i drži je kroz celu scenu („Nastavak scene" niže).
 
 ---
 
@@ -59,6 +82,12 @@ Pravila za `ACTION` i blokove koji ga prate (`FRAME LAYOUT`, `FACING`, `SCREEN D
    okrenuti („his drawn-back arm and gaze point toward the left"), ne kuda je nešto već poletelo.
 6. **Meta je vidljiva.** Kad radnja ide ka nečemu (zid, jama, reka, drugi lik), ono je u kadru i
    na stranu ekrana na koju je radnja okrenuta, da animation prompt ima kuda da vodi pokret.
+7. **Telo i stopala su okrenuti tamo kuda će lik ići.** Model pomera lik „napred" od poze. Lik
+   koji treba da ide duž zida ne stoji licem ka zidu, nego telom niz stazu; podloga po kojoj ide
+   je nacrtana i imenovana (`a level footpath of packed earth`). Vidi „Glagol pokreta" 5–7.
+8. **Nepokretno i mrtvo se na slici čita kao takvo.** Mrtva životinja leži mlitavo na boku,
+   glave oborene u prašinu; podignuta glava je stado koje se odmara, i klip ga podiže na noge.
+   Vidi „Glagol pokreta" 4.
 
 Provera: ako bi se slika zamrznula tačno ovde, da li klip posle nje ima šta da pokaže u svih
 `gen_len` sekundi? Ako je odgovor „skoro ništa, sve se već desilo", slika je iz sredine.
@@ -77,6 +106,37 @@ radnja kreće iz poze spremnosti, a ishod stiže u poslednjim prorezima.
 
 Početni frejm i filter ([`flow-filter.md`](flow-filter.md)) idu zajedno: slika bez kontakta,
 rane, leta ili skoka retko je ona koju Flow odbije, pa je ovo i prva linija odbrane.
+
+### Nastavak scene — isti izgled, nova radnja
+
+Kad shot nastavlja prethodni (isti lik na istom mestu, radnja samo teče dalje), gledalac ga čita
+kao isti kadar posle reza. Lock čuva lice i osnovnu odeću. Sve ostalo (prerušavanje, ogrtač,
+rekvizit u ruci, doba dana, strana ekrana) model crta iz reči ovog prompta, pa svaka nova reč daje
+novi izgled, a isti lik ispadne drugi čovek.
+
+1. **Pre pisanja pročitaj image i animation prompt prethodnog shota** i prepiši **reč po reč** kostim i
+   rekvizite van locka, `LIGHT`, `PALETTE`, `CAMERA`, stranu ekrana na kojoj lik stoji i tag
+   `time_light`. Bez parafraze: `grey wolf hide` ne postaje `wolf pelt`, `low golden sun from the
+   left` ne postaje `warm evening light`. Svaka nova reč je novi crtež.
+1a. **Prvi shot scene postavlja kanonski tekst** kostima i rekvizita; svaki sledeći shot iste scene
+   ga nosi neizmenjen, kao `locked_description`, i u image i u animation promptu. Scena je niz
+   uzastopnih shotova sa istim likom u istoj radnji ili na istom mestu, i kad se kadar menja (širi,
+   bliži, odozgo): buffalo-jump 15–18 je jedna scena trkača. `CAMERA` i strana ekrana se menjaju samo kad
+   je promena kadra sama poenta shota, i tada se pazi na osu: buffalo-jump 18 vodi trkača i krave pravo
+   ka kameri, kao most između 17 (krava ide ulevo, ka trkaču) i 22–23 (stado ide udesno).
+2. **Menja se samo radnja**: nova poza spremnosti u `ACTION`, po potrebi bliži ili širi kadar, i ono
+   što radnja uvodi u kadar (krava koja tek diže glavu, ne nov kostim).
+3. **Narracija koja nabraja varijante ne menja kostim istom liku.** „Wolf hides, or the skins of bison
+   calves" ne znači da trkač između dva nastavka presvlači kožu. Drugu varijantu nosi drugi lik koji
+   je vidljivo drugi (stoji u kadru pored prvog), ili je u kadru nema.
+4. **Varijantu koju model sam nudi stavi u `NOT IN FRAME`** (`any calf skin, any horns on the runner`).
+5. **R1 (pet od šest istih osa) i R4 (ponovljeno svetlo i kostim) su kod nastavka očekivani** i nisu
+   nalaz. To je cena kontinuiteta, kao kod `link_group`-a.
+
+Primer (buffalo-jump, 3. dec 2026): shot 16 je trkač pod vučjom kožom u zlatnom satu. Shot 17 je
+isti lik (isti lock), ali mu je prompt dao „tawny bison calf skin with small horn nubs", kasno
+popodne i drugu stranu tela, pa je slika ispala drugi čovek u žutoj koži. Popravka: 17 preuzima
+vučju kožu, svetlo i kameru iz 16 i menja samo radnju (doziva kao izgubljeno tele, krava diže glavu).
 
 
 Četiri bloka od `CAMERA` do `SCREEN DIRECTION` plus `NOT IN FRAME` su ono što meri **S2**; njihova
@@ -150,7 +210,7 @@ bio je „izričito zadržan kadar" (`hold to the end`), a poslednji prorez je b
 2. **Prvi prorez je `0–1s:`, nijedan nije duži od 2.5s.** Okvirno (Omni 1.2, svaka cela sekunda
    3–15): 3s → 3 proreza od ~1s, 4–5s → 3, 6–7s → 3–4, 8–9s → 4–5, 10s → 5, 11–12s → 5–6,
    13–15s → 6–7. Pravilo je isto na svakoj dužini; samo broj proreza raste sa njom.
-3. **Svaki prorez su dve rečenice, ~20–30 reči.** Prva: glavna radnja — ko ili šta, kojim delom
+3. **Svaki prorez ima najmanje dve rečenice, ~20–40 reči**, a sme i treću kad mu treba da bude jednoznačan. Prva: glavna radnja — ko ili šta, kojim delom
    tela ili kojim predmetom, u kom smeru ekrana, kojom brzinom. Druga: šta se u istom trenutku još
    pomera — drugi likovi, tkanina, kosa, plamen, dim, voda, svetlo.
 4. **Poslednji prorez je nastavak, ne razrešenje.** Radnja traje istim ritmom: hod se nastavlja,
@@ -165,14 +225,95 @@ bio je „izričito zadržan kadar" (`hold to the end`), a poslednji prorez je b
 7. **Promena svetla ili vremena je proces sa smerom**, ne stanje: `the light on the facade slides
    from gold to deep orange`, ne `the light changes`.
 
-Budžet: `MOTION BUDGET` 22 reči, četiri-pet proreza po ~25, `CAMERA` i `ENVIRONMENT` ~30,
-`PRESERVE` i `FORBID` 25 — **~190–210**. Plafon je 220 (P2), meki cilj 150–210 (R5, shema 2).
-Kad ne staje, skraćuje se `ENVIRONMENT`, nikad prorez.
+Dužina: `MOTION BUDGET` 22 reči, četiri-pet proreza po ~25–40, `CAMERA` i `ENVIRONMENT` ~30,
+`PRESERVE` i `FORBID` 25 — obično **200–300**. Plafon je 600 (P2), a R5 javlja samo prompt kraći
+od 150. Ništa se ne skraćuje da bi stalo: jednoznačan prorez je važniji od kratkog.
 
-**Dugo generisanje (11–15s) ima viši plafon.** Šest-sedam proreza po ~25 reči uz ~77 fiksnih je
-230–260 reči i ne staje u 220, pa za `gen_len` preko 10s važi **P2 60–330, meki cilj 200–320**.
-Plafon se podiže, prompt se ne skraća. Kratko generisanje (3s) ima tri proreza od ~1s i staje u
+**Dugo generisanje (11–15s)** ima šest-sedam proreza, pa za `gen_len` preko 10s važi **P2 60–900**
+(R5 javlja ispod 200). Plafon se podiže, prompt se ne skraća. Kratko generisanje (3s) ima tri proreza od ~1s i staje u
 običan raspon: jedna radnja i jedan sporedni pokret po prorezu, i dalje bez mirovanja.
+
+### Glagol pokreta — doslovno, sa nosiocem, silom i podlogom
+
+Vlasnik, 2026-12-08. Video model ne čita nameru rečenice. Glagolu daje **najčešće značenje za
+subjekat koji ga nosi** i izvodi ga fizički, od poze na slici. Buffalo-jump, isti dan:
+
+- **44** („The animals piled up until they reached his hiding place"): prompt je tražio da se
+  gomila „shifts and rises" i „climbs" uz otvor. Za model je `bison … rises` bizon koji ustaje.
+  Mrtve životinje su ustale, oživele i krenule ka mladiću u pećini.
+- **43** (mladić ide ka ispustu): prompt je rekao „climbs on along the foot of the cliff, from
+  boulder to boulder" i „his hand touching the stone", a na slici je mladić stajao licem ka zidu.
+  Jedini put „napred" bio je uz zid. Popeo se uz vertikalnu liticu kao da je pod, prešao preko
+  pećine, a kamera u pokretu je otkrivala novo kamenje koje je model dopisivao.
+
+Pravila, za svaki prorez:
+
+1. **Svaki pokret ima nosioca, silu i podlogu.** Rečenica kaže **ko ili šta** se kreće, **šta ga
+   pokreće** (sopstvene noge, gravitacija, vetar, uže, ruka drugog lika) i **po čemu ide** (ravna
+   staza, padina nizbrdo, vazduh pri padu, voda). Ne „the band of humps climbs up the opening",
+   nego „a dark bison drops from the top edge of the opening and lands on top of the heap".
+2. **Neživo i mrtvo dobija samo glagole gravitacije i spoljne sile**: `falls`, `drops`,
+   `tumbles`, `lands`, `slides down`, `rolls down`, `spills`, `scatters`, `pours`, `sifts`,
+   `is dragged`, `is pushed`, `is lifted by <ko>`. **Nikad glagol živog bića**: `rises`,
+   `climbs`, `stands up`, `gets up`, `shifts`, `stirs`, `wakes`, `walks`, `crawls`,
+   `moves toward`, `reaches`, `comes alive`, `lifts its head`, `turns its head`. **R10** to meri.
+3. **Rast i nagomilavanje imaju uzrok u kadru.** Gomila, voda, plamen ni gužva ne rastu sami od
+   sebe. Napiši šta se dodaje, odakle dolazi i gde završava: „a body drops from the top edge …
+   lands on the heap; the top of the heap is higher after each landing". Odakle dolazi, mora da
+   se vidi ili nasluti na slici (prašina koja pada sa ivice, mlaz iz kanala). Rast bez uzroka
+   model popuni nečim što samo ulazi u kadar, najčešće živim bićem.
+4. **Mrtvo telo izgleda mrtvo već na slici i ostaje mlitavo kroz ceo klip.** Image prompt:
+   `lies limp on its side, legs folded against the belly, head hanging down in the dust and turned
+   away from the camera, pale dust caked on the flank`, a `NOT IN FRAME: any standing animal, any
+   raised head, any animal walking`. Životinja koja leži podignute glave je za model stado koje se
+   odmara, pa je klip podiže na noge. U animaciji je telo `lies limp where it landed`. Nikad
+   `motionless`, `still` ni `settles` (zamrzavaju klip, „Pravila proreza" 5), i nikad `dead`
+   (filter, `flow-filter.md`).
+5. **Lik ide samo tamo kuda su mu okrenuti telo i stopala.** Model pomera lik „napred" od poze sa
+   slike, a hod u stranu ne pravi pouzdano. Lik koji treba da ide duž zida stoji na slici
+   **telom i stopalima okrenut niz stazu**, i to `FACING` kaže izričito (`his body and both feet
+   pointed along the path toward the ledge`). Kamera tada gleda duž zida (lik s leđa ide od
+   kamere) ili je lik u profilu. Lik s leđa okrenut licem ka zidu ide samo uz zid.
+6. **Hod po tlu je izgovoren, penjanje se piše samo kad je stvarno.** Hod: `walks along the level
+   path`, `both moccasins landing flat on the packed earth with every step`, a zid je `upright at
+   his right side an arm's length away`. Penjanje (`climb`, `clamber`, `scramble`, `from boulder to
+   boulder`, ruka na steni) ide samo kad lik zaista treba da se penje. Tada se imenuju čime se drži,
+   po čemu ide i dokle: `grips the rope with both hands and pulls himself up the ladder rung by rung
+   toward the hatch at the upper edge`. Vertikalni glagol uz horizontalan pravac (`climbs along`,
+   `climbs across`) je uvek greška; R10 ga meri.
+7. **Podloga je nacrtana u slici, ne samo pomenuta u animaciji.** Lock sa „steep slope of
+   boulders" vuče lik na kamenje (43: na jednoj slici stoji na krovu pećine). `SETTING` i
+   `FRAME LAYOUT` imenuju podlogu po kojoj lik ide i njen odnos prema cilju (`a level footpath of
+   packed earth … the ledge, its floor level with the path`). `NOT IN FRAME` dobija ono što bi mu
+   se isprečilo (`any boulder on the path`).
+8. **Kamera ne otkriva teren koji slika ne pokazuje kad je geometrija poenta** (litica, ispust,
+   staza, stepenište, zid). Tada je `CAMERA: locked on …`. Push ili track preko kamenja tera model
+   da dopisuje novo kamenje, nove pećine i nove ivice.
+9. **Glagol iz naracije nije glagol prompta.** „The animals piled up until they **reached** his
+   hiding place": `reached` u promptu znači da životinje prilaze mladiću. Naracija se prevodi u
+   fizički uzrok i vidljivo stanje: `the top of the heap is level with the mouth of the ledge, an
+   arm's length from his feet`.
+
+**Rečnik**: šta hoćeš da se vidi, šta model čuje, šta pišeš.
+
+| Hoćeš da se vidi | Ne piši (model čuje) | Piši |
+|---|---|---|
+| gomila tela raste | `the heap rises`, `shifts`, `climbs`, `grows` bez uzroka (životinje ustaju i hodaju) | `a dark bison drops from the top edge of the opening and lands on top of the heap; the top of the heap is higher after each landing` |
+| gomila stiže do lika | `the animals reach him`, `come up to the ledge` (prilaze mu) | `the top of the heap is level with the mouth of the ledge, an arm's length from his feet` |
+| mrtvo telo | `lies still`, `motionless` (zamrzava klip), `dead` (filter), `lying with its head up` (odmara se, pa ustaje) | `lies limp on its side, legs folded, head hanging down in the dust` |
+| telo pada | `the bison jumps`, `leaps` (živa odluka) | `pitches forward over the edge and drops out of the frame below the lip, its legs trailing` |
+| lik ide duž zida ili litice | `climbs on along the foot of the cliff`, `from boulder to boulder`, `hand touching the stone` (penje se uz zid) | `walks along the level path at the foot of the vertical face, both feet landing flat on the ground with every step` |
+| lik se zaista penje | `climbs up` (bez hvata i cilja) | `grips the rope with both hands and pulls himself up the ladder rung by rung toward the hatch at the upper edge` |
+| lik ustaje | `rises` (lebdi, uzdiže se) | `pushes himself up onto his feet, both hands on his knees` |
+| predmet se diže | `the bowl rises` (sam od sebe) | `the old woman lifts the bowl from her lap with both hands` |
+| predmet se pomera | `the cart moves forward` (bez sile) | `the ox leans into the yoke and drags the cart forward` |
+| svetlo i senka napreduju | `the light changes` (stanje) | `the band of gold light narrows from below`, `the light slides up the wall` |
+| dim, para, iskre | ovde je `rises` u redu: nema živog čitanja | `smoke rises from the fire and drifts toward the right` |
+
+Provera pre upisa: za svaki glagol u prorezima pitaj **„šta bi ovo značilo da ga čita neko ko
+vidi samo sliku i ovu rečenicu?"** Ako je odgovor „životinja ustaje", „lik se penje uz zid"
+ili „nešto ulazi u kadar bez razloga", glagol se menja po rečniku. Važi i kad je shot prošao Flow
+filter: 43 i 44 su prošli, a pričali su pogrešnu priču.
 
 ### Dužina generisanja (Omni 1.2)
 
@@ -247,14 +388,17 @@ pravilo 1 na delu.
 
 ## Kontrolna lista pre upisa u `storyboard.json`
 
-1. Prebroj obe dužine kanonskim brojačem, ne na oko — 90–160 i 60–220 (60–330 kad je `gen_len` preko 10s).
+1. Prebroj obe dužine kanonskim brojačem, ne na oko — 90–160 i 60–600 (60–900 kad je `gen_len` preko 10s).
 2. Pet naziva blokova stoji u image promptu, verzalom i sa dvotačkom.
 3. Nijedna zabranjena prostorna fraza (lista A u `camera-language.md`).
 4. Nijedna od pet reči koje impliciraju rez, u animation promptu.
 5. `locked_description` svakog lika iz `shot.characters[]` stoji doslovno u image promptu.
    `ACTION` je početni frejm, ne sredina scene (`node tools/flow-risk.mjs` to meri).
-6. Prorezi animation prompta idu do `gen_len`, svaki nosi dve rečenice pokreta, i nijedan ne
+6. Prorezi animation prompta idu do `gen_len`, svaki nosi najmanje dve rečenice pokreta, i nijedan ne
    propisuje mirovanje („Pravila proreza").
+7. Svaki glagol pokreta ima nosioca, silu i podlogu; neživo i mrtvo dobija samo glagole
+   gravitacije i spoljne sile, rast ima uzrok u kadru, a lik ide kuda su mu okrenuti telo i
+   stopala („Glagol pokreta", R10).
 
 ---
 
@@ -264,7 +408,7 @@ pravilo 1 na delu.
 > pravila po tom broju, pa postojeće epizode ostaju validne bez prepravke. Nove epizode se pišu
 > po ovom odeljku. Obrazloženje promene je u `schemas.md` §3.3.1.
 
-Tri stvari se menjaju: plafon je **90–720 reči** (meki cilj 360–520, R5), uvode se blokovi
+Tri stvari se menjaju: plafon je **90–1200 reči** (R5 javlja ispod 360), uvode se blokovi
 `SCALE` i `DETAIL`, i redosled blokova prestaje da bude preporuka — **`SUBJECT` i `SCALE` idu pre
 kamera-blokova**, jer je to jedino mesto na kome front-loading nešto znači.
 
@@ -386,7 +530,7 @@ Uz to:
   uopšte.
 - `still_motion: hold`, `tags.camera_motion: locked`, `tags.location: end-card`.
 
-**Plafon je 1200, ne 720** (`LIMITS.endCardWords`, P1 na poslednjem shotu; R5 ga ne meri).
+**Plafon je 1200** (`LIMITS.endCardWords`, P1 na poslednjem shotu; R5 ga ne meri), od 2026-12-03 isti kao za običan shot.
 Uveden je kao 600 dok je obični plafon bio 360 — tri locka (~130 reči) + `TITLE` + `BUTTON` (~70)
 + raspored po trećinama nisu stajali u 360, a skraćivanje bi izbacilo baš uloge koje karticu čine
 rekapitulacijom — i udvostručen je zajedno sa ostalim plafonima 2026-10-10. Glavni likovi i ključni rekvizit idu kao
@@ -395,8 +539,10 @@ lockovi (najviše tri); mesta u dubini idu kratkim opisom u `FRAME LAYOUT`. Prim
 
 ## Kontrolna lista pre upisa (shema 2)
 
-1. Prebroj obe dužine kanonskim brojačem: **90–720** i **60–220** (60–330 za
-   `gen_len` preko 10s; meki ciljevi 360–520 i 150–210, odnosno 200–320). Cilj je pokrivenost, ne broj.
+1. Prebroj obe dužine kanonskim brojačem: **90–1200** i **60–600** (60–900 za
+   `gen_len` preko 10s; R5 javlja ispod 360, 150, odnosno 200). Cilj je pokrivenost, ne broj.
+1a. Nijedan `or`, `either` ni kosa crta (R9), ni neodređena reč koja se može odrediti
+   („Jednoznačan prompt" na vrhu).
 2. Sedam naziva blokova stoji u image promptu, plus `SCALE` kad je entitet `scale_critical`.
 3. `characters[0]` je vizuelni subjekt kadra i njegov lock stoji **u `SUBJECT` bloku**.
 4. `visual_priority` ima 3–5 stavki i `[0]` imenuje PRIMARY lock.
@@ -405,4 +551,9 @@ lockovi (najviše tri); mesta u dubini idu kratkim opisom u `FRAME LAYOUT`. Prim
 7. `locked_description` nosi identitet — ako u njemu piše poza, greška je u `episode.json`.
    `ACTION` je početni frejm (nema leta, kontakta ni ishoda), `node tools/flow-risk.mjs` ne javlja rizik.
 8. Animation prompt po „Pravilima proreza": prorezi do `gen_len`, nijedan duži od 2.5s, svaki sa
-   dve rečenice pokreta, poslednji nastavlja radnju — nigde `hold`, `still`, `settles`, `freezes`.
+   najmanje dve rečenice pokreta, poslednji nastavlja radnju — nigde `hold`, `still`, `settles`, `freezes`.
+9. Glagol pokreta po „Glagolu pokreta": nosilac, sila i podloga u svakoj rečenici; gomila i telo
+   samo `falls`, `drops`, `lands`, `slides down`, `is dragged`, nikad `rises`, `climbs`, `shifts`,
+   `walks`, `reaches` (R10); rast ima uzrok u kadru; mrtvo telo je mlitavo već na slici; lik ide
+   kuda su mu okrenuti telo i stopala, po podlozi koja je nacrtana; kamera `locked` kad je
+   geometrija poenta.

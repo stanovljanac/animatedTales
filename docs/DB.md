@@ -162,8 +162,8 @@ Granice i enumeracije (iz `contract.mjs`):
 |---|---|
 | `use_len` | clip **3.0–15.0** s (planer ≤ 10) · still **2.5–9.0** s |
 | `gen_len` | cela sekunda 3–15, ≥ `use_len`; `null` na still |
-| `image_prompt` | shema 1: 90–160 reči · shema 2: 90–720 (meki 360–520) · poslednji shot 90–1200 |
-| `animation_prompt` | 60–220 reči (60–330 kad `gen_len` > 10); `null` na still |
+| `image_prompt` | shema 1: 90–160 reči · shema 2 i poslednji shot: 90–1200 (R5 javlja ispod 360); bez `or`, `either`, `/` (R9) |
+| `animation_prompt` | 60–600 reči (60–900 kad `gen_len` > 10); bez `or`, `either`, `/` (R9); gomila i telo bez glagola živog bića, bez `climbs along` (R10); `null` na still |
 | `tags.subject_type` | `character · group · environment · object · map-diagram · crowd · architecture` |
 | `tags.shot_size` | `XLS · LS · MS · CU · ECU · aerial` |
 | `tags.angle` | `eye · low · high · overhead · profile` |

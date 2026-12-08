@@ -427,22 +427,22 @@ test('P1: 89 pada, 90 i 160 prolaze, 161 pada', () => {
   assert.equal(only(run({ image_prompt: imagePrompt(161) }), 'P1').length, 1);
 });
 
-test('P1, shema 2: poslednji shot je end kartica — plafon 1200 umesto 720', () => {
+test('P1, shema 2: od 2026-12-03 i običan shot i end kartica imaju plafon 1200', () => {
   const pair = (a, b) => lintStatic(mkSb([
     mkShot({ image_prompt: imagePrompt(a) }),
     mkShot({ shot_id: '02', t_in: 6, t_out: 12, image_prompt: imagePrompt(b) }),
   ], { schema_version: 2 }), mkEp(), { lists: LISTS });
   const p1 = (findings) => only(findings, 'P1').map((f) => f.where);
-  assert.deepEqual(p1(pair(720, 1200)), []);
-  assert.deepEqual(p1(pair(721, 1200)), ['shot 01']);
-  assert.deepEqual(p1(pair(720, 1201)), ['shot 02']);
+  assert.deepEqual(p1(pair(1200, 1200)), []);
+  assert.deepEqual(p1(pair(1201, 1200)), ['shot 01']);
+  assert.deepEqual(p1(pair(1200, 1201)), ['shot 02']);
 });
 
-test('P2: 59 pada, 60 i 220 prolaze, 221 pada', () => {
+test('P2: 59 pada, 60 i 600 prolaze, 601 pada', () => {
   assert.equal(only(run({ animation_prompt: animPrompt(59) }), 'P2').length, 1);
   assert.deepEqual(only(run({ animation_prompt: animPrompt(60) }), 'P2'), []);
-  assert.deepEqual(only(run({ animation_prompt: animPrompt(220) }), 'P2'), []);
-  assert.equal(only(run({ animation_prompt: animPrompt(221) }), 'P2').length, 1);
+  assert.deepEqual(only(run({ animation_prompt: animPrompt(600) }), 'P2'), []);
+  assert.equal(only(run({ animation_prompt: animPrompt(601) }), 'P2').length, 1);
 });
 
 /** Animation prompt tačne dužine čija MOTION BUDGET linija imenuje `gen` s generisanja. */
@@ -459,15 +459,15 @@ const clip = (len, gen, over = {}) => run({
   animation_prompt: genPrompt(80, len, gen), ...over,
 });
 
-test('P2, Omni 1.2: generisanje preko 10s ima plafon 330, do 10s ostaje 220', () => {
+test('P2, Omni 1.2: generisanje preko 10s ima plafon 900, do 10s ostaje 600', () => {
   const long = (words) => only(clip(12, 12, { animation_prompt: genPrompt(words, 12, 12) }), 'P2');
-  assert.deepEqual(long(330), []);
-  assert.equal(long(331).length, 1);
-  assert.deepEqual(long(221), [], '221 reči je za 12s generisanje u redu, za 10s ne');
+  assert.deepEqual(long(900), []);
+  assert.equal(long(901).length, 1);
+  assert.deepEqual(long(601), [], '601 reč je za 12s generisanje u redu, za 10s ne');
   const short = (words) => only(clip(9.5, 10, { animation_prompt: genPrompt(words, 9.5, 10) }), 'P2');
-  assert.deepEqual(short(220), []);
-  assert.equal(short(221).length, 1);
-  assert.equal(long(331)[0].expected, '60–330');
+  assert.deepEqual(short(600), []);
+  assert.equal(short(601).length, 1);
+  assert.equal(long(901)[0].expected, '60–900');
 });
 
 // ---------------------------------------------------------------- T4 (Omni 1.2: gen_len 3-15)
@@ -669,7 +669,7 @@ test('renderReport: bez nalaza i sa preskočenim F1', () => {
 test('nalazi su sortirani redosledom BLOCKING tabele', () => {
   const sb = mkSb([mkShot({
     image_prompt: imagePrompt(200, 'ACTION: he stands in front of the altar.'),
-    animation_prompt: `${animPrompt(221, 6)}\nlater the hand lifts`,
+    animation_prompt: `${animPrompt(601, 6)}\nlater the hand lifts`,
   })]);
   const got = codes(lintStatic(sb, mkEp(), { lists: LISTS }));
   const want = got.slice().sort((a, b) => CHECKS.indexOf(a) - CHECKS.indexOf(b));

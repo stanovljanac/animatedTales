@@ -471,12 +471,12 @@ test('R5: image i animation prompt se mere svaki po svom mekom opsegu (shema 2)'
   const s = runV2([
     mkShot('01', { image_prompt: words(300, 'a'), animation_prompt: words(100, 'b') }),
     mkShot('02', { image_prompt: words(400, 'c'), animation_prompt: words(180, 'd') }),
-    mkShot('03', { image_prompt: words(380, 'e'), animation_prompt: words(215, 'f') }),
+    // Od 2026-12-03 dug i precizan prompt više nije signal: gornja meka granica je tvrd plafon.
+    mkShot('03', { image_prompt: words(1000, 'e'), animation_prompt: words(500, 'f') }),
   ]);
   assert.deepEqual(msgs(s, 'R5'), [
-    'shot 01: image prompt 300 reči — izvan mekog opsega 360–520',
-    'shot 01: animation prompt 100 reči — izvan mekog opsega 150–210',
-    'shot 03: animation prompt 215 reči — izvan mekog opsega 150–210',
+    'shot 01: image prompt 300 reči — izvan mekog opsega 360–1200',
+    'shot 01: animation prompt 100 reči — izvan mekog opsega 150–600',
   ]);
 });
 
@@ -497,6 +497,110 @@ test('R5: end kartica preskače image opseg, still shot nema animation prompt ko
 test('R5: shema 1 se ne meri', () => {
   const s = run([mkShot('01', { image_prompt: words(50, 'a'), animation_prompt: words(20, 'b') })]);
   assert.deepEqual(of(s, 'R5'), []);
+});
+
+// ---------------------------------------------------------------- R9 (dvosmislene reči)
+
+test('R9: or, either i kosa crta su signal, po jedan na polje, sa kontekstom', () => {
+  const s = run([
+    mkShot('01', {
+      image_prompt: 'NOT IN FRAME: any text or letters, any horse',
+      animation_prompt: 'the cows walk on either side of the cairns',
+    }),
+    mkShot('02', { image_prompt: 'a runner in a wolf hide/calf skin', animation_prompt: 'the runner crawls' }),
+  ]);
+  assert.deepEqual(of(s, 'R9').map((x) => [x.where, x.measured]), [
+    ['shot 01', '1× or'], ['shot 01', '1× either'], ['shot 02', '1× /'],
+  ]);
+  assert.match(of(s, 'R9')[0].message, /^image prompt: „…any text or letters, any horse…"$/);
+});
+
+test('R9: reči koje samo sadrže „or" i nazivi blokova nisu pogodak', () => {
+  const s = run([mkShot('01', {
+    image_prompt: 'WEARING/PROPS: a horse before the door\nSCREEN DIRECTION: dust drifts toward the right',
+    animation_prompt: 'CAMERA: locked for the full 6 seconds; the floor shakes',
+  })]);
+  assert.deepEqual(of(s, 'R9'), []);
+});
+
+test('R9: lock sa „or" se javlja jednom, kao lock, a ne na svakom shotu koji ga prepisuje', () => {
+  const lock = 'court officials with shaved heads or short black wigs, long pleated kilts';
+  const s = run([
+    mkShot('01', { characters: ['judges'], image_prompt: `SUBJECT: ${lock}, standing`, animation_prompt: 'they bow' }),
+    mkShot('02', { characters: ['judges'], image_prompt: `SUBJECT: ${lock}, seated`, animation_prompt: 'they sit' }),
+  ], { characters: [{ id: 'judges', name: 'Judges', locked_description: lock }] });
+  assert.deepEqual(of(s, 'R9').map((x) => x.where), ['lock judges']);
+});
+
+test('R9: still shot meri samo image prompt', () => {
+  const s = run([mkShot('01', {
+    render_mode: 'still', still_motion: 'hold', motion_budget: null,
+    image_prompt: 'a cairn of grey stones', animation_prompt: null,
+  })]);
+  assert.deepEqual(of(s, 'R9'), []);
+});
+
+// ---------------------------------------------------------------- R10 (glagol pokreta doslovno)
+
+test('R10: buffalo-jump 44 pre prepisa — gomila sa glagolom živog bića, sva tri pogotka', () => {
+  const s = run([mkShot('44', {
+    animation_prompt: '0–1s: The dark heap of bison along the bottom of the bright opening shifts and rises a hand-span as gold dust pours down.\n' +
+      '3–5s: The heap rises past the middle of the opening.\n' +
+      '5–7s: The dark edge of the heap keeps rising toward the top of the opening.',
+  })]);
+  assert.deepEqual(of(s, 'R10').map((x) => [x.where, x.measured]), [['shot 44', '3×']]);
+  assert.match(of(s, 'R10')[0].message, /„heap of bison along the bottom of the bright opening shifts" · „heap rises" · „heap keeps rising"/);
+});
+
+test('R10: buffalo-jump 43 pre prepisa — climb za hod duž litice i „boulder to boulder"', () => {
+  const s = run([mkShot('43', {
+    animation_prompt: '1–3s: He climbs on along the foot of the cliff toward the right, one careful step from boulder to boulder.',
+  })]);
+  assert.deepEqual(of(s, 'R10').map((x) => x.message),
+    ['animation prompt: „he climbs on along" · „boulder to boulder"']);
+});
+
+test('R10: prepisani 43 i 44 ćute — gravitacija, mlitavo telo, hod po tlu', () => {
+  const s = run([
+    mkShot('43', { animation_prompt: '1–3s: He walks on along the level path at an easy walking pace, both moccasins landing flat on the packed earth with every step.' }),
+    mkShot('44', {
+      animation_prompt: '0–1s: A dark bison drops from the top edge of the bright opening and lands on top of the heap with a heavy burst of dust. ' +
+        'It lies limp on its side across the others where it landed.\n' +
+        '3–5s: Every animal in the heap lies limp with its head down in the dust.',
+    }),
+  ]);
+  assert.deepEqual(of(s, 'R10'), []);
+});
+
+test('R10: glagol koji pripada drugoj klauzi ili drugom subjektu nije pogodak', () => {
+  const s = run([mkShot('01', {
+    animation_prompt: 'the great dark heap sliding into the center as the figures keep walking toward it.\n' +
+      'the first of the people reach the edge of the heap, torches bright.\n' +
+      'the light climbs along the path; sunlight climbs across the hull; smoke rises from the fire.',
+  })]);
+  assert.deepEqual(of(s, 'R10'), []);
+});
+
+test('R10: fiksne linije, image prompt i still shot se ne mere', () => {
+  const s = run([
+    mkShot('01', {
+      image_prompt: 'SUBJECT: a heap of stones rises across the frame; the statue rises above the gate',
+      animation_prompt: '0–1s: the man walks toward the left.\nFORBID: cuts, scene changes, new characters, on-screen text, camera teleports, style shifts.',
+    }),
+    mkShot('02', {
+      render_mode: 'still', still_motion: 'hold', motion_budget: null,
+      image_prompt: 'the heap rises', animation_prompt: null,
+    }),
+  ]);
+  assert.deepEqual(of(s, 'R10'), []);
+});
+
+test('R10: statua i „the dead" su neživi subjekti; signal je ADVISORY i ne dira exit code', () => {
+  const s = run([mkShot('01', {
+    animation_prompt: '0–1s: the bronze statue turns its head toward the door. 1–3s: the dead stand up from the ash.',
+  })]);
+  assert.deepEqual(of(s, 'R10').map((x) => x.measured), ['2×']);
+  assert.ok(ADVISORY.includes('R10'));
 });
 
 // ---------------------------------------------------------------- R8 (Omni 1.2: cena generisanja)

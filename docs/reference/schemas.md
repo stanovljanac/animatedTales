@@ -84,8 +84,8 @@ razlikuju „nema ključa" od „ključ je prazan". Jedini izuzetak su nizovi: p
 
 ### 0.6 Kanonsko brojanje reči — **odluka C01**
 
-Tri provere zavise od brojanja reči: **P1** (image prompt; shema 1: 90–160, shema 2: 90–720),
-**P2** (animation prompt 60–220) i pravilo da `locked_description` ima 25–40 reči. Bez jedne definicije te provere nikad ne bi bile
+Tri provere zavise od brojanja reči: **P1** (image prompt; shema 1: 90–160, shema 2: 90–1200),
+**P2** (animation prompt 60–600, preko 10s generisanja 60–900) i pravilo da `locked_description` ima 25–40 reči. Bez jedne definicije te provere nikad ne bi bile
 stabilne, pa je ovde zakucana.
 
 ```js
@@ -136,7 +136,7 @@ promenjena reč, dodat zarez ili izbačena crtica ruše proveru. To je i namera:
 
 **C1 se proverava nad `image_prompt`, ne nad `animation_prompt`.** Identitet lika se uspostavlja
 u slici; animation prompt umesto opisa nosi `PRESERVE` liniju (šablon 2c iz izvornog plana).
-Ponavljanje 25–40 reči i tamo bi na svakom shotu sa dva lika pojelo trećinu P2 budžeta (60–220
+Ponavljanje 25–40 reči i tamo bi na svakom shotu sa dva lika pojelo deo P2 budžeta (60–600
 reči) — reči koje pripadaju opisu pokreta.
 
 ---
@@ -326,7 +326,7 @@ Izvorni plan ovaj fajl nigde ne definiše iako ga pet alata čita — zato je ov
 
 | Polje | Tip | Obavezno | Opis |
 |---|---|---|---|
-| `schema_version` | number | da | `1` ili `2`. Raste kad se ugovor probije nekompatibilno. **Shema 2** uvodi `SCALE`/`DETAIL` blokove, PRIMARY/SECONDARY lockove, `visual_priority` i viši plafon P1 (danas 720 reči, 3.3.1). Linter bira pravila po ovom broju, pa epizode na shemi 1 ostaju validne bez prepravke. |
+| `schema_version` | number | da | `1` ili `2`. Raste kad se ugovor probije nekompatibilno. **Shema 2** uvodi `SCALE`/`DETAIL` blokove, PRIMARY/SECONDARY lockove, `visual_priority` i viši plafon P1 (danas 1200 reči, 3.3.1). Linter bira pravila po ovom broju, pa epizode na shemi 1 ostaju validne bez prepravke. |
 | `episode` | string (kebab) | da | Slug; mora da odgovara `episode.json.slug`. |
 | `generated_at` | string | da | ISO 8601 UTC, npr. `"2026-09-04T15:22:31Z"`. |
 | `narration_duration` | number | da | Prepisano iz `timing.json.duration`. Referenca za T1. |
@@ -372,8 +372,8 @@ prikazuje upravo ovaj nivo.
 | `ingredient_image` | string \| null | da | `"images/shot07.jpeg"` — slika koja u Flow ide kao *ingredient*. `null` kad se shot generiše bez nje. |
 | `characters` | array\<string\> | da | `id`-jevi iz `episode.json` (bilo kog od tri niza) koji se u shotu vide. Ulaz za C1. Prazan niz je legitiman. **Shema 2: redosled nosi značenje** — `characters[0]` je PRIMARY lock i mora doslovno da stoji u bloku `SUBJECT`; ostali su SECONDARY. Najviše `LIMITS.maxLocks` (3). Proverava S5. |
 | `visual_priority` | array\<string\> | shema 2 | Rangirana lista od **3 do 5** stavki: šta model sme da promaši poslednje. Stavka `[0]` mora da imenuje PRIMARY lock. **Ne ulazi u prompt** — vidi 3.3.1. Proverava S5. |
-| `image_prompt` | string | da | Shema 1: 90–160 reči. **Shema 2: 90–720 reči** po `countWords` (P1), sa mekim ciljnim opsegom 360–520 (R5, ADVISORY). Sadrži blokove iz S2. |
-| `animation_prompt` | string \| null | da | 60–220 reči po `countWords` (P2), **60–330 kad je `gen_len` preko 10s** (6–7 proreza ne staje u 220); na shemi 2 meki ciljni opseg 150–210, odnosno 200–320 (R5, ADVISORY). Prorezi pokrivaju ceo `gen_len` i nijedan ne propisuje mirovanje (`prompt-templates.md`, „Pravila proreza"). **`null` na still shotu** — nema šta da se animira (3.3.2). |
+| `image_prompt` | string | da | Shema 1: 90–160 reči. **Shema 2: 90–1200 reči** po `countWords` (P1); R5 (ADVISORY) javlja samo prompt kraći od 360. Bez `or`, `either` i kose crte (R9). Sadrži blokove iz S2. |
+| `animation_prompt` | string \| null | da | 60–600 reči po `countWords` (P2), **60–900 kad je `gen_len` preko 10s**; na shemi 2 R5 (ADVISORY) javlja samo prompt kraći od 150, odnosno 200. Bez `or`, `either` i kose crte (R9). Neživo i mrtvo bez glagola živog bića, `climb` samo za stvarno penjanje (R10, `prompt-templates.md` „Glagol pokreta"). Prorezi pokrivaju ceo `gen_len` i nijedan ne propisuje mirovanje (`prompt-templates.md`, „Pravila proreza"). **`null` na still shotu** — nema šta da se animira (3.3.2). |
 | `tags` | Tags | da | Šest osa, vidi 3.5. |
 | `render_mode` | `"clip"` \| `"still"` | ne | Odsutno ili `null` znači `"clip"`. `"still"` znači: shot nije klip nego jedna slika kojoj montaža daje pokret. Vidi 3.3.2. |
 | `still_motion` | string | still | `push` · `pull` · `pan-left` · `pan-right` · `hold`. Obavezan na still shotu, odsutan ili `null` na clip shotu. Vidi 3.3.2. |
@@ -386,7 +386,7 @@ proveri, jer bi linter morao da rekonstruiše poziciju sabiranjem — a onda gap
 
 ### 3.3.1 Hijerarhija vizuelne težine (shema 2)
 
-**Zašto je plafon podignut sa 160 na 280, pa na 360, pa na 720.** Broj 90–160 je postavljen pre
+**Zašto je plafon podignut sa 160 na 280, pa na 360, pa na 720, pa na 1200.** Broj 90–160 je postavljen pre
 nego što je ijedna epizoda postojala i nikad nije bio ograničenje modela. Prva merena epizoda pokazala je šta je
 stvarno kupio: 16 reči `STYLE` + 30–35 reči `locked_description` + pet kamera-blokova (~66) troše
 ~112 reči pre nego što se napiše išta o radnji, svetlu i boji, a **17 od 27 shotova sedelo je na
@@ -431,6 +431,15 @@ prompta (`prompt-templates.md`, „Pravila proreza") opisuje svaki prorez sa dve
 `gen_len`-a i ne staje u 110; image prompt dobija isti odnos. Udvostručeni su i meki opsezi —
 180–260 → **360–520** za image — a animation prompt dobija svoj, **150–210**, jer bez donje
 granice ništa ne meri telegrafski prompt. End kartica ide 600 → **1200**.
+
+**Četvrto podizanje, 720 → 1200, zajedno sa P2 220 → 600 i 330 → 900 (2026-12-03).** Vlasnik:
+„ne postoji limit, što bolje objasnimo, dobićemo sigurniji model". Plafon od 220 je i dalje
+skraćivao prozu (buffalo-jump 17 je izgubio pola proreza da bi stao), a nastavak scene
+(`prompt-templates.md`, „Nastavak scene") traži da se kostim, svetlo i kamera prethodnog shota
+prepišu doslovno, što košta reči. Image dobija plafon end kartice, koja u Flow-u radi; P2 preko
+10s zadržava odnos 15/10. Meki opsezi R5 dobijaju gornju granicu jednaku tvrdom plafonu, pa
+R5 javlja samo prekratak prompt: duži i precizniji prompt više nije signal. Plafon ostaje samo
+kao zaštita od slučajno udvostručenog teksta.
 
 **End kartica: poseban plafon, uveden kao 600, od 2026-10-10 1200.** Poslednji shot je end
 kartica (`prompt-templates.md`, „End kartica") — poster koji rekapitulira celu priču: tri locka, `TITLE` i `BUTTON` blok, i cela
@@ -620,8 +629,8 @@ Tabela je prođena red po red.
 | **S3** | reči koje impliciraju rez unutar klipa (`then`, `later`, `afterwards`, `cuts to`, `meanwhile`); na still shotu se ne meri | — | `shot.animation_prompt` | da |
 | **S4** | blok `SCALE` kad shot nosi `scale_critical` entitet (shema 2) | — | `shot.characters[]` → `episode.json.*.scale_critical`, `shot.image_prompt` | da |
 | **S5** | hijerarhija lockova (shema 2): PRIMARY u `SUBJECT`, najviše 3 locka, `visual_priority` 3–5 stavki sa PRIMARY na vrhu | — | `shot.characters[]`, `shot.visual_priority`, `shot.image_prompt` | da |
-| **P1** | dužina image prompta | shema 1: 90–160; **shema 2: 90–720** reči, poslednji shot (end kartica) 90–1200 | `shot.image_prompt` + `countWords` (0.6) | da |
-| **P2** | dužina animation prompta; **na still shotu prompta ne sme biti** | 60–220 reči; 60–330 kad je `gen_len` > 10s | `shot.animation_prompt` + `countWords` (0.6), `shot.render_mode` | da |
+| **P1** | dužina image prompta | shema 1: 90–160; **shema 2: 90–1200** reči, i poslednji shot (end kartica) | `shot.image_prompt` + `countWords` (0.6) | da |
+| **P2** | dužina animation prompta; **na still shotu prompta ne sme biti** | 60–600 reči; 60–900 kad je `gen_len` > 10s | `shot.animation_prompt` + `countWords` (0.6), `shot.render_mode` | da |
 | **T4** | `gen_len` je član `GEN_TIERS` i ne kraći od `use_len`; **na still shotu `null`**; animation prompt imenuje istu brojku (`… the <gen_len>s generation`). Da li je **najmanji** koji pokriva `use_len` je R8, ne T4 | cela sekunda 3–15s | `shot.gen_len`, `shot.use_len`, `shot.render_mode`, `shot.animation_prompt` | da |
 | **C1** | `locked_description` doslovno u svakom shotu gde lik učestvuje | — | `shot.characters[]` → `episode.json.{characters,locations,key_props}[].locked_description`, traži se u `shot.image_prompt` po `normalize` (0.7) | da |
 | **F1** | svaki shot ima svoj `shots/partNN.mp4`, izvor ≥ `use_out`; **na still shotu: `shots/shotNN.jpeg` postoji i čita se** | — | `shot.source_file`, `shot.use_out`, `shot.render_mode` (+ `probe()` iz `ffmpeg.mjs`) | da |
@@ -655,10 +664,12 @@ Ne blokira montažu, ali čita iste podatke.
 | R2 | miks tipova shotova | `shot.tags.subject_type` |
 | R3 | korišćeni vizuelni uređaji | `beat.device` |
 | R4 | ponavljanje n-grama > 12 reči | `shot.image_prompt`, `shot.animation_prompt`, **minus** svi `locked_description` iz `episode.json`, kanonski style string iz `docs/reference/style-string.md` i fiksne `PRESERVE`/`FORBID` linije iz `docs/reference/prompt-templates.md` |
-| R5 | dužina prompta izvan mekog opsega: image 360–520 (bez end kartice), animation 150–210, a 200–320 kad je `gen_len` > 10s (bez still shotova); shema 2 | `shot.image_prompt`, `shot.animation_prompt` + `countWords` |
+| R5 | prekratak prompt: image ispod 360 (bez end kartice), animation ispod 150, a ispod 200 kad je `gen_len` > 10s (bez still shotova); gornja meka granica je od 2026-12-03 jednaka tvrdom plafonu; shema 2 | `shot.image_prompt`, `shot.animation_prompt` + `countWords` |
 | R6 | `SCREEN DIRECTION` popunjen negacijom (shema 2) | `shot.image_prompt`, lista D iz `docs/reference/camera-language.md` |
 | R7 | `still_motion` se ne slaže sa `tags.camera_motion` (samo still shotovi) | `shot.still_motion`, `shot.tags.camera_motion` |
 | R8 | cena generisanja (Omni 1.2): klip čiji je `use_len` preko 10s (6 kr/s umesto 3, uz cenu iste dužine u dva klipa) i `gen_len` veći od najmanjeg koji pokriva `use_len` (bačene sekunde × 3 kr) | `shot.use_len`, `shot.gen_len`, `shot.render_mode`, `GEN_COST` iz `tools/contract.mjs` |
+| R9 | dvosmislena reč: `or`, `either` ili kosa crta u promptu (od 2026-12-03). `locked_description` se iz prompta briše i meri jednom, kao `lock <id>`; nazivi blokova (`WEARING/PROPS:`) se ne mere. Signal, ne nalaz, jer ih završene epizode već nose; na shotu koji se piše ili prepisuje at-qa ga čita kao nalaz | `shot.image_prompt`, `shot.animation_prompt`, `locked_description` iz `episode.json` |
+| R10 | glagol pokreta koji video model čita doslovno (od 2026-12-08): neživ subjekat (`heap`, `pile`, `mound`, `bodies`, `carcass`, `corpse`, `statue`, `skeleton`, `the dead`) iza koga u istoj klauzi stoji glagol živog bića (`rises`, `climbs`, `shifts`, `stirs`, `walks`, `reaches`, `stands up`, `comes alive`, `lifts its head`…), i vertikalni glagol uz horizontalan pravac (`climbs along`, `climbs across`, `boulder to boulder`; svetlo, senka i dim su izuzeti). Liste su u `contract.mjs` (`R10_*`). Meri se samo animation prompt, bez fiksnih `PRESERVE`/`FORBID` linija. Signal, ne nalaz, jer smisao rečenice nije jednoznačno merljiv; na shotu koji se piše ili prepisuje at-qa ga čita kao nalaz | `shot.animation_prompt` |
 | C2 | broj multi-visual klipova; **imenilac su samo klipovi** | **nema polje**; meri se iz `shot.animation_prompt` — vidi 5.6 tačka 11 |
 
 **R4 protiv C1.** C1 *zahteva* da isti blok od 25–40 reči stoji u svakom shotu gde se lik pojavljuje;
@@ -1369,10 +1380,10 @@ sekundi viška), a ne ispravnosti. Razlog je kompatibilnost: storyboardi pisani 
 ostao strog, svaki nedovršen storyboard bi pao na stotinak shotova zbog pravila koje je tek
 promenjeno. Novi storyboardi dobijaju najmanju dužinu iz `genLen`, pa R8 na njima ćuti.
 
-**5. P2 i R5 prate dužinu generisanja.** Do 10s ostaje 60–220 (meki cilj 150–210). Preko 10s je
-60–330 (meki cilj 200–320): pravilo proreza daje 6–7 proreza, ~25 reči svaki, uz ~77 reči fiksnih
-linija, što je 230–260 i ne staje u 220. Plafon se podiže, prompt se ne skraćuje (isto
-obrazloženje kao pri udvostručenju od 2026-10-10).
+**5. P2 i R5 prate dužinu generisanja.** Do 10s je 60–600, preko 10s 60–900 (od 2026-12-03; bilo
+60–220 i 60–330). Pravilo proreza daje 6–7 proreza na 13–15s, pa duže generisanje dobija srazmerno
+viši plafon. R5 javlja prompt kraći od 150, odnosno 200 reči. Plafon se podiže, prompt se ne
+skraćuje (isto obrazloženje kao pri udvostručenju od 2026-10-10).
 
 **6. Račun kredita u `shotlist.mjs` stoji na `gen_len`-u svakog klipa.** Zaglavlje čekliste i
 Flow table ispisuje sekunde generisanja, ukupne kredite, dane od dnevnih 50 i klipove preko 10s.

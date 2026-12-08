@@ -47,7 +47,7 @@ Popravke po vrsti nalaza:
 | **T2** | `use_len` van 3–15s | isto: beat mapa, ne prompt |
 | **T4** | `gen_len` nije cela sekunda 3–15, kraći je od `use_len`, ili prompt imenuje drugu dužinu | postavi `gen_len` na najmanju celu sekundu koja pokriva `use_len` (4.62s → 5s) i prepiši `… the <gen_len>s generation` u `MOTION BUDGET` liniji; prorezi moraju da stignu do tog broja |
 | **T3** | nema `MOTION BUDGET` linije sa brojem | dopiši je; broj mora da bude jednak `use_len` |
-| **P1/P2** | broj reči van 90–720 / 60–220, a 60–330 kad je `gen_len` preko 10s (shema 1: 90–160; end kartica 90–1200) | image: skrati `SETTING` i `ACTION`, **nikad kamera-blokove**, nikad `locked_description` i nikad `SCALE`; animation: skrati `ENVIRONMENT`, nikad proreze |
+| **P1/P2** | broj reči van 90–1200 / 60–600, a 60–900 kad je `gen_len` preko 10s (shema 1: 90–160) | od 2026-12-03 plafon je zaštita od greške, ne budžet: preko njega je skoro uvek udvostručen ili zalutao tekst, pa se briše **ponovljeno**, nikad opis. Ispod 60 je telegrafski prompt: dopiši ga |
 | **S1** | zabranjena prostorna fraza | zameni je screen-position klauzulom po `docs/reference/camera-language.md` |
 | **S2** | fali jedan od obaveznih blokova (pet kamera-blokova, na shemi 2 i `SUBJECT` i `DETAIL`) | dopiši blok verzalom sa dvotačkom |
 | **S4** | shot nosi `scale_critical` lock bez `SCALE` bloka | dopiši `SCALE` sa 3–4 tvrdnje o veličini; ponavljanje je tu namerno |
@@ -85,6 +85,23 @@ Linter meri oblik. Ovo meri smisao, i radi se **na svakom prolazu**, i kad je BL
   `gen_len`, poslednji nastavlja radnju istim ritmom. **Ovo je nalaz i kad BLOCKING prolazi.**
 - **telegrafski prorezi** — prorez od jedne kratke rečenice („the crowd moves") ne kaže ko se
   kreće, kako ni kuda. Svaki prorez su dve rečenice: glavna radnja i šta se još pomera.
+- **prekinut nastavak** — uzastopni shotovi iste scene (isti lik u istoj radnji ili na istom mestu,
+  i kad se kadar menja), a kasniji bez razloga u kadru menja kostim, rekvizit, svetlo ili stranu
+  ekrana, ili ih opisuje drugim rečima. Pročitaj oba image i oba animation prompta jedan pored
+  drugog; opis mora da bude isti reč po reč. Popravka je u „Nastavak scene" u `prompt-templates.md`.
+- **glagol pokreta koji model čita doslovno** — za svaki glagol u prorezima pitaj šta bi značio
+  nekome ko vidi samo sliku i tu rečenicu. Gomila ili telo sa glagolom živog bića (`the heap
+  rises`, `shifts`, `climbs`, `the animals reach him`) znači životinje koje ustaju i hodaju
+  (buffalo-jump 44, 8. dec 2026). Rast bez uzroka u kadru model popuni nečim što ulazi u kadar.
+  Lik okrenut licem ka zidu, uz `climbs along`, penje se uz zid (43). Mrtvo telo sa podignutom
+  glavom na slici ustaće u klipu. R10 meri deo ovoga; ostalo je čitanje. Popravka je po rečniku u
+  „Glagol pokreta", `prompt-templates.md`: nosilac, sila i podloga u svakoj rečenici, gravitacija
+  za neživo, telo i stopala ka pravcu hoda, kamera `locked` kad je geometrija poenta. Prijavljen
+  klip sa ovom greškom menja i sliku, ne samo animation prompt.
+- **dvosmislen prompt** — `or`, `either`, kosa crta (R9) ili neodređena reč koja se može odrediti
+  (`some`, `a few`, `a disguise`, `various`). Na shotu koji pišeš ili prepisuješ to je nalaz i kad
+  BLOCKING prolazi; prepiši u tačno jedno, sa više reči ako treba („Jednoznačan prompt" u
+  `prompt-templates.md`).
 - **still montage na pogrešnom mestu** — niz statičnih slika tamo gde je narracija aktivna
 - **end kartica koja nije kartica** — poslednji shot (nad `## OUTRO`) mora da ima `TITLE:` i
   `BUTTON:` blok po odeljku „End kartica" u `prompt-templates.md`, i da rekapitulira **celu**
@@ -114,9 +131,11 @@ ne mehanički.
 | **R2** — miks tipova shotova | **nema prag.** Epizoda o jednoj bici legitimno je puna `crowd` i `group` kadrova. |
 | **R3** — upotrebljeni uređaji | **nema prag.** Samo izlistava. Epizoda bez ijednog uređaja je signal da je pogledaš, ne nalaz. |
 | **R4** — ponavljanje n-grama | `locked_description`, style string i fiksne `PRESERVE`/`FORBID` linije su već izuzeti. Ono što ostane je stvarno ponavljanje i vredi ga pogledati. |
-| **R5** — prompt van mekog opsega (image 360–520, animation 150–210) | **image: nije nalaz.** Kadar kome je dovoljno nešto manje ne razvlačiš; signal čuva da to bude odluka, a ne previd. **Animation ispod 150 jeste razlog da pogledaš proreze** — kratak animation prompt je skoro uvek telegrafski prorez ili prorez koji ne stiže do `gen_len`. |
+| **R5** — prekratak prompt (image ispod 360, animation ispod 150, a ispod 200 preko 10s generisanja) | od 2026-12-03 dug prompt više nije signal. **image: nije nalaz.** Kadar kome je dovoljno nešto manje ne razvlačiš; signal čuva da to bude odluka, a ne previd. **Animation ispod 150 jeste razlog da pogledaš proreze** — kratak animation prompt je skoro uvek telegrafski prorez ili prorez koji ne stiže do `gen_len`. |
 | **R6** — prazna `SCREEN DIRECTION` | blok popunjen negacijom („nothing crosses the frame") je potrošen blok. Zaključan kadar je u redu — imenuj najsitniji živi element (pramen dlake, para daha, senka oblaka). |
 | **R7** — `still_motion` protiv `camera_motion` | pokret koji montaža izvodi ne slaže se sa tim šta tag kaže da kamera radi. **Nije nalaz**: `reveal` izveden kao spor zum je legitiman. Ali proveri i smer — `pan-left` uz `SCREEN DIRECTION` koji vodi udesno je greška koju niko drugi neće videti. |
+| **R9** — dvosmislena reč (`or`, `either`, kosa crta) | **Na shotu koji pišeš ili prepisuješ je nalaz**: odluči šta je u kadru i napiši samo to (`any text, any letters`, ne `any text or letters`). Na shotovima koje niko nije prijavio ne diraj (AGENTS pravilo 4). Red `lock <id>` znači da je dvosmislen sam lock; lock se ne menja usred epizode sa gotovim klipovima, nego se javi vlasniku. |
+| **R10** — glagol pokreta koji model čita doslovno (gomila, tela, statua sa `rises`/`climbs`/`shifts`/`walks`/`reaches`…; `climbs along`, `boulder to boulder`) | **Na shotu koji pišeš ili prepisuješ je nalaz**: neživo dobija glagol gravitacije ili spoljne sile, rast dobija uzrok u kadru, hod po tlu je `walks along the level path` (rečnik u „Glagol pokreta"). Meri se samo animation prompt. Na shotovima koje niko nije prijavio ne diraj (AGENTS pravilo 4); signal na završenoj epizodi je kalibracija, ne posao. |
 | **R8** — cena generisanja | klip preko 10s košta 6 kr po sekundi iznad desete (15s = 60 kr = dva klipa od 10s), a `gen_len` veći od najmanjeg koji pokriva `use_len` baca 3 kr po sekundi viška. **Nije nalaz.** Za klip preko 10s pitaj da li kadar traži jedan neprekinut pokret; ako ne, predloži podelu na dva klipa ≤10s (signal ispisuje cenu) — ali podela menja beat mapu, pa je to odluka `at-storyboard`-a. Za sekunde viška samo spusti `gen_len` i prepiši broj u `MOTION BUDGET`. |
 | **C2** — multi-visual klipovi | meri deklaraciju u `animation_prompt`-u (`OPENING VISUAL`, …), ne posebno polje. Imenilac su **samo klipovi** — still kadar nema animation prompt. |
 

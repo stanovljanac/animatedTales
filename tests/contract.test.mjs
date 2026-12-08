@@ -105,12 +105,12 @@ test('genCost: klip od 15s kosta koliko dva od 10s, a sekunda iznad 10s je duplo
   assert.equal(genCost(10) - genCost(9), 3);
 });
 
-test('animLimits: iznad 10s generisanja plafon P2 raste, do 10s ostaje 220', () => {
+test('animLimits: iznad 10s generisanja plafon P2 raste, do 10s ostaje 600', () => {
   assert.deepEqual(animLimits(10).hard, LIMITS.animWords);
-  assert.deepEqual(animLimits(3).hard, { min: 60, max: 220 });
+  assert.deepEqual(animLimits(3).hard, { min: 60, max: 600 });
   assert.deepEqual(animLimits(11).hard, LIMITS.animWordsLong);
   assert.deepEqual(animLimits(15).soft, LIMITS.animSoftLong);
-  assert.equal(animLimits(undefined).hard.max, 220, 'shot bez gen_len dobija obican plafon');
+  assert.equal(animLimits(undefined).hard.max, 600, 'shot bez gen_len dobija obican plafon');
   assert.ok(LIMITS.animWordsLong.max > LIMITS.animWords.max);
 });
 

@@ -94,7 +94,7 @@
 ### Promptovi (sažetak; pun šablon u `prompt-templates.md`)
 
 18. **Image prompt = prvi frejm**: `ACTION` je poza *neposredno pre* radnje; ishod ide u animation prompt. Ne diraj shotove sa gotovim klipom.
-19. **Animation prompt**: prorezi do `gen_len`, svaki **dve rečenice**, nikad hold/still/settles; pokret traje do kraja klipa. Prompt se piše
+19. **Animation prompt**: prorezi do `gen_len`, svaki **najmanje dve rečenice**, nikad hold/still/settles; pokret traje do kraja klipa. Prompt se piše
     prema dužini generisanja (`gen_len`), ne `use_len`.
 20. **Sitni identični predmeti i ruke više osoba ruše klip**: jedan akter, uzročni pokret, različite boje.
 21. **Generator ne broji predmete**: tačan broj → sati na satu, pogled odozgo, znak iznad svakog, zabrana sličnog; kopije kao rezerva u editoru.
@@ -103,18 +103,38 @@
 24. **Rekap prethodnih delova** serije: najviše 2–3 kadra / 15–20 s / 2–4 rečenice, pisan prema starim klipovima koji se kopiraju.
 25. **Klip 11–15 s** je izuzetak (sekunda iznad 10 s košta duplo); planer ostaje na 10 s, lint prijavljuje R8.
 26. **Video template**: perspective zum 1.06 (nikad `zoompan`), zvuk klipova 10,5%, animiran uvod, end kartica = poslednji shot.
+27. **Nastavak scene nosi isti izgled.** Uzastopni shotovi iste scene (isti lik u istoj radnji ili na istom mestu, i kad se kadar
+    menja) nose iste detalje **reč po reč**, u image i u animation promptu: kostim i prerušavanje, rekvizite, `LIGHT`, `PALETTE`
+    i `time_light`. Prvi shot scene postavlja kanonski tekst, ostali ga prepisuju bez parafraze. `CAMERA` i strana ekrana ostaju
+    iste osim kad je promena kadra sama poenta shota; tada pazi na osu (buffalo-jump 18 ide ka kameri između 17 i 22). Menja se
+    samo radnja. Narracija koja nabraja varijante („wolf hides, or calf skins") ne menja kostim istom liku;
+    drugu varijantu nosi vidljivo drugi lik ili je nema. R1/R4 između takva dva shota su očekivani. Detalj: „Nastavak scene"
+    u `prompt-templates.md` (buffalo-jump 16→17, 3. dec 2026).
+28. **Jednoznačan prompt, bez plafona proze.** Nikad „ovo ili ono": u promptu nema `or`, `either` ni kose crte, ni neodređene
+    reči koja se može odrediti (`some`, `a few`, `a disguise`). Odluči šta je u kadru i opiši to do kraja: materijal, boja,
+    strana tela, trećina ekrana, pravac, brzina. Više reči je bolje od dvosmislene reči; plafoni (P1 1200, P2 600, a 900
+    preko 10s) su samo zaštita od greške i prompt se ne skraćuje da bi stao. R9 meri `or`/`either`/kosu crtu (vlasnik, 3. dec 2026).
+29. **Glagol pokreta se čita doslovno.** Video model glagolu daje najčešće značenje za subjekat i izvodi ga od poze na
+    slici. Zato svaka rečenica proreza kaže ko se kreće, šta ga pokreće (noge, gravitacija, vetar, uže) i po čemu ide.
+    Neživo i mrtvo (gomila, tela, statua) dobija samo `falls`, `drops`, `lands`, `slides down`, `is dragged`, a nikad
+    `rises`, `climbs`, `shifts`, `stirs`, `walks`, `reaches`. Rast gomile ima uzrok u kadru (telo pada odozgo i padne na
+    gomilu). Mrtvo telo je mlitavo već na slici: leži na boku, glava oborena u prašinu. Lik ide samo kuda su mu okrenuti
+    telo i stopala, po podlozi koja je nacrtana; `climb` se piše samo za stvarno penjanje, uz hvat i cilj, a kamera je
+    `locked` kad je geometrija poenta. Glagol iz naracije („reached his hiding place") se prevodi u vidljivo stanje, ne
+    prepisuje. Rečnik zamena: „Glagol pokreta" u `prompt-templates.md`; R10 meri gomilu sa glagolom živog bića i
+    `climbs along` (vlasnik, 8. dec 2026; buffalo-jump 44: mrtvi bizoni su ustali, 43: mladić se popeo uz zid).
 
 ### Ponašanje
 
-27. **Zatvori svaki prozor/tab koji otvoriš** (Playwright, CDP, Chrome) na kraju posla; proveri `Get-Process chrome` i port 9333.
-28. **Ne objavljuj ništa spolja** (YouTube, community post, Medium, sajt) i ne troši kredite bez izričitog zahteva; Medium se objavljuje ručno na zahtev vlasnika (`--post`), bez Task Schedulera.
+30. **Zatvori svaki prozor/tab koji otvoriš** (Playwright, CDP, Chrome) na kraju posla; proveri `Get-Process chrome` i port 9333.
+31. **Ne objavljuj ništa spolja** (YouTube, community post, Medium, sajt) i ne troši kredite bez izričitog zahteva; Medium se objavljuje ručno na zahtev vlasnika (`--post`), bez Task Schedulera.
     YouTube upload (`yt-publish.mjs`) pokreće vlasnik, ili agent na izričit zahtev za tu epizodu, i to tek posle `--dry-run`
     koji je vlasnik video; naslov (`--title N`) i thumbnail bira vlasnik; video se otprema privatan, a **javnim ga čini samo
     vlasnik** (7. dec 2026).
-29. **Slike u Flow-u moraju imati ime `shotNN-k`** (k = 1–4): vlasnik filtrira `shotN` i animira redom. `imena 0/4` u logu `flow-images`
+32. **Slike u Flow-u moraju imati ime `shotNN-k`** (k = 1–4): vlasnik filtrira `shotN` i animira redom. `imena 0/4` u logu `flow-images`
     je kvar — prekini, popravi, proveri `flow/flow.json` (sve `renamed`) pre nego što javiš „gotovo". Ne gasi ni jedan prolaz lančano
     (`a; b`): kad prekineš prvi, drugi krene sam.
-30. **Izveštaj iskreno**: pad testa, preskočen korak ili nepotvrđena činjenica se navode, ne glade.
+33. **Izveštaj iskreno**: pad testa, preskočen korak ili nepotvrđena činjenica se navode, ne glade.
 
 ## 4. Radni postupak za tipične zadatke
 
@@ -139,6 +159,7 @@
 node --test "tests/*.test.mjs"          # sve zeleno (broj testova se ne prepisuje u dokumenta)
 node tests/check-fixtures.mjs           # ugovor nad fixture-ima
 node tools/lint.mjs episodes/<slug>     # BLOCKING 0 (ako si dirao storyboard)
+node tools/factcheck.mjs episodes/<slug>  # BLOCKING 0 (ako si pisao research ili skriptu; skil at-script)
 ls -l --time-style=full-iso episodes/<slug>/storyboard.*   # .md nije stariji od .json
 git status                              # šta je zaista promenjeno
 ```
@@ -150,7 +171,6 @@ git status                              # šta je zaista promenjeno
 - **Svaka izmena ima test** (`tests/<alat>.test.mjs`); ugovor menja `contract.mjs` + `schemas.md` + fixture zajedno.
 - **Komentari na srpskom**, sa **obrazloženjem odluke** (zašto, ne šta) i datumom kad se prag menja.
 - **Determinizam**: bez `new Date()` u prikazima; isti ulaz → isti izlaz.
-node tools/factcheck.mjs episodes/<slug>  # BLOCKING 0 (ako si pisao research ili skriptu; skil at-script)
 - **ADVISORY nikad ne obara exit code**; novo pravilo je BLOCKING samo ako je jednoznačno merljivo.
 - **Commit poruke**: `feat:` · `fix:` · `docs:` · `chore:` + kratak opis na srpskom, jedan commit po zaokruženoj celini;
   na kraju atribucija koju zadaje okruženje.
