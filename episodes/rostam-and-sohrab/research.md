@@ -72,7 +72,7 @@ KEY EVENTS (Helen Zimmern, *The Epic of Kings: Stories Retold from Firdusi*, 188
 5. **T** Rostam, in the garb of a Turk, spies in the night; Zindeh ("brother unto Tahmineh … she had sent him forth with
    her son that he might point out to him his father") challenges him; Rostam "struck him and laid him dead".
 6. **T** Hujir is asked three times about the green tent; he says "an ally from far Cathay" and "I will not show him unto
-   thee"; Sohrab kills him.
+   thee"; Sohrab strikes him down (Zimmern: kills him; Warner: a back-handed blow, Hujir lives; see "Sources compared").
 7. **T** The first meeting: "the air is warm and soft, but the earth is cold. I have pity upon thee"; "it seemeth unto me
    that thou art none other than Rustem" — "Thou errest, I am not Rustem … I am a slave"; Rostam says it "that Sohrab
    might be afraid … and deem that yet greater might was hidden in the camp of his enemy". Fight with spears, swords,
@@ -82,7 +82,8 @@ KEY EVENTS (Helen Zimmern, *The Epic of Kings: Stories Retold from Firdusi*, 188
    not come forth to parley but to combat". Evening: Sohrab throws him, draws his sword; Rostam: "he who overthroweth a
    brave man for the first time should not destroy him"; Sohrab lets him go; Human: "thou didst fall into a snare".
 9. **T** Rostam prays at a brook; the rock gives way under his strength and he asks for part to be taken back; he throws
-   Sohrab by the girdle and "broke his back like to a reed". Sohrab: "if thou shouldest become a fish that swimmeth in
+   Sohrab by the girdle and "broke his back like to a reed" (Zimmern only; Warner: he draws his sword at once, without a
+   second fall). Sohrab: "if thou shouldest become a fish that swimmeth in
    the depths of the ocean, if thou shouldest change into a star … my father would draw thee forth … my father is Rustem
    the Pehliva." "Open, I beseech thee, mine armour, and regard the jewel upon mine arm."
 10. **T** Sohrab asks Rostam not to let the Shah fall on the men of Turan; Rostam sends word to Human to withdraw; Gudarz
@@ -124,8 +125,8 @@ UNCERTAINTIES / DEBATES
    differ between retellings (Wikipedia: the token is "a jewel and a seal"; Zimmern: an onyx on the arm; others: an armband
    or amulet; Wikipedia says Rostam "stabs" Sohrab, Zimmern says he drew his sword). The script says "armband" and "sword" and names no jewel.
 2. **Order and count of the duels:** 3 meetings across two days; the script says "the next morning".
-3. **Zindeh's death and the three lies of Hujir** come from Zimmern; I did not verify them in a second translation
-   (Warner, Clinton or Davis). They are in the Persian text as I know it, but this is **not confirmed in this session**.
+3. **Zindeh's death and the three lies of Hujir** were checked on 2026-12-08 in Warner's verse translation (S2): both are
+   there. Hujir's fate is not the same: see "Sources compared".
 4. **Date of the poem:** Wikipedia says "10th-century Persian epic"; the completion year 1010 is the standard date and
    was not re-checked in a primary page here.
 5. Variant endings exist (a Tajik film and an Iranian animation make Sohrab survive); **not used**.
@@ -174,11 +175,42 @@ SUGGESTED TITLE DIRECTIONS
 
 ---
 
+SOURCES COMPARED (2026-12-08, skill at-script)
+Warner's line-by-line verse translation (S2, vol. II, 1906) was read beside Zimmern's prose retelling (S1, 1883). The
+two agree on the whole skeleton: the horse, Tahmineh's night visit and the armlet, the boy who grows fast and asks at ten,
+Afrasiab's secret order, Hujir captured, Gordafarid's helmet and the shut gate, the roses letter and Rostam's son "still
+a child" by the mother's word, the three-day feast, the gallows quarrel and the pardon, Zindeh killed in the camp, the
+green tent asked about three times, "air warm and soft, earth cold", "I am not Rostam ... I am a slave", the weapons
+broken with no winner, wine and peace offered on day two, the invented first-fall rule (both call it a trick), the
+fish-and-star speech, the armlet under the mail, the request for the army, the suicide attempt stopped by the nobles,
+the refused balm out of fear of father and son together, the burned tents, the hoof-shaped tomb, Tahmineh dead within a
+year. Where they differ, the owner's rule (2026-12-08: "pick the most interesting version, it is a myth") decides:
+
+| Detail | Zimmern (S1) | Warner (S2) | Script |
+|---|---|---|---|
+| Hujir after the questions | Sohrab kills him | felled with a back-handed blow, lives; Human later blames him, Rostam goes for his throat with a dagger and the nobles save him; dying Sohrab had asked that his captive not be harmed | Warner: the protector of Rostam's secret nearly dies by Rostam's hand |
+| The death blow | breaks his back "like to a reed", then the sword | dashes him down and, knowing he would not stay under, draws the sword at once | Warner: no second fall, right after Rostam's invented first-fall rule; the back is dropped |
+| Gordafarid's lance | she nearly throws him from the saddle | his spear rends her mail, she reels and recovers | Zimmern |
+| The rock at the stream | prays now, gets so much strength the rock gives way, asks part back, then asks again | an older tale: he had once asked God to lessen it; now he asks it back | Zimmern |
+| Sohrab's blade on day two | sword | dagger | Zimmern ("sword") |
+| Tahmineh's grief | sets fire to Sohrab's house | lays his palace waste, gives his goods to the poor | Zimmern ("burned her son's house") |
+| The suicide attempt | before the balm | before the balm | moved before the balm (the old draft had it after the death) |
+
+Also from Warner, not used: Gazhdaham's letter calls Sohrab a youth "Whose years do not exceed twice seven at most"
+(a Flow risk for the storyboard: draw him as a beardless young giant, never a child); Afrasiab also plans to kill
+Sohrab in his sleep once Rostam is dead; Warner's note says Matthew Arnold followed Malcolm's wrong account in which
+Tahmineh tells Rostam she bore a daughter.
+
 SOURCES
-Read in this session:
+Registered in claims.json (texts in .cache/sources, not in git):
+- S1 Zimmern (archive.org OCR, full) · S2 Warner vol. II (archive.org OCR, full) · S3 Wikipedia *Shahnameh* (1010) ·
+  S4 Wikipedia *Sohrab and Rustum* (1853) · S5 Wikipedia *Rostam* · S7 Wikipedia *Matthew Arnold* ·
+  S6 Encyclopaedia Iranica *Ferdowsi i. Life*: **not read** (403 for fetch and curl).
+
+Read in the first session (2026-11-16):
 - Helen Zimmern, *The Epic of Kings: Stories Retold from Firdusi* (1883), chapter "Rustem and Sohrab", pp. 129–171,
   from archive.org (`epickingsstorie00zimmgoog`, OCR text); pp. 129–140 and 147–171 read in full, pp. 140–147 (Gurdafrid's
   duel and the quarrel between Rostam and Kay Kavus before the camp) skipped.
 - Wikipedia, *Rostam and Sohrab*, *Sohrab* (summary and analysis; the characters section is partly an AI-sounding
   summary and was used only to cross-check the plot); a search for Encyclopaedia Iranica did not return the page.
-Not read: Ferdowsi in a line translation (Warner, Davis, Clinton); Encyclopaedia Iranica "Sohrab"; Arnold's poem.
+Not read: the Davis and Clinton translations; Encyclopaedia Iranica "Sohrab"; Arnold's poem. (Warner was read on 2026-12-08.)

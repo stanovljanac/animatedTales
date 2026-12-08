@@ -1,0 +1,1057 @@
+{
+  "sources": [
+    {
+      "id": "S2",
+      "title": "Firdausi, The Shahnama, tr. A. G. Warner and E. Warner, vol. II (1906), verse translation; 'Rustam and Suhrab'",
+      "url": "https://archive.org/download/shahnama02firduoft/shahnama02firduoft_djvu.txt",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S2.txt"
+    },
+    {
+      "id": "S1",
+      "title": "Helen Zimmern, The Epic of Kings: Stories Retold from Firdusi (1883), prose retelling; 'Rustem and Sohrab' (archive.org OCR)",
+      "url": "https://archive.org/download/epickingsstorie00zimmgoog/epickingsstorie00zimmgoog_djvu.txt",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S1.txt"
+    },
+    {
+      "id": "S3",
+      "title": "Wikipedia, Shahnameh",
+      "url": "https://en.wikipedia.org/wiki/Shahnameh",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S3.txt"
+    },
+    {
+      "id": "S4",
+      "title": "Wikipedia, Sohrab and Rustum (Matthew Arnold)",
+      "url": "https://en.wikipedia.org/wiki/Sohrab_and_Rustum",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S4.txt"
+    },
+    {
+      "id": "S5",
+      "title": "Wikipedia, Rostam",
+      "url": "https://en.wikipedia.org/wiki/Rostam",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S5.txt"
+    },
+    {
+      "id": "S6",
+      "title": "Encyclopaedia Iranica, FERDOWSI, ABU'L-QASEM i. Life (403 for fetch and curl)",
+      "url": "https://www.iranicaonline.org/articles/ferdowsi-i",
+      "kind": "secondary",
+      "status": "not_read",
+      "cache": null
+    },
+    {
+      "id": "S7",
+      "title": "Wikipedia, Matthew Arnold",
+      "url": "https://en.wikipedia.org/wiki/Matthew_Arnold",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S7.txt"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "In the Shahnameh Rostam is the champion without equal in Iran (the hook calls him the greatest hero of Persia)",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "since God made the world it hath held none like unto Rustem"
+        },
+        {
+          "source": "S2",
+          "quote": "Hath there appeared a cavalier like Rustam"
+        },
+        {
+          "source": "S5",
+          "quote": "Rostam is the champion of champions"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Rostam, the greatest hero of Persia"
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "While Rostam slept after a hunt near Turan, Turanian riders caught Rakhsh and took him to Samangan; Rostam followed the tracks on foot",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "seven knights of Turan"
+        },
+        {
+          "source": "S1",
+          "quote": "for the traces of the horse's hoofs, and he followed them"
+        },
+        {
+          "source": "S2",
+          "quote": "Some Turkman horsemen chanced upon the plain"
+        },
+        {
+          "source": "S2",
+          "quote": "And I have traced him from the river-side"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "riders from Turan, Persia's enemy, stole his horse, Rakhsh, and took it to the city of Samangan",
+        "Rostam followed the tracks on foot"
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "The king of Samangan soothed the angry Rostam and promised the horse; at night his daughter Tahmineh came, having heard of his deeds and wishing for a son like him; they married and Rakhsh was returned",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "when he saw that Rustem was beside himself with anger, spoke words of soothing"
+        },
+        {
+          "source": "S2",
+          "quote": "We will seek out thy Rakhsh and bring him quickly"
+        },
+        {
+          "source": "S1",
+          "quote": "I am Tahmineh, the daughter of the King of Samengan"
+        },
+        {
+          "source": "S1",
+          "quote": "peradventure God will grant unto me a son like to thee for strength and valour"
+        },
+        {
+          "source": "S2",
+          "quote": "May lay upon my breast a child of thine"
+        },
+        {
+          "source": "S2",
+          "quote": "gave him good news of Rakhsh"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The king of Samangan, seeing his anger, promised to find the horse",
+        "the king's daughter, Tahmineh, came to his room",
+        "She had heard of his deeds, and she wanted a son like him",
+        "They were married, and Rakhsh was returned"
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Rostam gave Tahmineh his famous armlet (Zimmern: an onyx): in a daughter's hair, on a son's arm; he left and told no one",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "He wore an armlet"
+        },
+        {
+          "source": "S2",
+          "quote": "If thou shalt bear a daughter Then plait it in her hair"
+        },
+        {
+          "source": "S2",
+          "quote": "Bind round his arm this token of his father"
+        },
+        {
+          "source": "S1",
+          "quote": "took from his arm an onyx that was known unto all the world"
+        },
+        {
+          "source": "S2",
+          "quote": "But no one heard him speak of this event"
+        },
+        {
+          "source": "S1",
+          "quote": "to no man did he speak of what he had seen or done"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Rostam gave her a jeweled armband: if she had a daughter, it was to be tied in her hair, and if a son, on his arm",
+        "Then he rode away, and he told no one"
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "The son was Sohrab; he grew unnaturally fast and at ten asked his mother who his father was",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "wherefore men called him Sohrab"
+        },
+        {
+          "source": "S1",
+          "quote": "when he numbered but one month he was like unto a child of twelve"
+        },
+        {
+          "source": "S2",
+          "quote": "At ten none dared encounter him in fight"
+        },
+        {
+          "source": "S1",
+          "quote": "teach unto me my race and lineage"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The son was named Sohrab",
+        "He grew faster than any child, and at ten he demanded to know who his father was"
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Tahmineh told him and begged silence because Afrasiab of Turan was Rostam's foe; Sohrab meant to unseat Kay Kavus and give Rostam the crown",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "thou close thy lips concerning these things"
+        },
+        {
+          "source": "S1",
+          "quote": "he is foe unto Rustem the glorious"
+        },
+        {
+          "source": "S2",
+          "quote": "Must not know aught hereof. He is the foe Of Rustam"
+        },
+        {
+          "source": "S1",
+          "quote": "I will cast Kai Kaous from off his throne, I will give to Rustem the crown of the Kaianides"
+        },
+        {
+          "source": "S2",
+          "quote": "But give the treasure, throne, and crown to Rustam"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Tahmineh told him, and begged him to keep it secret, because the king of Turan, Afrasiab, hated Rostam",
+        "He would lead an army against Kay Kavus, the king of Iran, and put his father on the throne"
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Afrasiab sent Human and Barman with a secret order that Rostam must not learn who his opponent was; either outcome served Turan",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "from Rustem must it be hidden who it is that goeth out against him"
+        },
+        {
+          "source": "S2",
+          "quote": "The father must not recognise his son"
+        },
+        {
+          "source": "S1",
+          "quote": "Iran, devoid of Rustem, will fall a prey into my hands"
+        },
+        {
+          "source": "S1",
+          "quote": "the grief he shall endure when he shall learn that he hath slain his son will bring him to the grave"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He sent his own warriors with Sohrab, with a secret order: Rostam must never learn who was coming against him",
+        "If the son killed his father, Iran would be defenseless",
+        "If the father killed his son, grief would finish him"
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "At the White Castle its commander Hujir fought Sohrab, was overthrown and sent bound to Human",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "came unto the White Castle"
+        },
+        {
+          "source": "S1",
+          "quote": "Now the guardian of the castle was named Hujir"
+        },
+        {
+          "source": "S1",
+          "quote": "he bound him and sent him captive unto Human"
+        },
+        {
+          "source": "S2",
+          "quote": "made him fast in bonds"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Sohrab's army marched into Iran, and came to the White Castle",
+        "Its commander, Hujir, rode out to face him, and was beaten and taken prisoner"
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Gordafarid, daughter of the old castellan, fought Sohrab with arrows and a lance; he tore off her helmet and her hair fell out. Zimmern: she nearly unseated him; Warner: she reeled under his spear",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "his daughter Gurdafrid, a warlike maid"
+        },
+        {
+          "source": "S1",
+          "quote": "it wanted little and she would have thrown him from his seat"
+        },
+        {
+          "source": "S2",
+          "quote": "couched at Suhrab her lance"
+        },
+        {
+          "source": "S1",
+          "quote": "tore the helmet from off her head"
+        },
+        {
+          "source": "S1",
+          "quote": "there rolled forth from the helmet coils of dusky hue"
+        },
+        {
+          "source": "S2",
+          "quote": "Her name was Gurdafrid"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Then a rider in armor came out to challenge Sohrab, and fought him with arrows and a lance, and nearly threw him from his horse",
+        "Sohrab chased the rider down and tore off the helmet, and long dark hair fell out",
+        "It was a woman, Gordafarid, the daughter of an old knight of the castle"
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "TRADITION",
+      "weight": "S",
+      "text": "Bound with his cord, she warned him the armies would mock him, led him to the gate and shut it on him",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Then he took his cord and threw it about her"
+        },
+        {
+          "source": "S1",
+          "quote": "For they have beheld our combat, and that I overcame thee, and surely now they will gibe"
+        },
+        {
+          "source": "S1",
+          "quote": "she shut the door upon"
+        },
+        {
+          "source": "S2",
+          "quote": "They shut it and lamented"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He tied her with his cord, but she told him the army had seen her fight, and would laugh at him if he showed her as a prisoner",
+        "She slipped inside, and shut the door in his face"
+      ]
+    },
+    {
+      "id": "C11",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Kay Kavus wrote to Rostam (roses line); Rostam asked about Sohrab, dismissed his own son as an infant per Tahmineh's letter, and feasted Gew for three days",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "if thou bearest roses in thy hands, stop not to smell them"
+        },
+        {
+          "source": "S2",
+          "quote": "A posy in thy hand stay not to smell it"
+        },
+        {
+          "source": "S1",
+          "quote": "he questioned Gew concerning Sohrab"
+        },
+        {
+          "source": "S1",
+          "quote": "I have myself a son in Samengan, but he is yet an infant, and his mother writeth to me"
+        },
+        {
+          "source": "S2",
+          "quote": "Bare me a son but he is still a child"
+        },
+        {
+          "source": "S1",
+          "quote": "three days they caroused without ceasing"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "if you are holding roses, do not stop to smell them",
+        "asked about the young leader of Turan",
+        "He thought of his own son, in Samangan, and dismissed it",
+        "The boy was a child, Tahmineh had written",
+        "Then he feasted the messenger for three days"
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Kavus ordered Rostam hanged; Rostam called himself a free man, said Kavus was nothing without him and left; Gudarz and the nobles brought him back and Kavus asked pardon",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "hang him upon the nearest gallows"
+        },
+        {
+          "source": "S2",
+          "quote": "Gibbet him Alive"
+        },
+        {
+          "source": "S1",
+          "quote": "I am a free man and no slave"
+        },
+        {
+          "source": "S1",
+          "quote": "without Rustem Kai Kaous is as nothing"
+        },
+        {
+          "source": "S2",
+          "quote": "Thou livest but through me"
+        },
+        {
+          "source": "S1",
+          "quote": "I will turn me away from Iran"
+        },
+        {
+          "source": "S1",
+          "quote": "craved his pardon"
+        },
+        {
+          "source": "S2",
+          "quote": "Arose and thus excused what had occurred"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "the king was furious, and ordered him hanged",
+        "Rostam answered that he was a free man and no slave, and that the king was nothing without him",
+        "the king himself came down from his throne to ask his pardon"
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Rostam entered the Turanian camp disguised as a Turk and killed Zindeh, Tahmineh's brother, sent to point out Rostam to Sohrab",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Rustem went forth disguised in the garb of a Turk"
+        },
+        {
+          "source": "S1",
+          "quote": "Zindeh was brother unto Tahmineh, and she had sent him forth with her son that he might point out to him"
+        },
+        {
+          "source": "S2",
+          "quote": "Thou mayest show my darling son his father"
+        },
+        {
+          "source": "S2",
+          "quote": "A sudden buffet from the fist of Rustam"
+        },
+        {
+          "source": "S2",
+          "quote": "He came not back to feast or fight"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the night before the battle, Rostam crept into the enemy camp in disguise",
+        "Tahmineh's brother, who had been sent along with Sohrab so he could point out Rostam, challenged him, and Rostam struck him dead"
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Sohrab asked the captive Hujir to name the tents; three times about the green tent Hujir claimed not to know, to protect Rostam",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "asked yet a third time of the green tent"
+        },
+        {
+          "source": "S1",
+          "quote": "Yet Hujir ever replied that he knew not the name of its master"
+        },
+        {
+          "source": "S1",
+          "quote": "surely he will fall upon him and seek to destroy him"
+        },
+        {
+          "source": "S2",
+          "quote": "best to keep him dark and name him not"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In the morning, Sohrab questioned his prisoner, Hujir, and asked him to name the tents of the Persian camp",
+        "Three times he asked about the green tent",
+        "Each time, Hujir said he did not know whose it was, hoping to protect Rostam"
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Sohrab struck Hujir down and went to fight. Warner: a back-handed blow, Hujir survives; Zimmern: the blow killed him. The script follows Warner",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "He fiercely struck Hajir a blow back-handed, Felled him, and went his way"
+        },
+        {
+          "source": "S1",
+          "quote": "he raised his sword and smote Hujir"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In the end, Sohrab struck him to the ground and rode out to battle"
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "First meeting between the camps: Rostam pitied him (air warm, earth cold), told him to quit Turan; Sohrab asked if he was Rostam; Rostam denied it and called himself a slave, so Sohrab would fear a greater champion",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "there was a zone between the two camps that none might pass"
+        },
+        {
+          "source": "S1",
+          "quote": "the air is warm and soft, but the earth is cold. I have pity upon thee"
+        },
+        {
+          "source": "S2",
+          "quote": "the earth is hard and cold, the air Is soft and warm"
+        },
+        {
+          "source": "S1",
+          "quote": "quit the ranks of Turan"
+        },
+        {
+          "source": "S1",
+          "quote": "it seemeth unto me that thou art none other than Rustem"
+        },
+        {
+          "source": "S2",
+          "quote": "I think that thou art Rustam"
+        },
+        {
+          "source": "S1",
+          "quote": "Rustem is a Pehliva, but I, I am a slave"
+        },
+        {
+          "source": "S2",
+          "quote": "For Rustam is a paladin, while I Am mean"
+        },
+        {
+          "source": "S1",
+          "quote": "deem that yet greater might was hidden in the camp of his enemy"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Then the two champions met between the camps",
+        "Rostam looked at the young man, and felt pity",
+        "The air is warm and soft,\" he said, \"but the earth is cold",
+        "He told him to leave the war",
+        "Sohrab looked at him and asked, \"Are you Rostam?",
+        "I am not. Rostam is a champion. I am a slave",
+        "He said it so that Sohrab would believe Persia hid even greater strength"
+      ]
+    },
+    {
+      "id": "C17",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "They fought until the weapons broke; neither won",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "to neither was given the victory"
+        },
+        {
+          "source": "S2",
+          "quote": "Until their weapons bent beneath the blows"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "They fought until their weapons broke, and neither won"
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Day two: Sohrab asked again and offered peace over wine; Rostam refused to parley. At day's end Sohrab threw him and drew a blade (Zimmern: sword; Warner: dagger); Rostam invented a rule against killing at the first fall, and Sohrab let him go",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "let us doff our armour, and seat ourselves together in amity, and let wine soften our angry deeds"
+        },
+        {
+          "source": "S1",
+          "quote": "I ask thee yet again, tell me thy name"
+        },
+        {
+          "source": "S1",
+          "quote": "we are not come forth to parley but to combat"
+        },
+        {
+          "source": "S1",
+          "quote": "Sohrab seized upon Rustem by the girdle and threw him upon the ground"
+        },
+        {
+          "source": "S1",
+          "quote": "drew forth his sword from his scabbard"
+        },
+        {
+          "source": "S2",
+          "quote": "drew a bright steel dagger"
+        },
+        {
+          "source": "S1",
+          "quote": "he who overthroweth a brave man for the first time should not destroy him"
+        },
+        {
+          "source": "S1",
+          "quote": "thou didst fall into a snare, for this is not the custom among the brave"
+        },
+        {
+          "source": "S2",
+          "quote": "Thus he sought to 'scape"
+        },
+        {
+          "source": "S2",
+          "quote": "Suhrab let Rustam go"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The next morning, Sohrab asked again",
+        "He offered peace: to lay down their arms and drink wine together",
+        "Rostam said they had come to fight, not to talk",
+        "That evening, Sohrab threw him to the ground and drew his sword",
+        "Rostam said it was against the law of combat to kill a man the first time he falls",
+        "There was no such law"
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Zimmern: at a brook Rostam prayed, was given so much strength the rock gave way, asked part back, then asked for it again on seeing Sohrab. Warner tells the rock as an older story",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Rustem was gone beside a running brook"
+        },
+        {
+          "source": "S1",
+          "quote": "gave way under his feet, because it had not power to bear him"
+        },
+        {
+          "source": "S1",
+          "quote": "he prayed yet again that part thereof be taken from him"
+        },
+        {
+          "source": "S1",
+          "quote": "he prayed to Ormuzd that He would restore to him the power He had taken back"
+        },
+        {
+          "source": "S2",
+          "quote": "if he walked upon a rock his feet Would sink therein"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Rostam prayed by a stream",
+        "he was given so much strength that the rock under his feet gave way, and he asked for part of it to be taken back",
+        "Then he saw Sohrab coming, and asked for it again"
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Rostam threw Sohrab and struck with the sword at once, without waiting for a second fall (Warner). Zimmern adds that he broke his back; the script leaves that out",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "And like a lion dashed him to the ground"
+        },
+        {
+          "source": "S2",
+          "quote": "Then, knowing that Suhrab would not stay under, Drew lightly from his waist his trenchant sword And gashed the bosom of his gallant son"
+        },
+        {
+          "source": "S1",
+          "quote": "hurled him unto the earth"
+        },
+        {
+          "source": "S1",
+          "quote": "he drew forth his sword to sever his body"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "When they met, he threw Sohrab to the ground, and he did not wait for a second fall",
+        "He drew his sword and struck"
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Dying, Sohrab said he had come seeking his father, who would avenge him even if the killer became a fish or a star, and that his father was Rostam",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "I went out to seek my father"
+        },
+        {
+          "source": "S1",
+          "quote": "if thou shouldest become a fish that swimmeth in the depths of the ocean, if thou shouldest change into a star"
+        },
+        {
+          "source": "S1",
+          "quote": "my father is Rustem the Pehliva"
+        },
+        {
+          "source": "S2",
+          "quote": "Now wert thou fish, or wrapped like night in gloom, Or quit of earth wast soaring like a star, My father would avenge me"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "I came looking for my father. Even if you became a fish in the sea, or a star in the sky, he would find you and avenge me. My father is Rostam"
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Rostam opened his armour and saw the token on his arm",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "he opened his mail and saw the onyx"
+        },
+        {
+          "source": "S2",
+          "quote": "The mail and saw the gem"
+        },
+        {
+          "source": "S2",
+          "quote": "She bound this on mine arm"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Rostam opened the young man's armor, and saw the armband"
+      ]
+    },
+    {
+      "id": "C23",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Sohrab asked that the Shah spare the Turanians, who came on his account, and (Warner) that his captive not be harmed; Rostam sent Human home across the river",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Let not the Shah fall upon the men of Turan, for they came not forth in enmity to him but to do my desire"
+        },
+        {
+          "source": "S1",
+          "quote": "on my head alone resteth this expedition"
+        },
+        {
+          "source": "S2",
+          "quote": "Let them depart unscathed, and treat them kindly"
+        },
+        {
+          "source": "S2",
+          "quote": "See who he is and let him not be harmed"
+        },
+        {
+          "source": "S1",
+          "quote": "whence thou camest, and depart across the river"
+        },
+        {
+          "source": "S2",
+          "quote": "Escort Human, brave hero"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Sohrab asked him not to let the king punish the army of Turan, which had followed him only because he asked, and not to harm his prisoner",
+        "Rostam sent word to Turan's general to take the army home"
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Warner only: Human answered that Hujir had hidden Rostam from Sohrab; Rostam seized Hujir by the throat with a dagger and the nobles saved him",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "'Twas Hajir, That evil-purposed stirrer up of strife, Who hid the matter of your general"
+        },
+        {
+          "source": "S2",
+          "quote": "Laid hold upon his throat and threw him down, Then drawing forth a dagger of bright steel"
+        },
+        {
+          "source": "S2",
+          "quote": "Took part with him and saved him from death's door"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The general sent back a name: Hujir, the prisoner who had hidden Rostam from the boy",
+        "Rostam seized Hujir by the throat and drew a dagger, and the nobles saved Hujir's life"
+      ]
+    },
+    {
+      "id": "C25",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Rostam tried to kill himself and the nobles stopped him (before the balm, in both sources)",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "A dagger to behead himself"
+        },
+        {
+          "source": "S1",
+          "quote": "would have made an end of his own life, but the nobles suffered it not, and stayed his hand"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Then Rostam raised a dagger against himself, and they held his hand"
+      ]
+    },
+    {
+      "id": "C26",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Rostam asked Kay Kavus for his healing balm; Kavus refused, fearing father and son together",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Kai Kaous had a balm mighty to heal"
+        },
+        {
+          "source": "S1",
+          "quote": "was afraid lest the might of Sohrab be joined to that of his father, and that together they prove mightier than he"
+        },
+        {
+          "source": "S2",
+          "quote": "Will strengthen Rustam's back"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He sent to the king for a healing balm",
+        "Kay Kavus refused, afraid that a father and a son together would be stronger than he was"
+      ]
+    },
+    {
+      "id": "C27",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Sohrab died before Rostam reached the king; Rostam burned his tent, saddle, leopard-skin and armour",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "ere a messenger overtook him, and told unto him that Sohrab was departed from the world"
+        },
+        {
+          "source": "S1",
+          "quote": "flung into it his tent of many colours"
+        },
+        {
+          "source": "S1",
+          "quote": "his saddle, and his leopard-skin, his armour well tried in battle"
+        },
+        {
+          "source": "S2",
+          "quote": "They burned the tents"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Sohrab died before help could come",
+        "Rostam burned his own tent, his saddle and his armor"
+      ]
+    },
+    {
+      "id": "C28",
+      "category": "TRADITION",
+      "weight": "S",
+      "text": "Sohrab was laid in a tomb shaped like a horse's hoof",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "built for Sohrab a tomb like to a horse's hoof"
+        },
+        {
+          "source": "S2",
+          "quote": "Shaped like a horse's hoof"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Sohrab was buried in a tomb in the shape of a horse's hoof"
+      ]
+    },
+    {
+      "id": "C29",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Tahmineh gave his gold to the poor and died within a year; Zimmern says she set fire to his house, Warner that she laid his palace waste",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "set fire unto the house of Sohrab, and she gave his gold and jewels unto the poor"
+        },
+        {
+          "source": "S1",
+          "quote": "when a year had thus rolled over her bitterness, the breath departed from out her body"
+        },
+        {
+          "source": "S2",
+          "quote": "She gave the poor His goods"
+        },
+        {
+          "source": "S2",
+          "quote": "Died broken-hearted in a year"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Tahmineh, hearing the news, burned her son's house and gave away his gold, and within a year she was dead"
+      ]
+    },
+    {
+      "id": "C30",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Ferdowsi completed the Shahnameh (Book of Kings) in 1010",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "Ferdowsi began writing the Shahnameh in 977 AD and completed it on 8 March 1010"
+        },
+        {
+          "source": "S3",
+          "quote": "'Book of Kings'"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The poet Ferdowsi finished the Shahnameh, the Book of Kings, around the year 1010"
+      ]
+    },
+    {
+      "id": "C31",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "The poem itself frames the tale as a legend of a bygone age",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "Told from the legends of a bygone age"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "he tells this as a story from a legendary age"
+      ]
+    },
+    {
+      "id": "C32",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Matthew Arnold, an English poet, published Sohrab and Rustum in 1853",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "Sohrab and Rustum: An Episode is a narrative poem with strong tragic themes by Matthew Arnold, first published in 1853"
+        },
+        {
+          "source": "S7",
+          "quote": "was an English poet and cultural critic"
+        },
+        {
+          "source": "S2",
+          "quote": "has been retold according to Western ideas by Matthew Arnold"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1853, the English poet Matthew Arnold retold it as Sohrab and Rustum"
+      ]
+    }
+  ],
+  "terms": {
+    "Rostam": "C01",
+    "Persia": "C01",
+    "Persia's": "C02",
+    "Persian": "C14",
+    "Turan": "C02",
+    "Turan's": "C23",
+    "Rakhsh": "C02",
+    "Samangan": "C02",
+    "Tahmineh": "C03",
+    "Sohrab": "C05",
+    "Afrasiab": "C06",
+    "Kay Kavus": "C06",
+    "Iran": "C06",
+    "White Castle": "C08",
+    "Hujir": "C08",
+    "Hujir's": "C24",
+    "Gordafarid": "C09"
+  }
+}
