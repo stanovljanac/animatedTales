@@ -20,7 +20,7 @@ import {
   batchPayloads, deepHas, editUrl, extFor, imageBase, imageName, loadState, main, normalizeProjectUrl,
   parseArgs, parseGenerated, planShots, projectNameFor, promptHash, recordBatch, recordFailure,
   parseThumbnails, renderIndex, renderThumbIndex, requestHasPrompt, saveState, stateFile, summaryOf,
-  pImageReady, sameFile, thumbItems, toYoutubeJpeg, unfinished, YT_THUMB,
+  pAuth, pFind, pImageReady, sameFile, thumbItems, toYoutubeJpeg, unfinished, YT_THUMB,
 } from '../tools/flow-images.mjs';
 import { probe, run } from '../tools/ffmpeg.mjs';
 
@@ -538,6 +538,74 @@ test('main --thumbnails: stanje u thumbnails.json, ne dira flow.json shotova; be
 // 26. nov 2026, mansa-musa thumbnailovi 6B/8B/9B/10B: prva slika posle generisanja skinuta je kao
 // ista sitna mutna sličica (bajt-za-bajt isti fajl za četiri različite slike), jer je na stranici
 // slike u tom trenutku bila učitana samo ona. Stranica nije „spremna" dok slika nije pune veličine.
+test('pAuth: avatar „Google Account: …" (od 6. dec 2026) i stari „Account details" su prijava', () => {
+  const page = (labels, { ready = 'complete', host = 'flow.google.com', path = '/' } = {}) => ({
+    location: { hostname: host, pathname: path },
+    document: {
+      readyState: ready,
+      querySelectorAll: (sel) => (sel === '[aria-label]' ? labels.map((a) => ({ getAttribute: () => a })) : []),
+    },
+  });
+  const saved = { location: globalThis.location, document: globalThis.document };
+  try {
+    const NOW = 'Google Account: Ime Prezime  \n(ime@example.com), Google membership';
+    Object.assign(globalThis, page(['Google apps', NOW]));
+    assert.equal(pAuth(), 'in');
+    Object.assign(globalThis, page(['Account details']));
+    assert.equal(pAuth(), 'in');
+    // odjavljen profil: nema avatara, ni oznaka koja samo pominje nalog nije prijava
+    Object.assign(globalThis, page(['Google apps', 'Sign in', 'Link to Google Account help']));
+    assert.equal(pAuth(), null);
+    Object.assign(globalThis, page([NOW], { ready: 'loading' }));
+    assert.equal(pAuth(), null);
+    Object.assign(globalThis, page([NOW], { path: '/about' }));
+    assert.equal(pAuth(), 'out');
+    Object.assign(globalThis, page([], { host: 'accounts.google.com' }));
+    assert.equal(pAuth(), 'out');
+  } finally {
+    Object.assign(globalThis, saved);
+  }
+});
+
+test('pFind: odnos je od 6. dec 2026 padajući meni — prefix i ariaPrefix nalaze pravu stavku', () => {
+  // svaki element ima svoj red visine 20 px, pa elementFromPoint vraća baš njega
+  const els = [
+    { tag: 'BUTTON', role: null, aria: 'Aspect ratio: 16:9', text: '16:9 arrow_drop_down' },
+    { tag: 'BUTTON', role: 'menuitemradio', aria: null, text: '9:16\nStories', checked: 'false' },
+    { tag: 'BUTTON', role: 'menuitemradio', aria: null, text: '16:9\nWidescreen', checked: 'true' },
+    { tag: 'BUTTON', role: 'menuitemradio', aria: null, text: '1:1\nProfile', checked: 'false' },
+  ].map((e, i) => ({
+    ...e,
+    innerText: e.text,
+    getAttribute: (n) => ({ role: e.role, 'aria-label': e.aria, 'aria-checked': e.checked ?? null })[n] ?? null,
+    getBoundingClientRect: () => ({ x: 0, y: i * 20, width: 100, height: 20, top: i * 20, bottom: i * 20 + 20, left: 0, right: 100 }),
+    contains: () => false,
+  }));
+  const fake = {
+    innerWidth: 1000,
+    innerHeight: 1000,
+    getComputedStyle: () => ({ visibility: 'visible', display: 'block' }),
+    document: {
+      querySelectorAll: (sel) => els.filter((e) => (sel === 'button' ? e.tag === 'BUTTON' : sel === `[role=${e.role}]`)),
+      elementFromPoint: (_x, y) => els[Math.floor(y / 20)],
+    },
+  };
+  const saved = Object.fromEntries(Object.keys(fake).map((k) => [k, globalThis[k]]));
+  try {
+    Object.assign(globalThis, fake);
+    const wide = pFind({ selector: '[role=menuitemradio]', prefix: '16:9' });
+    assert.equal(wide.text, '16:9 Widescreen');
+    assert.equal(wide.checked, 'true');
+    assert.equal(pFind({ selector: '[role=menuitemradio]', prefix: '9:16' }).text, '9:16 Stories');
+    assert.equal(pFind({ selector: '[role=menuitemradio]', prefix: '4:3' }), null);
+    // stari label (tekst se završava) ne nalazi „16:9 Widescreen" — zato je alat pao na „opcija 16:9"
+    assert.equal(pFind({ selector: '[role=menuitemradio]', label: '16:9' }), null);
+    assert.equal(pFind({ selector: 'button', ariaPrefix: 'Aspect ratio:' }).aria, 'Aspect ratio: 16:9');
+  } finally {
+    Object.assign(globalThis, saved);
+  }
+});
+
 test('pImageReady: sitna sličica nije slika; čeka se ona pune veličine (1376×768)', () => {
   const MEDIA = '3a29acef-a0e2-463c-bd38-464acf9324bb';
   const img = (src, alt, w, h, box = [800, 450]) => ({

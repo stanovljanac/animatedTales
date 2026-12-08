@@ -641,9 +641,10 @@ ${sections}
 
 /**
  * Prvi vidljiv element po opisu, sa središtem za klik. Element van ekrana se prvo doskroluje.
- * spec: selector, aria, role, label (tekst se završava labelom), text (sadrži), enabled.
+ * spec: selector, aria, ariaPrefix (oznaka počinje njime), role, label (tekst se završava labelom),
+ * prefix (tekst počinje rečju: „16:9" nalazi „16:9 Widescreen", a ne „9:16 Stories"), text (sadrži), enabled.
  */
-function pFind(spec) {
+export function pFind(spec) {
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     const st = getComputedStyle(el);
@@ -652,9 +653,11 @@ function pFind(spec) {
   const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   const el = [...document.querySelectorAll(spec.selector || '*')].find((e) => {
     if (spec.aria !== undefined && e.getAttribute('aria-label') !== spec.aria) return false;
+    if (spec.ariaPrefix !== undefined && !String(e.getAttribute('aria-label') || '').startsWith(spec.ariaPrefix)) return false;
     if (spec.role !== undefined && e.getAttribute('role') !== spec.role) return false;
     const t = norm(e.innerText);
     if (spec.label !== undefined && t !== spec.label && !t.endsWith(' ' + spec.label)) return false;
+    if (spec.prefix !== undefined && t !== spec.prefix && !t.startsWith(spec.prefix + ' ')) return false;
     if (spec.text !== undefined && !t.includes(spec.text)) return false;
     return visible(e);
   });
@@ -675,6 +678,7 @@ function pFind(spec) {
   return {
     x: r.x + r.width / 2,
     y: r.y + r.height / 2,
+    aria: el.getAttribute('aria-label'),
     checked: el.getAttribute('aria-checked'),
     pressed: el.getAttribute('aria-pressed'),
     text: norm(el.innerText).slice(0, 120),
@@ -682,11 +686,16 @@ function pFind(spec) {
   };
 }
 
-/** 'in' | 'out' | null (još se učitava). */
-function pAuth() {
+/**
+ * 'in' | 'out' | null (još se učitava). Prijavu odaje avatar naloga. Flow mu je 6. dec 2026
+ * promenio oznaku iz „Account details" u „Google Account: <ime> (<adresa>)…"; alat je tada
+ * prijavljen profil video kao odjavljen i čekao 15 min. Obe oznake važe, za slučaj da se stara vrati.
+ */
+export function pAuth() {
   if (document.readyState !== 'complete') return null;
   if (location.hostname !== 'flow.google.com' || location.pathname.startsWith('/about')) return 'out';
-  if (document.querySelector('[aria-label="Account details"]')) return 'in';
+  const labels = [...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label') ?? '');
+  if (labels.some((a) => a === 'Account details' || a.startsWith('Google Account:'))) return 'in';
   return null;
 }
 
@@ -903,6 +912,28 @@ export class Flow {
   }
 
   /**
+   * Odnos stranica. Do 6. dec 2026 je bio radio-dugme u panelu; tada ga je Flow premestio u padajući
+   * meni (dugme „Aspect ratio: 16:9", stavke „16:9 Widescreen" kao menuitemradio), a alat je pao na
+   * „opcija 16:9". Stari oblik ostaje kao rezerva, za slučaj da se vrati.
+   */
+  async pickAspect(aspect) {
+    if (await this.find({ selector: '[role=radio]', label: aspect })) return this.pickRadio(aspect);
+    const want = `Aspect ratio: ${aspect}`;
+    const button = () => this.waitFind({ selector: 'button', ariaPrefix: 'Aspect ratio:' }, 'izbor odnosa', 8000);
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      const b = await button();
+      if (b.aria === want) return;
+      await this.page.click(b.x, b.y);
+      await this.clickSpec({ selector: '[role=menuitemradio]', prefix: aspect }, `odnos ${aspect}`, 5000);
+      await this.page.waitFor(() => !document.querySelector('[role=menu]'), { timeout: 3000, what: 'zatvaranje menija' })
+        .catch(() => {});
+      await sleep(400);
+    }
+    const b = await button();
+    if (b.aria !== want) throw new Error(`Flow: odnos „${aspect}" neće da se uključi (stoji „${b.aria}")`);
+  }
+
+  /**
    * Image · odnos · xN (i model ako je zadat). Flow ova podešavanja pamti globalno, pa ostaju i
    * za ručni rad posle alata.
    * @returns {Promise<string>} model koji se koristi
@@ -917,7 +948,7 @@ export class Flow {
       if (attempt === 3) throw new Error('Flow: panel podešavanja se ne otvara');
     }
     await this.pickRadio('Image');
-    await this.pickRadio(aspect);
+    await this.pickAspect(aspect);
 
     if (model) {
       const cur = await this.waitFind({ selector: 'button', aria: 'Select model family' }, 'izbor modela');
