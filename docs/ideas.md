@@ -62,6 +62,56 @@ basna/mit, jedna o svakodnevnom životu nekada) i primetio da kanal nema priču 
 Drevni svet). Sajt za njih traži regije kojih još nema (Južna Azija, Iran/Persija, Karibi) ili se uklapaju u
 postojeće (Severna Amerika za ravnice); odlučuje se pri objavi, kao i za `#33`.
 
+**Dopuna 2026-11-28:** vlasnik je tražio azijske i nordijske ideje. Dodate su (bodovane, `scored`) četiri nordijske — `#41` Thor u venčanom velu, `#42` Baldr, `#43` Lokijeva opklada i Thorov čekić, `#44` Utgarda-Loki — i pet azijskih — `#45` Qin Shi Huang (Kina, Drevni svet), `#46` Kralj majmuna (Kina, roman), `#47` Ganeša (Indija), `#48` Amaterasu (Japan), `#49` Mulan (Kina, legenda). Izbor prati prvi snimak kanala: pretraga dolazi na poznata imena; komentari nisu signal (mnogi su vlasnikovi).
+
+**Stanje 2026-12-05 — cilj je zatvoren.** Sve četiri epizode iz tabele su javne: `hero-twins` 15. nov, `el-dorado`
+26. nov, `mansa-musa` 29. nov, `emu-war` 4. dec. Obe prazne epohe su popunjene (Srednji vek: Mansa Musa 1324; Moderno
+doba: El Dorado c. 1537 i Emu War 1932). Karta sajta ima 14 pinova u 8 regija: Americas 2 (sajt spaja Severnu i Južnu:
+Maje, El Dorado), Australia 1 (nova), Near East 4, Grčka 3, Italija 1, Sever 1, Azija 1, Pacifik 1. Mansa Musa je pin u
+Kairu, pa Afrika nema zasebnu regiju na karti. Sledi korak „najtraženije i najgledanije": plan ispod.
+
+---
+
+## Plan posle prvog kruga — iz statistike (2026-12-05)
+
+Izvor: `analytics/report.md` iz snimaka 2026-11-28 i 2026-12-05 (`tools/yt-stats.mjs`). YouTube Analytics (zadržavanje,
+izvori, reči iz pretrage) je ostao na čitanju od 28. nov jer je prijava istekla (Testing, 7 dana); tvrdnje koje se na
+njega oslanjaju nose oznaku *(A 28. nov)*.
+
+**Šta brojevi kažu (nedelja 28. nov → 5. dec):**
+
+- Kanal: 42 pretplatnika (+2), 15.538 pregleda (+2.032), 42 videa (17 dugih, 25 Shortova; 5 novih ove nedelje).
+- Pet novih videa doneli su 1.819 pregleda; Emu War Short sam 1.428 prvog dana, najjači start na kanalu.
+- Stari katalog stoji. 32 videa starija od dve nedelje zajedno +133, od toga `greek-gods-part-1` +91 (13/dan, duplo više
+  od svog proseka); ostalih 31 zajedno +42. Part 1 je jedini dugi video koji raste sam, a 70% pregleda mu dolazi iz
+  pretrage na „zeus poseidon and hades" *(A 28. nov)*.
+- Shortovi skoče u prvih 1–3 dana i stanu (Apollo/Hermes 2.359 → 2.369 za nedelju, El Dorado Short +22). Donose
+  pretplatnike (+25 sa Shortova naspram +7 sa dugih), ali ne vode na dugi video: izvor „Shorts" je 0% pregleda svakog
+  dugog videa *(A 28. nov)*, a Emu War ima 1.428 na Shortu i 9 na dugom.
+- Novi dugi videi u prvoj nedelji: `el-dorado` 62 za 8 dana, `mansa-musa` 33 za 6 dana. Medijana d7 trinaest starijih
+  dugih videa je 36 (raspon 10–307): El Dorado je iznad, Mansa Musa na medijani; `emu-war` je star jedan dan.
+- Rubrika nad 13 videa: ρ ukupnog skora prema pregledima po danu je 0,10, dakle skor ne predviđa preglede. Najviše
+  pozitivne su M4 iznenađenje (0,43) i M2 naslov+thumb (0,36). Ispod 15 videa to je šum; težine se ne menjaju (AGENTS §2).
+
+**Šta iz toga sledi (predlog; bira vlasnik):**
+
+1. **Objaviti compilation „12 Gods"** (`episodes/greek-gods-compilation`, gotov 3. dec). Pogađa jedinu pretragu koja
+   dokazano dovodi gledaoce (zeus, athena, aphrodite, apollo, hermes). Brojevima najviše odgovara naslov 5 iz `publish.md`
+   („Zeus, Hera, Athena, Apollo, Aphrodite and 7 More…", imena napred), koji nije u Test & compare trojci.
+2. **Završiti započete epizode pre novih tema**, jer je trošak već uložen: `buffalo-jump` (35 od 58 kadrova u `shots/`),
+   `ashoka-kalinga` i `la-navidad` (slike u Flow-u, čekaju klipove), `three-underworlds` (storyboard, bez slika),
+   `rostam-and-sohrab` (skripta, bez narracije; provera kroz `at-script` 8. dec 2026, Warner pored Zimmern, spremna za snimanje). Po dosadašnjim brojevima dugi video bez imena koje se traži ostaje oko
+   medijane posle prve nedelje.
+3. **Sledeća nova tema nosi ime koje ljudi već traže.** Posle prve nedelje dugi video dobija preglede samo iz pretrage na
+   poznato ime. Iz Top 5 to su `#28` Oziris (88.9) i `#25` Meduza (84.2); van Top 5 `#41` i `#43` Tor (83.7 / 83.2) i
+   `#46` Kralj majmuna (83.7). `#23` Had i Persefona nosi ime, ali otmica je već u Greek Gods Part 2
+   (`docs/series/greek-gods.md` §7), pa bi pre izbora morala da se preboduje. Predlog: `#28`, pa `#25`. Rangiranje Top 5
+   ostaje po rubrici.
+4. **`#8` i `#9` ostaju jake za Shortove**: apsurdna premisa bez imena je ono što je Emu War Shortu dalo 1.428 prvog dana.
+   Idu iza tema sa imenom, ne iz liste.
+5. **Analytics:** vlasnik pokreće `node tools/yt-stats.mjs --login`, pa novi snimak. Bez toga se ne vidi da li Part 1 i
+   dalje raste iz pretrage ni koje reči dovode nove videe. Sledeći snimak oko 12. dec.
+
 ---
 
 ## Rangirana tabela
@@ -85,13 +135,22 @@ Legenda kolona: **M1** snaga hooka (×3) · **M2** naslov + tambnejl (×3) · **
 | 6 | The Emperor Who Was Killed by His Own Guards | 5 | 5 | 5 | 4 | 4 | 4 | 3 | 4 | 4 | 4 | **86.8** | radi odmah | `scored` |
 | 3 | The King Who Accidentally Started a War by Losing His Sandals | 5 | 4 | 5 | 5 | 4 | 4 | 4 | 4 | 3 | 3 | **85.3** | radi odmah | `done` |
 | 25 | Medusa Wasn't Always a Monster | 5 | 5 | 4 | 5 | 4 | 4 | 2 | 4 | 3 | 4 | **84.2** | radi odmah | `scored` |
+| 46 | The Monkey King Bet He Could Escape the Buddha's Hand | 5 | 5 | 4 | 4 | 3 | 5 | 3 | 4 | 4 | 3 | **83.7** | radi odmah | `scored` |
 | 21 | ~~Why Zeus Was Terrified of His Own Children~~ → Titanomahija (preusmerena) | 5 | 5 | 5 | 4 | 4 | 4 | 2 | 3 | 4 | 4 | **83.7** | — | `re-aim` |
+| 41 | Thor Wore a Wedding Veil to Get His Hammer Back | 5 | 5 | 5 | 4 | 3 | 4 | 3 | 4 | 4 | 3 | **83.7** | radi odmah | `scored` |
+| 42 | The Only Thing in the World That Could Kill Baldr | 5 | 4 | 4 | 5 | 5 | 5 | 2 | 3 | 4 | 3 | **83.7** | radi odmah | `scored` |
 | 32 | The Man Crowned to Die in the King's Place | 5 | 4 | 4 | 5 | 4 | 4 | 4 | 3 | 4 | 4 | **83.7** | radi odmah | `done` |
 | 30 | The Giant Who Tried to Steal the Sun | 5 | 5 | 4 | 4 | 3 | 4 | 5 | 3 | 3 | 4 | **83.2** | radi odmah | `scored` |
+| 43 | Thor's Hammer Exists Because Loki Bet His Head | 5 | 4 | 4 | 5 | 4 | 5 | 3 | 3 | 4 | 3 | **83.2** | radi odmah | `scored` |
+| 45 | China's First Emperor Wanted to Live Forever | 5 | 4 | 4 | 5 | 4 | 5 | 3 | 4 | 3 | 2 | **82.6** | radi odmah | `scored` |
+| 47 | How Ganesha Got His Elephant Head | 5 | 4 | 5 | 4 | 5 | 3 | 3 | 4 | 3 | 4 | **82.6** | radi odmah | `scored` |
 | 10 | The War Against Birds | 5 | 5 | 5 | 5 | 2 | 3 | 2 | 5 | 4 | 3 | **81.6** | radi odmah | `done` |
+| 44 | Thor Lost Every Contest in the Giant King's Hall | 5 | 4 | 4 | 5 | 3 | 5 | 4 | 3 | 4 | 2 | **81.6** | radi odmah | `scored` |
+| 49 | The Real Mulan Had No Dragon and No Love Story | 5 | 4 | 3 | 4 | 4 | 4 | 4 | 5 | 4 | 3 | **81.6** | radi odmah | `scored` |
 | 39 | The Hero Who Killed His Own Son Without Knowing It | 4 | 4 | 5 | 4 | 5 | 4 | 4 | 3 | 4 | 3 | **81.6** | radi odmah | `done` |
 | 11 | How Humans Learned to Cross Entire Oceans Without a Compass | 5 | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | **81.1** | radi odmah | `done` |
 | 23 | Why Hades Let Persephone Leave | 4 | 4 | 5 | 3 | 5 | 5 | 2 | 4 | 4 | 4 | **81.1** | radi odmah | `scored` |
+| 48 | The Sun Goddess Hid in a Cave and the World Went Dark | 5 | 4 | 5 | 4 | 3 | 4 | 4 | 3 | 4 | 3 | **80.5** | radi odmah | `scored` |
 | 36 | Two Brothers Beat the Maya Lords of Death at Their Own Game | 4 | 4 | 4 | 5 | 4 | 5 | 4 | 3 | 3 | 3 | **80.5** | radi odmah | `done` |
 | 22 | The Man Who Stole Fire From the Gods | 4 | 4 | 5 | 3 | 5 | 4 | 1 | 5 | 4 | 5 | **80.0** | radi odmah | `scored` |
 | 34 | El Dorado Was Never a City. It Was a Man on a Raft | 4 | 5 | 4 | 4 | 3 | 5 | 3 | 4 | 3 | 3 | **79.5** | oštriji ugao | `done` |
@@ -298,6 +357,20 @@ Hook: “Around 261 BCE, an Indian emperor won a war, and then had his regret ca
 Zašto ovaj skor: Osvajač koji u kamenu sam broji žrtve nosi hook i naslov, a obrt „izvinjenje nedostaje baš u zemlji koja je platila" menja značenje cele priče; spuštaju je to što su žrtve kolektiv bez lica, što traži tri nova pojma (Maurja, Kalinga, Dhamma) i što o samom ratu ne postoji nijedan opis.
 
 Dodata van C03 liste, u sesiji u kojoj je izabrana (2026-11-16): jedna od dve „istorijska bitka ili bitan događaj" koje je korisnik tražio; prva priča iz Južne Azije na kanalu. Kategorija 1. Čitan je pravi tekst: Dhammikin prevod svih 14 edikata i dva kalinška edikta (accesstoinsight.org), plus Wikipedia (Kalinga War, Ashoka); drugi prevod ni moderna monografija (Thapar) nisu otvoreni. Brojke su Ashokine, ne nezavisne, i skripta to kaže jednom. Legenda o braći i „Ashoka the Fierce" (Mahavamsa) stoji u skripti jednom, označena kao kasna; priče iz Ashokavadane su izostavljene jer ih edikti ne potvrđuju. **Popularnost nije izmerena brojkama.**
+
+#### #45 — China's First Emperor Wanted to Live Forever
+
+`status: scored` · **82.6** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 4 / 4 / 5 / 4 / 5 / 3 / 4 / 3 / 2 — sirovo 78.5 / 95.
+
+Story: Qin Shi Huang, who united China in 221 BCE, feared death: he sent the scholar Xu Fu to the eastern sea with thousands of young men and women to find the islands of the immortals (Xu Fu never came back) and kept court alchemists hunting for an elixir. In 210 BCE he died on a tour of the east. The chancellor Li Si and the eunuch Zhao Gao kept the death secret, had meals carried into the closed carriage and sent a cart of stinking salted fish along to cover the smell, while they forged an order that made the heir, Fusu, kill himself. Within four years the dynasty he meant to last ten thousand generations was gone; his tomb, said by Sima Qian to hold rivers of mercury, is still unopened, and the soil over it really does carry high mercury levels.
+
+Hook: “China's first emperor spent years searching for a way never to die. When he died anyway, his ministers hid the body behind a cartload of stinking salted fish.”
+
+Zašto ovaj skor: Car koji beži od smrti i leš sakriven iza ribe daju apsurdan, a zapisan hook, a obrt „prikrivanje smrti ruši ono što je hteo da traje večno" menja značenje potrage; spuštaju je to što je glavni izvor jedan (Sima Qian, oko sto godina kasnije), što je tema besmrtnosti i terakota-vojske česta u niši, i skupi prizori (ekspedicija na moru, povorka, nizovi istih figura).
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Kategorija 1. Pazi: tvrdnja da su ga ubile pilule sa živom je moderna pretpostavka i Shiji je ne daje — u skripti samo kao „may have", ili nikako. Terakota-vojska su sitne identične figure (AGENTS §3/20): still ili širok kadar.
 
 ### Kategorija 2 — civilizacije i istorijske transformacije
 
@@ -673,6 +746,118 @@ Hook: “Rostam, the greatest hero of Persia, fought a young stranger on a battl
 Zašto ovaj skor: Pitanje „jesi li ti Rostam?" bez odgovora nosi hook, a lanac prećutkivanja iz razumnih razloga (ponos, zaštita, ambicija, strah, zavist) pretvara tragediju u nešto više od sudbine; spuštaju je šest imena i to što je zapisana kao legenda, a izvor je prepričavanje (Zimmern 1883), ne prevod.
 
 Dodata van C03 liste, u sesiji u kojoj je izabrana (2026-11-16): korisnik je tražio jednu basnu/izmišljenu priču/mit koji je interesantan; prva priča iz Irana na kanalu. Kategorija 3 jer je jezgro legenda; ispričana je kao legenda, u glasu predanja. Čitano je celo poglavlje „Rustem and Sohrab" u Zimmernovom *The Epic of Kings* (1883, archive.org), uz Wikipediju; detalji o Zindehu i trima Hujirovim lažima nisu proveravani u drugom prevodu (Warner, Davis, Clinton). Paralele — Hildebrandova pesma, irski *Aided Óenfhir Aífe*, indijski Babruvahana — nisu u skripti nego su sačuvane kao seme za plejlistu „Same Story, Different World" (otac ubija sina ne znajući). **Popularnost nije izmerena brojkama.**
+
+#### #41 — Thor Wore a Wedding Veil to Get His Hammer Back
+
+`status: scored` · **83.7** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 5 / 5 / 4 / 3 / 4 / 3 / 4 / 4 / 3 — sirovo 79.5 / 95.
+
+Story: Thor wakes to find his hammer gone. Loki borrows Freyja's falcon cloak and learns that the giant Thrym has buried it eight leagues under the earth and will return it only if Freyja becomes his bride; Freyja refuses so furiously that her necklace bursts. Heimdall proposes that Thor go in her place, veiled as a bride, with Loki as his maid. At the wedding feast the bride eats an ox and eight salmon and drinks three casks of mead, and Loki explains she has not eaten for eight nights out of longing; when Thrym has the hammer laid in the bride's lap to bless the marriage, Thor takes it back and kills the giant and his kin (Poetic Edda, *Þrymskviða*).
+
+Hook: “A giant stole Thor's hammer and would only give it back for a goddess as his bride. So the gods sent Thor, in a wedding veil.”
+
+Zašto ovaj skor: Najjači bog u nevestinskom velu je apsurd koji je doslovno u izvoru i slika koja radi bez teksta, a luk (krađa → prerušavanje → gozba → otkrivanje) je rođen za ovu dužinu; spuštaju je to što je ulog komičan, a ne lični, i što je ovo jedan od poznatijih nordijskih mitova.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Thor i Loki su imena koja publika već zna (M8 = 4). Ton je komičan; nevesta je uvek obučena, veo preko lica.
+
+#### #42 — The Only Thing in the World That Could Kill Baldr
+
+`status: scored` · **83.7** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 4 / 4 / 5 / 5 / 5 / 2 / 3 / 4 / 3 — sirovo 79.5 / 95.
+
+Story: Baldr, Odin's most beloved son, dreams of his death, so his mother Frigg makes fire, water, metal, stone, trees, beasts and sickness swear never to harm him; the gods make a game of throwing weapons that bounce off him. Loki, disguised as an old woman, learns from Frigg that one young shoot west of Valhalla, the mistletoe, seemed too young to ask; he puts it into the hand of Baldr's blind brother Höd and guides his aim. Hel promises to release Baldr if everything in the world weeps for him, and everything does except one giantess in a cave, who may have been Loki (Snorri, *Gylfaginning* 49).
+
+Hook: “Everything in the world swore never to harm Baldr — everything except one small plant that seemed too young to ask.”
+
+Zašto ovaj skor: Zakletva celog sveta sa jednim izuzetkom nosi hook, a dva preokreta (slepi brat kao oružje, jedna divovka koja ne plače) prevrću obe nade u priči; ulog je majčin i nepovratan, a uređaji su raznovrsni (igra oružjem, jahanje u Hel, brod-lomača); spuštaju je zasićenost (jedan od najispričanijih nordijskih mitova) i četiri-pet imena.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Loki je ime za pretragu; Baldr nije. Seme za naslov: Loki.
+
+#### #43 — Thor's Hammer Exists Because Loki Bet His Head
+
+`status: scored` · **83.2** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 4 / 4 / 5 / 4 / 5 / 3 / 3 / 4 / 3 — sirovo 79 / 95.
+
+Story: Loki cuts off all of Sif's hair as a prank, and to save himself from Thor he has the dwarf sons of Ivaldi forge her new hair of gold, plus a folding ship and a spear. Then he bets his own head that the dwarf Brokk's brother cannot make three treasures as good. While the brother forges, Loki as a fly bites Brokk's hand, neck and eyelids at the bellows; the third bite makes the hammer's handle come out short, and the gods still judge Mjölnir the best gift of all. Loki saves his head by arguing that Brokk has no right to his neck, so Brokk sews his lips shut instead (Snorri, *Skáldskaparmál*).
+
+Hook: “Thor's hammer exists because Loki cut off a goddess's hair for a joke, and then bet his own head that no smith could beat the gifts he brought back.”
+
+Zašto ovaj skor: Poreklo najpoznatijeg oružja iz šale i opklade daje hook, a kratka drška kao trag sabotaže i izvlačenje na „vrat" su obrt za obrtom; kovačnica, mehovi, muva i darovi koji se šire i množe daju najviše uređaja od nordijskih ideja; spuštaju je imena (Sif, Brokk, Ivaldijevi sinovi) i to što je „kako je Thor dobio čekić" već ispričano.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.**
+
+#### #44 — Thor Lost Every Contest in the Giant King's Hall
+
+`status: scored` · **81.6** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 4 / 4 / 5 / 3 / 5 / 4 / 3 / 4 / 2 — sirovo 77.5 / 95.
+
+Story: Thor, Loki and the farm boy Thjalfi travel to the hall of the giant king Utgarda-Loki, sleeping on the way in what turns out to be a giant's glove. In the hall they lose every contest: Loki is out-eaten, Thjalfi is out-run, Thor barely lowers a drinking horn, can lift only one paw of a grey cat, and is forced to one knee by an old woman. Next morning the king admits it was all illusion: Loki raced wildfire, Thjalfi raced thought, the horn's end lay in the sea (Thor's drinking made the tides), the cat was the serpent that circles the world, and the old woman was old age itself (Snorri, *Gylfaginning* 44–47).
+
+Hook: “Thor lost every contest in the giant king's hall, and only the next morning did he find out what he had really been fighting.”
+
+Zašto ovaj skor: Poraz koji se preko noći pretvara u podvig je čist obrt koji tera gledaoca da priču preračuna unazad (M4 = 5), a rukavica-dvorana, rog-more i mačka-zmija su uređaji koje nijedna druga ideja nema; ređe se priča do kraja nego ostali Thorovi mitovi; spuštaju je dvorana puna divova i niz takmičara (skupo) i imena koja treba objasniti da bi otkriće radilo.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.**
+
+#### #46 — The Monkey King Bet He Could Escape the Buddha's Hand
+
+`status: scored` · **83.7** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 5 / 4 / 4 / 3 / 5 / 3 / 4 / 4 / 3 — sirovo 79.5 / 95.
+
+Story: After Sun Wukong, the Monkey King, has eaten the peaches of immortality and fought off the armies of Heaven, the Jade Emperor calls on the Buddha. The Buddha makes a bet: if Wukong can leap out of his right palm, Heaven is his. Wukong somersaults to what he thinks is the edge of the world, finds five pink pillars, writes "The Great Sage Equal to Heaven was here" on one and relieves himself at its foot; back in the palm, the Buddha shows him his own writing on the Buddha's middle finger. The hand becomes the Five Elements Mountain, which pins Wukong for five hundred years (*Journey to the West*, ch. 7, 16th century).
+
+Hook: “The Monkey King bet the Buddha he could leap out of his open hand. He flew to the edge of the world, and found five pillars standing there.”
+
+Zašto ovaj skor: Opklada sa dlanom i stubovi koji su prsti daju sliku koja radi bez teksta i otkriće razmerom (zum unazad) koje je samo po sebi uređaj; Wukong je od 2024. (*Black Myth: Wukong*) ime koje se traži; spuštaju je to što je arogantan junak bez simpatije, što je ova epizoda najpoznatiji deo romana i nebeska vojska u uvodu.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Izvor je roman (pripisuje se Wu Cheng'enu), ne mit — tako se i kaže u skripti. Mokrenje se ne prikazuje.
+
+#### #47 — How Ganesha Got His Elephant Head
+
+`status: scored` · **82.6** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 4 / 5 / 4 / 5 / 3 / 3 / 4 / 3 / 4 — sirovo 78.5 / 95.
+
+Story: While Shiva is away, Parvati shapes a boy from the paste on her own body and sets him to guard her door. Shiva comes home, the boy will not let him in, Shiva's attendants cannot move him, and Shiva cuts off his head. Parvati's grief and fury threaten the world, so Shiva sends his attendants north to bring the head of the first creature they meet; it is an elephant. The boy is restored with the elephant's head and made leader of Shiva's hosts — Ganesha, Lord of Beginnings (*Shiva Purana*, Rudra Samhita; the *Brahmavaivarta Purana* tells it differently).
+
+Hook: “A boy blocked Shiva at his wife's door, and Shiva cut off his head. The boy was her son, made with her own hands.”
+
+Zašto ovaj skor: Hook je šok koji je doslovno u izvoru, luk je kratak i zatvoren, a ulog je najjači mogući (majka, dete, muž koji ne zna); Ganesha je ime koje se traži, a Indija je treća zemlja po pregledima kanala; spuštaju je to što su slike Ganeše svuda (M2 = 4), malo vrsta kadra (vrata, Kailash, potraga) i dve različite verzije u Puranama.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Ganesha je živo božanstvo: ton poštovanja, odsecanje glave van kadra. Dečak je maloletnik veliki u kadru — Flow rizik (AGENTS §3/15); plan je silueta ili širi kadar. Seme za plejlistu „Same Story, Different World" (otac ne zna sina, kao #39 Rostam).
+
+#### #48 — The Sun Goddess Hid in a Cave and the World Went Dark
+
+`status: scored` · **80.5** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 4 / 5 / 4 / 3 / 4 / 4 / 3 / 4 / 3 — sirovo 76.5 / 95.
+
+Story: Her brother Susanoo's rampage — wrecked rice fields, a flayed horse thrown through the roof of her weaving hall — drives the sun goddess Amaterasu into the Rock Cave of Heaven, and the world falls into darkness. The gods gather, hang a mirror and jewels on a sacred tree, set the long-crying birds to crow, and the goddess Ame-no-Uzume dances on an upturned tub until the gods roar with laughter. Amaterasu, curious, asks why they laugh; she is told there is a goddess brighter than she, sees her own reflection in the mirror, leans out, and is pulled into the open, and a rope is drawn across the cave so she cannot go back (*Kojiki*, 712; *Nihon Shoki*, 720).
+
+Hook: “When the sun goddess shut herself in a cave, the whole world went dark. The gods got her out with a mirror, a rooster and a party.”
+
+Zašto ovaj skor: Svet bez sunca i zabava kao spasavanje su apsurdan i zapisan hook, a ogledalo koje je i danas deo carskih regalija daje zatvaranje; priča je retka na engleskom YouTube-u; spuštaju je japanska imena (Amaterasu, Susanoo, Uzume) i skup osam miliona bogova ispred pećine.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Uzumin ples je u *Kojikiju* razgolićen — u kadru je obučena i snimljena izdaleka (AGENTS §3/15). Smrt tkalje se ne opisuje.
+
+#### #49 — The Real Mulan Had No Dragon and No Love Story
+
+`status: scored` · **81.6** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+
+Ocene M1–M10: 5 / 4 / 3 / 4 / 4 / 4 / 4 / 5 / 4 / 3 — sirovo 77.5 / 95.
+
+Story: The *Ballad of Mulan* (Northern dynasties, c. 5th–6th century) begins with a girl sighing at her loom: the draft lists name her old father, and there is no elder brother. She buys a horse and saddle in four markets, rides to the Yellow River and the Black Mountains, and serves twelve years. Offered a high post by the emperor, she asks only for a fast camel to carry her home; she changes back into her own clothes, and her comrades, who marched with her for twelve years, are astonished — none of them knew. No dragon, no villain, no love story, and no moment she is found out; even the surname Hua comes a thousand years later, from a Ming-dynasty play.
+
+Hook: “In the oldest Mulan story there is no dragon, no love story and no moment she is found out. She fights for twelve years, and nobody notices.”
+
+Zašto ovaj skor: Ime koje svi znaju (M8 = 5) i razlika prema Diznijevoj verziji kao hook; pesma ima tačno okidač, odluku i povratak; spuštaju je tanak izvor (pesma od šezdesetak stihova, pa luk staje samo uz priču o tome kako je legenda rasla) i rat koji pesma sažima u dva stiha.
+
+Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Legenda, ne istorijska osoba — tako se i kaže. Kategorija 3 (legenda).
 
 ---
 
