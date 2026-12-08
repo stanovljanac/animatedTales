@@ -11,39 +11,36 @@ Aktivan plan je onaj koji stoji u `storyboard.json`. Kad padne, sledeći se prek
 `node tools/render.mjs episodes/emu-war`. Plan C ne traži nove promptove, samo izmenu polja ispod.
 
 `node tools/flow-risk.mjs episodes/emu-war` ne javlja nijedan signal. Okidač je ovde radnja, ne reč: ni jedan kadar ne
-prikazuje pogodak, ranu ni telo, ali tri kadra uključuju top koji puca ili cev uperenu u životinju.
+prikazuje pogodak, ranu ni telo, ali dva kadra uključuju top koji puca ili juri životinju. Shot 19 je prepisan 1. dec 2026 (top na klupi u šupi, bez nišanjenja), pa je ostao samo zbog Plana C.
 
 | Shot | Rizik | Plan A | Plan B | Plan C |
 |---|---|---|---|---|
-| 12 | top puca u zid emua (pretpostavka: oružje uperen u životinje) | **aktivan** (kratak rafal, prašina pred stadom, zaglavljenje) | ispod (samo zaglavljenje, bez rafala) | still `push` |
+| 12 | top puca u zid emua (pretpostavka: oružje uperen u životinje) | **aktivan** (rafal u golu zemlju, jato beži, zaglavljenje) | ispod (samo zaglavljenje, bez rafala) | still `push` |
 | 13 | kamion sa topom juri emue | **aktivan** (top na sanduku, bez pucnjave) | ispod (kamion juri bez topa u kadru) | still `track`→`push` |
-| 19 | strelci nišane cevi niz pašnjak sa emuima | **aktivan** | ispod (cev spuštena, strelci gledaju) | still `push` |
+| 19 | top miruje na klupi, cev okrenuta ka vratima sa emuima (mali rizik) | **aktivan** (svlačenje cerade, emui odšetaju) | ispod (bez emua u klipu) | still `push` |
+| 20 | bez rizika za filter; tri radnje zaredom u 7s | **aktivan** (telegram pada, čizme odlaze, emu staje) | ispod (bez gaženja telegrama) | still `push` |
 
 Nijedan shot nije probao Flow, pa su sve tri „pretpostavka". Ako klip padne, traži poruku koju je Flow ispisao pre nego što
 pređeš na Plan B (`flow-filter.md` §1).
 
 ---
 
-## Shot 12 — zid emua i zaglavljen top
+## Shot 12 — jato beži od topa, top se zaglavi
 
-**Plan A (aktivan).** Slika: major kleči uz Lewis top na obali brane, jedan strelac uz kundak, drugi drži šaržer; široki
-zid emua hoda ka njima. Animation prorez `1–3.5s:` kaže „the Lewis gun chatters in a short burst, red dust leaping up in
-the grass short of the flock", a posle njega „the gun clacks and falls silent … smoke curls from the breech".
+**Plan A (aktivan, prepisan 30. nov 2026).** Stara verzija je pustila emue da mirno hodaju ka topu dok puca. Sada: slika je ista
+(zid emua hoda ka brani), a u klipu rafal diže prašinu sa gole zemlje ispod nasipa, jato se okreće i beži od topa na sve strane,
+jedan emu se saplete o žbun i trči dalje; top se zaglavi dok ptice odmiču. Nijedna nije pogođena. **2. dec 2026:** prvi klip je
+pustio emue da polete (okidači „wings flaring“ i „bursts apart“), pa je prompt prepisan: emui samo trče, bez reči o krilima,
+bez sudara dve ptice.
 
-**Plan B.** Zamenjeno je samo ono što je okidač, i to u animation promptu (slika se ne menja):
-
-| Plan A | Plan B | Razlog |
-|---|---|---|
-| „chatters in a short burst, red dust leaping up in the grass short of the flock" | „the gunner hauls the cocking handle and the Lewis gun clacks and jams at once" | nema rafala, samo zaglavljenje |
-| „the flock slows and its heads swing" | „the flock walks on unhurried, heads swinging" | emui reaguju na zaglavljenje, ne na paljbu |
-
-Novi prorez `1–3.5s:` (isti broj reči):
+**Plan B.** Slika ista, bez rafala: emue plaši škljocaj i dim topa. U animation promptu se zamenjuju prorez `0–1s:` i `6–8s:`:
 
 ```
-1–3.5s: the gunner hauls the cocking handle and the Lewis gun clacks and jams at once, a curl of smoke rising from the breech; the flock walks on unhurried, heads swinging.
+0–1s: the major drops his hand and the gunner hauls the cocking handle, the gun giving a loud clack and a puff of smoke. The front emus jolt to a stop, heads jerking up.
+6–8s: the gunner yanks the stuck cocking handle again and again. The stumbling emu sprints after the fleeing flock.
 ```
 
-Prorez `3.5–6s:` ostaje, ali se otvara sa „the second gunner slaps the pan magazine while the gunner at the stock yanks the cocking handle twice".
+Ako je okidač saplitanje (Flow ga čita kao ranu), iz `3–6s:` i `6–8s:` izbaci rečenice o emuu koji se saplete.
 
 **Plan C.**
 
@@ -68,12 +65,25 @@ isto.
 
 **Plan C.** Still, `still_motion: "push"`, `tags.camera_motion: "push"`, isti niz polja kao gore.
 
-## Shot 19 — strelci postavljaju top na ivici puta
+## Shot 19 — cerada sa topa u šupi
 
-**Plan A (aktivan).** Strelci spuštaju top na bipod, jedan nišani niz cev ka grupama emua na pašnjaku; nema paljbe.
+**Plan A (aktivan, prepisan 1. dec 2026).** Jedan strelac svlači ceradu sa Lewis topa na klupi; četiri emua u otvorenim vratima
+gledaju, okrenu se i odšetaju udesno. Niko ne nišani i ne diže top.
 
-**Plan B.** Animation prorezi `1–3s:` i `4.5–6s:` zamenjuju „the first gunner sighting along the barrel" i „the gunners track them along the
-barrel" sa „the first gunner squints along the paddock" i „the gunners lower the barrel and push up their hat brims"; emui i dalje
-beže u male grupe. Cev se ne nišani.
+**Plan B.** Ista slika, emui ostaju mirni u daljini. Prorezi `2.5–4.5s:` i `4.5–6s:` postaju:
 
-**Plan C.** Still, `still_motion: "push"`, `tags.camera_motion: "push"`.
+```
+2.5–4.5s: the gunner drops the canvas and wipes the dust from the round magazine with his forearm; the sunbeam slides slowly along the barrel.
+4.5–6s: he leans both hands on the bench and looks out toward the doorway; dust keeps turning in the light.
+```
+
+**Plan C.** Still, `still_motion: "push"`, `tags.camera_motion: "push"`, isti niz polja kao kod shota 12.
+
+## Shot 20 — telegram na putu
+
+**Plan A (aktivan, prepisan 1. dec 2026).** Telegram ispada iz ruke, čizme odlaze ulevo, emu staje na telegram.
+
+**Plan B.** Ako se stopalo i papir slepe, emu samo prelazi pored telegrama: u `4.5–6s:` se
+`and plants one three-toed foot squarely on the telegram` menja u `and strides past the telegram, its feet kicking up red dust`.
+
+**Plan C.** Still, `still_motion: "push"`, `tags.camera_motion: "push"`, isti niz polja kao kod shota 12.
