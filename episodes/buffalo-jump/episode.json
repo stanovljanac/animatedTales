@@ -8,6 +8,9 @@
   "endcard_file": "shots/shot58.jpeg",
   "intro_file": null,
   "intro_volume": 0.2,
+  "freeze_tail": [
+    "43"
+  ],
   "protagonists": [
     [
       "Buffalo Jump",

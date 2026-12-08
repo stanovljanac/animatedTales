@@ -241,5 +241,6 @@ Zamene za **animation prompt** (reči) i za **image prompt** (ono što se vidi).
 | hero-twins | 29 | — | lik leži pod platnom kao telo (pretpostavka, nije probano) | Plan A: čuči pod platnom; Plan B: zavesa (`alternatives.md`) |
 | hero-twins | 30 | — | blizanci „udaraju", gospodari „padaju" (pretpostavka, nije probano) | Plan A: spremni sa otvorenim šakama; Plan B: vrtlog prašine (`alternatives.md`) |
 | el-dorado | 13 | sexual | zlatom premazan lik pun u kadru, spreda, bez ijednog komada odeće u promptu (shotovi 10 i 12 sa `a plain cloth at his hips`, MS, prošli) | Plan B: lik mali, tri četvrtine, bela tkanina od struka do ispod kolena, zlatni pektoral, mangal sa dimom ispred; Plan C still `pull` (`alternatives.md`) |
+| buffalo-jump | 41 | harmful content (bez kategorije) | nepoznat; raniji klip `shot41.mp4` je prošao. Kandidati: mlada lica u zadnjim redovima kruga od dvanaest ljudi, tamne trake mesa na policama i psi nepomični na snegu (lock `winter-camp`), ruke više ljudi lome meso | Plan B: pet odraslih u jednom redu, jedan akter pruža činiju pemikana, bez polica i pasa; Plan C still `push` (`alternatives.md`) |
 
 Dodaj red čim novi shot padne, i popuni „poruku" kad je korisnik navede.
