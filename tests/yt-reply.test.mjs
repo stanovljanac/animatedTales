@@ -11,7 +11,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  WINDOW_HOURS, WINDOW_CAP_HOURS, MAX_PAGES, MAX_REPLIES, DONE_CAP, MAIN_CHANNEL,
+  WINDOW_HOURS, WINDOW_CAP_HOURS, MAX_PAGES, MAX_REPLIES, DONE_CAP, MAIN_CHANNEL, TEXT_MAX,
   windowStart, needsAllReplies, selectInbox,
   ytRequest, fetchThreads, fetchReplies, botChannelId, fetchTitles,
 } from '../tools/yt-reply.mjs';
@@ -123,11 +123,28 @@ test('selectInbox: obrađen ID se broji kao obrađen i kad je bot u niti već od
 test('selectInbox: šesti odgovor glavnog kanala iz dopune (comments.list) zatvara nit', () => {
   const five = Array.from({ length: 5 }, (_, i) => reply(`n.${i}`, VIEWER));
   const t = thread({ id: 'n', replies: five, total: 6 });
-  assert.equal(selectInbox([t], ctx()).inbox.length, 1, 'bez dopune nit izgleda neodgovoreno');
   const all = new Map([['n', [...five, reply('n.5', MAIN_CHANNEL)]]]);
   const { inbox, counts } = selectInbox([t], ctx(), all);
   assert.equal(inbox.length, 0);
   assert.equal(counts.odgovoreno, 1);
+});
+
+test('selectInbox: nit kojoj treba dopuna, a dopune nema, ne ulazi u inbox (fail-closed)', () => {
+  const five = Array.from({ length: 5 }, (_, i) => reply(`n.${i}`, VIEWER));
+  const { inbox, needReplies } = selectInbox([thread({ id: 'n', replies: five, total: 6 }), thread({ id: 'm' })], ctx());
+  assert.deepEqual(inbox.map((i) => i.comment_id), ['m']);
+  assert.deepEqual(needReplies, ['n']);
+  const full = new Map([['n', [...five, reply('n.5', VIEWER)]]]);
+  const r2 = selectInbox([thread({ id: 'n', replies: five, total: 6 })], ctx(), full);
+  assert.deepEqual(r2.inbox.map((i) => i.comment_id), ['n']);
+  assert.deepEqual(r2.needReplies, []);
+});
+
+test('selectInbox: tekst komentara je skraćen na TEXT_MAX i bez kontrolnih znakova', () => {
+  const long = `${'a'.repeat(TEXT_MAX + 500)}`;
+  const { inbox } = selectInbox([thread({ id: 'l', text: long }), thread({ id: 'c', text: 'Hi\u0007 there\u001b[31m' })], ctx());
+  assert.equal(inbox[0].text.length, TEXT_MAX);
+  assert.equal(inbox[1].text, 'Hi there[31m');
 });
 
 test('selectInbox: vlasnikov test nalog je običan gledalac', () => {

@@ -26,6 +26,11 @@ export const MAX_PAGES = 5;
 /** Zaštita od petlje: više od 20 odgovora u jednoj noći znači da nešto nije u redu (spec 5.5). */
 export const MAX_REPLIES = 20;
 export const DONE_CAP = BOT_DONE_CAP;
+/**
+ * Najviše znakova komentara koje Claude vidi (YouTube dozvoljava 10.000). Pitanje gledaoca stane u
+ * nekoliko rečenica; duži tekst samo troši Pro limit i daje više mesta za ubačena uputstva (9. dec).
+ */
+export const TEXT_MAX = 1500;
 export const MAIN_CHANNEL = CHANNEL.id;
 
 const HOUR = 3600_000;
@@ -51,6 +56,10 @@ export const needsAllReplies = (thread) =>
 
 const authorOf = (c) => c?.snippet?.authorChannelId?.value ?? null;
 
+/** Tekst komentara za Claude-a: bez kontrolnih znakova (osim novog reda i taba), najviše TEXT_MAX znakova. */
+const cleanText = (s) => Array.from(String(s).replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, ''))
+  .slice(0, TEXT_MAX).join('');
+
 /**
  * Niti → inbox (spec 5.3). Redosled provera je i redosled brojanja: obrađen ID se broji kao `obrađen`
  * i kad je bot u niti već odgovorio, pa ponovljen prolaz nad istim prozorom kaže „obrađen: N" (plan,
@@ -64,6 +73,7 @@ const authorOf = (c) => c?.snippet?.authorChannelId?.value ?? null;
 export function selectInbox(threads, ctx, repliesById = new Map()) {
   const counts = { vreme: 0, autor: 0, odgovoreno: 0, 'obrađen': 0, zatvoreno: 0 };
   const inbox = [];
+  const needReplies = [];
   const since = ctx.since.getTime();
   const now = ctx.now.getTime();
   const ours = new Set([MAIN_CHANNEL, ctx.botId]);
@@ -79,16 +89,19 @@ export function selectInbox(threads, ctx, repliesById = new Map()) {
     if (replies.some((r) => ours.has(authorOf(r)))) { counts.odgovoreno++; continue; }
     // Komentar bez videa (stara diskusija kanala) nema gde da dobije odgovor u okviru bota.
     if (t.snippet?.canReply !== true || !videoId) { counts.zatvoreno++; continue; }
+    // Fail-closed: nit sa više odgovora nego što je API vratio ne ulazi u inbox dok pozivalac ne donese
+    // pun spisak (comments.list); odgovor kanala može biti baš među nevraćenima (bezbednosna provera, 9. dec).
+    if (needsAllReplies(t) && !repliesById.has(t.id)) { needReplies.push(t.id); continue; }
     inbox.push({
       comment_id: top.id,
       video_id: videoId,
       video_title: ctx.titles?.[videoId] ?? '',
       slug: ctx.videos[videoId] ?? null,
-      text: s.textDisplay || s.textOriginal || '',
+      text: cleanText(s.textDisplay || s.textOriginal || ''),
       published_at: s.publishedAt,
     });
   }
-  return { inbox, counts };
+  return { inbox, counts, needReplies };
 }
 
 // ------------------------------------------------------------------ YouTube Data API (spec 5.2)
