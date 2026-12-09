@@ -1,0 +1,5307 @@
+{
+  "duration": 293.721,
+  "model": "small.en",
+  "sentences": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 4.28,
+      "dur": 4.28,
+      "text": "In 490 BC, a Persian army landed at Marathon.",
+      "confidence": 0.949
+    },
+    {
+      "id": "S02",
+      "start": 5.22,
+      "end": 6.6,
+      "dur": 1.38,
+      "text": "Their target was Athens.",
+      "confidence": 0.988
+    },
+    {
+      "id": "S03",
+      "start": 7.28,
+      "end": 10.82,
+      "dur": 3.54,
+      "text": "The Athenians marched out to meet them, but there was a problem.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S04",
+      "start": 11.24,
+      "end": 19.18,
+      "dur": 7.94,
+      "text": "They knew they were facing a Persian force larger than their own, and their commanders could not even agree on whether they should attack.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S05",
+      "start": 20.38,
+      "end": 22.56,
+      "dur": 2.18,
+      "text": "For Athens, this was more than a battle.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S06",
+      "start": 23.04,
+      "end": 26,
+      "dur": 2.96,
+      "text": "If the Persians won, the city itself could be next.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S07",
+      "start": 27.12,
+      "end": 29.96,
+      "dur": 2.84,
+      "text": "Some of the Athenian commanders wanted to wait.",
+      "confidence": 0.906
+    },
+    {
+      "id": "S08",
+      "start": 30.72,
+      "end": 32.7,
+      "dur": 1.98,
+      "text": "Miltiades argued that they should fight.",
+      "confidence": 0.953
+    },
+    {
+      "id": "S09",
+      "start": 34.22,
+      "end": 39.68,
+      "dur": 5.46,
+      "text": "The decision eventually came down to Callimachus, the Athenian commander who held the decisive vote.",
+      "confidence": 0.969
+    },
+    {
+      "id": "S10",
+      "start": 40.68,
+      "end": 47.2,
+      "dur": 6.52,
+      "text": "He chose to attack, and that decision set one of the most famous battles of the ancient world in motion.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S11",
+      "start": 48.26,
+      "end": 50.66,
+      "dur": 2.4,
+      "text": "The Athenians formed their line at Marathon.",
+      "confidence": 0.974
+    },
+    {
+      "id": "S12",
+      "start": 51.26,
+      "end": 52.18,
+      "dur": 0.92,
+      "text": "Then they advanced.",
+      "confidence": 0.983
+    },
+    {
+      "id": "S13",
+      "start": 53.56,
+      "end": 56.1,
+      "dur": 2.54,
+      "text": "But they did something the Persians did not expect.",
+      "confidence": 0.976
+    },
+    {
+      "id": "S14",
+      "start": 57.24,
+      "end": 57.88,
+      "dur": 0.64,
+      "text": "They ran.",
+      "confidence": 0.994
+    },
+    {
+      "id": "S15",
+      "start": 59.22,
+      "end": 63.46,
+      "dur": 4.24,
+      "text": "Herodotus later wrote that the Persians thought the Athenians must have gone mad.",
+      "confidence": 0.991
+    },
+    {
+      "id": "S16",
+      "start": 64.48,
+      "end": 68.6,
+      "dur": 4.12,
+      "text": "Why would an army willingly run toward an enemy that was stronger in numbers?",
+      "confidence": 0.988
+    },
+    {
+      "id": "S17",
+      "start": 70.16,
+      "end": 71.76,
+      "dur": 1.6,
+      "text": "But the Athenians had a reason.",
+      "confidence": 0.994
+    },
+    {
+      "id": "S18",
+      "start": 72.32,
+      "end": 77.52,
+      "dur": 5.2,
+      "text": "They needed to cross the open ground quickly before Persian archers could destroy their formation.",
+      "confidence": 0.994
+    },
+    {
+      "id": "S19",
+      "start": 78.48,
+      "end": 84.84,
+      "dur": 6.36,
+      "text": "And when they reached the Persian line, the battle became a brutal struggle of shields, spears, and close combat.",
+      "confidence": 0.982
+    },
+    {
+      "id": "S20",
+      "start": 86.14,
+      "end": 89.16,
+      "dur": 3.02,
+      "text": "At first, it looked as though the Persian army was winning.",
+      "confidence": 0.988
+    },
+    {
+      "id": "S21",
+      "start": 90.24,
+      "end": 92.94,
+      "dur": 2.7,
+      "text": "The Persian center broke through the Athenian line.",
+      "confidence": 0.971
+    },
+    {
+      "id": "S22",
+      "start": 93.84,
+      "end": 97.801,
+      "dur": 3.961,
+      "text": "For a moment, the decision to attack seemed like it might have been a disaster.",
+      "confidence": 0.989
+    },
+    {
+      "id": "S23",
+      "start": 98.96,
+      "end": 100.72,
+      "dur": 1.76,
+      "text": "But the battle was changing elsewhere.",
+      "confidence": 0.994
+    },
+    {
+      "id": "S24",
+      "start": 101.32,
+      "end": 105.76,
+      "dur": 4.44,
+      "text": "The Athenian and Plataean forces on the wings had defeated the troops facing them.",
+      "confidence": 0.975
+    },
+    {
+      "id": "S25",
+      "start": 106.4,
+      "end": 111,
+      "dur": 4.6,
+      "text": "And instead of chasing the retreating enemy, the victorious wings turned inward.",
+      "confidence": 0.958
+    },
+    {
+      "id": "S26",
+      "start": 112.52,
+      "end": 118.04,
+      "dur": 5.52,
+      "text": "Now the Persian troops who had broken through the center were suddenly facing enemies on both sides.",
+      "confidence": 0.971
+    },
+    {
+      "id": "S27",
+      "start": 119.22,
+      "end": 120.54,
+      "dur": 1.32,
+      "text": "The trap was closing.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S28",
+      "start": 121.7,
+      "end": 126.5,
+      "dur": 4.8,
+      "text": "The Persian formation collapsed, and their soldiers began retreating toward their ships.",
+      "confidence": 0.991
+    },
+    {
+      "id": "S29",
+      "start": 128.04,
+      "end": 132.72,
+      "dur": 4.68,
+      "text": "The Athenians pursued them all the way to the coast and captured seven Persian ships.",
+      "confidence": 0.991
+    },
+    {
+      "id": "S30",
+      "start": 133.56,
+      "end": 136.98,
+      "dur": 3.42,
+      "text": "But even then, the battle was not truly over.",
+      "confidence": 0.905
+    },
+    {
+      "id": "S31",
+      "start": 138.22,
+      "end": 140.06,
+      "dur": 1.84,
+      "text": "The Persian fleet turned south.",
+      "confidence": 0.983
+    },
+    {
+      "id": "S32",
+      "start": 141.18,
+      "end": 142.7,
+      "dur": 1.52,
+      "text": "Their destination was not Persia.",
+      "confidence": 0.995
+    },
+    {
+      "id": "S33",
+      "start": 143.44,
+      "end": 144.04,
+      "dur": 0.6,
+      "text": "It was Athens.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S34",
+      "start": 145.44,
+      "end": 151.84,
+      "dur": 6.4,
+      "text": "If the Persian ships could reach the city before the Athenian army returned, the battle at Marathon might mean nothing.",
+      "confidence": 0.984
+    },
+    {
+      "id": "S35",
+      "start": 153.32,
+      "end": 157.34,
+      "dur": 4.02,
+      "text": "So the Athenians did something almost as remarkable as their charge.",
+      "confidence": 0.985
+    },
+    {
+      "id": "S36",
+      "start": 158.38,
+      "end": 167.2,
+      "dur": 8.82,
+      "text": "They ran again, leaving the battlefield behind, the army raced back toward Athens, and they arrived before the Persians could attack.",
+      "confidence": 0.956
+    },
+    {
+      "id": "S37",
+      "start": 168.5,
+      "end": 170.7,
+      "dur": 2.2,
+      "text": "The Persian fleet eventually withdrew.",
+      "confidence": 0.989
+    },
+    {
+      "id": "S38",
+      "start": 171.64,
+      "end": 172.82,
+      "dur": 1.18,
+      "text": "Athens had survived.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S39",
+      "start": 173.36,
+      "end": 174.56,
+      "dur": 1.2,
+      "text": "The battle had been won.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S40",
+      "start": 175.68,
+      "end": 179.78,
+      "dur": 4.1,
+      "text": "But Marathon did not end when the Persian ships disappeared over the horizon.",
+      "confidence": 0.962
+    },
+    {
+      "id": "S41",
+      "start": 181.4,
+      "end": 191.62,
+      "dur": 10.22,
+      "text": "Because the battlefield itself became part of the story, the Athenians buried their dead at Marathon, and in later generations those fallen soldiers were remembered as heroes.",
+      "confidence": 0.966
+    },
+    {
+      "id": "S42",
+      "start": 193.32,
+      "end": 195.3,
+      "dur": 1.98,
+      "text": "And then the stories became stranger.",
+      "confidence": 0.961
+    },
+    {
+      "id": "S43",
+      "start": 196.86,
+      "end": 203.46,
+      "dur": 6.6,
+      "text": "Centuries later, the Greek writer Pausanias described a tradition that the battlefield was not truly silent at night.",
+      "confidence": 0.982
+    },
+    {
+      "id": "S44",
+      "start": 204.1,
+      "end": 208.14,
+      "dur": 4.04,
+      "text": "People claimed that after dark, they could still hear the sounds of battle there.",
+      "confidence": 0.988
+    },
+    {
+      "id": "S45",
+      "start": 209.2,
+      "end": 209.201,
+      "dur": 0.001,
+      "text": "Horses.",
+      "confidence": 0.991
+    },
+    {
+      "id": "S46",
+      "start": 209.88,
+      "end": 210.36,
+      "dur": 0.48,
+      "text": "Men fighting.",
+      "confidence": 0.991
+    },
+    {
+      "id": "S47",
+      "start": 211.68,
+      "end": 215.72,
+      "dur": 4.04,
+      "text": "The dead still fighting the war they had already lost their lives in.",
+      "confidence": 0.956
+    },
+    {
+      "id": "S48",
+      "start": 216.44,
+      "end": 217.74,
+      "dur": 1.3,
+      "text": "There were other stories too.",
+      "confidence": 0.922
+    },
+    {
+      "id": "S49",
+      "start": 219.2,
+      "end": 226.54,
+      "dur": 7.34,
+      "text": "One tradition told of a mysterious figure who appeared during the battle and killed Persians with a farmer's plow before disappearing.",
+      "confidence": 0.98
+    },
+    {
+      "id": "S50",
+      "start": 227.78,
+      "end": 230.56,
+      "dur": 2.78,
+      "text": "And Herodotus recorded another strange account.",
+      "confidence": 0.981
+    },
+    {
+      "id": "S51",
+      "start": 231.06,
+      "end": 240.72,
+      "dur": 9.66,
+      "text": "An Athenian soldier named Epyzelus claimed that during the fighting he saw a gigantic armed warrior pass beside him and kill the man standing next to him.",
+      "confidence": 0.94
+    },
+    {
+      "id": "S52",
+      "start": 241.64,
+      "end": 246.6,
+      "dur": 4.96,
+      "text": "Epyzelus survived, but he was left blind despite having no visible wound.",
+      "confidence": 0.919
+    },
+    {
+      "id": "S53",
+      "start": 247.72,
+      "end": 251.78,
+      "dur": 4.06,
+      "text": "We cannot know whether the dead really fought at Marathon after sunset.",
+      "confidence": 0.955
+    },
+    {
+      "id": "S54",
+      "start": 252.4,
+      "end": 260.58,
+      "dur": 8.18,
+      "text": "We cannot know who, if anyone, the strange warriors of these stories were, but we do know what happened before the legends began.",
+      "confidence": 0.988
+    },
+    {
+      "id": "S55",
+      "start": 261.35,
+      "end": 264.62,
+      "dur": 3.27,
+      "text": "A smaller Athenian army faced the Persian expedition.",
+      "confidence": 0.91
+    },
+    {
+      "id": "S56",
+      "start": 265.48,
+      "end": 268.16,
+      "dur": 2.68,
+      "text": "Its commanders had to decide whether to attack.",
+      "confidence": 0.989
+    },
+    {
+      "id": "S57",
+      "start": 268.88,
+      "end": 272.24,
+      "dur": 3.36,
+      "text": "They chose to run toward an enemy that expected them to retreat.",
+      "confidence": 0.986
+    },
+    {
+      "id": "S58",
+      "start": 273.14,
+      "end": 274.34,
+      "dur": 1.2,
+      "text": "They survived the battle.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S59",
+      "start": 274.96,
+      "end": 276.14,
+      "dur": 1.18,
+      "text": "They saved their city.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S60",
+      "start": 277.24,
+      "end": 282.28,
+      "dur": 5.04,
+      "text": "And centuries later, people still imagined that the warriors who died there had never truly left.",
+      "confidence": 0.961
+    },
+    {
+      "id": "S61",
+      "start": 283.42,
+      "end": 286.52,
+      "dur": 3.1,
+      "text": "Perhaps that is how Marathon became more than a battlefield.",
+      "confidence": 0.971
+    },
+    {
+      "id": "S62",
+      "start": 287.02,
+      "end": 293.12,
+      "dur": 6.1,
+      "text": "It became a place where, according to legend, the living won the battle, and the dead never stopped fighting.",
+      "confidence": 0.967
+    }
+  ],
+  "words": [
+    {
+      "sentence_id": "S01",
+      "word": "In",
+      "start": 0,
+      "end": 0.2,
+      "confidence": 0.937
+    },
+    {
+      "sentence_id": "S01",
+      "word": "490",
+      "start": 0.2,
+      "end": 1.1,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S01",
+      "word": "BC",
+      "start": 1.1,
+      "end": 1.88,
+      "confidence": 0.791
+    },
+    {
+      "sentence_id": "S01",
+      "word": "a",
+      "start": 2.22,
+      "end": 2.28,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S01",
+      "word": "Persian",
+      "start": 2.28,
+      "end": 2.74,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S01",
+      "word": "army",
+      "start": 2.74,
+      "end": 3.18,
+      "confidence": 0.973
+    },
+    {
+      "sentence_id": "S01",
+      "word": "landed",
+      "start": 3.18,
+      "end": 3.58,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S01",
+      "word": "at",
+      "start": 3.58,
+      "end": 3.84,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S01",
+      "word": "Marathon",
+      "start": 3.84,
+      "end": 4.28,
+      "confidence": 0.881
+    },
+    {
+      "sentence_id": "S02",
+      "word": "Their",
+      "start": 5.22,
+      "end": 5.46,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S02",
+      "word": "target",
+      "start": 5.46,
+      "end": 5.82,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S02",
+      "word": "was",
+      "start": 5.82,
+      "end": 6.18,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S02",
+      "word": "Athens",
+      "start": 6.18,
+      "end": 6.6,
+      "confidence": 0.96
+    },
+    {
+      "sentence_id": "S03",
+      "word": "The",
+      "start": 7.28,
+      "end": 7.4,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S03",
+      "word": "Athenians",
+      "start": 7.4,
+      "end": 7.92,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S03",
+      "word": "marched",
+      "start": 7.92,
+      "end": 8.22,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "out",
+      "start": 8.22,
+      "end": 8.58,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S03",
+      "word": "to",
+      "start": 8.58,
+      "end": 8.8,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S03",
+      "word": "meet",
+      "start": 8.8,
+      "end": 9,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S03",
+      "word": "them",
+      "start": 9,
+      "end": 9.3,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S03",
+      "word": "but",
+      "start": 9.54,
+      "end": 9.92,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "there",
+      "start": 9.92,
+      "end": 10.06,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S03",
+      "word": "was",
+      "start": 10.06,
+      "end": 10.24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "a",
+      "start": 10.24,
+      "end": 10.44,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S03",
+      "word": "problem",
+      "start": 10.44,
+      "end": 10.82,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "They",
+      "start": 11.24,
+      "end": 11.54,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "knew",
+      "start": 11.54,
+      "end": 11.76,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "they",
+      "start": 11.76,
+      "end": 11.98,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S04",
+      "word": "were",
+      "start": 11.98,
+      "end": 12.14,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "facing",
+      "start": 12.14,
+      "end": 12.46,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "a",
+      "start": 12.46,
+      "end": 12.74,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S04",
+      "word": "Persian",
+      "start": 12.74,
+      "end": 13.08,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S04",
+      "word": "force",
+      "start": 13.08,
+      "end": 13.52,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S04",
+      "word": "larger",
+      "start": 13.52,
+      "end": 13.88,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S04",
+      "word": "than",
+      "start": 13.88,
+      "end": 14.24,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "their",
+      "start": 14.24,
+      "end": 14.44,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "own",
+      "start": 14.44,
+      "end": 14.78,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S04",
+      "word": "and",
+      "start": 15.36,
+      "end": 15.7,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "their",
+      "start": 15.7,
+      "end": 15.9,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S04",
+      "word": "commanders",
+      "start": 15.9,
+      "end": 16.34,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S04",
+      "word": "could",
+      "start": 16.34,
+      "end": 16.7,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S04",
+      "word": "not",
+      "start": 16.7,
+      "end": 16.94,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "even",
+      "start": 16.94,
+      "end": 17.22,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S04",
+      "word": "agree",
+      "start": 17.22,
+      "end": 17.64,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "on",
+      "start": 17.64,
+      "end": 17.88,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S04",
+      "word": "whether",
+      "start": 17.88,
+      "end": 18.16,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "they",
+      "start": 18.16,
+      "end": 18.46,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "should",
+      "start": 18.46,
+      "end": 18.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "attack",
+      "start": 18.68,
+      "end": 19.18,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S05",
+      "word": "For",
+      "start": 20.38,
+      "end": 20.68,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S05",
+      "word": "Athens",
+      "start": 20.68,
+      "end": 21.06,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "this",
+      "start": 21.24,
+      "end": 21.38,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S05",
+      "word": "was",
+      "start": 21.38,
+      "end": 21.6,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "more",
+      "start": 21.6,
+      "end": 21.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "than",
+      "start": 21.9,
+      "end": 22.1,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "a",
+      "start": 22.1,
+      "end": 22.26,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S05",
+      "word": "battle",
+      "start": 22.26,
+      "end": 22.56,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S06",
+      "word": "If",
+      "start": 23.04,
+      "end": 23.28,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S06",
+      "word": "the",
+      "start": 23.28,
+      "end": 23.46,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S06",
+      "word": "Persians",
+      "start": 23.46,
+      "end": 23.9,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S06",
+      "word": "won",
+      "start": 23.9,
+      "end": 24.26,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S06",
+      "word": "the",
+      "start": 24.46,
+      "end": 24.54,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S06",
+      "word": "city",
+      "start": 24.54,
+      "end": 24.74,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S06",
+      "word": "itself",
+      "start": 24.74,
+      "end": 25.18,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S06",
+      "word": "could",
+      "start": 25.18,
+      "end": 25.48,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S06",
+      "word": "be",
+      "start": 25.48,
+      "end": 25.64,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S06",
+      "word": "next",
+      "start": 25.64,
+      "end": 26,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S07",
+      "word": "Some",
+      "start": 27.12,
+      "end": 27.72,
+      "confidence": 0.286
+    },
+    {
+      "sentence_id": "S07",
+      "word": "of",
+      "start": 27.72,
+      "end": 27.88,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S07",
+      "word": "the",
+      "start": 27.88,
+      "end": 28.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S07",
+      "word": "Athenian",
+      "start": 28.02,
+      "end": 28.6,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S07",
+      "word": "commanders",
+      "start": 28.6,
+      "end": 29.04,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S07",
+      "word": "wanted",
+      "start": 29.04,
+      "end": 29.42,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S07",
+      "word": "to",
+      "start": 29.42,
+      "end": 29.66,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S07",
+      "word": "wait",
+      "start": 29.66,
+      "end": 29.96,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "Miltiades",
+      "start": 30.72,
+      "end": 31.1,
+      "confidence": 0.75
+    },
+    {
+      "sentence_id": "S08",
+      "word": "argued",
+      "start": 31.1,
+      "end": 31.68,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S08",
+      "word": "that",
+      "start": 31.68,
+      "end": 31.96,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S08",
+      "word": "they",
+      "start": 31.96,
+      "end": 32.16,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S08",
+      "word": "should",
+      "start": 32.16,
+      "end": 32.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "fight",
+      "start": 32.34,
+      "end": 32.7,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "The",
+      "start": 34.22,
+      "end": 34.38,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S09",
+      "word": "decision",
+      "start": 34.38,
+      "end": 34.8,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S09",
+      "word": "eventually",
+      "start": 34.8,
+      "end": 35.12,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S09",
+      "word": "came",
+      "start": 35.12,
+      "end": 35.6,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S09",
+      "word": "down",
+      "start": 35.6,
+      "end": 35.9,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S09",
+      "word": "to",
+      "start": 35.9,
+      "end": 36.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S09",
+      "word": "Callimachus",
+      "start": 36.12,
+      "end": 36.72,
+      "confidence": 0.783
+    },
+    {
+      "sentence_id": "S09",
+      "word": "the",
+      "start": 36.94,
+      "end": 37.02,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "Athenian",
+      "start": 37.02,
+      "end": 37.64,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "commander",
+      "start": 37.64,
+      "end": 37.96,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S09",
+      "word": "who",
+      "start": 37.96,
+      "end": 38.24,
+      "confidence": 0.815
+    },
+    {
+      "sentence_id": "S09",
+      "word": "held",
+      "start": 38.24,
+      "end": 38.48,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S09",
+      "word": "the",
+      "start": 38.48,
+      "end": 38.68,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S09",
+      "word": "decisive",
+      "start": 38.68,
+      "end": 39.24,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S09",
+      "word": "vote",
+      "start": 39.24,
+      "end": 39.68,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S10",
+      "word": "He",
+      "start": 40.68,
+      "end": 40.86,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S10",
+      "word": "chose",
+      "start": 40.86,
+      "end": 41.14,
+      "confidence": 0.979
+    },
+    {
+      "sentence_id": "S10",
+      "word": "to",
+      "start": 41.14,
+      "end": 41.48,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S10",
+      "word": "attack",
+      "start": 41.48,
+      "end": 41.9,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S10",
+      "word": "and",
+      "start": 42.82,
+      "end": 43.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "that",
+      "start": 43.02,
+      "end": 43.24,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "decision",
+      "start": 43.24,
+      "end": 43.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S10",
+      "word": "set",
+      "start": 43.62,
+      "end": 43.98,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "one",
+      "start": 43.98,
+      "end": 44.22,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S10",
+      "word": "of",
+      "start": 44.22,
+      "end": 44.36,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S10",
+      "word": "the",
+      "start": 44.36,
+      "end": 44.46,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S10",
+      "word": "most",
+      "start": 44.46,
+      "end": 44.72,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S10",
+      "word": "famous",
+      "start": 44.72,
+      "end": 45.1,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S10",
+      "word": "battles",
+      "start": 45.1,
+      "end": 45.5,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "of",
+      "start": 45.5,
+      "end": 45.74,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S10",
+      "word": "the",
+      "start": 45.74,
+      "end": 45.88,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "ancient",
+      "start": 45.88,
+      "end": 46.18,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S10",
+      "word": "world",
+      "start": 46.18,
+      "end": 46.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "in",
+      "start": 46.56,
+      "end": 46.82,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S10",
+      "word": "motion",
+      "start": 46.82,
+      "end": 47.2,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S11",
+      "word": "The",
+      "start": 48.26,
+      "end": 48.42,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S11",
+      "word": "Athenians",
+      "start": 48.42,
+      "end": 48.98,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S11",
+      "word": "formed",
+      "start": 48.98,
+      "end": 49.28,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S11",
+      "word": "their",
+      "start": 49.28,
+      "end": 49.52,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S11",
+      "word": "line",
+      "start": 49.52,
+      "end": 49.88,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S11",
+      "word": "at",
+      "start": 49.88,
+      "end": 50.1,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "Marathon",
+      "start": 50.1,
+      "end": 50.66,
+      "confidence": 0.848
+    },
+    {
+      "sentence_id": "S12",
+      "word": "Then",
+      "start": 51.26,
+      "end": 51.42,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S12",
+      "word": "they",
+      "start": 51.42,
+      "end": 51.62,
+      "confidence": 0.965
+    },
+    {
+      "sentence_id": "S12",
+      "word": "advanced",
+      "start": 51.62,
+      "end": 52.18,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S13",
+      "word": "But",
+      "start": 53.56,
+      "end": 53.8,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S13",
+      "word": "they",
+      "start": 53.8,
+      "end": 53.98,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S13",
+      "word": "did",
+      "start": 53.98,
+      "end": 54.14,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "something",
+      "start": 54.14,
+      "end": 54.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "the",
+      "start": 54.5,
+      "end": 54.74,
+      "confidence": 0.857
+    },
+    {
+      "sentence_id": "S13",
+      "word": "Persians",
+      "start": 54.74,
+      "end": 55.2,
+      "confidence": 0.968
+    },
+    {
+      "sentence_id": "S13",
+      "word": "did",
+      "start": 55.2,
+      "end": 55.4,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S13",
+      "word": "not",
+      "start": 55.4,
+      "end": 55.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "expect",
+      "start": 55.62,
+      "end": 56.1,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S14",
+      "word": "They",
+      "start": 57.24,
+      "end": 57.48,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S14",
+      "word": "ran",
+      "start": 57.48,
+      "end": 57.88,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S15",
+      "word": "Herodotus",
+      "start": 59.22,
+      "end": 59.78,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S15",
+      "word": "later",
+      "start": 59.78,
+      "end": 60.04,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S15",
+      "word": "wrote",
+      "start": 60.04,
+      "end": 60.36,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S15",
+      "word": "that",
+      "start": 60.36,
+      "end": 60.64,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S15",
+      "word": "the",
+      "start": 60.64,
+      "end": 60.8,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S15",
+      "word": "Persians",
+      "start": 60.8,
+      "end": 61.24,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S15",
+      "word": "thought",
+      "start": 61.24,
+      "end": 61.54,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S15",
+      "word": "the",
+      "start": 61.54,
+      "end": 61.76,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S15",
+      "word": "Athenians",
+      "start": 61.76,
+      "end": 62.38,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S15",
+      "word": "must",
+      "start": 62.38,
+      "end": 62.6,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S15",
+      "word": "have",
+      "start": 62.6,
+      "end": 62.8,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S15",
+      "word": "gone",
+      "start": 62.8,
+      "end": 63.08,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S15",
+      "word": "mad",
+      "start": 63.08,
+      "end": 63.46,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S16",
+      "word": "Why",
+      "start": 64.48,
+      "end": 64.68,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S16",
+      "word": "would",
+      "start": 64.68,
+      "end": 64.9,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S16",
+      "word": "an",
+      "start": 64.9,
+      "end": 65.08,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S16",
+      "word": "army",
+      "start": 65.08,
+      "end": 65.36,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "willingly",
+      "start": 65.36,
+      "end": 65.8,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S16",
+      "word": "run",
+      "start": 65.8,
+      "end": 66.2,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S16",
+      "word": "toward",
+      "start": 66.2,
+      "end": 66.5,
+      "confidence": 0.903
+    },
+    {
+      "sentence_id": "S16",
+      "word": "an",
+      "start": 66.5,
+      "end": 66.72,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S16",
+      "word": "enemy",
+      "start": 66.72,
+      "end": 67,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S16",
+      "word": "that",
+      "start": 67,
+      "end": 67.28,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S16",
+      "word": "was",
+      "start": 67.28,
+      "end": 67.5,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "stronger",
+      "start": 67.5,
+      "end": 67.92,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S16",
+      "word": "in",
+      "start": 67.92,
+      "end": 68.2,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S16",
+      "word": "numbers",
+      "start": 68.2,
+      "end": 68.6,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S17",
+      "word": "But",
+      "start": 70.16,
+      "end": 70.38,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S17",
+      "word": "the",
+      "start": 70.38,
+      "end": 70.52,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S17",
+      "word": "Athenians",
+      "start": 70.52,
+      "end": 71.08,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S17",
+      "word": "had",
+      "start": 71.08,
+      "end": 71.24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S17",
+      "word": "a",
+      "start": 71.24,
+      "end": 71.44,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S17",
+      "word": "reason",
+      "start": 71.44,
+      "end": 71.76,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S18",
+      "word": "They",
+      "start": 72.32,
+      "end": 72.54,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "needed",
+      "start": 72.54,
+      "end": 72.76,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S18",
+      "word": "to",
+      "start": 72.76,
+      "end": 73.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "cross",
+      "start": 73.06,
+      "end": 73.24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "the",
+      "start": 73.24,
+      "end": 73.5,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S18",
+      "word": "open",
+      "start": 73.5,
+      "end": 73.82,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S18",
+      "word": "ground",
+      "start": 73.82,
+      "end": 74.14,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "quickly",
+      "start": 74.14,
+      "end": 74.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "before",
+      "start": 74.54,
+      "end": 75,
+      "confidence": 0.966
+    },
+    {
+      "sentence_id": "S18",
+      "word": "Persian",
+      "start": 75,
+      "end": 75.44,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S18",
+      "word": "archers",
+      "start": 75.44,
+      "end": 75.9,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S18",
+      "word": "could",
+      "start": 75.9,
+      "end": 76.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "destroy",
+      "start": 76.12,
+      "end": 76.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "their",
+      "start": 76.62,
+      "end": 76.88,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "formation",
+      "start": 76.88,
+      "end": 77.52,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S19",
+      "word": "And",
+      "start": 78.48,
+      "end": 78.76,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S19",
+      "word": "when",
+      "start": 78.76,
+      "end": 78.9,
+      "confidence": 0.969
+    },
+    {
+      "sentence_id": "S19",
+      "word": "they",
+      "start": 78.9,
+      "end": 79.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "reached",
+      "start": 79.08,
+      "end": 79.32,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S19",
+      "word": "the",
+      "start": 79.32,
+      "end": 79.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "Persian",
+      "start": 79.54,
+      "end": 79.86,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S19",
+      "word": "line",
+      "start": 79.86,
+      "end": 80.22,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S19",
+      "word": "the",
+      "start": 80.22,
+      "end": 80.46,
+      "confidence": 0.83
+    },
+    {
+      "sentence_id": "S19",
+      "word": "battle",
+      "start": 80.46,
+      "end": 80.76,
+      "confidence": 0.963
+    },
+    {
+      "sentence_id": "S19",
+      "word": "became",
+      "start": 80.76,
+      "end": 81.1,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S19",
+      "word": "a",
+      "start": 81.1,
+      "end": 81.32,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S19",
+      "word": "brutal",
+      "start": 81.32,
+      "end": 81.6,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S19",
+      "word": "struggle",
+      "start": 81.6,
+      "end": 82.08,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S19",
+      "word": "of",
+      "start": 82.08,
+      "end": 82.36,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S19",
+      "word": "shields",
+      "start": 82.36,
+      "end": 82.8,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S19",
+      "word": "spears",
+      "start": 83.66,
+      "end": 83.661,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S19",
+      "word": "and",
+      "start": 83.9,
+      "end": 84.06,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S19",
+      "word": "close",
+      "start": 84.06,
+      "end": 84.3,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "combat",
+      "start": 84.3,
+      "end": 84.84,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S20",
+      "word": "At",
+      "start": 86.14,
+      "end": 86.42,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S20",
+      "word": "first",
+      "start": 86.42,
+      "end": 86.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S20",
+      "word": "it",
+      "start": 86.82,
+      "end": 86.92,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S20",
+      "word": "looked",
+      "start": 86.92,
+      "end": 87.08,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S20",
+      "word": "as",
+      "start": 87.08,
+      "end": 87.32,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S20",
+      "word": "though",
+      "start": 87.32,
+      "end": 87.5,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S20",
+      "word": "the",
+      "start": 87.5,
+      "end": 87.7,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S20",
+      "word": "Persian",
+      "start": 87.7,
+      "end": 88.1,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S20",
+      "word": "army",
+      "start": 88.1,
+      "end": 88.46,
+      "confidence": 0.923
+    },
+    {
+      "sentence_id": "S20",
+      "word": "was",
+      "start": 88.46,
+      "end": 88.8,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S20",
+      "word": "winning",
+      "start": 88.8,
+      "end": 89.16,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S21",
+      "word": "The",
+      "start": 90.24,
+      "end": 90.5,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S21",
+      "word": "Persian",
+      "start": 90.5,
+      "end": 90.86,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S21",
+      "word": "center",
+      "start": 90.86,
+      "end": 91.2,
+      "confidence": 0.884
+    },
+    {
+      "sentence_id": "S21",
+      "word": "broke",
+      "start": 91.2,
+      "end": 91.52,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S21",
+      "word": "through",
+      "start": 91.52,
+      "end": 91.86,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S21",
+      "word": "the",
+      "start": 91.86,
+      "end": 92.06,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S21",
+      "word": "Athenian",
+      "start": 92.06,
+      "end": 92.6,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S21",
+      "word": "line",
+      "start": 92.6,
+      "end": 92.94,
+      "confidence": 0.923
+    },
+    {
+      "sentence_id": "S22",
+      "word": "For",
+      "start": 93.84,
+      "end": 94.04,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S22",
+      "word": "a",
+      "start": 94.04,
+      "end": 94.2,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S22",
+      "word": "moment",
+      "start": 94.2,
+      "end": 94.4,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "the",
+      "start": 94.54,
+      "end": 94.66,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S22",
+      "word": "decision",
+      "start": 94.66,
+      "end": 94.98,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "to",
+      "start": 94.98,
+      "end": 95.24,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S22",
+      "word": "attack",
+      "start": 95.24,
+      "end": 95.64,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S22",
+      "word": "seemed",
+      "start": 95.64,
+      "end": 96,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S22",
+      "word": "like",
+      "start": 96,
+      "end": 96.34,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S22",
+      "word": "it",
+      "start": 96.34,
+      "end": 96.5,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S22",
+      "word": "might",
+      "start": 96.5,
+      "end": 96.72,
+      "confidence": 0.976
+    },
+    {
+      "sentence_id": "S22",
+      "word": "have",
+      "start": 96.72,
+      "end": 96.88,
+      "confidence": 0.903
+    },
+    {
+      "sentence_id": "S22",
+      "word": "been",
+      "start": 96.88,
+      "end": 97.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "a",
+      "start": 97.06,
+      "end": 97.8,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S22",
+      "word": "disaster",
+      "start": 97.8,
+      "end": 97.801,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S23",
+      "word": "But",
+      "start": 98.96,
+      "end": 99.22,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S23",
+      "word": "the",
+      "start": 99.22,
+      "end": 99.34,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S23",
+      "word": "battle",
+      "start": 99.34,
+      "end": 99.6,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S23",
+      "word": "was",
+      "start": 99.6,
+      "end": 99.8,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S23",
+      "word": "changing",
+      "start": 99.8,
+      "end": 100.22,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S23",
+      "word": "elsewhere",
+      "start": 100.22,
+      "end": 100.72,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S24",
+      "word": "The",
+      "start": 101.32,
+      "end": 101.4,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S24",
+      "word": "Athenian",
+      "start": 101.4,
+      "end": 101.9,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S24",
+      "word": "and",
+      "start": 101.9,
+      "end": 102.08,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S24",
+      "word": "Plataean",
+      "start": 102.08,
+      "end": 102.6,
+      "confidence": 0.723
+    },
+    {
+      "sentence_id": "S24",
+      "word": "forces",
+      "start": 102.6,
+      "end": 103.04,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S24",
+      "word": "on",
+      "start": 103.04,
+      "end": 103.32,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S24",
+      "word": "the",
+      "start": 103.32,
+      "end": 103.5,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S24",
+      "word": "wings",
+      "start": 103.5,
+      "end": 103.74,
+      "confidence": 0.97
+    },
+    {
+      "sentence_id": "S24",
+      "word": "had",
+      "start": 103.74,
+      "end": 104.02,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S24",
+      "word": "defeated",
+      "start": 104.02,
+      "end": 104.42,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S24",
+      "word": "the",
+      "start": 104.42,
+      "end": 104.7,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S24",
+      "word": "troops",
+      "start": 104.7,
+      "end": 104.98,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S24",
+      "word": "facing",
+      "start": 104.98,
+      "end": 105.34,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S24",
+      "word": "them",
+      "start": 105.34,
+      "end": 105.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "And",
+      "start": 106.4,
+      "end": 106.68,
+      "confidence": 0.979
+    },
+    {
+      "sentence_id": "S25",
+      "word": "instead",
+      "start": 106.68,
+      "end": 107.04,
+      "confidence": 0.924
+    },
+    {
+      "sentence_id": "S25",
+      "word": "of",
+      "start": 107.04,
+      "end": 107.2,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S25",
+      "word": "chasing",
+      "start": 107.2,
+      "end": 107.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "the",
+      "start": 107.5,
+      "end": 107.82,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S25",
+      "word": "retreating",
+      "start": 107.82,
+      "end": 108.22,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "enemy",
+      "start": 108.22,
+      "end": 108.68,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S25",
+      "word": "the",
+      "start": 108.68,
+      "end": 108.9,
+      "confidence": 0.703
+    },
+    {
+      "sentence_id": "S25",
+      "word": "victorious",
+      "start": 108.9,
+      "end": 109.44,
+      "confidence": 0.962
+    },
+    {
+      "sentence_id": "S25",
+      "word": "wings",
+      "start": 109.44,
+      "end": 109.96,
+      "confidence": 0.95
+    },
+    {
+      "sentence_id": "S25",
+      "word": "turned",
+      "start": 109.96,
+      "end": 110.36,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S25",
+      "word": "inward",
+      "start": 110.36,
+      "end": 111,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S26",
+      "word": "Now",
+      "start": 112.52,
+      "end": 112.72,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S26",
+      "word": "the",
+      "start": 112.72,
+      "end": 112.92,
+      "confidence": 0.885
+    },
+    {
+      "sentence_id": "S26",
+      "word": "Persian",
+      "start": 112.92,
+      "end": 113.26,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S26",
+      "word": "troops",
+      "start": 113.26,
+      "end": 113.66,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S26",
+      "word": "who",
+      "start": 113.66,
+      "end": 113.84,
+      "confidence": 0.959
+    },
+    {
+      "sentence_id": "S26",
+      "word": "had",
+      "start": 113.84,
+      "end": 113.96,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S26",
+      "word": "broken",
+      "start": 113.96,
+      "end": 114.26,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S26",
+      "word": "through",
+      "start": 114.26,
+      "end": 114.56,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S26",
+      "word": "the",
+      "start": 114.56,
+      "end": 114.8,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S26",
+      "word": "center",
+      "start": 114.8,
+      "end": 115.06,
+      "confidence": 0.772
+    },
+    {
+      "sentence_id": "S26",
+      "word": "were",
+      "start": 115.06,
+      "end": 115.3,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S26",
+      "word": "suddenly",
+      "start": 115.3,
+      "end": 115.74,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S26",
+      "word": "facing",
+      "start": 115.74,
+      "end": 116.22,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S26",
+      "word": "enemies",
+      "start": 116.22,
+      "end": 116.8,
+      "confidence": 0.969
+    },
+    {
+      "sentence_id": "S26",
+      "word": "on",
+      "start": 116.8,
+      "end": 117.14,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S26",
+      "word": "both",
+      "start": 117.14,
+      "end": 117.4,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S26",
+      "word": "sides",
+      "start": 117.4,
+      "end": 118.04,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S27",
+      "word": "The",
+      "start": 119.22,
+      "end": 119.58,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S27",
+      "word": "trap",
+      "start": 119.58,
+      "end": 119.84,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S27",
+      "word": "was",
+      "start": 119.84,
+      "end": 120.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S27",
+      "word": "closing",
+      "start": 120.06,
+      "end": 120.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S28",
+      "word": "The",
+      "start": 121.7,
+      "end": 121.94,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S28",
+      "word": "Persian",
+      "start": 121.94,
+      "end": 122.24,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S28",
+      "word": "formation",
+      "start": 122.24,
+      "end": 122.82,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S28",
+      "word": "collapsed",
+      "start": 122.82,
+      "end": 123.32,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S28",
+      "word": "and",
+      "start": 123.84,
+      "end": 124.14,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S28",
+      "word": "their",
+      "start": 124.14,
+      "end": 124.3,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S28",
+      "word": "soldiers",
+      "start": 124.3,
+      "end": 124.68,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S28",
+      "word": "began",
+      "start": 124.68,
+      "end": 125.1,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S28",
+      "word": "retreating",
+      "start": 125.1,
+      "end": 125.6,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S28",
+      "word": "toward",
+      "start": 125.6,
+      "end": 125.92,
+      "confidence": 0.928
+    },
+    {
+      "sentence_id": "S28",
+      "word": "their",
+      "start": 125.92,
+      "end": 126.16,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S28",
+      "word": "ships",
+      "start": 126.16,
+      "end": 126.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S29",
+      "word": "The",
+      "start": 128.04,
+      "end": 128.22,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "Athenians",
+      "start": 128.22,
+      "end": 128.72,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S29",
+      "word": "pursued",
+      "start": 128.72,
+      "end": 129.14,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S29",
+      "word": "them",
+      "start": 129.14,
+      "end": 129.4,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "all",
+      "start": 129.4,
+      "end": 129.72,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "the",
+      "start": 129.72,
+      "end": 129.92,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "way",
+      "start": 129.92,
+      "end": 130.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S29",
+      "word": "to",
+      "start": 130.06,
+      "end": 130.22,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "the",
+      "start": 130.22,
+      "end": 130.38,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S29",
+      "word": "coast",
+      "start": 130.38,
+      "end": 130.64,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "and",
+      "start": 130.64,
+      "end": 130.96,
+      "confidence": 0.959
+    },
+    {
+      "sentence_id": "S29",
+      "word": "captured",
+      "start": 130.96,
+      "end": 131.36,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S29",
+      "word": "seven",
+      "start": 131.36,
+      "end": 131.84,
+      "confidence": 0.963
+    },
+    {
+      "sentence_id": "S29",
+      "word": "Persian",
+      "start": 131.84,
+      "end": 132.3,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S29",
+      "word": "ships",
+      "start": 132.3,
+      "end": 132.72,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S30",
+      "word": "But",
+      "start": 133.56,
+      "end": 134.2,
+      "confidence": 0.243
+    },
+    {
+      "sentence_id": "S30",
+      "word": "even",
+      "start": 134.2,
+      "end": 134.42,
+      "confidence": 0.948
+    },
+    {
+      "sentence_id": "S30",
+      "word": "then",
+      "start": 134.42,
+      "end": 134.82,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S30",
+      "word": "the",
+      "start": 135.48,
+      "end": 135.52,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S30",
+      "word": "battle",
+      "start": 135.52,
+      "end": 135.8,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S30",
+      "word": "was",
+      "start": 135.8,
+      "end": 136.02,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S30",
+      "word": "not",
+      "start": 136.02,
+      "end": 136.28,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S30",
+      "word": "truly",
+      "start": 136.28,
+      "end": 136.6,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S30",
+      "word": "over",
+      "start": 136.6,
+      "end": 136.98,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S31",
+      "word": "The",
+      "start": 138.22,
+      "end": 138.62,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S31",
+      "word": "Persian",
+      "start": 138.62,
+      "end": 138.96,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S31",
+      "word": "fleet",
+      "start": 138.96,
+      "end": 139.24,
+      "confidence": 0.964
+    },
+    {
+      "sentence_id": "S31",
+      "word": "turned",
+      "start": 139.24,
+      "end": 139.66,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S31",
+      "word": "south",
+      "start": 139.66,
+      "end": 140.06,
+      "confidence": 0.971
+    },
+    {
+      "sentence_id": "S32",
+      "word": "Their",
+      "start": 141.18,
+      "end": 141.28,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S32",
+      "word": "destination",
+      "start": 141.28,
+      "end": 141.76,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S32",
+      "word": "was",
+      "start": 141.76,
+      "end": 142.12,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S32",
+      "word": "not",
+      "start": 142.12,
+      "end": 142.38,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S32",
+      "word": "Persia",
+      "start": 142.38,
+      "end": 142.7,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S33",
+      "word": "It",
+      "start": 143.44,
+      "end": 143.54,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S33",
+      "word": "was",
+      "start": 143.54,
+      "end": 143.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "Athens",
+      "start": 143.68,
+      "end": 144.04,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "If",
+      "start": 145.44,
+      "end": 145.7,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S34",
+      "word": "the",
+      "start": 145.7,
+      "end": 145.86,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Persian",
+      "start": 145.86,
+      "end": 146.18,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S34",
+      "word": "ships",
+      "start": 146.18,
+      "end": 146.46,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S34",
+      "word": "could",
+      "start": 146.46,
+      "end": 146.72,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S34",
+      "word": "reach",
+      "start": 146.72,
+      "end": 146.96,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "the",
+      "start": 146.96,
+      "end": 147.18,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S34",
+      "word": "city",
+      "start": 147.18,
+      "end": 147.44,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "before",
+      "start": 147.44,
+      "end": 147.84,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S34",
+      "word": "the",
+      "start": 147.84,
+      "end": 148.02,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Athenian",
+      "start": 148.02,
+      "end": 148.54,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S34",
+      "word": "army",
+      "start": 148.54,
+      "end": 148.78,
+      "confidence": 0.943
+    },
+    {
+      "sentence_id": "S34",
+      "word": "returned",
+      "start": 148.78,
+      "end": 149.38,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S34",
+      "word": "the",
+      "start": 149.72,
+      "end": 149.78,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S34",
+      "word": "battle",
+      "start": 149.78,
+      "end": 150.06,
+      "confidence": 0.902
+    },
+    {
+      "sentence_id": "S34",
+      "word": "at",
+      "start": 150.06,
+      "end": 150.24,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Marathon",
+      "start": 150.24,
+      "end": 150.72,
+      "confidence": 0.919
+    },
+    {
+      "sentence_id": "S34",
+      "word": "might",
+      "start": 150.72,
+      "end": 151.08,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S34",
+      "word": "mean",
+      "start": 151.08,
+      "end": 151.38,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S34",
+      "word": "nothing",
+      "start": 151.38,
+      "end": 151.84,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S35",
+      "word": "So",
+      "start": 153.32,
+      "end": 153.62,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S35",
+      "word": "the",
+      "start": 153.62,
+      "end": 153.78,
+      "confidence": 0.884
+    },
+    {
+      "sentence_id": "S35",
+      "word": "Athenians",
+      "start": 153.78,
+      "end": 154.32,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S35",
+      "word": "did",
+      "start": 154.32,
+      "end": 154.54,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S35",
+      "word": "something",
+      "start": 154.54,
+      "end": 154.96,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "almost",
+      "start": 154.96,
+      "end": 155.48,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S35",
+      "word": "as",
+      "start": 155.48,
+      "end": 155.74,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S35",
+      "word": "remarkable",
+      "start": 155.74,
+      "end": 156.18,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "as",
+      "start": 156.18,
+      "end": 156.58,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "their",
+      "start": 156.58,
+      "end": 156.82,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S35",
+      "word": "charge",
+      "start": 156.82,
+      "end": 157.34,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "They",
+      "start": 158.38,
+      "end": 159.08,
+      "confidence": 0.361
+    },
+    {
+      "sentence_id": "S36",
+      "word": "ran",
+      "start": 159.08,
+      "end": 159.3,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S36",
+      "word": "again",
+      "start": 159.3,
+      "end": 159.7,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S36",
+      "word": "leaving",
+      "start": 160.28,
+      "end": 160.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "the",
+      "start": 160.5,
+      "end": 160.74,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S36",
+      "word": "battlefield",
+      "start": 160.74,
+      "end": 161.18,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S36",
+      "word": "behind",
+      "start": 161.18,
+      "end": 161.66,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S36",
+      "word": "the",
+      "start": 161.88,
+      "end": 161.9,
+      "confidence": 0.978
+    },
+    {
+      "sentence_id": "S36",
+      "word": "army",
+      "start": 161.9,
+      "end": 162.18,
+      "confidence": 0.972
+    },
+    {
+      "sentence_id": "S36",
+      "word": "raced",
+      "start": 162.18,
+      "end": 162.54,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "back",
+      "start": 162.54,
+      "end": 162.88,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S36",
+      "word": "toward",
+      "start": 162.88,
+      "end": 163.24,
+      "confidence": 0.876
+    },
+    {
+      "sentence_id": "S36",
+      "word": "Athens",
+      "start": 163.24,
+      "end": 163.62,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S36",
+      "word": "and",
+      "start": 164.44,
+      "end": 164.72,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "they",
+      "start": 164.72,
+      "end": 164.86,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S36",
+      "word": "arrived",
+      "start": 164.86,
+      "end": 165.32,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S36",
+      "word": "before",
+      "start": 165.32,
+      "end": 165.82,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S36",
+      "word": "the",
+      "start": 165.82,
+      "end": 166.02,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "Persians",
+      "start": 166.02,
+      "end": 166.52,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S36",
+      "word": "could",
+      "start": 166.52,
+      "end": 166.74,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "attack",
+      "start": 166.74,
+      "end": 167.2,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S37",
+      "word": "The",
+      "start": 168.5,
+      "end": 168.8,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S37",
+      "word": "Persian",
+      "start": 168.8,
+      "end": 169.18,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S37",
+      "word": "fleet",
+      "start": 169.18,
+      "end": 169.48,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S37",
+      "word": "eventually",
+      "start": 169.48,
+      "end": 170.08,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S37",
+      "word": "withdrew",
+      "start": 170.08,
+      "end": 170.7,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S38",
+      "word": "Athens",
+      "start": 171.64,
+      "end": 172,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S38",
+      "word": "had",
+      "start": 172,
+      "end": 172.2,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S38",
+      "word": "survived",
+      "start": 172.2,
+      "end": 172.82,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S39",
+      "word": "The",
+      "start": 173.36,
+      "end": 173.46,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S39",
+      "word": "battle",
+      "start": 173.46,
+      "end": 173.78,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S39",
+      "word": "had",
+      "start": 173.78,
+      "end": 174.02,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S39",
+      "word": "been",
+      "start": 174.02,
+      "end": 174.22,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S39",
+      "word": "won",
+      "start": 174.22,
+      "end": 174.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S40",
+      "word": "But",
+      "start": 175.68,
+      "end": 175.88,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S40",
+      "word": "Marathon",
+      "start": 175.88,
+      "end": 176.28,
+      "confidence": 0.717
+    },
+    {
+      "sentence_id": "S40",
+      "word": "did",
+      "start": 176.28,
+      "end": 176.62,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S40",
+      "word": "not",
+      "start": 176.62,
+      "end": 176.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S40",
+      "word": "end",
+      "start": 176.84,
+      "end": 177.1,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S40",
+      "word": "when",
+      "start": 177.1,
+      "end": 177.36,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S40",
+      "word": "the",
+      "start": 177.36,
+      "end": 177.54,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S40",
+      "word": "Persian",
+      "start": 177.54,
+      "end": 177.88,
+      "confidence": 0.857
+    },
+    {
+      "sentence_id": "S40",
+      "word": "ships",
+      "start": 177.88,
+      "end": 178.2,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S40",
+      "word": "disappeared",
+      "start": 178.2,
+      "end": 178.88,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S40",
+      "word": "over",
+      "start": 178.88,
+      "end": 179.24,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S40",
+      "word": "the",
+      "start": 179.24,
+      "end": 179.4,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S40",
+      "word": "horizon",
+      "start": 179.4,
+      "end": 179.78,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S41",
+      "word": "Because",
+      "start": 181.4,
+      "end": 181.82,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S41",
+      "word": "the",
+      "start": 181.82,
+      "end": 182.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S41",
+      "word": "battlefield",
+      "start": 182.02,
+      "end": 182.5,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S41",
+      "word": "itself",
+      "start": 182.5,
+      "end": 183.02,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S41",
+      "word": "became",
+      "start": 183.02,
+      "end": 183.44,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S41",
+      "word": "part",
+      "start": 183.44,
+      "end": 183.74,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S41",
+      "word": "of",
+      "start": 183.74,
+      "end": 183.9,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S41",
+      "word": "the",
+      "start": 183.9,
+      "end": 184.02,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S41",
+      "word": "story",
+      "start": 184.02,
+      "end": 184.46,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S41",
+      "word": "the",
+      "start": 185.1,
+      "end": 185.2,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S41",
+      "word": "Athenians",
+      "start": 185.2,
+      "end": 185.76,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S41",
+      "word": "buried",
+      "start": 185.76,
+      "end": 186.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S41",
+      "word": "their",
+      "start": 186.06,
+      "end": 186.32,
+      "confidence": 0.429
+    },
+    {
+      "sentence_id": "S41",
+      "word": "dead",
+      "start": 186.32,
+      "end": 186.7,
+      "confidence": 0.94
+    },
+    {
+      "sentence_id": "S41",
+      "word": "at",
+      "start": 186.7,
+      "end": 186.92,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S41",
+      "word": "Marathon",
+      "start": 186.92,
+      "end": 187.5,
+      "confidence": 0.955
+    },
+    {
+      "sentence_id": "S41",
+      "word": "and",
+      "start": 187.68,
+      "end": 187.76,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S41",
+      "word": "in",
+      "start": 187.76,
+      "end": 187.9,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S41",
+      "word": "later",
+      "start": 187.9,
+      "end": 188.2,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S41",
+      "word": "generations",
+      "start": 188.2,
+      "end": 188.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S41",
+      "word": "those",
+      "start": 188.9,
+      "end": 189.28,
+      "confidence": 0.878
+    },
+    {
+      "sentence_id": "S41",
+      "word": "fallen",
+      "start": 189.28,
+      "end": 189.7,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S41",
+      "word": "soldiers",
+      "start": 189.7,
+      "end": 190.18,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S41",
+      "word": "were",
+      "start": 190.18,
+      "end": 190.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S41",
+      "word": "remembered",
+      "start": 190.56,
+      "end": 190.98,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S41",
+      "word": "as",
+      "start": 190.98,
+      "end": 191.32,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S41",
+      "word": "heroes",
+      "start": 191.32,
+      "end": 191.62,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S42",
+      "word": "And",
+      "start": 193.32,
+      "end": 193.44,
+      "confidence": 0.874
+    },
+    {
+      "sentence_id": "S42",
+      "word": "then",
+      "start": 193.44,
+      "end": 193.66,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S42",
+      "word": "the",
+      "start": 193.66,
+      "end": 193.84,
+      "confidence": 0.934
+    },
+    {
+      "sentence_id": "S42",
+      "word": "stories",
+      "start": 193.84,
+      "end": 194.24,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S42",
+      "word": "became",
+      "start": 194.24,
+      "end": 194.72,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S42",
+      "word": "stranger",
+      "start": 194.72,
+      "end": 195.3,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S43",
+      "word": "Centuries",
+      "start": 196.86,
+      "end": 197.26,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S43",
+      "word": "later",
+      "start": 197.26,
+      "end": 197.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S43",
+      "word": "the",
+      "start": 197.72,
+      "end": 197.82,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S43",
+      "word": "Greek",
+      "start": 197.82,
+      "end": 198.02,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S43",
+      "word": "writer",
+      "start": 198.02,
+      "end": 198.36,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S43",
+      "word": "Pausanias",
+      "start": 198.36,
+      "end": 199.26,
+      "confidence": 0.799
+    },
+    {
+      "sentence_id": "S43",
+      "word": "described",
+      "start": 199.26,
+      "end": 199.7,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S43",
+      "word": "a",
+      "start": 199.7,
+      "end": 199.94,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S43",
+      "word": "tradition",
+      "start": 199.94,
+      "end": 200.26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S43",
+      "word": "that",
+      "start": 200.26,
+      "end": 200.62,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S43",
+      "word": "the",
+      "start": 200.62,
+      "end": 200.76,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S43",
+      "word": "battlefield",
+      "start": 200.76,
+      "end": 201.24,
+      "confidence": 0.978
+    },
+    {
+      "sentence_id": "S43",
+      "word": "was",
+      "start": 201.24,
+      "end": 201.58,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S43",
+      "word": "not",
+      "start": 201.58,
+      "end": 201.86,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S43",
+      "word": "truly",
+      "start": 201.86,
+      "end": 202.3,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S43",
+      "word": "silent",
+      "start": 202.3,
+      "end": 202.84,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S43",
+      "word": "at",
+      "start": 202.84,
+      "end": 203.16,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S43",
+      "word": "night",
+      "start": 203.16,
+      "end": 203.46,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S44",
+      "word": "People",
+      "start": 204.1,
+      "end": 204.34,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S44",
+      "word": "claimed",
+      "start": 204.34,
+      "end": 204.72,
+      "confidence": 0.975
+    },
+    {
+      "sentence_id": "S44",
+      "word": "that",
+      "start": 204.72,
+      "end": 205,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S44",
+      "word": "after",
+      "start": 205,
+      "end": 205.32,
+      "confidence": 0.948
+    },
+    {
+      "sentence_id": "S44",
+      "word": "dark",
+      "start": 205.32,
+      "end": 205.7,
+      "confidence": 0.963
+    },
+    {
+      "sentence_id": "S44",
+      "word": "they",
+      "start": 205.86,
+      "end": 206.02,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S44",
+      "word": "could",
+      "start": 206.02,
+      "end": 206.18,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S44",
+      "word": "still",
+      "start": 206.18,
+      "end": 206.5,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S44",
+      "word": "hear",
+      "start": 206.5,
+      "end": 206.72,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S44",
+      "word": "the",
+      "start": 206.72,
+      "end": 206.96,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S44",
+      "word": "sounds",
+      "start": 206.96,
+      "end": 207.18,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S44",
+      "word": "of",
+      "start": 207.18,
+      "end": 207.46,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S44",
+      "word": "battle",
+      "start": 207.46,
+      "end": 207.74,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S44",
+      "word": "there",
+      "start": 207.74,
+      "end": 208.14,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S45",
+      "word": "Horses",
+      "start": 209.2,
+      "end": 209.201,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S46",
+      "word": "Men",
+      "start": 209.88,
+      "end": 209.96,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S46",
+      "word": "fighting",
+      "start": 209.96,
+      "end": 210.36,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S47",
+      "word": "The",
+      "start": 211.68,
+      "end": 211.98,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S47",
+      "word": "dead",
+      "start": 211.98,
+      "end": 212.24,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S47",
+      "word": "still",
+      "start": 212.24,
+      "end": 212.64,
+      "confidence": 0.912
+    },
+    {
+      "sentence_id": "S47",
+      "word": "fighting",
+      "start": 212.64,
+      "end": 213.04,
+      "confidence": 0.603
+    },
+    {
+      "sentence_id": "S47",
+      "word": "the",
+      "start": 213.04,
+      "end": 213.32,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S47",
+      "word": "war",
+      "start": 213.32,
+      "end": 213.58,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S47",
+      "word": "they",
+      "start": 213.58,
+      "end": 213.78,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S47",
+      "word": "had",
+      "start": 213.78,
+      "end": 213.88,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S47",
+      "word": "already",
+      "start": 213.88,
+      "end": 214.32,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S47",
+      "word": "lost",
+      "start": 214.32,
+      "end": 214.68,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S47",
+      "word": "their",
+      "start": 214.68,
+      "end": 214.94,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S47",
+      "word": "lives",
+      "start": 214.94,
+      "end": 215.24,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S47",
+      "word": "in",
+      "start": 215.24,
+      "end": 215.72,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S48",
+      "word": "There",
+      "start": 216.44,
+      "end": 216.54,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S48",
+      "word": "were",
+      "start": 216.54,
+      "end": 216.68,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S48",
+      "word": "other",
+      "start": 216.68,
+      "end": 216.92,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S48",
+      "word": "stories",
+      "start": 216.92,
+      "end": 217.28,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S48",
+      "word": "too",
+      "start": 217.28,
+      "end": 217.74,
+      "confidence": 0.639
+    },
+    {
+      "sentence_id": "S49",
+      "word": "One",
+      "start": 219.2,
+      "end": 219.46,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S49",
+      "word": "tradition",
+      "start": 219.46,
+      "end": 219.92,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S49",
+      "word": "told",
+      "start": 219.92,
+      "end": 220.3,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S49",
+      "word": "of",
+      "start": 220.3,
+      "end": 220.58,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S49",
+      "word": "a",
+      "start": 220.58,
+      "end": 220.7,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S49",
+      "word": "mysterious",
+      "start": 220.7,
+      "end": 221.18,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S49",
+      "word": "figure",
+      "start": 221.18,
+      "end": 221.68,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S49",
+      "word": "who",
+      "start": 221.68,
+      "end": 221.94,
+      "confidence": 0.972
+    },
+    {
+      "sentence_id": "S49",
+      "word": "appeared",
+      "start": 221.94,
+      "end": 222.3,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S49",
+      "word": "during",
+      "start": 222.3,
+      "end": 222.68,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S49",
+      "word": "the",
+      "start": 222.68,
+      "end": 222.86,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S49",
+      "word": "battle",
+      "start": 222.86,
+      "end": 223.16,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S49",
+      "word": "and",
+      "start": 223.16,
+      "end": 223.42,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S49",
+      "word": "killed",
+      "start": 223.42,
+      "end": 223.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S49",
+      "word": "Persians",
+      "start": 223.68,
+      "end": 224.24,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S49",
+      "word": "with",
+      "start": 224.24,
+      "end": 224.46,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S49",
+      "word": "a",
+      "start": 224.46,
+      "end": 224.64,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S49",
+      "word": "farmer's",
+      "start": 224.64,
+      "end": 225.2,
+      "confidence": 0.979
+    },
+    {
+      "sentence_id": "S49",
+      "word": "plow",
+      "start": 225.2,
+      "end": 225.46,
+      "confidence": 0.75
+    },
+    {
+      "sentence_id": "S49",
+      "word": "before",
+      "start": 225.46,
+      "end": 225.84,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S49",
+      "word": "disappearing",
+      "start": 225.84,
+      "end": 226.54,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S50",
+      "word": "And",
+      "start": 227.78,
+      "end": 228.06,
+      "confidence": 0.909
+    },
+    {
+      "sentence_id": "S50",
+      "word": "Herodotus",
+      "start": 228.06,
+      "end": 228.68,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S50",
+      "word": "recorded",
+      "start": 228.68,
+      "end": 229.12,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S50",
+      "word": "another",
+      "start": 229.12,
+      "end": 229.52,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S50",
+      "word": "strange",
+      "start": 229.52,
+      "end": 230.06,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S50",
+      "word": "account",
+      "start": 230.06,
+      "end": 230.56,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S51",
+      "word": "An",
+      "start": 231.06,
+      "end": 231.16,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S51",
+      "word": "Athenian",
+      "start": 231.16,
+      "end": 231.7,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S51",
+      "word": "soldier",
+      "start": 231.7,
+      "end": 232.02,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S51",
+      "word": "named",
+      "start": 232.02,
+      "end": 232.44,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S51",
+      "word": "Epyzelus",
+      "start": 232.44,
+      "end": 233.22,
+      "confidence": 0.572
+    },
+    {
+      "sentence_id": "S51",
+      "word": "claimed",
+      "start": 233.22,
+      "end": 233.58,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S51",
+      "word": "that",
+      "start": 233.58,
+      "end": 234,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S51",
+      "word": "during",
+      "start": 234,
+      "end": 234.34,
+      "confidence": 0.882
+    },
+    {
+      "sentence_id": "S51",
+      "word": "the",
+      "start": 234.34,
+      "end": 234.6,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S51",
+      "word": "fighting",
+      "start": 234.6,
+      "end": 234.96,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S51",
+      "word": "he",
+      "start": 234.96,
+      "end": 235.18,
+      "confidence": 0.911
+    },
+    {
+      "sentence_id": "S51",
+      "word": "saw",
+      "start": 235.18,
+      "end": 235.5,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S51",
+      "word": "a",
+      "start": 235.5,
+      "end": 236.38,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S51",
+      "word": "gigantic",
+      "start": 236.38,
+      "end": 236.381,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S51",
+      "word": "armed",
+      "start": 236.381,
+      "end": 236.78,
+      "confidence": 0.432
+    },
+    {
+      "sentence_id": "S51",
+      "word": "warrior",
+      "start": 236.78,
+      "end": 237.32,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S51",
+      "word": "pass",
+      "start": 237.32,
+      "end": 237.7,
+      "confidence": 0.749
+    },
+    {
+      "sentence_id": "S51",
+      "word": "beside",
+      "start": 237.7,
+      "end": 238.26,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S51",
+      "word": "him",
+      "start": 238.26,
+      "end": 238.46,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S51",
+      "word": "and",
+      "start": 238.46,
+      "end": 238.7,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S51",
+      "word": "kill",
+      "start": 238.7,
+      "end": 238.9,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S51",
+      "word": "the",
+      "start": 238.9,
+      "end": 239.12,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S51",
+      "word": "man",
+      "start": 239.12,
+      "end": 239.36,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S51",
+      "word": "standing",
+      "start": 239.36,
+      "end": 239.78,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S51",
+      "word": "next",
+      "start": 239.78,
+      "end": 240.12,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S51",
+      "word": "to",
+      "start": 240.12,
+      "end": 240.34,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S51",
+      "word": "him",
+      "start": 240.34,
+      "end": 240.72,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S52",
+      "word": "Epyzelus",
+      "start": 241.64,
+      "end": 242.3,
+      "confidence": 0.412
+    },
+    {
+      "sentence_id": "S52",
+      "word": "survived",
+      "start": 242.3,
+      "end": 242.86,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S52",
+      "word": "but",
+      "start": 243.4,
+      "end": 243.58,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S52",
+      "word": "he",
+      "start": 243.58,
+      "end": 243.72,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S52",
+      "word": "was",
+      "start": 243.72,
+      "end": 243.84,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S52",
+      "word": "left",
+      "start": 243.84,
+      "end": 244.1,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S52",
+      "word": "blind",
+      "start": 244.1,
+      "end": 244.64,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S52",
+      "word": "despite",
+      "start": 244.64,
+      "end": 245.18,
+      "confidence": 0.663
+    },
+    {
+      "sentence_id": "S52",
+      "word": "having",
+      "start": 245.18,
+      "end": 245.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S52",
+      "word": "no",
+      "start": 245.56,
+      "end": 245.8,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S52",
+      "word": "visible",
+      "start": 245.8,
+      "end": 246.2,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S52",
+      "word": "wound",
+      "start": 246.2,
+      "end": 246.6,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S53",
+      "word": "We",
+      "start": 247.72,
+      "end": 247.94,
+      "confidence": 0.921
+    },
+    {
+      "sentence_id": "S53",
+      "word": "cannot",
+      "start": 247.94,
+      "end": 248.26,
+      "confidence": 0.96
+    },
+    {
+      "sentence_id": "S53",
+      "word": "know",
+      "start": 248.26,
+      "end": 248.56,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S53",
+      "word": "whether",
+      "start": 248.56,
+      "end": 248.82,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S53",
+      "word": "the",
+      "start": 248.82,
+      "end": 249.1,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S53",
+      "word": "dead",
+      "start": 249.1,
+      "end": 249.32,
+      "confidence": 0.965
+    },
+    {
+      "sentence_id": "S53",
+      "word": "really",
+      "start": 249.32,
+      "end": 249.72,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S53",
+      "word": "fought",
+      "start": 249.72,
+      "end": 250.06,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S53",
+      "word": "at",
+      "start": 250.06,
+      "end": 250.3,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S53",
+      "word": "Marathon",
+      "start": 250.3,
+      "end": 250.74,
+      "confidence": 0.85
+    },
+    {
+      "sentence_id": "S53",
+      "word": "after",
+      "start": 250.74,
+      "end": 251.26,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S53",
+      "word": "sunset",
+      "start": 251.26,
+      "end": 251.78,
+      "confidence": 0.803
+    },
+    {
+      "sentence_id": "S54",
+      "word": "We",
+      "start": 252.4,
+      "end": 252.62,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S54",
+      "word": "cannot",
+      "start": 252.62,
+      "end": 252.96,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S54",
+      "word": "know",
+      "start": 252.96,
+      "end": 253.32,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S54",
+      "word": "who",
+      "start": 253.32,
+      "end": 253.6,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S54",
+      "word": "if",
+      "start": 253.74,
+      "end": 253.86,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S54",
+      "word": "anyone",
+      "start": 253.86,
+      "end": 254.4,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S54",
+      "word": "the",
+      "start": 254.58,
+      "end": 254.7,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S54",
+      "word": "strange",
+      "start": 254.7,
+      "end": 255.12,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S54",
+      "word": "warriors",
+      "start": 255.12,
+      "end": 255.62,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S54",
+      "word": "of",
+      "start": 255.62,
+      "end": 255.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S54",
+      "word": "these",
+      "start": 255.9,
+      "end": 256.12,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S54",
+      "word": "stories",
+      "start": 256.12,
+      "end": 256.54,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S54",
+      "word": "were",
+      "start": 256.54,
+      "end": 257.02,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S54",
+      "word": "but",
+      "start": 257.36,
+      "end": 257.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S54",
+      "word": "we",
+      "start": 257.74,
+      "end": 257.94,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S54",
+      "word": "do",
+      "start": 257.94,
+      "end": 258.2,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S54",
+      "word": "know",
+      "start": 258.2,
+      "end": 258.46,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S54",
+      "word": "what",
+      "start": 258.46,
+      "end": 258.7,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S54",
+      "word": "happened",
+      "start": 258.7,
+      "end": 259.08,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S54",
+      "word": "before",
+      "start": 259.08,
+      "end": 259.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S54",
+      "word": "the",
+      "start": 259.5,
+      "end": 259.74,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S54",
+      "word": "legends",
+      "start": 259.74,
+      "end": 260.02,
+      "confidence": 0.834
+    },
+    {
+      "sentence_id": "S54",
+      "word": "began",
+      "start": 260.02,
+      "end": 260.58,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S55",
+      "word": "A",
+      "start": 261.35,
+      "end": 261.68,
+      "confidence": 0.519
+    },
+    {
+      "sentence_id": "S55",
+      "word": "smaller",
+      "start": 261.68,
+      "end": 262.14,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S55",
+      "word": "Athenian",
+      "start": 262.14,
+      "end": 262.78,
+      "confidence": 0.929
+    },
+    {
+      "sentence_id": "S55",
+      "word": "army",
+      "start": 262.78,
+      "end": 263.08,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S55",
+      "word": "faced",
+      "start": 263.08,
+      "end": 263.44,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S55",
+      "word": "the",
+      "start": 263.44,
+      "end": 263.68,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S55",
+      "word": "Persian",
+      "start": 263.68,
+      "end": 264.06,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S55",
+      "word": "expedition",
+      "start": 264.06,
+      "end": 264.62,
+      "confidence": 0.897
+    },
+    {
+      "sentence_id": "S56",
+      "word": "Its",
+      "start": 265.48,
+      "end": 265.66,
+      "confidence": 0.938
+    },
+    {
+      "sentence_id": "S56",
+      "word": "commanders",
+      "start": 265.66,
+      "end": 266.08,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S56",
+      "word": "had",
+      "start": 266.08,
+      "end": 266.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S56",
+      "word": "to",
+      "start": 266.48,
+      "end": 266.66,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S56",
+      "word": "decide",
+      "start": 266.66,
+      "end": 267.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S56",
+      "word": "whether",
+      "start": 267.12,
+      "end": 267.4,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S56",
+      "word": "to",
+      "start": 267.4,
+      "end": 267.72,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S56",
+      "word": "attack",
+      "start": 267.72,
+      "end": 268.16,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S57",
+      "word": "They",
+      "start": 268.88,
+      "end": 269.06,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S57",
+      "word": "chose",
+      "start": 269.06,
+      "end": 269.3,
+      "confidence": 0.965
+    },
+    {
+      "sentence_id": "S57",
+      "word": "to",
+      "start": 269.3,
+      "end": 269.58,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S57",
+      "word": "run",
+      "start": 269.58,
+      "end": 269.78,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S57",
+      "word": "toward",
+      "start": 269.78,
+      "end": 270.08,
+      "confidence": 0.902
+    },
+    {
+      "sentence_id": "S57",
+      "word": "an",
+      "start": 270.08,
+      "end": 270.34,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S57",
+      "word": "enemy",
+      "start": 270.34,
+      "end": 270.56,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S57",
+      "word": "that",
+      "start": 270.56,
+      "end": 270.86,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S57",
+      "word": "expected",
+      "start": 270.86,
+      "end": 271.3,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S57",
+      "word": "them",
+      "start": 271.3,
+      "end": 271.64,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S57",
+      "word": "to",
+      "start": 271.64,
+      "end": 271.8,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S57",
+      "word": "retreat",
+      "start": 271.8,
+      "end": 272.24,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S58",
+      "word": "They",
+      "start": 273.14,
+      "end": 273.3,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S58",
+      "word": "survived",
+      "start": 273.3,
+      "end": 273.8,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S58",
+      "word": "the",
+      "start": 273.8,
+      "end": 274.02,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S58",
+      "word": "battle",
+      "start": 274.02,
+      "end": 274.34,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S59",
+      "word": "They",
+      "start": 274.96,
+      "end": 275.06,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S59",
+      "word": "saved",
+      "start": 275.06,
+      "end": 275.5,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S59",
+      "word": "their",
+      "start": 275.5,
+      "end": 275.74,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S59",
+      "word": "city",
+      "start": 275.74,
+      "end": 276.14,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S60",
+      "word": "And",
+      "start": 277.24,
+      "end": 277.4,
+      "confidence": 0.918
+    },
+    {
+      "sentence_id": "S60",
+      "word": "centuries",
+      "start": 277.4,
+      "end": 277.74,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S60",
+      "word": "later",
+      "start": 277.74,
+      "end": 278.2,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S60",
+      "word": "people",
+      "start": 278.34,
+      "end": 278.52,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S60",
+      "word": "still",
+      "start": 278.52,
+      "end": 278.84,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S60",
+      "word": "imagined",
+      "start": 278.84,
+      "end": 279.22,
+      "confidence": 0.613
+    },
+    {
+      "sentence_id": "S60",
+      "word": "that",
+      "start": 279.22,
+      "end": 279.56,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S60",
+      "word": "the",
+      "start": 279.56,
+      "end": 279.72,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S60",
+      "word": "warriors",
+      "start": 279.72,
+      "end": 280,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S60",
+      "word": "who",
+      "start": 280,
+      "end": 280.32,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S60",
+      "word": "died",
+      "start": 280.32,
+      "end": 280.62,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S60",
+      "word": "there",
+      "start": 280.62,
+      "end": 280.96,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S60",
+      "word": "had",
+      "start": 280.96,
+      "end": 281.12,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S60",
+      "word": "never",
+      "start": 281.12,
+      "end": 281.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S60",
+      "word": "truly",
+      "start": 281.48,
+      "end": 281.88,
+      "confidence": 0.945
+    },
+    {
+      "sentence_id": "S60",
+      "word": "left",
+      "start": 281.88,
+      "end": 282.28,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S61",
+      "word": "Perhaps",
+      "start": 283.42,
+      "end": 283.7,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S61",
+      "word": "that",
+      "start": 283.7,
+      "end": 284,
+      "confidence": 0.976
+    },
+    {
+      "sentence_id": "S61",
+      "word": "is",
+      "start": 284,
+      "end": 284.14,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S61",
+      "word": "how",
+      "start": 284.14,
+      "end": 284.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S61",
+      "word": "Marathon",
+      "start": 284.34,
+      "end": 284.84,
+      "confidence": 0.776
+    },
+    {
+      "sentence_id": "S61",
+      "word": "became",
+      "start": 284.84,
+      "end": 285.3,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S61",
+      "word": "more",
+      "start": 285.3,
+      "end": 285.66,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S61",
+      "word": "than",
+      "start": 285.66,
+      "end": 285.9,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S61",
+      "word": "a",
+      "start": 285.9,
+      "end": 286.02,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S61",
+      "word": "battlefield",
+      "start": 286.02,
+      "end": 286.52,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S62",
+      "word": "It",
+      "start": 287.02,
+      "end": 287.32,
+      "confidence": 0.716
+    },
+    {
+      "sentence_id": "S62",
+      "word": "became",
+      "start": 287.32,
+      "end": 287.64,
+      "confidence": 0.972
+    },
+    {
+      "sentence_id": "S62",
+      "word": "a",
+      "start": 287.64,
+      "end": 287.84,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S62",
+      "word": "place",
+      "start": 287.84,
+      "end": 288.06,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S62",
+      "word": "where",
+      "start": 288.06,
+      "end": 288.46,
+      "confidence": 0.978
+    },
+    {
+      "sentence_id": "S62",
+      "word": "according",
+      "start": 288.5,
+      "end": 288.8,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S62",
+      "word": "to",
+      "start": 288.8,
+      "end": 289.1,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S62",
+      "word": "legend",
+      "start": 289.1,
+      "end": 289.38,
+      "confidence": 0.962
+    },
+    {
+      "sentence_id": "S62",
+      "word": "the",
+      "start": 289.66,
+      "end": 289.7,
+      "confidence": 0.913
+    },
+    {
+      "sentence_id": "S62",
+      "word": "living",
+      "start": 289.7,
+      "end": 289.98,
+      "confidence": 0.94
+    },
+    {
+      "sentence_id": "S62",
+      "word": "won",
+      "start": 289.98,
+      "end": 290.3,
+      "confidence": 0.968
+    },
+    {
+      "sentence_id": "S62",
+      "word": "the",
+      "start": 290.3,
+      "end": 290.5,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S62",
+      "word": "battle",
+      "start": 290.5,
+      "end": 290.82,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S62",
+      "word": "and",
+      "start": 291.36,
+      "end": 291.62,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S62",
+      "word": "the",
+      "start": 291.62,
+      "end": 291.76,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S62",
+      "word": "dead",
+      "start": 291.76,
+      "end": 291.98,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S62",
+      "word": "never",
+      "start": 291.98,
+      "end": 292.4,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S62",
+      "word": "stopped",
+      "start": 292.4,
+      "end": 292.8,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S62",
+      "word": "fighting",
+      "start": 292.8,
+      "end": 293.12,
+      "confidence": 0.996
+    }
+  ],
+  "outro_start": null
+}

@@ -1,0 +1,3541 @@
+{
+  "duration": 184.555,
+  "model": "small.en",
+  "sentences": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 3.78,
+      "dur": 3.78,
+      "text": "Croesus asked an oracle what would happen if he went to war with Persia.",
+      "confidence": 0.973
+    },
+    {
+      "id": "S02",
+      "start": 5,
+      "end": 7.3,
+      "dur": 2.3,
+      "text": "The answer sounded like a promise of victory.",
+      "confidence": 0.995
+    },
+    {
+      "id": "S03",
+      "start": 8.02,
+      "end": 10.68,
+      "dur": 2.66,
+      "text": "Instead, it would destroy his kingdom.",
+      "confidence": 0.98
+    },
+    {
+      "id": "S04",
+      "start": 12.06,
+      "end": 17.34,
+      "dur": 5.28,
+      "text": "In the sixth century BC, Croesus ruled Lydia, a wealthy kingdom in western Anatolia.",
+      "confidence": 0.896
+    },
+    {
+      "id": "S05",
+      "start": 18.12,
+      "end": 21.32,
+      "dur": 3.2,
+      "text": "He had enormous riches, a powerful army, and a growing problem.",
+      "confidence": 0.998
+    },
+    {
+      "id": "S06",
+      "start": 22.7,
+      "end": 26.16,
+      "dur": 3.46,
+      "text": "To the east, the Persian king Cyrus was building an empire.",
+      "confidence": 0.942
+    },
+    {
+      "id": "S07",
+      "start": 27.28,
+      "end": 28.28,
+      "dur": 1,
+      "text": "Croesus had a choice.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S08",
+      "start": 29.02,
+      "end": 32.32,
+      "dur": 3.3,
+      "text": "Wait for Persia to grow stronger or strike first.",
+      "confidence": 0.882
+    },
+    {
+      "id": "S09",
+      "start": 33.44,
+      "end": 37.22,
+      "dur": 3.78,
+      "text": "But Croesus was not a man who liked leaving important decisions to chance.",
+      "confidence": 0.968
+    },
+    {
+      "id": "S10",
+      "start": 38.9,
+      "end": 43.64,
+      "dur": 4.74,
+      "text": "Years earlier, according to Herodotus, the Athenian statesman Solon had visited him.",
+      "confidence": 0.987
+    },
+    {
+      "id": "S11",
+      "start": 44.8,
+      "end": 49.02,
+      "dur": 4.22,
+      "text": "Croesus showed him his immense wealth and expected to be called the happiest man alive.",
+      "confidence": 0.97
+    },
+    {
+      "id": "S12",
+      "start": 50.28,
+      "end": 51.06,
+      "dur": 0.78,
+      "text": "Solon refused.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S13",
+      "start": 51.6,
+      "end": 52.64,
+      "dur": 1.04,
+      "text": "His warning was simple.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S14",
+      "start": 53.02,
+      "end": 56.54,
+      "dur": 3.52,
+      "text": "A man's fortune cannot truly be judged until the end of his life.",
+      "confidence": 0.952
+    },
+    {
+      "id": "S15",
+      "start": 57.9,
+      "end": 60.58,
+      "dur": 2.68,
+      "text": "Croesus did not know how important those words would become.",
+      "confidence": 0.969
+    },
+    {
+      "id": "S16",
+      "start": 61.42,
+      "end": 65.88,
+      "dur": 4.46,
+      "text": "When Persia became a serious threat, Croesus turned to the gods for an answer.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S17",
+      "start": 66.6,
+      "end": 70.56,
+      "dur": 3.96,
+      "text": "But first he decided to test the famous oracles of the ancient world.",
+      "confidence": 0.969
+    },
+    {
+      "id": "S18",
+      "start": 71.38,
+      "end": 76.62,
+      "dur": 5.24,
+      "text": "He sent messengers to several sacred sites and asked them what he was doing on a particular day.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S19",
+      "start": 77.94,
+      "end": 80.14,
+      "dur": 2.2,
+      "text": "At Delphi, the answer was astonishing.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S20",
+      "start": 81.22,
+      "end": 86.14,
+      "dur": 4.92,
+      "text": "The priestess described Croesus boiling a tortoise and a lamb together in a bronze cauldron.",
+      "confidence": 0.913
+    },
+    {
+      "id": "S21",
+      "start": 87.18,
+      "end": 89.14,
+      "dur": 1.96,
+      "text": "That was exactly what he had been doing.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S22",
+      "start": 89.9,
+      "end": 94.24,
+      "dur": 4.34,
+      "text": "The test convinced Croesus that Delphi truly possessed extraordinary knowledge.",
+      "confidence": 0.96
+    },
+    {
+      "id": "S23",
+      "start": 95.16,
+      "end": 97.08,
+      "dur": 1.92,
+      "text": "So he asked the question that mattered.",
+      "confidence": 0.983
+    },
+    {
+      "id": "S24",
+      "start": 98.34,
+      "end": 99.56,
+      "dur": 1.22,
+      "text": "Should he attack Persia?",
+      "confidence": 0.955
+    },
+    {
+      "id": "S25",
+      "start": 100.42,
+      "end": 103.2,
+      "dur": 2.78,
+      "text": "The oracle gave him an answer that seemed almost perfect.",
+      "confidence": 0.986
+    },
+    {
+      "id": "S26",
+      "start": 104.48,
+      "end": 108.9,
+      "dur": 4.42,
+      "text": "If Croesus crossed the Halis River and attacked, he would destroy a great empire.",
+      "confidence": 0.927
+    },
+    {
+      "id": "S27",
+      "start": 109.46,
+      "end": 114.06,
+      "dur": 4.6,
+      "text": "Croesus assumed the great empire meant Persia, and that assumption changed everything.",
+      "confidence": 0.899
+    },
+    {
+      "id": "S28",
+      "start": 115.58,
+      "end": 117.96,
+      "dur": 2.38,
+      "text": "He crossed the Halis and entered Persian territory.",
+      "confidence": 0.877
+    },
+    {
+      "id": "S29",
+      "start": 118.68,
+      "end": 122.14,
+      "dur": 3.46,
+      "text": "The armies of Croesus and Cyrus eventually met at Tyria.",
+      "confidence": 0.964
+    },
+    {
+      "id": "S30",
+      "start": 123.2,
+      "end": 126.76,
+      "dur": 3.56,
+      "text": "The battle was fierce, but neither side won a decisive victory.",
+      "confidence": 0.998
+    },
+    {
+      "id": "S31",
+      "start": 128.24,
+      "end": 130.38,
+      "dur": 2.14,
+      "text": "Croesus withdrew toward his capital Sardis.",
+      "confidence": 0.931
+    },
+    {
+      "id": "S32",
+      "start": 130.9,
+      "end": 133.98,
+      "dur": 3.08,
+      "text": "He believed he had time to regroup and call on his allies.",
+      "confidence": 0.962
+    },
+    {
+      "id": "S33",
+      "start": 135.08,
+      "end": 137.06,
+      "dur": 1.98,
+      "text": "But Cyrus did not give him that time.",
+      "confidence": 0.991
+    },
+    {
+      "id": "S34",
+      "start": 137.94,
+      "end": 141.32,
+      "dur": 3.38,
+      "text": "He followed Croesus into Lydia and marched toward Sardis itself.",
+      "confidence": 0.925
+    },
+    {
+      "id": "S35",
+      "start": 142.32,
+      "end": 143.86,
+      "dur": 1.54,
+      "text": "The Lydian army was defeated.",
+      "confidence": 0.986
+    },
+    {
+      "id": "S36",
+      "start": 145.16,
+      "end": 149.06,
+      "dur": 3.9,
+      "text": "Croesus retreated behind the walls of his capital, expecting the siege to last.",
+      "confidence": 0.995
+    },
+    {
+      "id": "S37",
+      "start": 150.06,
+      "end": 151.54,
+      "dur": 1.48,
+      "text": "It lasted fourteen days.",
+      "confidence": 0.936
+    },
+    {
+      "id": "S38",
+      "start": 152.64,
+      "end": 153.6,
+      "dur": 0.96,
+      "text": "Then Sardis fell.",
+      "confidence": 0.992
+    },
+    {
+      "id": "S39",
+      "start": 154.58,
+      "end": 157.96,
+      "dur": 3.38,
+      "text": "Croesus was captured, and the kingdom he had ruled was destroyed.",
+      "confidence": 0.993
+    },
+    {
+      "id": "S40",
+      "start": 158.74,
+      "end": 161.56,
+      "dur": 2.82,
+      "text": "And only then did the oracle's words become clear.",
+      "confidence": 0.884
+    },
+    {
+      "id": "S41",
+      "start": 162.66,
+      "end": 165.36,
+      "dur": 2.7,
+      "text": "Croesus had been told that he would destroy a great empire.",
+      "confidence": 0.96
+    },
+    {
+      "id": "S42",
+      "start": 166.16,
+      "end": 167.36,
+      "dur": 1.2,
+      "text": "The oracle had been right.",
+      "confidence": 0.985
+    },
+    {
+      "id": "S43",
+      "start": 168.14,
+      "end": 169.76,
+      "dur": 1.62,
+      "text": "He had destroyed a great empire.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S44",
+      "start": 170.26,
+      "end": 171.14,
+      "dur": 0.88,
+      "text": "It was his own.",
+      "confidence": 0.998
+    },
+    {
+      "id": "S45",
+      "start": 172.14,
+      "end": 174.98,
+      "dur": 2.84,
+      "text": "The prophecy had not needed to be false to ruin him.",
+      "confidence": 0.995
+    },
+    {
+      "id": "S46",
+      "start": 176.04,
+      "end": 183.96,
+      "dur": 7.92,
+      "text": "Croesus had simply assumed he knew what it meant, and the king who believed he was choosing the fate of Persia had unknowingly chosen the fate of Lydia.",
+      "confidence": 0.987
+    }
+  ],
+  "words": [
+    {
+      "sentence_id": "S01",
+      "word": "Croesus",
+      "start": 0,
+      "end": 0.46,
+      "confidence": 0.791
+    },
+    {
+      "sentence_id": "S01",
+      "word": "asked",
+      "start": 0.46,
+      "end": 0.72,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S01",
+      "word": "an",
+      "start": 0.72,
+      "end": 0.98,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S01",
+      "word": "oracle",
+      "start": 0.98,
+      "end": 1.34,
+      "confidence": 0.958
+    },
+    {
+      "sentence_id": "S01",
+      "word": "what",
+      "start": 1.34,
+      "end": 1.6,
+      "confidence": 0.955
+    },
+    {
+      "sentence_id": "S01",
+      "word": "would",
+      "start": 1.6,
+      "end": 1.8,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S01",
+      "word": "happen",
+      "start": 1.8,
+      "end": 2.16,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S01",
+      "word": "if",
+      "start": 2.16,
+      "end": 2.34,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S01",
+      "word": "he",
+      "start": 2.34,
+      "end": 2.46,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S01",
+      "word": "went",
+      "start": 2.46,
+      "end": 2.66,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S01",
+      "word": "to",
+      "start": 2.66,
+      "end": 2.86,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S01",
+      "word": "war",
+      "start": 2.86,
+      "end": 3.1,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S01",
+      "word": "with",
+      "start": 3.1,
+      "end": 3.36,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S01",
+      "word": "Persia",
+      "start": 3.36,
+      "end": 3.78,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S02",
+      "word": "The",
+      "start": 5,
+      "end": 5.04,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S02",
+      "word": "answer",
+      "start": 5.04,
+      "end": 5.38,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S02",
+      "word": "sounded",
+      "start": 5.38,
+      "end": 5.8,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S02",
+      "word": "like",
+      "start": 5.8,
+      "end": 6.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S02",
+      "word": "a",
+      "start": 6.12,
+      "end": 6.32,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S02",
+      "word": "promise",
+      "start": 6.32,
+      "end": 6.62,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S02",
+      "word": "of",
+      "start": 6.62,
+      "end": 6.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S02",
+      "word": "victory",
+      "start": 6.9,
+      "end": 7.3,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S03",
+      "word": "Instead",
+      "start": 8.02,
+      "end": 8.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S03",
+      "word": "it",
+      "start": 8.84,
+      "end": 9.3,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S03",
+      "word": "would",
+      "start": 9.3,
+      "end": 9.5,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S03",
+      "word": "destroy",
+      "start": 9.5,
+      "end": 9.98,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S03",
+      "word": "his",
+      "start": 9.98,
+      "end": 10.3,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S03",
+      "word": "kingdom",
+      "start": 10.3,
+      "end": 10.68,
+      "confidence": 0.902
+    },
+    {
+      "sentence_id": "S04",
+      "word": "In",
+      "start": 12.06,
+      "end": 12.16,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S04",
+      "word": "the",
+      "start": 12.16,
+      "end": 12.32,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S04",
+      "word": "sixth",
+      "start": 12.32,
+      "end": 12.58,
+      "confidence": 0.512
+    },
+    {
+      "sentence_id": "S04",
+      "word": "century",
+      "start": 12.58,
+      "end": 13.1,
+      "confidence": 0.952
+    },
+    {
+      "sentence_id": "S04",
+      "word": "BC",
+      "start": 13.1,
+      "end": 13.6,
+      "confidence": 0.801
+    },
+    {
+      "sentence_id": "S04",
+      "word": "Croesus",
+      "start": 13.84,
+      "end": 14.14,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S04",
+      "word": "ruled",
+      "start": 14.14,
+      "end": 14.56,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S04",
+      "word": "Lydia",
+      "start": 14.56,
+      "end": 14.98,
+      "confidence": 0.923
+    },
+    {
+      "sentence_id": "S04",
+      "word": "a",
+      "start": 15.24,
+      "end": 15.34,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S04",
+      "word": "wealthy",
+      "start": 15.34,
+      "end": 15.7,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "kingdom",
+      "start": 15.7,
+      "end": 16.04,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S04",
+      "word": "in",
+      "start": 16.04,
+      "end": 16.32,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S04",
+      "word": "western",
+      "start": 16.32,
+      "end": 16.64,
+      "confidence": 0.428
+    },
+    {
+      "sentence_id": "S04",
+      "word": "Anatolia",
+      "start": 16.64,
+      "end": 17.34,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "He",
+      "start": 18.12,
+      "end": 18.26,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S05",
+      "word": "had",
+      "start": 18.26,
+      "end": 18.4,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "enormous",
+      "start": 18.4,
+      "end": 18.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S05",
+      "word": "riches",
+      "start": 18.84,
+      "end": 19.26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S05",
+      "word": "a",
+      "start": 19.4,
+      "end": 19.5,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S05",
+      "word": "powerful",
+      "start": 19.5,
+      "end": 19.82,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S05",
+      "word": "army",
+      "start": 19.82,
+      "end": 20.22,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S05",
+      "word": "and",
+      "start": 20.26,
+      "end": 20.42,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "a",
+      "start": 20.42,
+      "end": 20.54,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S05",
+      "word": "growing",
+      "start": 20.54,
+      "end": 20.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S05",
+      "word": "problem",
+      "start": 20.84,
+      "end": 21.32,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S06",
+      "word": "To",
+      "start": 22.7,
+      "end": 22.94,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S06",
+      "word": "the",
+      "start": 22.94,
+      "end": 23.12,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S06",
+      "word": "east",
+      "start": 23.12,
+      "end": 23.42,
+      "confidence": 0.905
+    },
+    {
+      "sentence_id": "S06",
+      "word": "the",
+      "start": 23.74,
+      "end": 23.78,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S06",
+      "word": "Persian",
+      "start": 23.78,
+      "end": 24.1,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S06",
+      "word": "king",
+      "start": 24.1,
+      "end": 24.38,
+      "confidence": 0.667
+    },
+    {
+      "sentence_id": "S06",
+      "word": "Cyrus",
+      "start": 24.38,
+      "end": 24.86,
+      "confidence": 0.855
+    },
+    {
+      "sentence_id": "S06",
+      "word": "was",
+      "start": 24.86,
+      "end": 25.16,
+      "confidence": 0.972
+    },
+    {
+      "sentence_id": "S06",
+      "word": "building",
+      "start": 25.16,
+      "end": 25.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S06",
+      "word": "an",
+      "start": 25.5,
+      "end": 25.7,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S06",
+      "word": "empire",
+      "start": 25.7,
+      "end": 26.16,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S07",
+      "word": "Croesus",
+      "start": 27.28,
+      "end": 27.5,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S07",
+      "word": "had",
+      "start": 27.5,
+      "end": 27.68,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S07",
+      "word": "a",
+      "start": 27.68,
+      "end": 27.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S07",
+      "word": "choice",
+      "start": 27.84,
+      "end": 28.28,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S08",
+      "word": "Wait",
+      "start": 29.02,
+      "end": 29.66,
+      "confidence": 0.107
+    },
+    {
+      "sentence_id": "S08",
+      "word": "for",
+      "start": 29.66,
+      "end": 29.94,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S08",
+      "word": "Persia",
+      "start": 29.94,
+      "end": 30.26,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S08",
+      "word": "to",
+      "start": 30.26,
+      "end": 30.48,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S08",
+      "word": "grow",
+      "start": 30.48,
+      "end": 30.68,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S08",
+      "word": "stronger",
+      "start": 30.68,
+      "end": 31.12,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S08",
+      "word": "or",
+      "start": 31.12,
+      "end": 31.44,
+      "confidence": 0.886
+    },
+    {
+      "sentence_id": "S08",
+      "word": "strike",
+      "start": 31.44,
+      "end": 31.82,
+      "confidence": 0.979
+    },
+    {
+      "sentence_id": "S08",
+      "word": "first",
+      "start": 31.82,
+      "end": 32.32,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S09",
+      "word": "But",
+      "start": 33.44,
+      "end": 33.54,
+      "confidence": 0.943
+    },
+    {
+      "sentence_id": "S09",
+      "word": "Croesus",
+      "start": 33.54,
+      "end": 33.94,
+      "confidence": 0.71
+    },
+    {
+      "sentence_id": "S09",
+      "word": "was",
+      "start": 33.94,
+      "end": 34.12,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S09",
+      "word": "not",
+      "start": 34.12,
+      "end": 34.34,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S09",
+      "word": "a",
+      "start": 34.34,
+      "end": 34.5,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S09",
+      "word": "man",
+      "start": 34.5,
+      "end": 34.72,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S09",
+      "word": "who",
+      "start": 34.72,
+      "end": 34.94,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S09",
+      "word": "liked",
+      "start": 34.94,
+      "end": 35.18,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S09",
+      "word": "leaving",
+      "start": 35.18,
+      "end": 35.54,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S09",
+      "word": "important",
+      "start": 35.54,
+      "end": 36.06,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S09",
+      "word": "decisions",
+      "start": 36.06,
+      "end": 36.46,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S09",
+      "word": "to",
+      "start": 36.46,
+      "end": 36.88,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "chance",
+      "start": 36.88,
+      "end": 37.22,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S10",
+      "word": "Years",
+      "start": 38.9,
+      "end": 39.08,
+      "confidence": 0.96
+    },
+    {
+      "sentence_id": "S10",
+      "word": "earlier",
+      "start": 39.08,
+      "end": 39.5,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S10",
+      "word": "according",
+      "start": 39.76,
+      "end": 39.9,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S10",
+      "word": "to",
+      "start": 39.9,
+      "end": 40.22,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "Herodotus",
+      "start": 40.22,
+      "end": 40.84,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "the",
+      "start": 41.02,
+      "end": 41.04,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S10",
+      "word": "Athenian",
+      "start": 41.04,
+      "end": 41.58,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S10",
+      "word": "statesman",
+      "start": 41.58,
+      "end": 42.16,
+      "confidence": 0.964
+    },
+    {
+      "sentence_id": "S10",
+      "word": "Solon",
+      "start": 42.16,
+      "end": 42.7,
+      "confidence": 0.976
+    },
+    {
+      "sentence_id": "S10",
+      "word": "had",
+      "start": 42.7,
+      "end": 42.9,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S10",
+      "word": "visited",
+      "start": 42.9,
+      "end": 43.26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S10",
+      "word": "him",
+      "start": 43.26,
+      "end": 43.64,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "Croesus",
+      "start": 44.8,
+      "end": 45.08,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S11",
+      "word": "showed",
+      "start": 45.08,
+      "end": 45.34,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S11",
+      "word": "him",
+      "start": 45.34,
+      "end": 45.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "his",
+      "start": 45.56,
+      "end": 45.76,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S11",
+      "word": "immense",
+      "start": 45.76,
+      "end": 46.1,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S11",
+      "word": "wealth",
+      "start": 46.1,
+      "end": 46.4,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S11",
+      "word": "and",
+      "start": 46.4,
+      "end": 46.6,
+      "confidence": 0.958
+    },
+    {
+      "sentence_id": "S11",
+      "word": "expected",
+      "start": 46.6,
+      "end": 47,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S11",
+      "word": "to",
+      "start": 47,
+      "end": 47.26,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "be",
+      "start": 47.26,
+      "end": 47.4,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S11",
+      "word": "called",
+      "start": 47.4,
+      "end": 47.66,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "the",
+      "start": 47.66,
+      "end": 47.84,
+      "confidence": 0.83
+    },
+    {
+      "sentence_id": "S11",
+      "word": "happiest",
+      "start": 47.84,
+      "end": 48.26,
+      "confidence": 0.822
+    },
+    {
+      "sentence_id": "S11",
+      "word": "man",
+      "start": 48.26,
+      "end": 48.6,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S11",
+      "word": "alive",
+      "start": 48.6,
+      "end": 49.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S12",
+      "word": "Solon",
+      "start": 50.28,
+      "end": 50.62,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S12",
+      "word": "refused",
+      "start": 50.62,
+      "end": 51.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "His",
+      "start": 51.6,
+      "end": 51.72,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S13",
+      "word": "warning",
+      "start": 51.72,
+      "end": 52.04,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S13",
+      "word": "was",
+      "start": 52.04,
+      "end": 52.26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "simple",
+      "start": 52.26,
+      "end": 52.64,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S14",
+      "word": "A",
+      "start": 53.02,
+      "end": 53.16,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S14",
+      "word": "man's",
+      "start": 53.16,
+      "end": 53.58,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S14",
+      "word": "fortune",
+      "start": 53.58,
+      "end": 53.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S14",
+      "word": "cannot",
+      "start": 53.9,
+      "end": 54.28,
+      "confidence": 0.969
+    },
+    {
+      "sentence_id": "S14",
+      "word": "truly",
+      "start": 54.28,
+      "end": 54.64,
+      "confidence": 0.961
+    },
+    {
+      "sentence_id": "S14",
+      "word": "be",
+      "start": 54.64,
+      "end": 54.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S14",
+      "word": "judged",
+      "start": 54.9,
+      "end": 55.22,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S14",
+      "word": "until",
+      "start": 55.22,
+      "end": 55.58,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S14",
+      "word": "the",
+      "start": 55.58,
+      "end": 55.78,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S14",
+      "word": "end",
+      "start": 55.78,
+      "end": 55.94,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S14",
+      "word": "of",
+      "start": 55.94,
+      "end": 56.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S14",
+      "word": "his",
+      "start": 56.08,
+      "end": 56.2,
+      "confidence": 0.527
+    },
+    {
+      "sentence_id": "S14",
+      "word": "life",
+      "start": 56.2,
+      "end": 56.54,
+      "confidence": 0.944
+    },
+    {
+      "sentence_id": "S15",
+      "word": "Croesus",
+      "start": 57.9,
+      "end": 58.12,
+      "confidence": 0.732
+    },
+    {
+      "sentence_id": "S15",
+      "word": "did",
+      "start": 58.12,
+      "end": 58.3,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S15",
+      "word": "not",
+      "start": 58.3,
+      "end": 58.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S15",
+      "word": "know",
+      "start": 58.5,
+      "end": 58.7,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S15",
+      "word": "how",
+      "start": 58.7,
+      "end": 58.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S15",
+      "word": "important",
+      "start": 58.9,
+      "end": 59.32,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S15",
+      "word": "those",
+      "start": 59.32,
+      "end": 59.64,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S15",
+      "word": "words",
+      "start": 59.64,
+      "end": 59.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S15",
+      "word": "would",
+      "start": 59.9,
+      "end": 60.14,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S15",
+      "word": "become",
+      "start": 60.14,
+      "end": 60.58,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S16",
+      "word": "When",
+      "start": 61.42,
+      "end": 61.62,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "Persia",
+      "start": 61.62,
+      "end": 61.94,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S16",
+      "word": "became",
+      "start": 61.94,
+      "end": 62.3,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S16",
+      "word": "a",
+      "start": 62.3,
+      "end": 62.52,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S16",
+      "word": "serious",
+      "start": 62.52,
+      "end": 62.92,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S16",
+      "word": "threat",
+      "start": 62.92,
+      "end": 63.36,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S16",
+      "word": "Croesus",
+      "start": 64.04,
+      "end": 64.28,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S16",
+      "word": "turned",
+      "start": 64.28,
+      "end": 64.5,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S16",
+      "word": "to",
+      "start": 64.5,
+      "end": 64.72,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S16",
+      "word": "the",
+      "start": 64.72,
+      "end": 64.86,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S16",
+      "word": "gods",
+      "start": 64.86,
+      "end": 65.08,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S16",
+      "word": "for",
+      "start": 65.08,
+      "end": 65.38,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "an",
+      "start": 65.38,
+      "end": 65.52,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "answer",
+      "start": 65.52,
+      "end": 65.88,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S17",
+      "word": "But",
+      "start": 66.6,
+      "end": 66.86,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S17",
+      "word": "first",
+      "start": 66.86,
+      "end": 67.18,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S17",
+      "word": "he",
+      "start": 67.18,
+      "end": 67.4,
+      "confidence": 0.731
+    },
+    {
+      "sentence_id": "S17",
+      "word": "decided",
+      "start": 67.4,
+      "end": 67.74,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S17",
+      "word": "to",
+      "start": 67.74,
+      "end": 68.04,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S17",
+      "word": "test",
+      "start": 68.04,
+      "end": 68.28,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S17",
+      "word": "the",
+      "start": 68.28,
+      "end": 68.5,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S17",
+      "word": "famous",
+      "start": 68.5,
+      "end": 68.86,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S17",
+      "word": "oracles",
+      "start": 68.86,
+      "end": 69.42,
+      "confidence": 0.933
+    },
+    {
+      "sentence_id": "S17",
+      "word": "of",
+      "start": 69.42,
+      "end": 69.64,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S17",
+      "word": "the",
+      "start": 69.64,
+      "end": 69.78,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S17",
+      "word": "ancient",
+      "start": 69.78,
+      "end": 70.1,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S17",
+      "word": "world",
+      "start": 70.1,
+      "end": 70.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "He",
+      "start": 71.38,
+      "end": 71.54,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "sent",
+      "start": 71.54,
+      "end": 71.76,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "messengers",
+      "start": 71.76,
+      "end": 72.32,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S18",
+      "word": "to",
+      "start": 72.32,
+      "end": 72.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "several",
+      "start": 72.62,
+      "end": 72.96,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "sacred",
+      "start": 72.96,
+      "end": 73.4,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "sites",
+      "start": 73.4,
+      "end": 73.82,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S18",
+      "word": "and",
+      "start": 73.82,
+      "end": 74.08,
+      "confidence": 0.973
+    },
+    {
+      "sentence_id": "S18",
+      "word": "asked",
+      "start": 74.08,
+      "end": 74.32,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "them",
+      "start": 74.32,
+      "end": 74.56,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S18",
+      "word": "what",
+      "start": 74.56,
+      "end": 74.72,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "he",
+      "start": 74.72,
+      "end": 74.86,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "was",
+      "start": 74.86,
+      "end": 75.04,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "doing",
+      "start": 75.04,
+      "end": 75.36,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "on",
+      "start": 75.36,
+      "end": 75.58,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S18",
+      "word": "a",
+      "start": 75.58,
+      "end": 75.74,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "particular",
+      "start": 75.74,
+      "end": 76.1,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "day",
+      "start": 76.1,
+      "end": 76.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "At",
+      "start": 77.94,
+      "end": 78.22,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S19",
+      "word": "Delphi",
+      "start": 78.22,
+      "end": 78.72,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S19",
+      "word": "the",
+      "start": 78.86,
+      "end": 78.94,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S19",
+      "word": "answer",
+      "start": 78.94,
+      "end": 79.32,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "was",
+      "start": 79.32,
+      "end": 79.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "astonishing",
+      "start": 79.54,
+      "end": 80.14,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S20",
+      "word": "The",
+      "start": 81.22,
+      "end": 81.44,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S20",
+      "word": "priestess",
+      "start": 81.44,
+      "end": 81.94,
+      "confidence": 0.948
+    },
+    {
+      "sentence_id": "S20",
+      "word": "described",
+      "start": 81.94,
+      "end": 82.4,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S20",
+      "word": "Croesus",
+      "start": 82.4,
+      "end": 82.88,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S20",
+      "word": "boiling",
+      "start": 82.88,
+      "end": 83.3,
+      "confidence": 0.019
+    },
+    {
+      "sentence_id": "S20",
+      "word": "a",
+      "start": 83.3,
+      "end": 83.54,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S20",
+      "word": "tortoise",
+      "start": 83.54,
+      "end": 83.94,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S20",
+      "word": "and",
+      "start": 83.94,
+      "end": 84.1,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S20",
+      "word": "a",
+      "start": 84.1,
+      "end": 84.38,
+      "confidence": 0.797
+    },
+    {
+      "sentence_id": "S20",
+      "word": "lamb",
+      "start": 84.38,
+      "end": 84.5,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S20",
+      "word": "together",
+      "start": 84.5,
+      "end": 84.96,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S20",
+      "word": "in",
+      "start": 84.96,
+      "end": 85.18,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S20",
+      "word": "a",
+      "start": 85.18,
+      "end": 85.34,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S20",
+      "word": "bronze",
+      "start": 85.34,
+      "end": 85.66,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S20",
+      "word": "cauldron",
+      "start": 85.66,
+      "end": 86.14,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S21",
+      "word": "That",
+      "start": 87.18,
+      "end": 87.44,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S21",
+      "word": "was",
+      "start": 87.44,
+      "end": 87.6,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S21",
+      "word": "exactly",
+      "start": 87.6,
+      "end": 88.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S21",
+      "word": "what",
+      "start": 88.02,
+      "end": 88.38,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S21",
+      "word": "he",
+      "start": 88.38,
+      "end": 88.5,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S21",
+      "word": "had",
+      "start": 88.5,
+      "end": 88.62,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S21",
+      "word": "been",
+      "start": 88.62,
+      "end": 88.78,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S21",
+      "word": "doing",
+      "start": 88.78,
+      "end": 89.14,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "The",
+      "start": 89.9,
+      "end": 90.1,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S22",
+      "word": "test",
+      "start": 90.1,
+      "end": 90.34,
+      "confidence": 0.966
+    },
+    {
+      "sentence_id": "S22",
+      "word": "convinced",
+      "start": 90.34,
+      "end": 90.92,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "Croesus",
+      "start": 90.92,
+      "end": 91.36,
+      "confidence": 0.676
+    },
+    {
+      "sentence_id": "S22",
+      "word": "that",
+      "start": 91.36,
+      "end": 91.62,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S22",
+      "word": "Delphi",
+      "start": 91.62,
+      "end": 92,
+      "confidence": 0.985
+    },
+    {
+      "sentence_id": "S22",
+      "word": "truly",
+      "start": 92,
+      "end": 92.42,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S22",
+      "word": "possessed",
+      "start": 92.42,
+      "end": 92.88,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S22",
+      "word": "extraordinary",
+      "start": 92.88,
+      "end": 93.66,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S22",
+      "word": "knowledge",
+      "start": 93.66,
+      "end": 94.24,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S23",
+      "word": "So",
+      "start": 95.16,
+      "end": 95.52,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S23",
+      "word": "he",
+      "start": 95.52,
+      "end": 95.68,
+      "confidence": 0.9
+    },
+    {
+      "sentence_id": "S23",
+      "word": "asked",
+      "start": 95.68,
+      "end": 95.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S23",
+      "word": "the",
+      "start": 95.9,
+      "end": 96.12,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S23",
+      "word": "question",
+      "start": 96.12,
+      "end": 96.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S23",
+      "word": "that",
+      "start": 96.48,
+      "end": 96.74,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S23",
+      "word": "mattered",
+      "start": 96.74,
+      "end": 97.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S24",
+      "word": "Should",
+      "start": 98.34,
+      "end": 98.6,
+      "confidence": 0.831
+    },
+    {
+      "sentence_id": "S24",
+      "word": "he",
+      "start": 98.6,
+      "end": 98.78,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S24",
+      "word": "attack",
+      "start": 98.78,
+      "end": 99.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S24",
+      "word": "Persia",
+      "start": 99.12,
+      "end": 99.56,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S25",
+      "word": "The",
+      "start": 100.42,
+      "end": 100.82,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S25",
+      "word": "oracle",
+      "start": 100.82,
+      "end": 101.14,
+      "confidence": 0.892
+    },
+    {
+      "sentence_id": "S25",
+      "word": "gave",
+      "start": 101.14,
+      "end": 101.36,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "him",
+      "start": 101.36,
+      "end": 101.52,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S25",
+      "word": "an",
+      "start": 101.52,
+      "end": 101.66,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S25",
+      "word": "answer",
+      "start": 101.66,
+      "end": 101.96,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "that",
+      "start": 101.96,
+      "end": 102.14,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S25",
+      "word": "seemed",
+      "start": 102.14,
+      "end": 102.38,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S25",
+      "word": "almost",
+      "start": 102.38,
+      "end": 102.76,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S25",
+      "word": "perfect",
+      "start": 102.76,
+      "end": 103.2,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S26",
+      "word": "If",
+      "start": 104.48,
+      "end": 105.1,
+      "confidence": 0.967
+    },
+    {
+      "sentence_id": "S26",
+      "word": "Croesus",
+      "start": 105.1,
+      "end": 105.52,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S26",
+      "word": "crossed",
+      "start": 105.52,
+      "end": 105.82,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S26",
+      "word": "the",
+      "start": 105.82,
+      "end": 106.08,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S26",
+      "word": "Halis",
+      "start": 106.08,
+      "end": 106.36,
+      "confidence": 0.503
+    },
+    {
+      "sentence_id": "S26",
+      "word": "River",
+      "start": 106.36,
+      "end": 106.58,
+      "confidence": 0.744
+    },
+    {
+      "sentence_id": "S26",
+      "word": "and",
+      "start": 106.58,
+      "end": 106.84,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S26",
+      "word": "attacked",
+      "start": 106.84,
+      "end": 107.28,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S26",
+      "word": "he",
+      "start": 107.48,
+      "end": 107.54,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S26",
+      "word": "would",
+      "start": 107.54,
+      "end": 107.66,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S26",
+      "word": "destroy",
+      "start": 107.66,
+      "end": 108.04,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S26",
+      "word": "a",
+      "start": 108.04,
+      "end": 108.24,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S26",
+      "word": "great",
+      "start": 108.24,
+      "end": 108.44,
+      "confidence": 0.842
+    },
+    {
+      "sentence_id": "S26",
+      "word": "empire",
+      "start": 108.44,
+      "end": 108.9,
+      "confidence": 0.942
+    },
+    {
+      "sentence_id": "S27",
+      "word": "Croesus",
+      "start": 109.46,
+      "end": 110,
+      "confidence": 0.658
+    },
+    {
+      "sentence_id": "S27",
+      "word": "assumed",
+      "start": 110,
+      "end": 110.36,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S27",
+      "word": "the",
+      "start": 110.36,
+      "end": 110.54,
+      "confidence": 0.978
+    },
+    {
+      "sentence_id": "S27",
+      "word": "great",
+      "start": 110.54,
+      "end": 110.78,
+      "confidence": 0.408
+    },
+    {
+      "sentence_id": "S27",
+      "word": "empire",
+      "start": 110.78,
+      "end": 111.16,
+      "confidence": 0.831
+    },
+    {
+      "sentence_id": "S27",
+      "word": "meant",
+      "start": 111.16,
+      "end": 111.5,
+      "confidence": 0.96
+    },
+    {
+      "sentence_id": "S27",
+      "word": "Persia",
+      "start": 111.5,
+      "end": 111.9,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S27",
+      "word": "and",
+      "start": 112.36,
+      "end": 112.48,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S27",
+      "word": "that",
+      "start": 112.48,
+      "end": 112.66,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S27",
+      "word": "assumption",
+      "start": 112.66,
+      "end": 113.04,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S27",
+      "word": "changed",
+      "start": 113.04,
+      "end": 113.56,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S27",
+      "word": "everything",
+      "start": 113.56,
+      "end": 114.06,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S28",
+      "word": "He",
+      "start": 115.58,
+      "end": 115.66,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S28",
+      "word": "crossed",
+      "start": 115.66,
+      "end": 115.9,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S28",
+      "word": "the",
+      "start": 115.9,
+      "end": 116.14,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S28",
+      "word": "Halis",
+      "start": 116.14,
+      "end": 116.52,
+      "confidence": 0.092
+    },
+    {
+      "sentence_id": "S28",
+      "word": "and",
+      "start": 116.52,
+      "end": 116.7,
+      "confidence": 0.969
+    },
+    {
+      "sentence_id": "S28",
+      "word": "entered",
+      "start": 116.7,
+      "end": 116.98,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S28",
+      "word": "Persian",
+      "start": 116.98,
+      "end": 117.36,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S28",
+      "word": "territory",
+      "start": 117.36,
+      "end": 117.96,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S29",
+      "word": "The",
+      "start": 118.68,
+      "end": 118.8,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "armies",
+      "start": 118.8,
+      "end": 119.08,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S29",
+      "word": "of",
+      "start": 119.08,
+      "end": 119.38,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "Croesus",
+      "start": 119.38,
+      "end": 119.82,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "and",
+      "start": 119.82,
+      "end": 120.04,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S29",
+      "word": "Cyrus",
+      "start": 120.04,
+      "end": 120.46,
+      "confidence": 0.881
+    },
+    {
+      "sentence_id": "S29",
+      "word": "eventually",
+      "start": 120.46,
+      "end": 121.04,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S29",
+      "word": "met",
+      "start": 121.04,
+      "end": 121.4,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "at",
+      "start": 121.4,
+      "end": 121.74,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S29",
+      "word": "Tyria",
+      "start": 121.74,
+      "end": 122.14,
+      "confidence": 0.8
+    },
+    {
+      "sentence_id": "S30",
+      "word": "The",
+      "start": 123.2,
+      "end": 123.38,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S30",
+      "word": "battle",
+      "start": 123.38,
+      "end": 123.62,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S30",
+      "word": "was",
+      "start": 123.62,
+      "end": 123.86,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S30",
+      "word": "fierce",
+      "start": 123.86,
+      "end": 124.24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S30",
+      "word": "but",
+      "start": 124.46,
+      "end": 124.6,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S30",
+      "word": "neither",
+      "start": 124.6,
+      "end": 124.86,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S30",
+      "word": "side",
+      "start": 124.86,
+      "end": 125.28,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S30",
+      "word": "won",
+      "start": 125.28,
+      "end": 125.52,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S30",
+      "word": "a",
+      "start": 125.52,
+      "end": 125.7,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S30",
+      "word": "decisive",
+      "start": 125.7,
+      "end": 126.18,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S30",
+      "word": "victory",
+      "start": 126.18,
+      "end": 126.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S31",
+      "word": "Croesus",
+      "start": 128.24,
+      "end": 128.56,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S31",
+      "word": "withdrew",
+      "start": 128.56,
+      "end": 128.94,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S31",
+      "word": "toward",
+      "start": 128.94,
+      "end": 129.22,
+      "confidence": 0.876
+    },
+    {
+      "sentence_id": "S31",
+      "word": "his",
+      "start": 129.22,
+      "end": 129.42,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S31",
+      "word": "capital",
+      "start": 129.42,
+      "end": 129.86,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S31",
+      "word": "Sardis",
+      "start": 129.86,
+      "end": 130.38,
+      "confidence": 0.735
+    },
+    {
+      "sentence_id": "S32",
+      "word": "He",
+      "start": 130.9,
+      "end": 131.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S32",
+      "word": "believed",
+      "start": 131.12,
+      "end": 131.4,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S32",
+      "word": "he",
+      "start": 131.4,
+      "end": 131.62,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S32",
+      "word": "had",
+      "start": 131.62,
+      "end": 131.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S32",
+      "word": "time",
+      "start": 131.76,
+      "end": 132.06,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S32",
+      "word": "to",
+      "start": 132.06,
+      "end": 132.26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S32",
+      "word": "regroup",
+      "start": 132.26,
+      "end": 132.72,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S32",
+      "word": "and",
+      "start": 132.72,
+      "end": 132.94,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S32",
+      "word": "call",
+      "start": 132.94,
+      "end": 133.22,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S32",
+      "word": "on",
+      "start": 133.22,
+      "end": 133.42,
+      "confidence": 0.643
+    },
+    {
+      "sentence_id": "S32",
+      "word": "his",
+      "start": 133.42,
+      "end": 133.58,
+      "confidence": 0.96
+    },
+    {
+      "sentence_id": "S32",
+      "word": "allies",
+      "start": 133.58,
+      "end": 133.98,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S33",
+      "word": "But",
+      "start": 135.08,
+      "end": 135.3,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S33",
+      "word": "Cyrus",
+      "start": 135.3,
+      "end": 135.62,
+      "confidence": 0.955
+    },
+    {
+      "sentence_id": "S33",
+      "word": "did",
+      "start": 135.62,
+      "end": 135.9,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S33",
+      "word": "not",
+      "start": 135.9,
+      "end": 136.1,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "give",
+      "start": 136.1,
+      "end": 136.32,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "him",
+      "start": 136.32,
+      "end": 136.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S33",
+      "word": "that",
+      "start": 136.48,
+      "end": 136.68,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S33",
+      "word": "time",
+      "start": 136.68,
+      "end": 137.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "He",
+      "start": 137.94,
+      "end": 138.12,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S34",
+      "word": "followed",
+      "start": 138.12,
+      "end": 138.5,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Croesus",
+      "start": 138.5,
+      "end": 138.94,
+      "confidence": 0.833
+    },
+    {
+      "sentence_id": "S34",
+      "word": "into",
+      "start": 138.94,
+      "end": 139.22,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Lydia",
+      "start": 139.22,
+      "end": 139.54,
+      "confidence": 0.932
+    },
+    {
+      "sentence_id": "S34",
+      "word": "and",
+      "start": 139.54,
+      "end": 139.8,
+      "confidence": 0.97
+    },
+    {
+      "sentence_id": "S34",
+      "word": "marched",
+      "start": 139.8,
+      "end": 140.06,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S34",
+      "word": "toward",
+      "start": 140.06,
+      "end": 140.42,
+      "confidence": 0.572
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Sardis",
+      "start": 140.42,
+      "end": 140.88,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S34",
+      "word": "itself",
+      "start": 140.88,
+      "end": 141.32,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S35",
+      "word": "The",
+      "start": 142.32,
+      "end": 142.54,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S35",
+      "word": "Lydian",
+      "start": 142.54,
+      "end": 142.86,
+      "confidence": 0.958
+    },
+    {
+      "sentence_id": "S35",
+      "word": "army",
+      "start": 142.86,
+      "end": 143.14,
+      "confidence": 0.978
+    },
+    {
+      "sentence_id": "S35",
+      "word": "was",
+      "start": 143.14,
+      "end": 143.42,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "defeated",
+      "start": 143.42,
+      "end": 143.86,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "Croesus",
+      "start": 145.16,
+      "end": 145.52,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S36",
+      "word": "retreated",
+      "start": 145.52,
+      "end": 145.92,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "behind",
+      "start": 145.92,
+      "end": 146.32,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S36",
+      "word": "the",
+      "start": 146.32,
+      "end": 146.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S36",
+      "word": "walls",
+      "start": 146.48,
+      "end": 146.72,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "of",
+      "start": 146.72,
+      "end": 146.88,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "his",
+      "start": 146.88,
+      "end": 147.04,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "capital",
+      "start": 147.04,
+      "end": 147.44,
+      "confidence": 0.966
+    },
+    {
+      "sentence_id": "S36",
+      "word": "expecting",
+      "start": 147.54,
+      "end": 147.92,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S36",
+      "word": "the",
+      "start": 147.92,
+      "end": 148.2,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S36",
+      "word": "siege",
+      "start": 148.2,
+      "end": 148.44,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "to",
+      "start": 148.44,
+      "end": 148.72,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "last",
+      "start": 148.72,
+      "end": 149.06,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S37",
+      "word": "It",
+      "start": 150.06,
+      "end": 150.3,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S37",
+      "word": "lasted",
+      "start": 150.3,
+      "end": 150.6,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S37",
+      "word": "fourteen",
+      "start": 150.6,
+      "end": 151.1,
+      "confidence": 0.749
+    },
+    {
+      "sentence_id": "S37",
+      "word": "days",
+      "start": 151.1,
+      "end": 151.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S38",
+      "word": "Then",
+      "start": 152.64,
+      "end": 152.9,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S38",
+      "word": "Sardis",
+      "start": 152.9,
+      "end": 153.32,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S38",
+      "word": "fell",
+      "start": 153.32,
+      "end": 153.6,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S39",
+      "word": "Croesus",
+      "start": 154.58,
+      "end": 154.86,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S39",
+      "word": "was",
+      "start": 154.86,
+      "end": 155.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S39",
+      "word": "captured",
+      "start": 155.06,
+      "end": 155.54,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S39",
+      "word": "and",
+      "start": 155.9,
+      "end": 156.12,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S39",
+      "word": "the",
+      "start": 156.12,
+      "end": 156.28,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S39",
+      "word": "kingdom",
+      "start": 156.28,
+      "end": 156.5,
+      "confidence": 0.942
+    },
+    {
+      "sentence_id": "S39",
+      "word": "he",
+      "start": 156.5,
+      "end": 156.74,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S39",
+      "word": "had",
+      "start": 156.74,
+      "end": 156.84,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S39",
+      "word": "ruled",
+      "start": 156.84,
+      "end": 157.16,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S39",
+      "word": "was",
+      "start": 157.16,
+      "end": 157.42,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S39",
+      "word": "destroyed",
+      "start": 157.42,
+      "end": 157.96,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S40",
+      "word": "And",
+      "start": 158.74,
+      "end": 159.22,
+      "confidence": 0.275
+    },
+    {
+      "sentence_id": "S40",
+      "word": "only",
+      "start": 159.22,
+      "end": 159.48,
+      "confidence": 0.975
+    },
+    {
+      "sentence_id": "S40",
+      "word": "then",
+      "start": 159.48,
+      "end": 159.74,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S40",
+      "word": "did",
+      "start": 159.74,
+      "end": 159.9,
+      "confidence": 0.97
+    },
+    {
+      "sentence_id": "S40",
+      "word": "the",
+      "start": 159.9,
+      "end": 160.06,
+      "confidence": 0.979
+    },
+    {
+      "sentence_id": "S40",
+      "word": "oracle's",
+      "start": 160.06,
+      "end": 160.52,
+      "confidence": 0.772
+    },
+    {
+      "sentence_id": "S40",
+      "word": "words",
+      "start": 160.52,
+      "end": 160.74,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S40",
+      "word": "become",
+      "start": 160.74,
+      "end": 161.14,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S40",
+      "word": "clear",
+      "start": 161.14,
+      "end": 161.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S41",
+      "word": "Croesus",
+      "start": 162.66,
+      "end": 162.92,
+      "confidence": 0.801
+    },
+    {
+      "sentence_id": "S41",
+      "word": "had",
+      "start": 162.92,
+      "end": 163.1,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S41",
+      "word": "been",
+      "start": 163.1,
+      "end": 163.26,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S41",
+      "word": "told",
+      "start": 163.26,
+      "end": 163.52,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S41",
+      "word": "that",
+      "start": 163.52,
+      "end": 163.76,
+      "confidence": 0.96
+    },
+    {
+      "sentence_id": "S41",
+      "word": "he",
+      "start": 163.76,
+      "end": 163.9,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S41",
+      "word": "would",
+      "start": 163.9,
+      "end": 164.04,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S41",
+      "word": "destroy",
+      "start": 164.04,
+      "end": 164.48,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S41",
+      "word": "a",
+      "start": 164.48,
+      "end": 164.68,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S41",
+      "word": "great",
+      "start": 164.68,
+      "end": 164.92,
+      "confidence": 0.882
+    },
+    {
+      "sentence_id": "S41",
+      "word": "empire",
+      "start": 164.92,
+      "end": 165.36,
+      "confidence": 0.956
+    },
+    {
+      "sentence_id": "S42",
+      "word": "The",
+      "start": 166.16,
+      "end": 166.36,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S42",
+      "word": "oracle",
+      "start": 166.36,
+      "end": 166.7,
+      "confidence": 0.937
+    },
+    {
+      "sentence_id": "S42",
+      "word": "had",
+      "start": 166.7,
+      "end": 166.88,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S42",
+      "word": "been",
+      "start": 166.88,
+      "end": 167.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S42",
+      "word": "right",
+      "start": 167.06,
+      "end": 167.36,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S43",
+      "word": "He",
+      "start": 168.14,
+      "end": 168.34,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S43",
+      "word": "had",
+      "start": 168.34,
+      "end": 168.44,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S43",
+      "word": "destroyed",
+      "start": 168.44,
+      "end": 168.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S43",
+      "word": "a",
+      "start": 168.84,
+      "end": 169.02,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S43",
+      "word": "great",
+      "start": 169.02,
+      "end": 169.22,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S43",
+      "word": "empire",
+      "start": 169.22,
+      "end": 169.76,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S44",
+      "word": "It",
+      "start": 170.26,
+      "end": 170.46,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S44",
+      "word": "was",
+      "start": 170.46,
+      "end": 170.62,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S44",
+      "word": "his",
+      "start": 170.62,
+      "end": 170.8,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S44",
+      "word": "own",
+      "start": 170.8,
+      "end": 171.14,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S45",
+      "word": "The",
+      "start": 172.14,
+      "end": 172.32,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S45",
+      "word": "prophecy",
+      "start": 172.32,
+      "end": 172.66,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S45",
+      "word": "had",
+      "start": 172.66,
+      "end": 172.94,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S45",
+      "word": "not",
+      "start": 172.94,
+      "end": 173.16,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S45",
+      "word": "needed",
+      "start": 173.16,
+      "end": 173.5,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S45",
+      "word": "to",
+      "start": 173.5,
+      "end": 173.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S45",
+      "word": "be",
+      "start": 173.74,
+      "end": 173.92,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S45",
+      "word": "false",
+      "start": 173.92,
+      "end": 174.24,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S45",
+      "word": "to",
+      "start": 174.24,
+      "end": 174.52,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S45",
+      "word": "ruin",
+      "start": 174.52,
+      "end": 174.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S45",
+      "word": "him",
+      "start": 174.76,
+      "end": 174.98,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S46",
+      "word": "Croesus",
+      "start": 176.04,
+      "end": 176.32,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S46",
+      "word": "had",
+      "start": 176.32,
+      "end": 176.48,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S46",
+      "word": "simply",
+      "start": 176.48,
+      "end": 176.84,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S46",
+      "word": "assumed",
+      "start": 176.84,
+      "end": 177.24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S46",
+      "word": "he",
+      "start": 177.24,
+      "end": 177.48,
+      "confidence": 0.968
+    },
+    {
+      "sentence_id": "S46",
+      "word": "knew",
+      "start": 177.48,
+      "end": 177.66,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S46",
+      "word": "what",
+      "start": 177.66,
+      "end": 177.88,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S46",
+      "word": "it",
+      "start": 177.88,
+      "end": 178,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S46",
+      "word": "meant",
+      "start": 178,
+      "end": 178.3,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S46",
+      "word": "and",
+      "start": 178.9,
+      "end": 179.24,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S46",
+      "word": "the",
+      "start": 179.24,
+      "end": 179.36,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S46",
+      "word": "king",
+      "start": 179.36,
+      "end": 179.56,
+      "confidence": 0.888
+    },
+    {
+      "sentence_id": "S46",
+      "word": "who",
+      "start": 179.56,
+      "end": 179.8,
+      "confidence": 0.904
+    },
+    {
+      "sentence_id": "S46",
+      "word": "believed",
+      "start": 179.8,
+      "end": 180.08,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S46",
+      "word": "he",
+      "start": 180.08,
+      "end": 180.28,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S46",
+      "word": "was",
+      "start": 180.28,
+      "end": 180.42,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S46",
+      "word": "choosing",
+      "start": 180.42,
+      "end": 180.76,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S46",
+      "word": "the",
+      "start": 180.76,
+      "end": 181,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S46",
+      "word": "fate",
+      "start": 181,
+      "end": 181.16,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S46",
+      "word": "of",
+      "start": 181.16,
+      "end": 181.36,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S46",
+      "word": "Persia",
+      "start": 181.36,
+      "end": 181.76,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S46",
+      "word": "had",
+      "start": 181.76,
+      "end": 182,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S46",
+      "word": "unknowingly",
+      "start": 182,
+      "end": 182.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S46",
+      "word": "chosen",
+      "start": 182.62,
+      "end": 182.96,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S46",
+      "word": "the",
+      "start": 182.96,
+      "end": 183.26,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S46",
+      "word": "fate",
+      "start": 183.26,
+      "end": 183.48,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S46",
+      "word": "of",
+      "start": 183.48,
+      "end": 183.66,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S46",
+      "word": "Lydia",
+      "start": 183.66,
+      "end": 183.96,
+      "confidence": 0.975
+    }
+  ],
+  "outro_start": null
+}

@@ -1,0 +1,3356 @@
+{
+  "duration": 210.469,
+  "model": "small.en",
+  "sentences": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 5.32,
+      "dur": 5.32,
+      "text": "How do you cross an ocean when you can't see where you're going and don't have a compass?",
+      "confidence": 0.96
+    },
+    {
+      "id": "S02",
+      "start": 6.44,
+      "end": 10.7,
+      "dur": 4.26,
+      "text": "For centuries, Polynesian navigators did exactly that.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S03",
+      "start": 11.16,
+      "end": 20.5,
+      "dur": 9.34,
+      "text": "They crossed enormous stretches of the Pacific in ocean-going canoes, finding islands separated by thousands of kilometers of open water.",
+      "confidence": 0.982
+    },
+    {
+      "id": "S04",
+      "start": 21.42,
+      "end": 26.34,
+      "dur": 4.92,
+      "text": "And they didn't navigate by simply looking at one star and hoping for the best.",
+      "confidence": 0.998
+    },
+    {
+      "id": "S05",
+      "start": 27.06,
+      "end": 29.3,
+      "dur": 2.24,
+      "text": "They had learned to read the ocean itself.",
+      "confidence": 0.911
+    },
+    {
+      "id": "S06",
+      "start": 30.38,
+      "end": 33.12,
+      "dur": 2.74,
+      "text": "At night, the sky became their map.",
+      "confidence": 0.994
+    },
+    {
+      "id": "S07",
+      "start": 34.08,
+      "end": 42.88,
+      "dur": 8.8,
+      "text": "Experienced navigators memorized where particular stars rose and set, using them to establish direction and maintain a course.",
+      "confidence": 0.986
+    },
+    {
+      "id": "S08",
+      "start": 43.66,
+      "end": 48.96,
+      "dur": 5.3,
+      "text": "The position of the sun helped during the day while the stars took over after dark.",
+      "confidence": 0.967
+    },
+    {
+      "id": "S09",
+      "start": 49.8,
+      "end": 53.06,
+      "dur": 3.26,
+      "text": "But the sky was only one part of the system.",
+      "confidence": 0.994
+    },
+    {
+      "id": "S10",
+      "start": 53.7,
+      "end": 56.68,
+      "dur": 2.98,
+      "text": "The ocean was constantly giving them information.",
+      "confidence": 0.93
+    },
+    {
+      "id": "S11",
+      "start": 57.84,
+      "end": 63.16,
+      "dur": 5.32,
+      "text": "Different swells could reveal direction, even when the sky was covered by clouds.",
+      "confidence": 0.996
+    },
+    {
+      "id": "S12",
+      "start": 64.48,
+      "end": 72.28,
+      "dur": 7.8,
+      "text": "Winds, currents, cloud formations, and even the behavior of birds could provide clues about what was happening around the canoe.",
+      "confidence": 0.977
+    },
+    {
+      "id": "S13",
+      "start": 73.28,
+      "end": 78.2,
+      "dur": 4.92,
+      "text": "And sometimes, the most important clue was land they couldn't even see yet.",
+      "confidence": 0.992
+    },
+    {
+      "id": "S14",
+      "start": 79.18,
+      "end": 81.66,
+      "dur": 2.48,
+      "text": "Clouds could form differently above distant islands.",
+      "confidence": 0.992
+    },
+    {
+      "id": "S15",
+      "start": 82.62,
+      "end": 87.28,
+      "dur": 4.66,
+      "text": "Birds that normally stayed near land could appear over the horizon.",
+      "confidence": 0.901
+    },
+    {
+      "id": "S16",
+      "start": 88.44,
+      "end": 95.14,
+      "dur": 6.7,
+      "text": "Changes in waves and currents could tell an experienced navigator that an island was somewhere nearby.",
+      "confidence": 0.993
+    },
+    {
+      "id": "S17",
+      "start": 96.18,
+      "end": 98.94,
+      "dur": 2.76,
+      "text": "To us, the open Pacific looks almost empty.",
+      "confidence": 0.979
+    },
+    {
+      "id": "S18",
+      "start": 99.74,
+      "end": 102.84,
+      "dur": 3.1,
+      "text": "To a skilled wayfinder, it wasn't empty at all.",
+      "confidence": 0.986
+    },
+    {
+      "id": "S19",
+      "start": 103.62,
+      "end": 104.84,
+      "dur": 1.22,
+      "text": "It was full of signals.",
+      "confidence": 0.998
+    },
+    {
+      "id": "S20",
+      "start": 105.74,
+      "end": 111.88,
+      "dur": 6.14,
+      "text": "The extraordinary part is that this knowledge wasn't written down as a modern navigation manual.",
+      "confidence": 0.95
+    },
+    {
+      "id": "S21",
+      "start": 112.8,
+      "end": 117.54,
+      "dur": 4.74,
+      "text": "It was learned, remembered, and passed from navigator to navigator.",
+      "confidence": 0.982
+    },
+    {
+      "id": "S22",
+      "start": 118.5,
+      "end": 119.86,
+      "dur": 1.36,
+      "text": "And it could take years to master.",
+      "confidence": 0.988
+    },
+    {
+      "id": "S23",
+      "start": 121.12,
+      "end": 122.16,
+      "dur": 1.04,
+      "text": "But there was a problem.",
+      "confidence": 0.993
+    },
+    {
+      "id": "S24",
+      "start": 122.96,
+      "end": 131.8,
+      "dur": 8.84,
+      "text": "As European navigation and modernization spread across the Pacific, many traditional wayfinding practices began to disappear.",
+      "confidence": 0.953
+    },
+    {
+      "id": "S25",
+      "start": 132.7,
+      "end": 137.02,
+      "dur": 4.32,
+      "text": "In some communities, the knowledge was in danger of being lost entirely.",
+      "confidence": 0.998
+    },
+    {
+      "id": "S26",
+      "start": 137.98,
+      "end": 142.16,
+      "dur": 4.18,
+      "text": "Then, in the 20th century, something remarkable happened.",
+      "confidence": 0.888
+    },
+    {
+      "id": "S27",
+      "start": 143.42,
+      "end": 153.12,
+      "dur": 9.7,
+      "text": "In 1976, the voyaging canoe Hokulea sailed from Hawaii toward Tahiti using traditional non-instrument navigation.",
+      "confidence": 0.913
+    },
+    {
+      "id": "S28",
+      "start": 154.04,
+      "end": 159.64,
+      "dur": 5.6,
+      "text": "The navigator was Maopi Ailug, a master navigator from Sadowal in Micronesia.",
+      "confidence": 0.887
+    },
+    {
+      "id": "S29",
+      "start": 160.56,
+      "end": 170.72,
+      "dur": 10.16,
+      "text": "For more than 30 days, the crew crossed the ocean, guided by the stars, winds, waves, clouds, and other signs of the natural world.",
+      "confidence": 0.969
+    },
+    {
+      "id": "S30",
+      "start": 171.48,
+      "end": 175.06,
+      "dur": 3.58,
+      "text": "They reached Tahiti on June 4th, 1976.",
+      "confidence": 0.942
+    },
+    {
+      "id": "S31",
+      "start": 176.46,
+      "end": 180.26,
+      "dur": 3.8,
+      "text": "The voyage demonstrated something that had become easy to forget.",
+      "confidence": 0.997
+    },
+    {
+      "id": "S32",
+      "start": 181.08,
+      "end": 184.28,
+      "dur": 3.2,
+      "text": "You don't need modern instruments to navigate an ocean.",
+      "confidence": 0.991
+    },
+    {
+      "id": "S33",
+      "start": 185.02,
+      "end": 191.54,
+      "dur": 6.52,
+      "text": "You need knowledge of the environment and the ability to remember what that environment is telling you.",
+      "confidence": 0.969
+    },
+    {
+      "id": "S34",
+      "start": 192.3,
+      "end": 197.56,
+      "dur": 5.26,
+      "text": "For Polynesian wayfinders, the Pacific was never just a vast, empty space.",
+      "confidence": 0.983
+    },
+    {
+      "id": "S35",
+      "start": 198.46,
+      "end": 203.18,
+      "dur": 4.72,
+      "text": "It was a map written in stars, waves, winds, and living things.",
+      "confidence": 0.994
+    },
+    {
+      "id": "S36",
+      "start": 204.18,
+      "end": 210,
+      "dur": 5.82,
+      "text": "And once you knew how to read it, an ocean that looked impossible to cross became a road.",
+      "confidence": 0.99
+    }
+  ],
+  "words": [
+    {
+      "sentence_id": "S01",
+      "word": "How",
+      "start": 0,
+      "end": 0.26,
+      "confidence": 0.905
+    },
+    {
+      "sentence_id": "S01",
+      "word": "do",
+      "start": 0.26,
+      "end": 0.4,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S01",
+      "word": "you",
+      "start": 0.4,
+      "end": 0.58,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S01",
+      "word": "cross",
+      "start": 0.58,
+      "end": 0.78,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S01",
+      "word": "an",
+      "start": 0.78,
+      "end": 1.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S01",
+      "word": "ocean",
+      "start": 1.02,
+      "end": 1.44,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S01",
+      "word": "when",
+      "start": 1.44,
+      "end": 2.14,
+      "confidence": 0.917
+    },
+    {
+      "sentence_id": "S01",
+      "word": "you",
+      "start": 2.14,
+      "end": 2.3,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S01",
+      "word": "can't",
+      "start": 2.3,
+      "end": 2.62,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S01",
+      "word": "see",
+      "start": 2.62,
+      "end": 2.9,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S01",
+      "word": "where",
+      "start": 2.9,
+      "end": 3.1,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S01",
+      "word": "you're",
+      "start": 3.1,
+      "end": 3.32,
+      "confidence": 0.975
+    },
+    {
+      "sentence_id": "S01",
+      "word": "going",
+      "start": 3.32,
+      "end": 3.66,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S01",
+      "word": "and",
+      "start": 3.66,
+      "end": 4.44,
+      "confidence": 0.503
+    },
+    {
+      "sentence_id": "S01",
+      "word": "don't",
+      "start": 4.44,
+      "end": 4.66,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S01",
+      "word": "have",
+      "start": 4.66,
+      "end": 4.86,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S01",
+      "word": "a",
+      "start": 4.86,
+      "end": 5,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S01",
+      "word": "compass",
+      "start": 5,
+      "end": 5.32,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S02",
+      "word": "For",
+      "start": 6.44,
+      "end": 6.66,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S02",
+      "word": "centuries",
+      "start": 6.66,
+      "end": 7.24,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S02",
+      "word": "Polynesian",
+      "start": 8.08,
+      "end": 8.64,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S02",
+      "word": "navigators",
+      "start": 8.64,
+      "end": 9.34,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S02",
+      "word": "did",
+      "start": 9.34,
+      "end": 9.62,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S02",
+      "word": "exactly",
+      "start": 9.62,
+      "end": 10.06,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S02",
+      "word": "that",
+      "start": 10.06,
+      "end": 10.7,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S03",
+      "word": "They",
+      "start": 11.16,
+      "end": 11.46,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S03",
+      "word": "crossed",
+      "start": 11.46,
+      "end": 11.82,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S03",
+      "word": "enormous",
+      "start": 11.82,
+      "end": 12.36,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S03",
+      "word": "stretches",
+      "start": 12.36,
+      "end": 12.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "of",
+      "start": 12.84,
+      "end": 13.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S03",
+      "word": "the",
+      "start": 13.12,
+      "end": 13.26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "Pacific",
+      "start": 13.26,
+      "end": 13.54,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S03",
+      "word": "in",
+      "start": 13.54,
+      "end": 14.14,
+      "confidence": 0.929
+    },
+    {
+      "sentence_id": "S03",
+      "word": "ocean-going",
+      "start": 14.14,
+      "end": 14.92,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S03",
+      "word": "canoes",
+      "start": 14.92,
+      "end": 15.6,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S03",
+      "word": "finding",
+      "start": 16.28,
+      "end": 16.72,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "islands",
+      "start": 16.72,
+      "end": 17.26,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S03",
+      "word": "separated",
+      "start": 17.26,
+      "end": 17.94,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S03",
+      "word": "by",
+      "start": 17.94,
+      "end": 18.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "thousands",
+      "start": 18.34,
+      "end": 18.7,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S03",
+      "word": "of",
+      "start": 18.7,
+      "end": 19.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "kilometers",
+      "start": 19.06,
+      "end": 19.42,
+      "confidence": 0.769
+    },
+    {
+      "sentence_id": "S03",
+      "word": "of",
+      "start": 19.42,
+      "end": 19.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S03",
+      "word": "open",
+      "start": 19.76,
+      "end": 20.04,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S03",
+      "word": "water",
+      "start": 20.04,
+      "end": 20.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "And",
+      "start": 21.42,
+      "end": 21.7,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S04",
+      "word": "they",
+      "start": 21.7,
+      "end": 21.86,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S04",
+      "word": "didn't",
+      "start": 21.86,
+      "end": 22.18,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S04",
+      "word": "navigate",
+      "start": 22.18,
+      "end": 22.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "by",
+      "start": 22.68,
+      "end": 23,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S04",
+      "word": "simply",
+      "start": 23,
+      "end": 23.38,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "looking",
+      "start": 23.38,
+      "end": 23.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "at",
+      "start": 23.74,
+      "end": 24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "one",
+      "start": 24,
+      "end": 24.36,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S04",
+      "word": "star",
+      "start": 24.36,
+      "end": 24.78,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "and",
+      "start": 24.78,
+      "end": 25.18,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S04",
+      "word": "hoping",
+      "start": 25.18,
+      "end": 25.56,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "for",
+      "start": 25.56,
+      "end": 25.88,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "the",
+      "start": 25.88,
+      "end": 26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S04",
+      "word": "best",
+      "start": 26,
+      "end": 26.34,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S05",
+      "word": "They",
+      "start": 27.06,
+      "end": 27.42,
+      "confidence": 0.411
+    },
+    {
+      "sentence_id": "S05",
+      "word": "had",
+      "start": 27.42,
+      "end": 27.54,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S05",
+      "word": "learned",
+      "start": 27.54,
+      "end": 27.88,
+      "confidence": 0.918
+    },
+    {
+      "sentence_id": "S05",
+      "word": "to",
+      "start": 27.88,
+      "end": 28.18,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S05",
+      "word": "read",
+      "start": 28.18,
+      "end": 28.34,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S05",
+      "word": "the",
+      "start": 28.34,
+      "end": 28.5,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S05",
+      "word": "ocean",
+      "start": 28.5,
+      "end": 28.8,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S05",
+      "word": "itself",
+      "start": 28.8,
+      "end": 29.3,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S06",
+      "word": "At",
+      "start": 30.38,
+      "end": 30.6,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S06",
+      "word": "night",
+      "start": 30.6,
+      "end": 30.94,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S06",
+      "word": "the",
+      "start": 31.74,
+      "end": 31.82,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S06",
+      "word": "sky",
+      "start": 31.82,
+      "end": 32.1,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S06",
+      "word": "became",
+      "start": 32.1,
+      "end": 32.46,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S06",
+      "word": "their",
+      "start": 32.46,
+      "end": 32.74,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S06",
+      "word": "map",
+      "start": 32.74,
+      "end": 33.12,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S07",
+      "word": "Experienced",
+      "start": 34.08,
+      "end": 34.62,
+      "confidence": 0.953
+    },
+    {
+      "sentence_id": "S07",
+      "word": "navigators",
+      "start": 34.62,
+      "end": 35.38,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S07",
+      "word": "memorized",
+      "start": 35.38,
+      "end": 36.14,
+      "confidence": 0.898
+    },
+    {
+      "sentence_id": "S07",
+      "word": "where",
+      "start": 36.14,
+      "end": 36.4,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S07",
+      "word": "particular",
+      "start": 36.4,
+      "end": 36.92,
+      "confidence": 0.979
+    },
+    {
+      "sentence_id": "S07",
+      "word": "stars",
+      "start": 36.92,
+      "end": 37.48,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S07",
+      "word": "rose",
+      "start": 37.48,
+      "end": 37.94,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S07",
+      "word": "and",
+      "start": 37.94,
+      "end": 38.26,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S07",
+      "word": "set",
+      "start": 38.26,
+      "end": 38.62,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S07",
+      "word": "using",
+      "start": 39.36,
+      "end": 39.7,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S07",
+      "word": "them",
+      "start": 39.7,
+      "end": 40.06,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S07",
+      "word": "to",
+      "start": 40.06,
+      "end": 40.32,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S07",
+      "word": "establish",
+      "start": 40.32,
+      "end": 40.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S07",
+      "word": "direction",
+      "start": 40.74,
+      "end": 41.42,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S07",
+      "word": "and",
+      "start": 41.42,
+      "end": 41.9,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S07",
+      "word": "maintain",
+      "start": 41.9,
+      "end": 42.3,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S07",
+      "word": "a",
+      "start": 42.3,
+      "end": 42.52,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S07",
+      "word": "course",
+      "start": 42.52,
+      "end": 42.88,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S08",
+      "word": "The",
+      "start": 43.66,
+      "end": 43.96,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S08",
+      "word": "position",
+      "start": 43.96,
+      "end": 44.4,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S08",
+      "word": "of",
+      "start": 44.4,
+      "end": 44.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "the",
+      "start": 44.68,
+      "end": 44.86,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S08",
+      "word": "sun",
+      "start": 44.86,
+      "end": 45.1,
+      "confidence": 0.809
+    },
+    {
+      "sentence_id": "S08",
+      "word": "helped",
+      "start": 45.1,
+      "end": 45.58,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S08",
+      "word": "during",
+      "start": 45.58,
+      "end": 45.98,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "the",
+      "start": 45.98,
+      "end": 46.18,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S08",
+      "word": "day",
+      "start": 46.18,
+      "end": 46.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "while",
+      "start": 46.5,
+      "end": 47.04,
+      "confidence": 0.694
+    },
+    {
+      "sentence_id": "S08",
+      "word": "the",
+      "start": 47.04,
+      "end": 47.22,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "stars",
+      "start": 47.22,
+      "end": 47.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S08",
+      "word": "took",
+      "start": 47.56,
+      "end": 47.82,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "over",
+      "start": 47.82,
+      "end": 48.24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S08",
+      "word": "after",
+      "start": 48.24,
+      "end": 48.58,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S08",
+      "word": "dark",
+      "start": 48.58,
+      "end": 48.96,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S09",
+      "word": "But",
+      "start": 49.8,
+      "end": 50.1,
+      "confidence": 0.973
+    },
+    {
+      "sentence_id": "S09",
+      "word": "the",
+      "start": 50.1,
+      "end": 50.24,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S09",
+      "word": "sky",
+      "start": 50.24,
+      "end": 50.64,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "was",
+      "start": 50.64,
+      "end": 51.1,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S09",
+      "word": "only",
+      "start": 51.1,
+      "end": 51.56,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S09",
+      "word": "one",
+      "start": 51.56,
+      "end": 51.96,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S09",
+      "word": "part",
+      "start": 51.96,
+      "end": 52.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "of",
+      "start": 52.34,
+      "end": 52.58,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "the",
+      "start": 52.58,
+      "end": 52.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S09",
+      "word": "system",
+      "start": 52.68,
+      "end": 53.06,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S10",
+      "word": "The",
+      "start": 53.7,
+      "end": 54.08,
+      "confidence": 0.541
+    },
+    {
+      "sentence_id": "S10",
+      "word": "ocean",
+      "start": 54.08,
+      "end": 54.48,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S10",
+      "word": "was",
+      "start": 54.48,
+      "end": 54.84,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S10",
+      "word": "constantly",
+      "start": 54.84,
+      "end": 55.28,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S10",
+      "word": "giving",
+      "start": 55.28,
+      "end": 55.68,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S10",
+      "word": "them",
+      "start": 55.68,
+      "end": 56.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S10",
+      "word": "information",
+      "start": 56.02,
+      "end": 56.68,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "Different",
+      "start": 57.84,
+      "end": 58.08,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "swells",
+      "start": 58.08,
+      "end": 58.62,
+      "confidence": 0.983
+    },
+    {
+      "sentence_id": "S11",
+      "word": "could",
+      "start": 58.62,
+      "end": 59.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "reveal",
+      "start": 59.02,
+      "end": 59.44,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S11",
+      "word": "direction",
+      "start": 59.44,
+      "end": 60.1,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S11",
+      "word": "even",
+      "start": 60.7,
+      "end": 61.06,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S11",
+      "word": "when",
+      "start": 61.06,
+      "end": 61.52,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S11",
+      "word": "the",
+      "start": 61.52,
+      "end": 61.64,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S11",
+      "word": "sky",
+      "start": 61.64,
+      "end": 61.96,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "was",
+      "start": 61.96,
+      "end": 62.18,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "covered",
+      "start": 62.18,
+      "end": 62.48,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S11",
+      "word": "by",
+      "start": 62.48,
+      "end": 62.78,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S11",
+      "word": "clouds",
+      "start": 62.78,
+      "end": 63.16,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S12",
+      "word": "Winds",
+      "start": 64.48,
+      "end": 64.481,
+      "confidence": 0.815
+    },
+    {
+      "sentence_id": "S12",
+      "word": "currents",
+      "start": 65.1,
+      "end": 65.36,
+      "confidence": 0.968
+    },
+    {
+      "sentence_id": "S12",
+      "word": "cloud",
+      "start": 66.08,
+      "end": 66.2,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S12",
+      "word": "formations",
+      "start": 66.2,
+      "end": 66.82,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S12",
+      "word": "and",
+      "start": 67.46,
+      "end": 67.6,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S12",
+      "word": "even",
+      "start": 67.6,
+      "end": 68,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S12",
+      "word": "the",
+      "start": 68,
+      "end": 68.2,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S12",
+      "word": "behavior",
+      "start": 68.2,
+      "end": 68.6,
+      "confidence": 0.805
+    },
+    {
+      "sentence_id": "S12",
+      "word": "of",
+      "start": 68.6,
+      "end": 68.98,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S12",
+      "word": "birds",
+      "start": 68.98,
+      "end": 69.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S12",
+      "word": "could",
+      "start": 69.34,
+      "end": 69.58,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S12",
+      "word": "provide",
+      "start": 69.58,
+      "end": 69.94,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S12",
+      "word": "clues",
+      "start": 69.94,
+      "end": 70.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S12",
+      "word": "about",
+      "start": 70.34,
+      "end": 70.72,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S12",
+      "word": "what",
+      "start": 70.72,
+      "end": 70.96,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S12",
+      "word": "was",
+      "start": 70.96,
+      "end": 71.14,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S12",
+      "word": "happening",
+      "start": 71.14,
+      "end": 71.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S12",
+      "word": "around",
+      "start": 71.5,
+      "end": 71.8,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S12",
+      "word": "the",
+      "start": 71.8,
+      "end": 72,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S12",
+      "word": "canoe",
+      "start": 72,
+      "end": 72.28,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S13",
+      "word": "And",
+      "start": 73.28,
+      "end": 73.46,
+      "confidence": 0.976
+    },
+    {
+      "sentence_id": "S13",
+      "word": "sometimes",
+      "start": 73.46,
+      "end": 73.9,
+      "confidence": 0.978
+    },
+    {
+      "sentence_id": "S13",
+      "word": "the",
+      "start": 74.52,
+      "end": 74.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "most",
+      "start": 74.74,
+      "end": 74.94,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "important",
+      "start": 74.94,
+      "end": 75.46,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "clue",
+      "start": 75.46,
+      "end": 75.82,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S13",
+      "word": "was",
+      "start": 75.82,
+      "end": 76.1,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S13",
+      "word": "land",
+      "start": 76.1,
+      "end": 76.42,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S13",
+      "word": "they",
+      "start": 76.42,
+      "end": 76.66,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S13",
+      "word": "couldn't",
+      "start": 76.66,
+      "end": 77.06,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S13",
+      "word": "even",
+      "start": 77.06,
+      "end": 77.4,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S13",
+      "word": "see",
+      "start": 77.4,
+      "end": 77.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S13",
+      "word": "yet",
+      "start": 77.76,
+      "end": 78.2,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S14",
+      "word": "Clouds",
+      "start": 79.18,
+      "end": 79.32,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S14",
+      "word": "could",
+      "start": 79.32,
+      "end": 79.58,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S14",
+      "word": "form",
+      "start": 79.58,
+      "end": 79.96,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S14",
+      "word": "differently",
+      "start": 79.96,
+      "end": 80.44,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S14",
+      "word": "above",
+      "start": 80.44,
+      "end": 80.82,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S14",
+      "word": "distant",
+      "start": 80.82,
+      "end": 81.22,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S14",
+      "word": "islands",
+      "start": 81.22,
+      "end": 81.66,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S15",
+      "word": "Birds",
+      "start": 82.62,
+      "end": 83.12,
+      "confidence": 0.091
+    },
+    {
+      "sentence_id": "S15",
+      "word": "that",
+      "start": 83.12,
+      "end": 83.44,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S15",
+      "word": "normally",
+      "start": 83.44,
+      "end": 83.84,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S15",
+      "word": "stayed",
+      "start": 83.84,
+      "end": 84.2,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S15",
+      "word": "near",
+      "start": 84.2,
+      "end": 84.5,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S15",
+      "word": "land",
+      "start": 84.5,
+      "end": 84.98,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S15",
+      "word": "could",
+      "start": 84.98,
+      "end": 85.7,
+      "confidence": 0.884
+    },
+    {
+      "sentence_id": "S15",
+      "word": "appear",
+      "start": 85.7,
+      "end": 86.2,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S15",
+      "word": "over",
+      "start": 86.2,
+      "end": 86.6,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S15",
+      "word": "the",
+      "start": 86.6,
+      "end": 86.76,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S15",
+      "word": "horizon",
+      "start": 86.76,
+      "end": 87.28,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "Changes",
+      "start": 88.44,
+      "end": 88.58,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S16",
+      "word": "in",
+      "start": 88.58,
+      "end": 89,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S16",
+      "word": "waves",
+      "start": 89,
+      "end": 89.42,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S16",
+      "word": "and",
+      "start": 89.42,
+      "end": 89.76,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S16",
+      "word": "currents",
+      "start": 89.76,
+      "end": 90.26,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S16",
+      "word": "could",
+      "start": 90.26,
+      "end": 90.8,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S16",
+      "word": "tell",
+      "start": 90.8,
+      "end": 91.06,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "an",
+      "start": 91.06,
+      "end": 91.3,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S16",
+      "word": "experienced",
+      "start": 91.3,
+      "end": 91.88,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S16",
+      "word": "navigator",
+      "start": 91.88,
+      "end": 92.64,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S16",
+      "word": "that",
+      "start": 92.64,
+      "end": 93.28,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S16",
+      "word": "an",
+      "start": 93.28,
+      "end": 93.46,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S16",
+      "word": "island",
+      "start": 93.46,
+      "end": 93.88,
+      "confidence": 0.976
+    },
+    {
+      "sentence_id": "S16",
+      "word": "was",
+      "start": 93.88,
+      "end": 94.12,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S16",
+      "word": "somewhere",
+      "start": 94.12,
+      "end": 94.62,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S16",
+      "word": "nearby",
+      "start": 94.62,
+      "end": 95.14,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S17",
+      "word": "To",
+      "start": 96.18,
+      "end": 96.32,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S17",
+      "word": "us",
+      "start": 96.32,
+      "end": 96.64,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S17",
+      "word": "the",
+      "start": 96.92,
+      "end": 96.98,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S17",
+      "word": "open",
+      "start": 96.98,
+      "end": 97.32,
+      "confidence": 0.938
+    },
+    {
+      "sentence_id": "S17",
+      "word": "Pacific",
+      "start": 97.32,
+      "end": 97.6,
+      "confidence": 0.945
+    },
+    {
+      "sentence_id": "S17",
+      "word": "looks",
+      "start": 97.6,
+      "end": 98,
+      "confidence": 0.979
+    },
+    {
+      "sentence_id": "S17",
+      "word": "almost",
+      "start": 98,
+      "end": 98.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S17",
+      "word": "empty",
+      "start": 98.48,
+      "end": 98.94,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S18",
+      "word": "To",
+      "start": 99.74,
+      "end": 99.94,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S18",
+      "word": "a",
+      "start": 99.94,
+      "end": 100.12,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "skilled",
+      "start": 100.12,
+      "end": 100.38,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S18",
+      "word": "wayfinder",
+      "start": 100.38,
+      "end": 101.08,
+      "confidence": 0.904
+    },
+    {
+      "sentence_id": "S18",
+      "word": "it",
+      "start": 101.58,
+      "end": 101.62,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S18",
+      "word": "wasn't",
+      "start": 101.62,
+      "end": 101.94,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S18",
+      "word": "empty",
+      "start": 101.94,
+      "end": 102.34,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S18",
+      "word": "at",
+      "start": 102.34,
+      "end": 102.52,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S18",
+      "word": "all",
+      "start": 102.52,
+      "end": 102.84,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S19",
+      "word": "It",
+      "start": 103.62,
+      "end": 103.8,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S19",
+      "word": "was",
+      "start": 103.8,
+      "end": 103.92,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "full",
+      "start": 103.92,
+      "end": 104.24,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "of",
+      "start": 104.24,
+      "end": 104.52,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S19",
+      "word": "signals",
+      "start": 104.52,
+      "end": 104.84,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S20",
+      "word": "The",
+      "start": 105.74,
+      "end": 106,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S20",
+      "word": "extraordinary",
+      "start": 106,
+      "end": 106.46,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S20",
+      "word": "part",
+      "start": 106.46,
+      "end": 107,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S20",
+      "word": "is",
+      "start": 107,
+      "end": 107.76,
+      "confidence": 0.95
+    },
+    {
+      "sentence_id": "S20",
+      "word": "that",
+      "start": 107.76,
+      "end": 107.94,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S20",
+      "word": "this",
+      "start": 107.94,
+      "end": 108.26,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S20",
+      "word": "knowledge",
+      "start": 108.26,
+      "end": 108.66,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S20",
+      "word": "wasn't",
+      "start": 108.66,
+      "end": 109.22,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S20",
+      "word": "written",
+      "start": 109.22,
+      "end": 109.48,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S20",
+      "word": "down",
+      "start": 109.48,
+      "end": 109.88,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S20",
+      "word": "as",
+      "start": 109.88,
+      "end": 110.16,
+      "confidence": 0.464
+    },
+    {
+      "sentence_id": "S20",
+      "word": "a",
+      "start": 110.16,
+      "end": 110.3,
+      "confidence": 0.911
+    },
+    {
+      "sentence_id": "S20",
+      "word": "modern",
+      "start": 110.3,
+      "end": 110.68,
+      "confidence": 0.967
+    },
+    {
+      "sentence_id": "S20",
+      "word": "navigation",
+      "start": 110.68,
+      "end": 111.34,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S20",
+      "word": "manual",
+      "start": 111.34,
+      "end": 111.88,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S21",
+      "word": "It",
+      "start": 112.8,
+      "end": 112.94,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S21",
+      "word": "was",
+      "start": 112.94,
+      "end": 113.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S21",
+      "word": "learned",
+      "start": 113.08,
+      "end": 113.6,
+      "confidence": 0.98
+    },
+    {
+      "sentence_id": "S21",
+      "word": "remembered",
+      "start": 113.96,
+      "end": 114.36,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S21",
+      "word": "and",
+      "start": 114.76,
+      "end": 114.9,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S21",
+      "word": "passed",
+      "start": 114.9,
+      "end": 115.32,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S21",
+      "word": "from",
+      "start": 115.32,
+      "end": 115.92,
+      "confidence": 0.919
+    },
+    {
+      "sentence_id": "S21",
+      "word": "navigator",
+      "start": 115.92,
+      "end": 116.56,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S21",
+      "word": "to",
+      "start": 116.56,
+      "end": 116.88,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S21",
+      "word": "navigator",
+      "start": 116.88,
+      "end": 117.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "And",
+      "start": 118.5,
+      "end": 118.64,
+      "confidence": 0.953
+    },
+    {
+      "sentence_id": "S22",
+      "word": "it",
+      "start": 118.64,
+      "end": 118.76,
+      "confidence": 0.974
+    },
+    {
+      "sentence_id": "S22",
+      "word": "could",
+      "start": 118.76,
+      "end": 118.88,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S22",
+      "word": "take",
+      "start": 118.88,
+      "end": 119.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "years",
+      "start": 119.08,
+      "end": 119.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "to",
+      "start": 119.34,
+      "end": 119.56,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S22",
+      "word": "master",
+      "start": 119.56,
+      "end": 119.86,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S23",
+      "word": "But",
+      "start": 121.12,
+      "end": 121.38,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S23",
+      "word": "there",
+      "start": 121.38,
+      "end": 121.5,
+      "confidence": 0.976
+    },
+    {
+      "sentence_id": "S23",
+      "word": "was",
+      "start": 121.5,
+      "end": 121.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S23",
+      "word": "a",
+      "start": 121.68,
+      "end": 121.84,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S23",
+      "word": "problem",
+      "start": 121.84,
+      "end": 122.16,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S24",
+      "word": "As",
+      "start": 122.96,
+      "end": 123.3,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S24",
+      "word": "European",
+      "start": 123.3,
+      "end": 123.74,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S24",
+      "word": "navigation",
+      "start": 123.74,
+      "end": 124.48,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S24",
+      "word": "and",
+      "start": 124.48,
+      "end": 124.9,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S24",
+      "word": "modernization",
+      "start": 124.9,
+      "end": 125.56,
+      "confidence": 0.676
+    },
+    {
+      "sentence_id": "S24",
+      "word": "spread",
+      "start": 125.56,
+      "end": 126.36,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S24",
+      "word": "across",
+      "start": 126.36,
+      "end": 126.68,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S24",
+      "word": "the",
+      "start": 126.68,
+      "end": 127.34,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S24",
+      "word": "Pacific",
+      "start": 127.34,
+      "end": 127.341,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S24",
+      "word": "many",
+      "start": 128.18,
+      "end": 128.48,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S24",
+      "word": "traditional",
+      "start": 128.48,
+      "end": 129.12,
+      "confidence": 0.988
+    },
+    {
+      "sentence_id": "S24",
+      "word": "wayfinding",
+      "start": 129.12,
+      "end": 129.86,
+      "confidence": 0.649
+    },
+    {
+      "sentence_id": "S24",
+      "word": "practices",
+      "start": 129.86,
+      "end": 130.42,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S24",
+      "word": "began",
+      "start": 130.42,
+      "end": 131.08,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S24",
+      "word": "to",
+      "start": 131.08,
+      "end": 131.3,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S24",
+      "word": "disappear",
+      "start": 131.3,
+      "end": 131.8,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S25",
+      "word": "In",
+      "start": 132.7,
+      "end": 132.98,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S25",
+      "word": "some",
+      "start": 132.98,
+      "end": 133.24,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S25",
+      "word": "communities",
+      "start": 133.24,
+      "end": 133.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "the",
+      "start": 134.42,
+      "end": 134.6,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S25",
+      "word": "knowledge",
+      "start": 134.6,
+      "end": 134.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "was",
+      "start": 134.84,
+      "end": 135.16,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S25",
+      "word": "in",
+      "start": 135.16,
+      "end": 135.36,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S25",
+      "word": "danger",
+      "start": 135.36,
+      "end": 135.68,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S25",
+      "word": "of",
+      "start": 135.68,
+      "end": 135.94,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "being",
+      "start": 135.94,
+      "end": 136.14,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "lost",
+      "start": 136.14,
+      "end": 136.44,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S25",
+      "word": "entirely",
+      "start": 136.44,
+      "end": 137.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S26",
+      "word": "Then",
+      "start": 137.98,
+      "end": 138.42,
+      "confidence": 0.284
+    },
+    {
+      "sentence_id": "S26",
+      "word": "in",
+      "start": 138.74,
+      "end": 139.1,
+      "confidence": 0.995
+    },
+    {
+      "sentence_id": "S26",
+      "word": "the",
+      "start": 139.1,
+      "end": 139.22,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S26",
+      "word": "20th",
+      "start": 139.22,
+      "end": 139.72,
+      "confidence": 0.883
+    },
+    {
+      "sentence_id": "S26",
+      "word": "century",
+      "start": 139.72,
+      "end": 140.08,
+      "confidence": 0.953
+    },
+    {
+      "sentence_id": "S26",
+      "word": "something",
+      "start": 140.86,
+      "end": 141.1,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S26",
+      "word": "remarkable",
+      "start": 141.1,
+      "end": 141.62,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S26",
+      "word": "happened",
+      "start": 141.62,
+      "end": 142.16,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S27",
+      "word": "In",
+      "start": 143.42,
+      "end": 143.66,
+      "confidence": 0.978
+    },
+    {
+      "sentence_id": "S27",
+      "word": "1976",
+      "start": 143.66,
+      "end": 144.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S27",
+      "word": "the",
+      "start": 145.6,
+      "end": 145.64,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S27",
+      "word": "voyaging",
+      "start": 145.64,
+      "end": 146.14,
+      "confidence": 0.958
+    },
+    {
+      "sentence_id": "S27",
+      "word": "canoe",
+      "start": 146.14,
+      "end": 146.68,
+      "confidence": 0.967
+    },
+    {
+      "sentence_id": "S27",
+      "word": "Hokulea",
+      "start": 146.68,
+      "end": 147.74,
+      "confidence": 0.797
+    },
+    {
+      "sentence_id": "S27",
+      "word": "sailed",
+      "start": 147.74,
+      "end": 148.32,
+      "confidence": 0.986
+    },
+    {
+      "sentence_id": "S27",
+      "word": "from",
+      "start": 148.32,
+      "end": 148.64,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S27",
+      "word": "Hawaii",
+      "start": 148.64,
+      "end": 149.08,
+      "confidence": 0.748
+    },
+    {
+      "sentence_id": "S27",
+      "word": "toward",
+      "start": 149.08,
+      "end": 149.62,
+      "confidence": 0.902
+    },
+    {
+      "sentence_id": "S27",
+      "word": "Tahiti",
+      "start": 149.62,
+      "end": 150.14,
+      "confidence": 0.974
+    },
+    {
+      "sentence_id": "S27",
+      "word": "using",
+      "start": 150.14,
+      "end": 151.02,
+      "confidence": 0.474
+    },
+    {
+      "sentence_id": "S27",
+      "word": "traditional",
+      "start": 151.02,
+      "end": 151.66,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S27",
+      "word": "non-instrument",
+      "start": 151.66,
+      "end": 152.32,
+      "confidence": 0.97
+    },
+    {
+      "sentence_id": "S27",
+      "word": "navigation",
+      "start": 152.32,
+      "end": 153.12,
+      "confidence": 0.964
+    },
+    {
+      "sentence_id": "S28",
+      "word": "The",
+      "start": 154.04,
+      "end": 154.3,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S28",
+      "word": "navigator",
+      "start": 154.3,
+      "end": 154.9,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S28",
+      "word": "was",
+      "start": 154.9,
+      "end": 155.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S28",
+      "word": "Maopi",
+      "start": 155.12,
+      "end": 155.54,
+      "confidence": 0.479
+    },
+    {
+      "sentence_id": "S28",
+      "word": "Ailug",
+      "start": 155.54,
+      "end": 155.94,
+      "confidence": 0.548
+    },
+    {
+      "sentence_id": "S28",
+      "word": "a",
+      "start": 156.7,
+      "end": 156.88,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S28",
+      "word": "master",
+      "start": 156.88,
+      "end": 157.18,
+      "confidence": 0.952
+    },
+    {
+      "sentence_id": "S28",
+      "word": "navigator",
+      "start": 157.18,
+      "end": 157.9,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S28",
+      "word": "from",
+      "start": 157.9,
+      "end": 158.14,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S28",
+      "word": "Sadowal",
+      "start": 158.14,
+      "end": 158.64,
+      "confidence": 0.738
+    },
+    {
+      "sentence_id": "S28",
+      "word": "in",
+      "start": 158.64,
+      "end": 158.9,
+      "confidence": 0.967
+    },
+    {
+      "sentence_id": "S28",
+      "word": "Micronesia",
+      "start": 158.9,
+      "end": 159.64,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S29",
+      "word": "For",
+      "start": 160.56,
+      "end": 160.9,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S29",
+      "word": "more",
+      "start": 160.9,
+      "end": 161.12,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S29",
+      "word": "than",
+      "start": 161.12,
+      "end": 161.36,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "30",
+      "start": 161.36,
+      "end": 161.66,
+      "confidence": 0.857
+    },
+    {
+      "sentence_id": "S29",
+      "word": "days",
+      "start": 161.66,
+      "end": 162.24,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "the",
+      "start": 162.68,
+      "end": 162.84,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S29",
+      "word": "crew",
+      "start": 162.84,
+      "end": 163.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S29",
+      "word": "crossed",
+      "start": 163.08,
+      "end": 163.4,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S29",
+      "word": "the",
+      "start": 163.4,
+      "end": 163.64,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S29",
+      "word": "ocean",
+      "start": 163.64,
+      "end": 164.02,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "guided",
+      "start": 164.72,
+      "end": 165.08,
+      "confidence": 0.517
+    },
+    {
+      "sentence_id": "S29",
+      "word": "by",
+      "start": 165.08,
+      "end": 165.48,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "the",
+      "start": 165.48,
+      "end": 165.62,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "stars",
+      "start": 165.62,
+      "end": 166.02,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S29",
+      "word": "winds",
+      "start": 166.38,
+      "end": 166.66,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S29",
+      "word": "waves",
+      "start": 167.16,
+      "end": 167.4,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S29",
+      "word": "clouds",
+      "start": 167.82,
+      "end": 168.02,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "and",
+      "start": 168.48,
+      "end": 168.58,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "other",
+      "start": 168.58,
+      "end": 168.88,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "signs",
+      "start": 168.88,
+      "end": 169.28,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S29",
+      "word": "of",
+      "start": 169.28,
+      "end": 169.74,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "the",
+      "start": 169.74,
+      "end": 169.9,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S29",
+      "word": "natural",
+      "start": 169.9,
+      "end": 170.22,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S29",
+      "word": "world",
+      "start": 170.22,
+      "end": 170.72,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S30",
+      "word": "They",
+      "start": 171.48,
+      "end": 171.8,
+      "confidence": 0.981
+    },
+    {
+      "sentence_id": "S30",
+      "word": "reached",
+      "start": 171.8,
+      "end": 172.08,
+      "confidence": 0.911
+    },
+    {
+      "sentence_id": "S30",
+      "word": "Tahiti",
+      "start": 172.08,
+      "end": 172.52,
+      "confidence": 0.951
+    },
+    {
+      "sentence_id": "S30",
+      "word": "on",
+      "start": 172.52,
+      "end": 173.02,
+      "confidence": 0.973
+    },
+    {
+      "sentence_id": "S30",
+      "word": "June",
+      "start": 173.02,
+      "end": 173.32,
+      "confidence": 0.989
+    },
+    {
+      "sentence_id": "S30",
+      "word": "4th",
+      "start": 173.32,
+      "end": 174.26,
+      "confidence": 0.796
+    },
+    {
+      "sentence_id": "S30",
+      "word": "1976",
+      "start": 174.28,
+      "end": 175.06,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S31",
+      "word": "The",
+      "start": 176.46,
+      "end": 176.66,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S31",
+      "word": "voyage",
+      "start": 176.66,
+      "end": 177,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S31",
+      "word": "demonstrated",
+      "start": 177,
+      "end": 177.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S31",
+      "word": "something",
+      "start": 177.74,
+      "end": 178.28,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S31",
+      "word": "that",
+      "start": 178.28,
+      "end": 178.7,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S31",
+      "word": "had",
+      "start": 178.7,
+      "end": 178.9,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S31",
+      "word": "become",
+      "start": 178.9,
+      "end": 179.22,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S31",
+      "word": "easy",
+      "start": 179.22,
+      "end": 179.58,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S31",
+      "word": "to",
+      "start": 179.58,
+      "end": 179.84,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S31",
+      "word": "forget",
+      "start": 179.84,
+      "end": 180.26,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S32",
+      "word": "You",
+      "start": 181.08,
+      "end": 181.4,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S32",
+      "word": "don't",
+      "start": 181.4,
+      "end": 181.68,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S32",
+      "word": "need",
+      "start": 181.68,
+      "end": 181.98,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S32",
+      "word": "modern",
+      "start": 181.98,
+      "end": 182.44,
+      "confidence": 0.996
+    },
+    {
+      "sentence_id": "S32",
+      "word": "instruments",
+      "start": 182.44,
+      "end": 183.02,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S32",
+      "word": "to",
+      "start": 183.02,
+      "end": 183.28,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S32",
+      "word": "navigate",
+      "start": 183.28,
+      "end": 183.62,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S32",
+      "word": "an",
+      "start": 183.62,
+      "end": 183.96,
+      "confidence": 0.944
+    },
+    {
+      "sentence_id": "S32",
+      "word": "ocean",
+      "start": 183.96,
+      "end": 184.28,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "You",
+      "start": 185.02,
+      "end": 185.26,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S33",
+      "word": "need",
+      "start": 185.26,
+      "end": 185.46,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "knowledge",
+      "start": 185.46,
+      "end": 185.86,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S33",
+      "word": "of",
+      "start": 185.86,
+      "end": 186.36,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S33",
+      "word": "the",
+      "start": 186.36,
+      "end": 186.5,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "environment",
+      "start": 186.5,
+      "end": 187.02,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "and",
+      "start": 187.64,
+      "end": 188,
+      "confidence": 0.514
+    },
+    {
+      "sentence_id": "S33",
+      "word": "the",
+      "start": 188,
+      "end": 188.12,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S33",
+      "word": "ability",
+      "start": 188.12,
+      "end": 188.36,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S33",
+      "word": "to",
+      "start": 188.36,
+      "end": 188.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "remember",
+      "start": 188.76,
+      "end": 189.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "what",
+      "start": 189.08,
+      "end": 189.42,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "that",
+      "start": 189.42,
+      "end": 189.64,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S33",
+      "word": "environment",
+      "start": 189.64,
+      "end": 190.18,
+      "confidence": 0.982
+    },
+    {
+      "sentence_id": "S33",
+      "word": "is",
+      "start": 190.18,
+      "end": 190.58,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S33",
+      "word": "telling",
+      "start": 190.58,
+      "end": 190.8,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S33",
+      "word": "you",
+      "start": 190.8,
+      "end": 191.54,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "For",
+      "start": 192.3,
+      "end": 192.86,
+      "confidence": 0.963
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Polynesian",
+      "start": 192.86,
+      "end": 193.42,
+      "confidence": 0.992
+    },
+    {
+      "sentence_id": "S34",
+      "word": "wayfinders",
+      "start": 193.42,
+      "end": 194.28,
+      "confidence": 0.914
+    },
+    {
+      "sentence_id": "S34",
+      "word": "the",
+      "start": 194.92,
+      "end": 194.96,
+      "confidence": 0.984
+    },
+    {
+      "sentence_id": "S34",
+      "word": "Pacific",
+      "start": 194.96,
+      "end": 195.2,
+      "confidence": 0.973
+    },
+    {
+      "sentence_id": "S34",
+      "word": "was",
+      "start": 195.2,
+      "end": 195.62,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S34",
+      "word": "never",
+      "start": 195.62,
+      "end": 195.88,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "just",
+      "start": 195.88,
+      "end": 196.18,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S34",
+      "word": "a",
+      "start": 196.18,
+      "end": 196.38,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S34",
+      "word": "vast",
+      "start": 196.38,
+      "end": 196.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "empty",
+      "start": 196.86,
+      "end": 197.12,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S34",
+      "word": "space",
+      "start": 197.12,
+      "end": 197.56,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S35",
+      "word": "It",
+      "start": 198.46,
+      "end": 198.64,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S35",
+      "word": "was",
+      "start": 198.64,
+      "end": 198.76,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "a",
+      "start": 198.76,
+      "end": 198.96,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S35",
+      "word": "map",
+      "start": 198.96,
+      "end": 199.16,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "written",
+      "start": 199.16,
+      "end": 199.46,
+      "confidence": 0.965
+    },
+    {
+      "sentence_id": "S35",
+      "word": "in",
+      "start": 199.46,
+      "end": 199.74,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "stars",
+      "start": 199.74,
+      "end": 200.14,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S35",
+      "word": "waves",
+      "start": 200.66,
+      "end": 201.08,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "winds",
+      "start": 201.78,
+      "end": 201.96,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S35",
+      "word": "and",
+      "start": 202.36,
+      "end": 202.42,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S35",
+      "word": "living",
+      "start": 202.42,
+      "end": 202.66,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S35",
+      "word": "things",
+      "start": 202.66,
+      "end": 203.18,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "And",
+      "start": 204.18,
+      "end": 204.36,
+      "confidence": 0.987
+    },
+    {
+      "sentence_id": "S36",
+      "word": "once",
+      "start": 204.36,
+      "end": 204.62,
+      "confidence": 0.977
+    },
+    {
+      "sentence_id": "S36",
+      "word": "you",
+      "start": 204.62,
+      "end": 204.84,
+      "confidence": 0.994
+    },
+    {
+      "sentence_id": "S36",
+      "word": "knew",
+      "start": 204.84,
+      "end": 204.98,
+      "confidence": 0.991
+    },
+    {
+      "sentence_id": "S36",
+      "word": "how",
+      "start": 204.98,
+      "end": 205.22,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "to",
+      "start": 205.22,
+      "end": 205.38,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "read",
+      "start": 205.38,
+      "end": 205.6,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "it",
+      "start": 205.6,
+      "end": 206,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S36",
+      "word": "an",
+      "start": 206.36,
+      "end": 206.6,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S36",
+      "word": "ocean",
+      "start": 206.6,
+      "end": 207.06,
+      "confidence": 0.993
+    },
+    {
+      "sentence_id": "S36",
+      "word": "that",
+      "start": 207.06,
+      "end": 207.6,
+      "confidence": 0.957
+    },
+    {
+      "sentence_id": "S36",
+      "word": "looked",
+      "start": 207.6,
+      "end": 207.8,
+      "confidence": 0.998
+    },
+    {
+      "sentence_id": "S36",
+      "word": "impossible",
+      "start": 207.8,
+      "end": 208.3,
+      "confidence": 0.997
+    },
+    {
+      "sentence_id": "S36",
+      "word": "to",
+      "start": 208.3,
+      "end": 208.58,
+      "confidence": 0.999
+    },
+    {
+      "sentence_id": "S36",
+      "word": "cross",
+      "start": 208.58,
+      "end": 209.02,
+      "confidence": 1
+    },
+    {
+      "sentence_id": "S36",
+      "word": "became",
+      "start": 209.02,
+      "end": 209.52,
+      "confidence": 0.952
+    },
+    {
+      "sentence_id": "S36",
+      "word": "a",
+      "start": 209.52,
+      "end": 209.74,
+      "confidence": 0.99
+    },
+    {
+      "sentence_id": "S36",
+      "word": "road",
+      "start": 209.74,
+      "end": 210,
+      "confidence": 0.998
+    }
+  ],
+  "outro_start": null
+}
