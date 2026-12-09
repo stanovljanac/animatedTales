@@ -655,6 +655,50 @@ test('pImageReady: sitna sličica nije slika; čeka se ona pune veličine (1376�
   }
 });
 
+test('pImageReady: nov izgled stranice slike (8. dec 2026) — slika iz trake sa aria-current, bez nagađanja', () => {
+  const MEDIA = '025d4bf7-1136-4349-9671-598b4f423deb';
+  const img = (src, w, box) => ({
+    src, alt: '', naturalWidth: w, naturalHeight: Math.round(w * 768 / 1376), complete: true,
+    getBoundingClientRect: () => ({ width: box[0], height: box[1] }),
+  });
+  // traka projekta: svaka slika pune veličine, prikazana 25×25; skrivena pločica van ekrana je veća
+  const strip = [img('https://flow.google.com/asb/a', 1376, [25, 25]), img('https://flow.google.com/asb/b', 1376, [25, 25])];
+  const tile = img('https://flow.google.com/asb/tile', 1376, [248, 140]);
+  const page = ({ currentIdx, done = true, path = `/project/p/edit/${MEDIA}`, boxes = [] }) => ({
+    location: { pathname: path },
+    document: {
+      querySelectorAll: (sel) => {
+        if (sel === 'img') return [...strip, tile];
+        if (sel === '[role=textbox]') return boxes.map((b) => ({ getAttribute: () => b }));
+        if (sel === 'input[aria-label="Editable text"]') return [{ value: 'Young hunter lures bison cow' }];
+        if (sel === 'button[aria-label="Done editing"]') return done ? [{}] : [];
+        if (sel === '[aria-current="true"] img') return currentIdx == null ? [] : [strip[currentIdx]];
+        return [];
+      },
+    },
+  });
+  const saved = { location: globalThis.location, document: globalThis.document };
+  try {
+    // otvorena slika je ona u traci sa aria-current, ne veća skrivena pločica
+    Object.assign(globalThis, page({ currentIdx: 1 }));
+    assert.deepEqual(pImageReady(MEDIA, 'What do you want to create?'),
+      { title: 'Young hunter lures bison cow', src: 'https://flow.google.com/asb/b' });
+    // bez aria-current nema rezerve „najveća na ekranu" u novom izgledu: čeka se
+    Object.assign(globalThis, page({ currentIdx: null }));
+    assert.equal(pImageReady(MEDIA, 'What do you want to create?'), null);
+    // aria-current još na prethodno otvorenoj slici (stara adresa): čeka se
+    Object.assign(globalThis, page({ currentIdx: 0 }));
+    assert.equal(pImageReady(MEDIA, 'What do you want to create?', 'https://flow.google.com/asb/a'), null);
+    // mreža još na ekranu (polje za prompt mreže) ili nema dugmeta „Done editing": nije stranica slike
+    Object.assign(globalThis, page({ currentIdx: 1, boxes: ['What do you want to create?'] }));
+    assert.equal(pImageReady(MEDIA, 'What do you want to create?'), null);
+    Object.assign(globalThis, page({ currentIdx: 1, done: false }));
+    assert.equal(pImageReady(MEDIA, 'What do you want to create?'), null);
+  } finally {
+    Object.assign(globalThis, saved);
+  }
+});
+
 test('sameFile: bajt-za-bajt isti fajl druge slike je duplikat; različit ili nepostojeći nije', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fi-dup-'));
   try {

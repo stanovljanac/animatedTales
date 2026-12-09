@@ -758,7 +758,14 @@ function pGridReady(pathname, aria) {
 export function pImageReady(mediaId, gridAria, staleSrc = null) {
   if (!location.pathname.endsWith(`/edit/${mediaId}`)) return null;
   const boxes = [...document.querySelectorAll('[role=textbox]')].map((e) => e.getAttribute('aria-label'));
-  if (boxes.includes(gridAria) || !boxes.includes('What do you want to change?')) return null;
+  if (boxes.includes(gridAria)) return null;
+  // 2026-12-08 (buffalo-jump thumbnailovi, imena 0/16): Flow je promenio stranicu slike. Polja
+  // „What do you want to change?" više nema (sad je neimenovan textarea uz alat Edit), a glavna
+  // slika se crta u <canvas>, ne u <img>. Stranicu slike sada prepoznaje dugme „Done editing";
+  // otvorena slika je ona u traci projekta čije dugme nosi aria-current="true" (pune veličine).
+  const oldLayout = boxes.includes('What do you want to change?');
+  if (!oldLayout && document.querySelectorAll('button[aria-label="Done editing"]').length === 0) return null;
+  const current = new Set(document.querySelectorAll('[aria-current="true"] img'));
   // 2026-11-24: Flow više ne stavlja media ID u adresu slike (`flow.google.com/asb/ANqv…`), pa je
   // provera „src sadrži mediaId" večno padala i preimenovanje je isteklo na svakoj slici. Putanja
   // stranice (`/edit/<mediaId>`) već jemči koja je slika otvorena.
@@ -777,9 +784,12 @@ export function pImageReady(mediaId, gridAria, staleSrc = null) {
   const loaded = [...document.querySelectorAll('img')]
     .filter((i) => i.complete && Math.max(i.naturalWidth, i.naturalHeight) >= 1000 && i.src !== staleSrc);
   const area = (i) => { const r = i.getBoundingClientRect(); return r.width * r.height; };
+  // U novom izgledu nema rezerve „najveća na ekranu": van ekrana stoji skrivena pločica, pa bi
+  // bez aria-current pretpostavka bila nagađanje — bolje čekati nego skinuti tuđu sliku.
   const img = loaded.find((i) => i.src.includes(mediaId)) ??
     loaded.find((i) => i.alt === 'Read-only image view' && area(i) > 0) ??
-    loaded.filter((i) => area(i) > 0).sort((a, b) => area(b) - area(a))[0];
+    loaded.find((i) => current.has(i)) ??
+    (oldLayout ? loaded.filter((i) => area(i) > 0).sort((a, b) => area(b) - area(a))[0] : undefined);
   const inputs = document.querySelectorAll('input[aria-label="Editable text"]');
   if (!img || inputs.length !== 1) return null;
   return { title: inputs[0].value, src: img.src };
