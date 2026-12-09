@@ -13,6 +13,7 @@
 
 import { BOT_DONE_CAP } from './contract.mjs';
 import { CHANNEL } from './medium.mjs';
+import { API, apiErrorMessage, errorReason } from './yt-stats.mjs';
 
 // ------------------------------------------------------------------ konstante prolaza
 
@@ -88,4 +89,92 @@ export function selectInbox(threads, ctx, repliesById = new Map()) {
     });
   }
   return { inbox, counts };
+}
+
+// ------------------------------------------------------------------ YouTube Data API (spec 5.2)
+
+/**
+ * Jedan poziv Data API-ja sa OAuth tokenom bot naloga (zaglavlje `Authorization`, nikad ključ u URL-u,
+ * jer je log Actions-a javan). Greška nosi `status` i `reason` kao `api()` u yt-stats.mjs.
+ * @param {'GET'|'POST'} method
+ */
+export async function ytRequest(method, endpoint, params, token, { fetch: f = fetch, body } = {}) {
+  const url = new URL(endpoint, API);
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
+  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/json' };
+  const init = { method, headers, signal: AbortSignal.timeout(20_000) };
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    init.body = JSON.stringify(body);
+  }
+  const res = await f(url, init);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(apiErrorMessage(res.status, data, endpoint));
+    err.status = res.status;
+    err.reason = errorReason(data);
+    throw err;
+  }
+  return data;
+}
+
+/**
+ * Niti sa svih videa kanala, najnovije prve. API nema filter po datumu, pa se čita stranica po
+ * stranica i staje se posle prve stranice na kojoj nijedan top-level komentar nije u prozoru; posle
+ * toga su sve starije (`order=time`). Jedna jedinica po stranici.
+ */
+export async function fetchThreads({ channelId, since, token, fetch: f = fetch, maxPages = MAX_PAGES }) {
+  const threads = [];
+  let pageToken;
+  for (let p = 0; p < maxPages; p++) {
+    const res = await ytRequest('GET', 'commentThreads', {
+      part: 'snippet,replies', allThreadsRelatedToChannelId: channelId, order: 'time', maxResults: 100,
+      textFormat: 'plainText', pageToken,
+    }, token, { fetch: f });
+    const items = res.items ?? [];
+    threads.push(...items);
+    pageToken = res.nextPageToken;
+    const anyNew = items.some((t) => Date.parse(t.snippet?.topLevelComment?.snippet?.publishedAt) >= since.getTime());
+    if (!pageToken || !anyNew) break;
+  }
+  return threads;
+}
+
+/** Svi odgovori jedne niti (comments.list), kad ih nit ima više nego što commentThreads vraća. */
+export async function fetchReplies(parentId, token, { fetch: f = fetch } = {}) {
+  const all = [];
+  let pageToken;
+  for (let p = 0; p < 100; p++) {
+    const res = await ytRequest('GET', 'comments', {
+      part: 'snippet', parentId, maxResults: 100, textFormat: 'plainText', pageToken,
+    }, token, { fetch: f });
+    all.push(...(res.items ?? []));
+    pageToken = res.nextPageToken;
+    if (!pageToken) break;
+  }
+  return all;
+}
+
+/** ID kanala naloga čiji je token: bot ne odgovara sam sebi, a ID se ne čuva u repou. */
+export async function botChannelId(token, { fetch: f = fetch } = {}) {
+  const res = await ytRequest('GET', 'channels', { part: 'id', mine: true }, token, { fetch: f });
+  const id = res.items?.[0]?.id;
+  if (!id) throw new Error('nalog tokena nema YouTube kanal — prijavi se bot nalogom (node tools/yt-reply.mjs --login)');
+  return id;
+}
+
+/**
+ * Naslovi videa (videos.list, 50 ID-jeva po pozivu, 1 jedinica). commentThreads ne nosi naslov, a
+ * Claude-u naslov govori o čemu je video kad video nije u `bot/videos.json`.
+ * @returns {Promise<Record<string, string>>}
+ */
+export async function fetchTitles(ids, token, { fetch: f = fetch } = {}) {
+  const titles = {};
+  const unique = [...new Set(ids)];
+  for (let i = 0; i < unique.length; i += 50) {
+    const res = await ytRequest('GET', 'videos', { part: 'snippet', id: unique.slice(i, i + 50).join(','), maxResults: 50 },
+      token, { fetch: f });
+    for (const v of res.items ?? []) titles[v.id] = v.snippet?.title ?? '';
+  }
+  return titles;
 }

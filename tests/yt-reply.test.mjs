@@ -13,6 +13,7 @@ import assert from 'node:assert/strict';
 import {
   WINDOW_HOURS, WINDOW_CAP_HOURS, MAX_PAGES, MAX_REPLIES, DONE_CAP, MAIN_CHANNEL,
   windowStart, needsAllReplies, selectInbox,
+  ytRequest, fetchThreads, fetchReplies, botChannelId, fetchTitles,
 } from '../tools/yt-reply.mjs';
 
 const H = 3600_000;
@@ -141,4 +142,118 @@ test('selectInbox: stavka inbox-a ne nosi autora ni u jednom polju', () => {
     assert.ok(!String(v).includes(OWNER_TEST));
     assert.ok(!String(v).includes('Test Viewer'));
   }
+});
+
+// ---- YouTube Data API (lažni fetch) ----
+
+/**
+ * Lažni fetch: vraća odgovore redom i beleži svaki poziv ({url: URL, init}). Stavka odgovora je telo
+ * (HTTP 200) ili `{ status, body }` za grešku.
+ */
+function fakeFetch(responses) {
+  const calls = [];
+  const f = async (url, init = {}) => {
+    calls.push({ url: new URL(String(url)), init });
+    const r = responses[Math.min(calls.length - 1, responses.length - 1)];
+    const { status = 200, body = r } = r && r.status ? r : { body: r };
+    return { ok: status >= 200 && status < 300, status, json: async () => body };
+  };
+  f.calls = calls;
+  return f;
+}
+
+/** Stranica commentThreads sa n niti u trenutku `at`. */
+const page = (n, at, next = 'next') => ({
+  items: Array.from({ length: n }, (_, i) => thread({ id: `p${at}-${i}`, at: iso(at) })),
+  ...(next ? { nextPageToken: next } : {}),
+});
+
+test('fetchThreads: staje posle stranice bez ijednog komentara iz prozora', async () => {
+  const since = new Date(NOW - 24 * H);
+  const f = fakeFetch([page(3, NOW - 2 * H), page(3, NOW - 50 * H), page(3, NOW - 60 * H)]);
+  const threads = await fetchThreads({ channelId: MAIN_CHANNEL, since, token: 't', fetch: f });
+  assert.equal(f.calls.length, 2);
+  assert.equal(threads.length, 6);
+  const p = f.calls[0].url.searchParams;
+  assert.equal(p.get('allThreadsRelatedToChannelId'), 'UCAd2G0YVuAuTTxGFsaYIsLw');
+  assert.equal(p.get('order'), 'time');
+  assert.equal(p.get('maxResults'), '100');
+  assert.equal(p.get('textFormat'), 'plainText');
+  assert.equal(p.get('part'), 'snippet,replies');
+  assert.equal(f.calls[1].url.searchParams.get('pageToken'), 'next');
+});
+
+test('fetchThreads: najviše 5 stranica i kad je svaka puna novih komentara', async () => {
+  const f = fakeFetch(Array.from({ length: 7 }, () => page(100, NOW - H)));
+  await fetchThreads({ channelId: MAIN_CHANNEL, since: new Date(NOW - 24 * H), token: 't', fetch: f });
+  assert.equal(f.calls.length, 5);
+});
+
+test('fetchThreads: staje kad nema sledeće stranice', async () => {
+  const f = fakeFetch([page(2, NOW - H, null)]);
+  const threads = await fetchThreads({ channelId: MAIN_CHANNEL, since: new Date(NOW - 24 * H), token: 't', fetch: f });
+  assert.equal(f.calls.length, 1);
+  assert.equal(threads.length, 2);
+});
+
+test('ytRequest: token ide u zaglavlje Authorization, nikad ključ u URL', async () => {
+  const f = fakeFetch([{ items: [] }]);
+  await ytRequest('GET', 'commentThreads', { part: 'snippet' }, 't', { fetch: f });
+  assert.equal(f.calls[0].init.headers.Authorization, 'Bearer t');
+  assert.equal(f.calls[0].url.searchParams.has('key'), false);
+  assert.equal(f.calls[0].url.origin + f.calls[0].url.pathname, 'https://www.googleapis.com/youtube/v3/commentThreads');
+});
+
+test('ytRequest: POST šalje JSON telo', async () => {
+  const f = fakeFetch([{ id: 'novi' }]);
+  const res = await ytRequest('POST', 'comments', { part: 'snippet' }, 't', { fetch: f, body: { a: 1 } });
+  assert.equal(res.id, 'novi');
+  assert.equal(f.calls[0].init.method, 'POST');
+  assert.equal(f.calls[0].init.headers['Content-Type'], 'application/json');
+  assert.deepEqual(JSON.parse(f.calls[0].init.body), { a: 1 });
+});
+
+test('ytRequest: HTTP greška nosi status i razlog', async () => {
+  const f = fakeFetch([{ status: 403, body: { error: { code: 403, message: 'no', errors: [{ reason: 'forbidden' }] } } }]);
+  await assert.rejects(ytRequest('GET', 'commentThreads', {}, 't', { fetch: f }),
+    (err) => err.status === 403 && err.reason === 'forbidden' && /HTTP 403/.test(err.message));
+});
+
+test('fetchReplies: sve stranice odgovora jedne niti kroz comments.list', async () => {
+  const f = fakeFetch([
+    { items: [reply('r1', VIEWER), reply('r2', VIEWER)], nextPageToken: 'n2' },
+    { items: [reply('r3', MAIN_CHANNEL)] },
+  ]);
+  const all = await fetchReplies('Ugx1', 't', { fetch: f });
+  assert.deepEqual(all.map((r) => r.id), ['r1', 'r2', 'r3']);
+  const p = f.calls[0].url.searchParams;
+  assert.equal(f.calls[0].url.pathname.endsWith('/comments'), true);
+  assert.equal(p.get('parentId'), 'Ugx1');
+  assert.equal(p.get('part'), 'snippet');
+  assert.equal(p.get('maxResults'), '100');
+  assert.equal(f.calls[1].url.searchParams.get('pageToken'), 'n2');
+});
+
+test('botChannelId: kanal naloga čiji je token (channels.list mine=true)', async () => {
+  const f = fakeFetch([{ items: [{ id: BOT }] }]);
+  assert.equal(await botChannelId('t', { fetch: f }), BOT);
+  assert.equal(f.calls[0].url.searchParams.get('mine'), 'true');
+  assert.equal(f.calls[0].url.searchParams.get('part'), 'id');
+  await assert.rejects(botChannelId('t', { fetch: fakeFetch([{ items: [] }]) }), /kanal/);
+});
+
+test('fetchTitles: naslovi videa u paketima od 50 (videos.list)', async () => {
+  const ids = Array.from({ length: 51 }, (_, i) => `v${String(i).padStart(10, '0')}`);
+  const f = fakeFetch([
+    { items: ids.slice(0, 50).map((id) => ({ id, snippet: { title: `T ${id}` } })) },
+    { items: [{ id: ids[50], snippet: { title: 'Poslednji' } }] },
+  ]);
+  const titles = await fetchTitles(ids, 't', { fetch: f });
+  assert.equal(f.calls.length, 2);
+  assert.equal(f.calls[0].url.searchParams.get('id').split(',').length, 50);
+  assert.equal(titles[ids[50]], 'Poslednji');
+  assert.equal(titles[ids[0]], `T ${ids[0]}`);
+  const none = fakeFetch([{}]);
+  assert.deepEqual(await fetchTitles([], 't', { fetch: none }), {});
+  assert.equal(none.calls.length, 0);
 });
