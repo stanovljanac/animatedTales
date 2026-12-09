@@ -54,6 +54,12 @@ analytics/report.md
 analytics/comments/
 analytics/yt-analytics.json
 
+# --- Bot za komentare (tools/yt-reply.mjs, schemas.md §8) ---
+# bot/run/ je radni folder jednog prolaza: tuđ tekst komentara, generisana baza znanja i Claude-ov outbox.
+# Ne komituje se nikad; stanje (bot/state.json) živi samo na grani bot-state, ne u main.
+bot/run/
+bot/state.json
+
 # --- Explicitly tracked despite the rules above ---
 !.gitignore
 

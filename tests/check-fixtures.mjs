@@ -22,6 +22,7 @@ import {
   DEVICES, EPS, LIMITS, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, SLUG, TAGS,
   claimsErrors, countWords, isFrameAligned, loadCameraLanguage, normalize, q, s1Violations,
   youtubeStateErrors, localizeMetaErrors,
+  botVideosErrors, botInboxErrors, botOutboxErrors, botStateErrors,
 } from '../tools/contract.mjs';
 
 export { countWords, normalize, q, isFrameAligned };
@@ -217,6 +218,23 @@ for (const e of youtubeStateErrors(ytState)) errs.push('youtube.json: ' + e);
 const locMeta = JSON.parse(fs.readFileSync(path.join(FIX, 'localize-meta.sample.json'), 'utf8'));
 for (const e of localizeMetaErrors(locMeta)) errs.push('localize/meta.json: ' + e);
 
+// ---- bot/ — odgovori na komentare (schemas.md 8) ----
+// Iste funkcije koje zove tools/yt-reply.mjs na granici svakog koraka (--fetch, Claude, --post).
+const botFix = (name) => JSON.parse(fs.readFileSync(path.join(FIX, name), 'utf8'));
+const epSlugs = new Set(fs.readdirSync(path.join(FIX, '..', '..', 'episodes'), { withFileTypes: true })
+  .filter((d) => d.isDirectory()).map((d) => d.name));
+const botVideos = botFix('bot-videos.sample.json');
+for (const e of botVideosErrors(botVideos, epSlugs)) errs.push('bot-videos: ' + e);
+const botInbox = botFix('bot-inbox.sample.json');
+for (const e of botInboxErrors(botInbox)) errs.push('bot-inbox: ' + e);
+const botOutbox = botFix('bot-outbox.sample.json');
+for (const e of botOutboxErrors(botOutbox)) errs.push('bot-outbox: ' + e);
+if (botOutbox.map((o) => o.comment_id).join() !== botInbox.map((i) => i.comment_id).join()) {
+  errs.push('bot-outbox: po jedna stavka za svaki komentar iz bot-inbox, istim redom');
+}
+const botState = botFix('bot-state.sample.json');
+for (const e of botStateErrors(botState)) errs.push('bot-state: ' + e);
+
 // ---- izveštaj ----
 console.log(`episode.sample.json   ${entities.length} entiteta, locked_description: ` +
   entities.map((e) => `${e.id} ${countWords(e.locked_description)}`).join(' · '));
@@ -230,6 +248,8 @@ console.log(`claims.json (factcheck-ok) ${claims.sources.length} izvora, ${claim
   `${Object.keys(claims.terms).length} terms`);
 console.log(`youtube.sample.json    video ${ytState.video_id}, ${Object.keys(ytState.captions).length} titl-traka · ` +
   `localize-meta.sample.json ${Object.keys(locMeta.langs).join('/')}, ${Object.keys(locMeta.glossary).length} imena u rečniku`);
+console.log(`bot-*.sample.json      ${Object.keys(botVideos).length} videa u mapi, inbox ${botInbox.length}, ` +
+  `outbox ${botOutbox.length}, stanje ${botState.done.length} obrađenih`);
 console.log(`T1  sum(use_len)=${sumUse.toFixed(3)}  narration_duration=${sb.narration_duration}` +
   `  drift=${(sb.narration_duration - sumUse).toFixed(3)}s`);
 

@@ -1523,3 +1523,74 @@ postojeće polje poslatog dela (`part`) koje se ne pošalje; odgovor `videos.lis
 **5. Gemini dobija samo ono što ionako postaje javno:** izabrani naslov, opis i `subtitles.srt`
 epizode koja se objavljuje. Nikad ključeve, tokene, `analytics/`, komentare, `research.md` ni
 skripte neobjavljenih epizoda.
+
+## 8. `bot/` — odgovori na komentare (od 2026-12-09)
+
+Noćni bot (`tools/yt-reply.mjs` + Claude Code + `bot/rules.md`, posao `.github/workflows/yt-bot.yml`)
+odgovara na komentare sa naloga „Animated Tales Bot". Dizajn: `docs/superpowers/specs/2026-12-09-yt-comment-bot.md`.
+Izvor istine za oblik je `tools/contract.mjs` (`botVideosErrors`, `botInboxErrors`, `botOutboxErrors`,
+`botStateErrors`, `BOT_CATEGORIES`, `BOT_DONE_CAP`); fixture-i `tests/fixtures/bot-*.sample.json`
+proverava `tests/check-fixtures.mjs`. Svi ugovori su **zatvoreni**: nepoznato polje je greška.
+
+| Fajl | Piše | Čita | Gde živi |
+|---|---|---|---|
+| `bot/videos.json` | agent, ručno (nov video ili Short → u istoj sesiji) | `--fetch` | `main`, komituje se |
+| `bot/faq.md`, `bot/rules.md` | agent, ručno | Claude | `main`, komituje se |
+| `bot/run/inbox.json` | `--fetch` | Claude, `--post` | nikad se ne komituje (`.gitignore`) |
+| `bot/run/kb/<slug>.md` | `--fetch` (generisano, ne menja se) | Claude, `--post` | nikad se ne komituje |
+| `bot/run/meta.json` | `--fetch` (`started_at` prolaza) | `--post` | nikad se ne komituje |
+| `bot/run/outbox.json` | Claude | `--post` | nikad se ne komituje |
+| `bot/state.json` | `--post` | `--fetch` | grana `bot-state` (javna), nikad `main` |
+
+### 8.1 `bot/videos.json`
+
+Objekat: ključ je YouTube ID videa ili Shorta (11 znakova), vrednost slug epizode iz `episodes/` ili
+`null` (video kanala koji nije epizoda). Short nosi slug epizode iz koje je isečen. Komentar na videu
+sa `null` ili van mape sme da dobije samo odgovor b, c ili d.
+
+### 8.2 `bot/run/inbox.json`
+
+Niz stavki, `comment_id` jedinstven:
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `comment_id` | string | ID top-level komentara (roditelj odgovora) |
+| `video_id` | string (11) | |
+| `video_title` | string | iz `videos.list`; prazan kad naslov nije poznat |
+| `slug` | slug · null | iz `bot/videos.json` |
+| `text` | string | doslovan tekst komentara (`textFormat=plainText`) |
+| `published_at` | ISO vreme | |
+
+Autor komentara (ime, ID kanala) **ne postoji** u inbox-u: manje prostora za ubacivanje uputstava i
+ništa lično ne ide Claude-u.
+
+### 8.3 `bot/run/outbox.json`
+
+Niz, po jedna stavka za svaki komentar iz inbox-a, `comment_id` jedinstven:
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `comment_id` | string | iz inbox-a |
+| `decision` | `reply` · `skip` | |
+| `category` | `a` · `b` · `c` · `d` · `other` | a epizoda, b FAQ, c zahtev za temu, d pohvala; `other` je tišina |
+| `reply` | string | tekst bez potpisa (potpis dodaje kod); prazan tačno kad je `skip` |
+| `evidence` | `{file, quote}[]` | za a i b doslovan citat iz `kb/<slug>.md` ili `faq.md`; inače `[]` |
+| `reason` | string | kratko obrazloženje; ostaje u `bot/run/`, nikad u logu ni na grani stanja |
+
+### 8.4 `bot/state.json`
+
+| Polje | Tip | Napomena |
+|---|---|---|
+| `version` | `1` | |
+| `last_ok_started_at` | ISO vreme · null | početak poslednjeg potpuno uspešnog prolaza; odatle počinje sledeći prozor |
+| `done` | `{id, at, posted}[]` | najviše `BOT_DONE_CAP` (1.000) najnovijih; ID se ne procenjuje ponovo |
+
+### 8.5 Odluke (obavezujuće)
+
+**1. Grana stanja je javna**, pa nosi samo ID komentara, vreme i `posted`. Nikad autora, tekst ni
+razlog preskakanja.
+
+**2. Kod dodaje potpis** (`SIGNATURE` u `yt-reply.mjs`) i proverava citat, dužinu, link i `@` pre
+svake objave; Claude ne može da ga zaobiđe sadržajem outbox-a.
+
+**3. Claude korak nema ni YouTube tajne ni `GITHUB_TOKEN`**; `--fetch` i `--post` nemaju Claude token.

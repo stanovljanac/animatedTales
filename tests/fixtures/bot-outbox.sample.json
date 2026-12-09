@@ -1,0 +1,18 @@
+[
+  {
+    "comment_id": "UgxEmuCountQuestion0001",
+    "decision": "reply",
+    "category": "a",
+    "reply": "Western Australia's veteran wheat farmers asked the army for help, and soldiers came with machine guns.",
+    "evidence": [{ "file": "kb/emu-war.md", "quote": "Australia sent soldiers with machine guns to defeat a bird." }],
+    "reason": "question about the episode, answered from the narration"
+  },
+  {
+    "comment_id": "UgxUnmappedVideoPraise02",
+    "decision": "skip",
+    "category": "other",
+    "reply": "",
+    "evidence": [],
+    "reason": "not covered by the knowledge base"
+  }
+]

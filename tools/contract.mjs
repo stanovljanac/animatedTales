@@ -834,3 +834,123 @@ export const safeLine = (s, max = 100) => {
   const t = String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ').replace(/`/g, "'").replace(/\s+/g, ' ').trim();
   return t.length > max ? `${t.slice(0, max - 1)}…` : t;
 };
+
+// ---------------------------------------------------------------- bot za komentare (schemas.md §8)
+//
+// 9. dec 2026: noćni bot (`tools/yt-reply.mjs` + `claude -p` + `bot/rules.md`) odgovara na komentare sa
+// naloga „Animated Tales Bot". Četiri fajla prelaze granicu između koraka: `--fetch` piše inbox, Claude
+// piše outbox, `--post` proverava i objavljuje, a stanje živi na javnoj grani `bot-state`. Zato su
+// ugovori zatvoreni (nepoznato polje je greška): autor komentara i razlog preskakanja ne smeju da
+// procure ni u Claude-ov ulaz ni na javnu granu, pa ih ne propušta ni oblik fajla.
+
+/** Kategorije odluke: a epizoda, b FAQ, c zahtev za temu, d pohvala; `other` je tišina. */
+export const BOT_CATEGORIES = ['a', 'b', 'c', 'd', 'other'];
+
+/** Koliko ID-jeva obrađenih komentara stanje pamti (dovoljno za mesece komentara ovog kanala). */
+export const BOT_DONE_CAP = 1000;
+
+const BOT_INBOX_FIELDS = ['comment_id', 'video_id', 'video_title', 'slug', 'text', 'published_at'];
+const BOT_OUTBOX_FIELDS = ['comment_id', 'decision', 'category', 'reply', 'evidence', 'reason'];
+const BOT_DONE_FIELDS = ['id', 'at', 'posted'];
+
+const isIso = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(s) && Number.isFinite(Date.parse(s));
+
+/** Polja koja ugovor ne poznaje, kao greške sa prefiksom stavke. */
+const extraFields = (o, allowed, where) =>
+  Object.keys(o).filter((k) => !allowed.includes(k)).map((k) => `${where}: nepoznato polje "${k}"`);
+
+/** Ponovljeni ID-jevi u nizu, kao greške. */
+function duplicateIds(ids, where, field) {
+  const seen = new Set();
+  const errs = [];
+  for (const id of ids) {
+    if (typeof id !== 'string') continue;
+    if (seen.has(id)) errs.push(`${where}: ${field} "${id}" se ponavlja`);
+    seen.add(id);
+  }
+  return errs;
+}
+
+/**
+ * `bot/videos.json`: YouTube ID videa ili Shorta → slug epizode ili `null` (nije epizoda).
+ * @param {object} obj @param {Set<string>} slugs postojeći slugovi iz `episodes/`
+ */
+export function botVideosErrors(obj, slugs) {
+  if (!isObj(obj)) return ['videos.json: koren nije objekat'];
+  const errs = [];
+  for (const [id, slug] of Object.entries(obj)) {
+    if (!YT_VIDEO_ID.test(id)) errs.push(`videos.json: ključ "${id}" nije YouTube ID (11 znakova)`);
+    if (slug !== null && !(typeof slug === 'string' && slugs.has(slug))) {
+      errs.push(`videos.json: ${id} → "${slug}" nije slug epizode iz episodes/ ni null`);
+    }
+  }
+  return errs;
+}
+
+/** `bot/run/inbox.json`: komentari koji su prošli filtere `--fetch` (bez autora). */
+export function botInboxErrors(arr) {
+  if (!Array.isArray(arr)) return ['inbox.json: koren nije niz'];
+  const errs = [];
+  arr.forEach((it, i) => {
+    const w = `inbox[${i}]`;
+    if (!isObj(it)) { errs.push(`${w}: stavka nije objekat`); return; }
+    errs.push(...extraFields(it, BOT_INBOX_FIELDS, w));
+    if (!isStr(it.comment_id)) errs.push(`${w}: comment_id je obavezan`);
+    if (!YT_VIDEO_ID.test(String(it.video_id ?? ''))) errs.push(`${w}: video_id "${it.video_id}" nije YouTube ID`);
+    if (typeof it.video_title !== 'string') errs.push(`${w}: video_title je tekst (prazan kad naslov nije poznat)`);
+    if (it.slug !== null && !(typeof it.slug === 'string' && SLUG.test(it.slug))) errs.push(`${w}: slug "${it.slug}" nije slug ni null`);
+    if (!isStr(it.text)) errs.push(`${w}: text je obavezan`);
+    if (!isIso(it.published_at)) errs.push(`${w}: published_at "${it.published_at}" nije ISO vreme`);
+  });
+  errs.push(...duplicateIds(arr.map((it) => it?.comment_id), 'inbox', 'comment_id'));
+  return errs;
+}
+
+/** `bot/run/outbox.json`: Claude-ova odluka za svaki komentar iz inbox-a. */
+export function botOutboxErrors(arr) {
+  if (!Array.isArray(arr)) return ['outbox.json: koren nije niz'];
+  const errs = [];
+  arr.forEach((it, i) => {
+    const w = `outbox[${i}]`;
+    if (!isObj(it)) { errs.push(`${w}: stavka nije objekat`); return; }
+    errs.push(...extraFields(it, BOT_OUTBOX_FIELDS, w));
+    if (!isStr(it.comment_id)) errs.push(`${w}: comment_id je obavezan`);
+    if (!['reply', 'skip'].includes(it.decision)) errs.push(`${w}: decision "${it.decision}" van reply|skip`);
+    if (!BOT_CATEGORIES.includes(it.category)) errs.push(`${w}: category "${it.category}" van ${BOT_CATEGORIES.join('|')}`);
+    if (typeof it.reply !== 'string') errs.push(`${w}: reply je tekst`);
+    else if (it.decision === 'skip' && it.reply !== '') errs.push(`${w}: skip nosi prazan reply`);
+    else if (it.decision === 'reply' && !it.reply.trim()) errs.push(`${w}: reply je prazan, a decision je reply`);
+    if (!Array.isArray(it.evidence)) errs.push(`${w}: evidence je niz (prazan je [])`);
+    else {
+      it.evidence.forEach((e, j) => {
+        if (!(isObj(e) && isStr(e.file) && isStr(e.quote))) errs.push(`${w}: evidence[${j}] je {file, quote}`);
+        else errs.push(...extraFields(e, ['file', 'quote'], `${w}: evidence[${j}]`));
+      });
+    }
+    if (typeof it.reason !== 'string') errs.push(`${w}: reason je tekst`);
+  });
+  errs.push(...duplicateIds(arr.map((it) => it?.comment_id), 'outbox', 'comment_id'));
+  return errs;
+}
+
+/** `bot/state.json` (grana `bot-state`, javna): samo ID, vreme i da li je objavljeno. */
+export function botStateErrors(obj) {
+  if (!isObj(obj)) return ['state.json: koren nije objekat'];
+  const errs = extraFields(obj, ['version', 'last_ok_started_at', 'done'], 'state.json');
+  if (obj.version !== 1) errs.push(`state.json: version "${obj.version}" nije 1`);
+  if (obj.last_ok_started_at !== null && !isIso(obj.last_ok_started_at)) {
+    errs.push(`state.json: last_ok_started_at "${obj.last_ok_started_at}" nije ISO vreme ni null`);
+  }
+  if (!Array.isArray(obj.done)) return [...errs, 'state.json: done je niz'];
+  if (obj.done.length > BOT_DONE_CAP) errs.push(`state.json: done ima ${obj.done.length} stavki, najviše ${BOT_DONE_CAP}`);
+  obj.done.forEach((d, i) => {
+    const w = `state.json: done[${i}]`;
+    if (!isObj(d)) { errs.push(`${w} nije objekat`); return; }
+    errs.push(...extraFields(d, BOT_DONE_FIELDS, w));
+    if (!isStr(d.id)) errs.push(`${w}: id je obavezan`);
+    if (!isIso(d.at)) errs.push(`${w}: at "${d.at}" nije ISO vreme`);
+    if (typeof d.posted !== 'boolean') errs.push(`${w}: posted je true ili false`);
+  });
+  errs.push(...duplicateIds(obj.done.map((d) => d?.id), 'state.json: done', 'id'));
+  return errs;
+}

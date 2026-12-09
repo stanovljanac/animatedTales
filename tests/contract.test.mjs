@@ -22,6 +22,7 @@ import {
   animLimits, assertDisplayable, genCost, genLen, isStill, renderMode,
   YT_LANGS, YT_LIMITS, YT_SNIPPET_WRITABLE, YT_CAPTION_NAMES, ytTagsLength, ytTextErrors,
   youtubeStateErrors, localizeMetaErrors,
+  BOT_CATEGORIES, BOT_DONE_CAP, botVideosErrors, botInboxErrors, botOutboxErrors, botStateErrors,
 } from '../tools/contract.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -283,4 +284,102 @@ test('localize/meta.json: fali jezik, pogrešan hash, rečnik bez jezika i predu
   assert.match(errs, /langs\.es:.*naslov/);
   assert.match(errs, /prompt_version/);
   assert.match(localizeMetaErrors(null).join('\n'), /koren/);
+});
+
+// ---- bot/ — odgovori na komentare (schemas.md §8, 9. dec 2026) ----
+
+const BOT_SLUGS = new Set(['emu-war', 'mansa-musa', 'croesus']);
+const EPISODE_SLUGS = new Set(fs.readdirSync(path.join(HERE, '..', 'episodes'), { withFileTypes: true })
+  .filter((d) => d.isDirectory()).map((d) => d.name));
+
+test('bot: rečnik kategorija i plafon stanja', () => {
+  assert.deepEqual(BOT_CATEGORIES, ['a', 'b', 'c', 'd', 'other']);
+  assert.equal(BOT_DONE_CAP, 1000);
+});
+
+test('bot: sva četiri fixture-a prolaze ugovor', () => {
+  assert.deepEqual(botVideosErrors(fixture('bot-videos.sample.json'), BOT_SLUGS), []);
+  assert.deepEqual(botInboxErrors(fixture('bot-inbox.sample.json')), []);
+  assert.deepEqual(botOutboxErrors(fixture('bot-outbox.sample.json')), []);
+  assert.deepEqual(botStateErrors(fixture('bot-state.sample.json')), []);
+});
+
+test('bot videos.json: ključ je YouTube ID od 11 znakova, vrednost slug epizode ili null', () => {
+  assert.match(botVideosErrors({ abc: 'emu-war' }, BOT_SLUGS).join('\n'), /"abc".*YouTube ID/);
+  assert.match(botVideosErrors({ T1dXXCCkmfI: 'nema-te' }, BOT_SLUGS).join('\n'), /T1dXXCCkmfI.*nema-te/);
+  assert.match(botVideosErrors({ T1dXXCCkmfI: 7 }, BOT_SLUGS).join('\n'), /T1dXXCCkmfI/);
+  assert.deepEqual(botVideosErrors({ T1dXXCCkmfI: null }, BOT_SLUGS), []);
+  assert.match(botVideosErrors([], BOT_SLUGS).join('\n'), /koren/);
+});
+
+test('bot inbox: polja tačno po ugovoru, bez autora; ID-jevi jedinstveni', () => {
+  const d = fixture('bot-inbox.sample.json');
+  d[0].author = 'Neko';
+  d[1].comment_id = d[0].comment_id;
+  const errs = botInboxErrors(d).join('\n');
+  assert.match(errs, /\[0\].*author/);
+  assert.match(errs, /comment_id.*ponavlja/);
+
+  const e = fixture('bot-inbox.sample.json');
+  e[0].video_id = 'kratko';
+  e[0].published_at = 'juče';
+  e[0].slug = 'Emu War';
+  e[1].text = '';
+  delete e[1].video_title;
+  const errs2 = botInboxErrors(e).join('\n');
+  assert.match(errs2, /\[0\].*video_id/);
+  assert.match(errs2, /\[0\].*published_at/);
+  assert.match(errs2, /\[0\].*slug/);
+  assert.match(errs2, /\[1\].*text/);
+  assert.match(errs2, /\[1\].*video_title/);
+  assert.match(botInboxErrors({}).join('\n'), /niz/);
+});
+
+test('bot outbox: skip sa tekstom odgovora i nepoznata kategorija padaju', () => {
+  const d = fixture('bot-outbox.sample.json');
+  d[1].reply = 'Thanks!';
+  assert.match(botOutboxErrors(d).join('\n'), /\[1\].*skip.*reply/);
+
+  const e = fixture('bot-outbox.sample.json');
+  e[0].category = 'e';
+  assert.match(botOutboxErrors(e).join('\n'), /\[0\].*category "e"/);
+
+  const f = fixture('bot-outbox.sample.json');
+  f[0].decision = 'maybe';
+  f[0].evidence = [{ file: 'kb/emu-war.md' }];
+  f[1].reason = 3;
+  const errs = botOutboxErrors(f).join('\n');
+  assert.match(errs, /\[0\].*decision "maybe"/);
+  assert.match(errs, /\[0\].*evidence\[0\]/);
+  assert.match(errs, /\[1\].*reason/);
+});
+
+test('bot outbox: reply mora da ima tekst', () => {
+  const d = fixture('bot-outbox.sample.json');
+  d[0].reply = '  ';
+  assert.match(botOutboxErrors(d).join('\n'), /\[0\].*reply.*prazan/);
+});
+
+test('bot state: najviše 1.000 stavki u done, bez razloga i autora', () => {
+  const d = fixture('bot-state.sample.json');
+  d.done = Array.from({ length: 1001 }, (_, i) => ({ id: `c${i}`, at: '2026-12-09T02:19:40.000Z', posted: false }));
+  assert.match(botStateErrors(d).join('\n'), /done.*1001.*1000/);
+
+  const e = fixture('bot-state.sample.json');
+  e.version = 2;
+  e.last_ok_started_at = 'nekad';
+  e.done[0].reason = 'link';
+  e.done[1].posted = 'da';
+  const errs = botStateErrors(e).join('\n');
+  assert.match(errs, /version/);
+  assert.match(errs, /last_ok_started_at/);
+  assert.match(errs, /done\[0\].*reason/);
+  assert.match(errs, /done\[1\].*posted/);
+  assert.deepEqual(botStateErrors({ version: 1, last_ok_started_at: null, done: [] }), []);
+});
+
+test('bot/videos.json u repou: svaki ključ je YouTube ID, svaki slug postoji u episodes/', () => {
+  const videos = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'bot', 'videos.json'), 'utf8'));
+  assert.deepEqual(botVideosErrors(videos, EPISODE_SLUGS), []);
+  assert.ok(Object.keys(videos).length >= 40, 'mapa pokriva duge videe i Shortove sa snimka 5. dec');
 });
