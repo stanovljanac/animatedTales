@@ -27,6 +27,7 @@
 | Krediti / budžet | `reference/google-ai-plus.md` |
 | Statistika kanala / šta publika gleda | `analytics/report.md` (posle `yt-stats.mjs`), `TECH.md` §5.8 |
 | Upload, prevodi, backup | `TECH.md` §5.10–5.12, `reference/schemas.md` §7 |
+| Bot za komentare | `TECH.md` §5.13, `bot/rules.md`, `bot/faq.md`, `reference/schemas.md` §8 |
 
 ## 2. Uloge: ko radi šta
 
@@ -50,6 +51,7 @@
 | Medium | **vlasnik** pokreće objavu ručno (posle javnog videa); Task Scheduler ukinut 23. nov 2026 | `--check`, `--status`; `--post` samo na izričit zahtev | `--sweep`, `--install-task` (ne vraćati zadatak bez zahteva) |
 | Shortovi | agent + alat | posle thumbnailova, bez zahteva: `shorts.md`/`shorts.json`, renderovati **montažu** | renderovati običan rez (radi vlasnik u editoru) |
 | sajt kanala | **vlasnik** | pripremiti unos za `data.js` | menjati zaseban repo bez zahteva |
+| YouTube bot (odgovori na komentare) | alat + GitHub Actions, noću; bot sam objavljuje kategorije a–d sa naloga „Animated Tales Bot" (vlasnik, 9. dec 2026); prijavu bota (`--login`) i tajne radi **vlasnik** | menjati `bot/faq.md`, `bot/rules.md`, `bot/videos.json`; lokalno `yt-reply.mjs --fetch` i `--post --dry-run`; čitati zbirni log posla | otvarati ili ispisivati tokene (`yt-bot-token.json`, tajne); širiti kategorije; dodavati linkove ili `@`; upisivati ime vlasnika ili obećanje u njegovo ime u `bot/`; pravi `--post` sa računara mimo testa koji je vlasnik zatražio |
 | statistika kanala | agent + alat (od 28. nov 2026); OAuth prijavu za Analytics (`--login`) radi **vlasnik** | `yt-stats.mjs` (`--comments`, `--report`, `--check-key`), dopuniti `analytics/map.json`, pročitati izveštaj i komentare, predložiti šta iz toga sledi; `idea-scan.mjs` za M7 (zapis se komituje, beleška u karticu ideje) | menjati težine rubrike zbog ρ bez vlasnika; otvarati ili ispisivati API ključ i `yt-oauth-*.json`; komitovati `yt-analytics.json` |
 
 ## 3. Tvrda pravila (bez izuzetka dok vlasnik ne kaže drugačije)
@@ -130,7 +132,7 @@
 31. **Ne objavljuj ništa spolja** (YouTube, community post, Medium, sajt) i ne troši kredite bez izričitog zahteva; Medium se objavljuje ručno na zahtev vlasnika (`--post`), bez Task Schedulera.
     YouTube upload (`yt-publish.mjs`) pokreće vlasnik, ili agent na izričit zahtev za tu epizodu, i to tek posle `--dry-run`
     koji je vlasnik video; naslov (`--title N`) i thumbnail bira vlasnik; video se otprema privatan, a **javnim ga čini samo
-    vlasnik** (7. dec 2026).
+    vlasnik** (7. dec 2026). Izuzetak: odgovori bota na komentare po §2 (noćni posao `yt-bot`, vlasnik, 9. dec 2026).
 32. **Slike u Flow-u moraju imati ime `shotNN-k`** (k = 1–4): vlasnik filtrira `shotN` i animira redom. `imena 0/4` u logu `flow-images`
     je kvar — prekini, popravi, proveri `flow/flow.json` (sve `renamed`) pre nego što javiš „gotovo". Ne gasi ni jedan prolaz lančano
     (`a; b`): kad prekineš prvi, drugi krene sam.
@@ -147,6 +149,7 @@
 | **Montaža** | proveri sve delove (kontakt-lista) → `assemble` → `qc-report.md` → navedi shotove za regeneraciju |
 | **Publish** | `publish.md` + `medium.md` + `community.md` + `thumbnails.md` po `docs/` (thumbnail = **glavna slika videa**: junak velik i obučen kao obećanje + ime/najveća udica, nikad sporedna scena; prvo kontakt-lista kadrova; community post = prva rečenica je linija za pretragu sa svim glavnim likovima, slika je kadar iz videa: `community.mjs --image` pa pogledaj sliku) → `publish.mjs` dok ne prođe → **kraj:** `flow-images.mjs --thumbnails` (4 slike po promptu, pregled `flow/thumbnails.html`, provera `imena` i `flow/thumbnails.json`) → vlasnik bira → **posle thumbnailova: Shortovi** (red ispod), bez posebnog zahteva; publish nije gotov dok epizoda nema `short/` |
 | **Upload i prevodi** | vlasnik izabrao naslov N i thumbnail → `localize.mjs episodes/<slug> --title N` → `yt-publish.mjs … --title N --thumb <putanja> --dry-run` (pokaži plan i povratni prevod) → OK vlasnika → `yt-publish.mjs` (agent samo na izričit zahtev, §3 „Ne objavljuj ništa spolja") → `disk.mjs --backup <slug>`. Postojeći video: `--video <ID>` (dopuna titlova, lokalizacija, plejlista; naslov, opis i status se ne diraju). TECH §5.10–5.12 |
+| **Objavljen video ili Short** | u istoj sesiji dopuni `bot/videos.json` (ID → slug epizode, i za Short; video koji nije epizoda → `null`; schemas §8.1); `node --test tests/contract.test.mjs`. Bez toga bot ne zna o čemu je video (TECH §5.13) |
 | **Short** | odmah posle thumbnailova: `shorts.md` + `shorts.json` u `short/`; `short.mjs --sheet`; renderuje se samo montaža (el-dorado i mansa-musa su ostali bez Shortova jer je publish stao na thumbnailovima, 27. nov 2026) |
 | **Compilation** | `compile.json` → `compile --dry-run` → `compile` → `assemble` (nula kredita) |
 | **Statistika kanala** | `yt-stats.mjs --comments` (jednom nedeljno, ručno) → `analytics/report.md` → nepovezane videe upiši u `analytics/map.json` → `--report` → kratak nalaz vlasniku (šta raste, šta stoji, šta traže komentari); snimak se komituje, izveštaj ne |

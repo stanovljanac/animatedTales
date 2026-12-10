@@ -21,8 +21,9 @@ Lagana lista **stvarno otvorenih** stavki, stanje 2026-12-07. Zatvoreno → obri
 | KI-06 | **C2** (multi-visual klipovi) je uvek 0: šablon animation prompta nema multi-visual oblik | ignoriši C2 dok se šablon ne proširi |
 | KI-07 | **Medium** ide kroz UI editor: krhko prema promenama Medium-a; link je na opisu slike, ne na slici; neuspeo članak se ne ponavlja u nedogled (`status: "failed"`) | `medium.mjs --dump <url>`, ručna objava |
 | KI-08 | **Flow** nema API-ja: klipovi i izbor slike su ručni; filter odbija klip pa treba Plan B/C | `flow-risk.mjs`, `alternatives.md`, `flow-filter.md` |
-| KI-09 | Nema CI-ja ni `package.json`; testovi se pokreću ručno | `node --test "tests/*.test.mjs"` pre svakog commita |
+| KI-09 | Nema CI-ja za testove ni `package.json`; testovi se pokreću ručno (jedini posao u Actions je `yt-bot`) | `node --test "tests/*.test.mjs"` pre svakog commita |
 | KI-10 | Ručno održavani spisci mogu da odlutaju: `config.json` → `disk.published[]`, `data.js` sajta (ledger, Series, shortsOrder), „Top 5" u `ideas.md` | proveri pri svakoj objavi |
+| KI-14 | **Bot za komentare** (TECH §5.13): `CLAUDE_CODE_OAUTH_TOKEN` važi godinu dana (datum isteka se upisuje ovde kad se tajna postavi, plan Task 12); GitHub gasi zakazan posao posle 60 dana bez aktivnosti repoa; komentari na čekanju (held for review) se ne vide; bot odgovara samo jednom po niti | obnova: `claude setup-token` → `gh secret set CLAUDE_CODE_OAUTH_TOKEN`; ugašen cron: Actions → yt-bot → *Enable workflow* |
 | KI-11 | Legacy epizode (`night-when-rome-almost-fell`, `polynesian-navigation`, `croesus`, `marathon`) nemaju skriptu ni `timing.json`; starije epizode drže `shorts.md` u korenu | ne migrirati bez zahteva |
 
 ## Nepotvrđeno
@@ -32,5 +33,9 @@ Lagana lista **stvarno otvorenih** stavki, stanje 2026-12-07. Zatvoreno → obri
 - **Community post na Google-u**: da post kanala rangira za reči iz prve rečenice je zapažanje SEO praktičara, ne YouTube dokumentacija; posle prvog objavljenog posta (mansa-musa) proveri pretragu za njegovu liniju za pretragu. Ograničenje dužine teksta posta i to da li je link u postu klikabilan nisu potvrđeni u YouTube pomoći (`docs/community.md`).
 - Planovi `plan/C01–C15` navode Veo i „max 10 s po shotu" — istorijski; važi `schemas.md` §5.14 (3–15 s, 3/6 kr/s).
 - **Gemini model** `gemini-2.5-flash` u `config.json` je pretpostavka bez ključa; `localize.mjs --check-key` je prva provera (TECH §5.11).
+- **Bot za komentare** (TECH §5.13): dozvole za `claude -p` u `yt-bot.yml` (`--tools "Read,Write"`, `Edit(bot/run/outbox.json)`
+  pokriva i Write, `dontAsk` odbija čitanje van radnog foldera) su iz dokumentacije Claude Code-a od 10. dec 2026, delom iz
+  sažetka stranice; prva provera je ručni suvi prolaz (`gh workflow run yt-bot.yml -f dry_run=true`). Da YouTube ne zadržava
+  odgovore bota kao spam (bot je Approved user) proverava se u testu uživo (plan Task 11).
 - **`yt-publish`**: da lista otpremanja kanala vraća vlasniku i privatne videe (zaštita od duplog upload-a posle istekle sesije) i
   da odgovor na insert vraća `containsSyntheticMedia` nije provereno na pravom nalogu; cene kvote nisu izmerene (TECH §5.12).

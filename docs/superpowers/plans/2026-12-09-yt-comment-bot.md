@@ -52,7 +52,11 @@ Nije kod; svaki korak ima proverljiv rezultat. Može da teče paralelno sa Tasko
 - [x] **Step 2: Approved user.** YouTube Studio glavnog kanala → Settings → Community → Approved users → nalepi URL bot
   kanala. Rezultat: bot je na listi, pa mu YouTube ne zadržava odgovore kao spam. *9. dec: dodat; vlasnik pominje
   „editor rolu". Ako je bot i pod Settings → Permissions kao Editor, to se skida: botu treba samo Approved users.*
-- [ ] **Step 3: OAuth aplikacija u produkciji.** Google Cloud konzola, projekat `animated-tales` (čiji je
+  *10. dec: Editor skinut, bot je samo u Approved users (vlasnik).*
+- [x] **Step 3: OAuth aplikacija u produkciji.** *10. dec: `/privacy/` objavljen; vlasnik javlja da je aplikacija
+  „In production", neverifikovana (verifikacija se ne podnosi). Test users se ne dodaju: u produkciji lista ne važi, a
+  neverifikovana aplikacija radi do 100 naloga uz ekran upozorenja. Postojeće `yt-stats`/`yt-publish` tokene vlasnik
+  jednom obnavlja sa `--login` (izdati su dok je aplikacija bila u „Testing").* Google Cloud konzola, projekat `animated-tales` (čiji je
   `yt-oauth-client.json`), **prijavljen vlasnikovim glavnim nalogom** (bot nalog nema pristup projektu i dobija
   „You need additional access"; „Request access" se ne šalje). (U „Testing" token ističe za 7 dana; ovo važi i za
   postojeće `yt-stats`/`yt-publish` tokene, pa ih posle objave vlasnik jednom obnovi sa `--login`.)
@@ -72,12 +76,14 @@ Nije kod; svaki korak ima proverljiv rezultat. Može da teče paralelno sa Tasko
   *9. dec: prijavljen `stanovljanac` (vlasnik repoa), scope `repo`.*
 - [x] **Step 6: Test nalog.** *9. dec: test komentare piše vlasnik sa svojih test naloga; važi i pravi komentar
   gledaoca koji stigne u međuvremenu.*
-- [ ] **Step 7: Potvrda FAQ-a.** Pročitaj `bot/faq.md` i odgovori na stavke „za potvrdu" iz poruke od 9. dec
+- [x] **Step 7: Potvrda FAQ-a.** Pročitaj `bot/faq.md` i odgovori na stavke „za potvrdu" iz poruke od 9. dec
   (ime u FAQ-u, uloga ChatGPT-a i OBS-a). Rezultat: agent upisuje ispravke.
   *9. dec upisano: bez imena vlasnika; ChatGPT = drugo mišljenje (provera planova, videa i izbora modela, dodatno
   istraživanje, poređenje prednosti i mana, dopuna činjenica, dodatni izvori); OBS Studio uklonjen, dodati three.js,
   Remotion Studio i HyperFrames; izrada epizode 5–10 dana; obećanje „the creator reads the comments" uklonjeno, umesto
   njega potpis odgovora. Otvoreno: za šta služe three.js, Remotion Studio i HyperFrames (za sada samo na spisku).*
+  *10. dec (vlasnik): three.js, Remotion Studio i HyperFrames su za drugi kanal i skinuti su; alati montaže i zvuka su
+  ffmpeg (rez, zum, prelazi, miks narracije i tišeg zvuka klipova) i Whisper (vremena reči za slike i titlove).*
 - [x] **Step 8: Claude bez treninga.** *9. dec: isključeno.* claude.ai → Settings → Privacy → „Help improve Claude" isključeno (spec 5.8).
   Pre Taska 12.
 
