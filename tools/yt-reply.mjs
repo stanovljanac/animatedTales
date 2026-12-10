@@ -11,6 +11,7 @@
 // Claude-ov outbox je samo predlog: kod proverava citat, dužinu, link i `@`, i sam dodaje potpis.
 // Javni log i grana stanja nose samo zbirne brojeve i ID-jeve komentara, nikad autora ni razlog.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -449,6 +450,42 @@ function readVideos(root) {
   return videos;
 }
 
+// Pečat radnog foldera (bezbednosna provera, 10. dec): Claude čita bot/run/ i sme da piše samo outbox.json,
+// ali ubačeno uputstvo bi moglo da ga navede da izmeni inbox (lažan ID komentara, pa odgovor u tuđoj niti),
+// meta (početak prolaza) ili bazu (lažan citat). --fetch zato potpisuje sve što je napisao HMAC-om sa ključem
+// koji Claude korak nema (refresh token bota), a --post ne objavljuje ništa kad potpis ne odgovara.
+
+const SEAL_FILE = 'seal.json';
+
+/** HMAC nad sirovim bajtovima inbox.json, meta.json i svih fajlova u kb/ (po imenu); nov fajl menja potpis. */
+function runDigest(runDir, key) {
+  const h = crypto.createHmac('sha256', key);
+  const kbDir = path.join(runDir, 'kb');
+  const kb = fs.existsSync(kbDir) ? fs.readdirSync(kbDir).sort().map((n) => path.join('kb', n)) : [];
+  for (const rel of ['inbox.json', 'meta.json', ...kb]) {
+    const file = path.join(runDir, rel);
+    h.update(`${rel.replace(/\\/g, '/')}\0`);
+    h.update(fs.existsSync(file) ? fs.readFileSync(file) : Buffer.from('\u0000nema\u0000'));
+    h.update('\0');
+  }
+  return h.digest('hex');
+}
+
+/** Potpis radnog foldera na kraju --fetch. */
+export function sealRun(runDir, key) {
+  if (!key) throw new Error('nema ključa pečata (refresh token bota)');
+  writeJson(path.join(runDir, SEAL_FILE), { hmac: runDigest(runDir, key) });
+}
+
+/** Da li je radni folder isti kakav ga je --fetch ostavio. */
+export function checkSeal(runDir, key) {
+  const seal = readJsonIf(path.join(runDir, SEAL_FILE));
+  if (!key || typeof seal?.hmac !== 'string') return false;
+  const want = Buffer.from(runDigest(runDir, key), 'hex');
+  const got = Buffer.from(seal.hmac, 'hex');
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
+}
+
 /**
  * Zbirni red za javni log: samo brojevi i šifre razloga, nikad autor, ID ni tekst komentara (spec 5.7).
  * Prepoznaje oblik po polju: `counts` je rezultat `--fetch`, ostalo je rezultat `--post`.
@@ -471,8 +508,9 @@ export function summaryLine(o) {
  * dopuna dobija comments.list pre konačnog izbora (fail-closed u selectInbox). Broj stavki ide i u
  * GITHUB_OUTPUT (`inbox=N`), da posao preskoči Claude-a kad nema šta da se odgovori.
  */
-export async function fetchCommand({ token, fetch: f = fetch, root = ROOT, runDir = path.join(root, 'bot', 'run'), statePath,
+export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = ROOT, runDir = path.join(root, 'bot', 'run'), statePath,
   windowHours = null, now = new Date(), log = console.log, env = process.env }) {
+  if (!sealKey) throw new Error('nema ključa pečata (refresh token bota)');
   const state = readState(statePath);
   const videos = readVideos(root);
   const botId = await botChannelId(token, { fetch: f });
@@ -498,6 +536,7 @@ export async function fetchCommand({ token, fetch: f = fetch, root = ROOT, runDi
     fs.writeFileSync(path.join(runDir, 'kb', `${slug}.md`), buildKb(slug, { root }).text);
   }
   writeJson(path.join(runDir, 'meta.json'), { started_at: now.toISOString(), window_start: since.toISOString(), inbox: inbox.length });
+  sealRun(runDir, sealKey);
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `inbox=${inbox.length}\n`);
 
   log(summaryLine({ counts, inbox, threads: threads.length, unmapped }));
@@ -512,11 +551,17 @@ export async function fetchCommand({ token, fetch: f = fetch, root = ROOT, runDi
  * Izlaz 1 kad je ijedna objava pala, da se prolaz u Actions vidi kao crven; stanje se tada ipak upiše.
  * @returns {Promise<{code: number, result?: object}>}
  */
-export async function postCommand({ token, fetch: f = fetch, root = ROOT, runDir = path.join(root, 'bot', 'run'), statePath,
-  dryRun = false, log = console.log, faqPath = path.join(root, 'bot', 'faq.md') }) {
+export async function postCommand({ token, sealKey = null, fetch: f = fetch, root = ROOT, runDir = path.join(root, 'bot', 'run'),
+  statePath, dryRun = false, log = console.log, faqPath = path.join(root, 'bot', 'faq.md') }) {
   const inbox = readJsonIf(path.join(runDir, 'inbox.json'));
   const meta = readJsonIf(path.join(runDir, 'meta.json'));
   if (!inbox || !meta) { log('nema bot/run/inbox.json ili meta.json — prvo --fetch'); return { code: 1 }; }
+  // Objava bez pečata nikad; suvi hod bez ključa sme (lokalni pregled), a sa ključem se proverava isto.
+  if (!dryRun && !sealKey) { log('nema ključa pečata (refresh token bota) — ništa nije objavljeno'); return { code: 1 }; }
+  if (sealKey && !checkSeal(runDir, sealKey)) {
+    log('pečat bot/run/ ne odgovara: inbox, meta ili baza su menjani posle --fetch — ništa nije objavljeno');
+    return { code: 1 };
+  }
   const inboxErrs = botInboxErrors(inbox);
   if (inboxErrs.length) { log(`inbox.json ne prolazi ugovor: ${inboxErrs.length} grešaka — ponovi --fetch`); return { code: 1 }; }
   let outbox = readJsonIf(path.join(runDir, 'outbox.json'));
@@ -642,13 +687,16 @@ async function main(argv) {
   }
 
   const statePath = path.resolve(ROOT, args.state);
-  // Suvi hod ne zove YouTube, pa radi i bez prijave (lokalni pregled predloga).
-  if (args.cmd === 'post' && args.dryRun) return (await postCommand({ token: null, statePath, dryRun: true })).code;
   const auth = loadBotAuth();
+  // Suvi hod ne zove YouTube, pa radi i bez prijave (lokalni pregled predloga); sa prijavom proverava i pečat.
+  if (args.cmd === 'post' && args.dryRun) {
+    return (await postCommand({ token: null, sealKey: auth.token?.refresh_token ?? null, statePath, dryRun: true })).code;
+  }
   if (auth.error) { console.error(auth.error); return 1; }
+  const sealKey = auth.token.refresh_token;
   const token = await accessToken(auth);
-  if (args.cmd === 'fetch') { await fetchCommand({ token, statePath, windowHours: args.windowHours }); return 0; }
-  return (await postCommand({ token, statePath, dryRun: false })).code;
+  if (args.cmd === 'fetch') { await fetchCommand({ token, sealKey, statePath, windowHours: args.windowHours }); return 0; }
+  return (await postCommand({ token, sealKey, statePath, dryRun: false })).code;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {

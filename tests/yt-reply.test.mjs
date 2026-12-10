@@ -19,7 +19,7 @@ import {
   scriptToNarration, timingToNarration, buildKb,
   SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
   postReply, runPost, nextState,
-  BOT_TOKEN_FILE, parseArgs, loadBotAuth, summaryLine, canExport, fetchCommand, postCommand,
+  BOT_TOKEN_FILE, parseArgs, loadBotAuth, summaryLine, canExport, fetchCommand, postCommand, sealRun, checkSeal,
 } from '../tools/yt-reply.mjs';
 import { botInboxErrors, botStateErrors } from '../tools/contract.mjs';
 import { APP_DIR } from '../tools/yt-stats.mjs';
@@ -448,6 +448,7 @@ test('checkReply: jedan izmišljen citat pored tačnog obara odgovor', () => {
 
 // ---- objava i stanje ----
 
+const SEAL_KEY = 'kljuc-pecata-za-testove';
 const STARTED = '2026-12-10T02:17:00.000Z';
 const EMPTY_STATE = { version: 1, last_ok_started_at: null, done: [] };
 const inboxItem = (id, slug = 'emu-war') => ({ comment_id: id, video_id: 'T1dXXCCkmfI', video_title: 'The Emu War', slug,
@@ -672,7 +673,7 @@ test('fetchCommand: inbox, baza znanja i meta u bot/run/, dopuna niti, naslovi, 
   });
   const lines = [];
   const gh = path.join(d, 'gh-output.txt');
-  const r = await fetchCommand({ token: 't', fetch: f, runDir, statePath: path.join(d, 'state.json'), now: NOW,
+  const r = await fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir, statePath: path.join(d, 'state.json'), now: NOW,
     log: (s) => lines.push(s), env: { GITHUB_OUTPUT: gh } });
 
   const inbox = JSON.parse(fs.readFileSync(path.join(runDir, 'inbox.json'), 'utf8'));
@@ -688,6 +689,7 @@ test('fetchCommand: inbox, baza znanja i meta u bot/run/, dopuna niti, naslovi, 
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(runDir, 'meta.json'), 'utf8')),
     { started_at: NOW.toISOString(), window_start: new Date(NOW - 24 * H).toISOString(), inbox: 2 });
   assert.equal(fs.readFileSync(gh, 'utf8'), 'inbox=2\n');
+  assert.equal(checkSeal(runDir, SEAL_KEY), true, 'fetch zapečati inbox, meta i bazu');
   const comments = f.calls.filter((c) => c.url.pathname.endsWith('/comments'));
   assert.equal(comments.length, 1);
   assert.equal(comments[0].url.searchParams.get('parentId'), 'Ugx.big');
@@ -700,10 +702,10 @@ test('fetchCommand: prozor iz stanja; neispravno stanje zaustavlja prolaz', asyn
   const statePath = path.join(d, 'state.json');
   fs.writeFileSync(statePath, JSON.stringify({ version: 1, last_ok_started_at: iso(NOW - 30 * H), done: [] }));
   const f = routeFetch({ channels: { items: [{ id: BOT }] }, commentThreads: { items: [] }, videos: { items: [] } });
-  await fetchCommand({ token: 't', fetch: f, runDir: path.join(d, 'run'), statePath, now: NOW, log: () => {}, env: {} });
+  await fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir: path.join(d, 'run'), statePath, now: NOW, log: () => {}, env: {} });
   assert.equal(JSON.parse(fs.readFileSync(path.join(d, 'run', 'meta.json'), 'utf8')).window_start, iso(NOW - 30 * H));
   fs.writeFileSync(statePath, JSON.stringify({ version: 1, last_ok_started_at: null, done: [{ id: 'x', reason: 'link' }] }));
-  await assert.rejects(fetchCommand({ token: 't', fetch: f, runDir: path.join(d, 'run'), statePath, now: NOW, log: () => {}, env: {} }),
+  await assert.rejects(fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir: path.join(d, 'run'), statePath, now: NOW, log: () => {}, env: {} }),
     /state/);
 });
 
@@ -713,17 +715,51 @@ function runFolder(t, { inbox, outbox }) {
   const runDir = path.join(d, 'run');
   fs.mkdirSync(path.join(runDir, 'kb'), { recursive: true });
   fs.writeFileSync(path.join(runDir, 'inbox.json'), JSON.stringify(inbox));
-  if (outbox !== undefined) fs.writeFileSync(path.join(runDir, 'outbox.json'), JSON.stringify(outbox));
   fs.writeFileSync(path.join(runDir, 'meta.json'), JSON.stringify({ started_at: STARTED, window_start: iso(NOW - 24 * H), inbox: inbox.length }));
   fs.writeFileSync(path.join(runDir, 'kb', 'emu-war.md'), KB.get('emu-war'));
+  sealRun(runDir, SEAL_KEY); // kao na kraju --fetch; outbox piše Claude posle pečata
+  if (outbox !== undefined) fs.writeFileSync(path.join(runDir, 'outbox.json'), JSON.stringify(outbox));
   return { d, runDir, statePath: path.join(d, 'state.json') };
 }
+
+test('pečat: --post odbija bot/run/ menjan posle --fetch (inbox, meta, baza, nov fajl baze, bez pečata)', async (t) => {
+  const tamper = [
+    (dir) => fs.writeFileSync(path.join(dir, 'inbox.json'), JSON.stringify([inboxItem('c1'), inboxItem('tudji-kanal')])),
+    (dir) => fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ started_at: '2099-01-01T00:00:00.000Z', window_start: STARTED, inbox: 1 })),
+    (dir) => fs.appendFileSync(path.join(dir, 'kb', 'emu-war.md'), '\nThe emus surrendered to the army in 1933.\n'),
+    (dir) => fs.writeFileSync(path.join(dir, 'kb', 'croesus.md'), 'x'),
+    (dir) => fs.rmSync(path.join(dir, 'seal.json')),
+  ];
+  for (const [i, change] of tamper.entries()) {
+    const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')], outbox: [okReply('c1')] });
+    change(runDir);
+    const f = routeFetch({ comments: { id: 'Ugz.new' } });
+    const lines = [];
+    for (const dryRun of [false, true]) {
+      const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun, sealKey: SEAL_KEY, log: (s) => lines.push(s) });
+      assert.equal(r.code, 1, `izmena ${i}, dryRun ${dryRun}`);
+    }
+    assert.equal(f.calls.length, 0, `izmena ${i}`);
+    assert.equal(fs.existsSync(statePath), false);
+    assert.match(lines.join('\n'), /pečat/);
+  }
+});
+
+test('pečat: bez ključa pečata nema objave; suvi hod sme bez ključa', async (t) => {
+  const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')], outbox: [okReply('c1')] });
+  const f = routeFetch({ comments: { id: 'Ugz.new' } });
+  assert.equal((await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, log: () => {} })).code, 1);
+  assert.equal(f.calls.length, 0);
+  assert.equal((await postCommand({ token: null, fetch: f, runDir, statePath, dryRun: true, log: () => {} })).code, 0);
+  assert.equal(checkSeal(runDir, SEAL_KEY), true);
+  assert.equal(checkSeal(runDir, 'drugi-kljuc'), false);
+});
 
 test('postCommand: objavi, upiše stanje i vrati 0', async (t) => {
   const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')], outbox: [okReply('c1')] });
   const f = routeFetch({ comments: { id: 'Ugz.new' } });
   const lines = [];
-  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, log: (s) => lines.push(s) });
+  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, sealKey: SEAL_KEY, log: (s) => lines.push(s) });
   assert.equal(r.code, 0);
   assert.equal(f.calls.length, 1);
   const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
@@ -735,7 +771,7 @@ test('postCommand: objavi, upiše stanje i vrati 0', async (t) => {
 test('postCommand: bez outbox-a uz pun inbox izlazi sa 1 i ne dira stanje', async (t) => {
   const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')] });
   const f = routeFetch({});
-  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, log: () => {} });
+  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, sealKey: SEAL_KEY, log: () => {} });
   assert.equal(r.code, 1);
   assert.equal(f.calls.length, 0);
   assert.equal(fs.existsSync(statePath), false);
@@ -743,7 +779,7 @@ test('postCommand: bez outbox-a uz pun inbox izlazi sa 1 i ne dira stanje', asyn
 
 test('postCommand: prazan inbox bez outbox-a je uspešan prolaz i pomera prozor', async (t) => {
   const { runDir, statePath } = runFolder(t, { inbox: [] });
-  const r = await postCommand({ token: null, fetch: routeFetch({}), runDir, statePath, dryRun: false, log: () => {} });
+  const r = await postCommand({ token: null, fetch: routeFetch({}), runDir, statePath, dryRun: false, sealKey: SEAL_KEY, log: () => {} });
   assert.equal(r.code, 0);
   assert.equal(JSON.parse(fs.readFileSync(statePath, 'utf8')).last_ok_started_at, STARTED);
 });
@@ -752,7 +788,7 @@ test('postCommand: outbox van ugovora izlazi sa 1, bez objave i bez ID-ja u logu
   const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')], outbox: [{ ...okReply('c1'), author: 'x' }] });
   const f = routeFetch({});
   const lines = [];
-  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, log: (s) => lines.push(s) });
+  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, sealKey: SEAL_KEY, log: (s) => lines.push(s) });
   assert.equal(r.code, 1);
   assert.equal(f.calls.length, 0);
   assert.ok(!lines.join('\n').includes('c1'));
@@ -772,7 +808,7 @@ test('postCommand: --dry-run ne objavljuje i ne piše stanje', async (t) => {
 test('postCommand: neuspela objava se upiše u stanje, a izlaz je 1 da se prolaz vidi kao crven', async (t) => {
   const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')], outbox: [okReply('c1')] });
   const f = async (url) => ({ ok: false, status: 403, json: async () => ({ error: { errors: [{ reason: 'forbidden' }] } }), url });
-  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, log: () => {} });
+  const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, sealKey: SEAL_KEY, log: () => {} });
   assert.equal(r.code, 1);
   const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
   assert.deepEqual(state.done.map((x) => [x.id, x.posted]), [['c1', false]]);

@@ -1539,6 +1539,7 @@ proverava `tests/check-fixtures.mjs`. Svi ugovori su **zatvoreni**: nepoznato po
 | `bot/run/inbox.json` | `--fetch` | Claude, `--post` | nikad se ne komituje (`.gitignore`) |
 | `bot/run/kb/<slug>.md` | `--fetch` (generisano, ne menja se) | Claude, `--post` | nikad se ne komituje |
 | `bot/run/meta.json` | `--fetch` (`started_at` prolaza) | `--post` | nikad se ne komituje |
+| `bot/run/seal.json` | `--fetch` (`{hmac}` nad inbox, meta i `kb/`) | `--post` (bez poklapanja nema objave) | nikad se ne komituje |
 | `bot/run/outbox.json` | Claude | `--post` | nikad se ne komituje |
 | `bot/state.json` | `--post` | `--fetch` | grana `bot-state` (javna), nikad `main` |
 
@@ -1594,3 +1595,7 @@ razlog preskakanja.
 svake objave; Claude ne može da ga zaobiđe sadržajem outbox-a.
 
 **3. Claude korak nema ni YouTube tajne ni `GITHUB_TOKEN`**; `--fetch` i `--post` nemaju Claude token.
+
+**4. `bot/run/` je zapečaćen.** `--fetch` potpisuje `inbox.json`, `meta.json` i sve u `kb/` HMAC-om
+(ključ je refresh token bota, koji Claude korak nema). `--post` ne objavljuje ništa kad potpis ne
+odgovara: izmenjen inbox bi značio odgovor u tuđoj niti, izmenjena baza lažan citat (10. dec 2026).
