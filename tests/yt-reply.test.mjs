@@ -9,11 +9,14 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
   WINDOW_HOURS, WINDOW_CAP_HOURS, MAX_PAGES, MAX_REPLIES, DONE_CAP, MAIN_CHANNEL, TEXT_MAX,
   windowStart, needsAllReplies, selectInbox,
   ytRequest, fetchThreads, fetchReplies, botChannelId, fetchTitles,
+  scriptToNarration, timingToNarration, buildKb,
 } from '../tools/yt-reply.mjs';
 
 const H = 3600_000;
@@ -281,4 +284,54 @@ test('fetchTitles: naslovi videa u paketima od 50 (videos.list)', async () => {
   const none = fakeFetch([{}]);
   assert.deepEqual(await fetchTitles([], 't', { fetch: none }), {});
   assert.equal(none.calls.length, 0);
+});
+
+// ---- baza znanja po epizodi ----
+
+const FIX = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+
+test('scriptToNarration: bez audio tagova, HTML komentara i markdown naslova, razmaci sažeti', () => {
+  assert.equal(scriptToNarration('[thoughtful] Croesus asked. <!-- x -->\n## Beat 2\nThe god answered.'),
+    'Croesus asked. The god answered.');
+});
+
+test('timingToNarration: rečenice spojene razmakom', () => {
+  assert.equal(timingToNarration({ sentences: [{ text: 'A.' }, { text: 'B.' }] }), 'A. B.');
+});
+
+test('buildKb: fixture sa svim izvorima ima pet odeljaka, redom, i ništa ne fali', () => {
+  const { text, missing } = buildKb('kb-episode', { dir: path.join(FIX, 'kb-episode') });
+  assert.deepEqual(missing, []);
+  assert.ok(text.startsWith('<!-- generisano: yt-reply --fetch; ne menjati -->\n'));
+  const heads = ['# The Oracle and the King (bot fixture)', '## Description', '## Narration', '## Research', '## Claims'];
+  const at = heads.map((h) => text.indexOf(`\n${h}\n`));
+  assert.ok(at.every((i) => i > 0), `svi naslovi: ${at}`);
+  assert.deepEqual([...at].sort((a, b) => a - b), at, 'redosled odeljaka');
+  assert.match(text, /Croesus asked the oracle whether to attack Persia\. The answer was true, and it ruined him\./);
+  assert.match(text, /Croesus asked the oracle at Delphi whether he should attack Persia\. The god answered that a great empire would fall\./);
+  assert.match(text, /Croesus sent gifts to Delphi before asking his question/);
+  assert.match(text, /TRADITION.*The oracle told Croesus that if he attacked Persia, a great empire would fall\./);
+  assert.doesNotMatch(text, /\[thoughtful\]|ALT 1|never spoken|Chapters:|#AnimatedTales/);
+});
+
+test('buildKb: šta fali piše se u zaglavlje i u missing (fixture bez izvora)', () => {
+  const { text, missing } = buildKb('good-episode', { dir: path.join(FIX, 'good-episode') });
+  assert.deepEqual(missing, ['publish.md', 'script.md', 'timing.json', 'research.md', 'claims.json']);
+  assert.match(text, /<!-- nedostaje: publish\.md, script\.md, timing\.json, research\.md, claims\.json -->/);
+  assert.match(text, /\n# Good Episode \(lint fixture\)\n/);
+  assert.doesNotMatch(text, /## Narration|## Research/);
+});
+
+test('buildKb: stara epizoda bez skripte uzima narraciju iz timing.json (marathon)', () => {
+  const { text, missing } = buildKb('marathon');
+  assert.match(text, /In 490 BC, a Persian army landed at Marathon\./);
+  assert.match(text, /\n## Research\n/);
+  assert.ok(!missing.includes('timing.json') && !missing.includes('research.md'));
+  assert.ok(missing.includes('script.md'), 'skripta nedostaje, narracija dolazi iz timing.json');
+});
+
+test('buildKb: emu-war nosi narraciju iz script.md bez audio tagova', () => {
+  const { text } = buildKb('emu-war');
+  assert.match(text, /Australia sent soldiers with machine guns to defeat a bird\./);
+  assert.doesNotMatch(text, /\[chuckles\]/);
 });

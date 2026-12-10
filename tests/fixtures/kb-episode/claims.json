@@ -1,0 +1,14 @@
+{
+  "sources": [
+    { "id": "S1", "title": "Herodotus, Histories", "url": null, "kind": "primary", "status": "summary", "cache": null }
+  ],
+  "claims": [
+    {
+      "id": "C1", "category": "TRADITION", "weight": "E",
+      "text": "The oracle told Croesus that if he attacked Persia, a great empire would fall.",
+      "support": [{ "source": "S1", "quote": "a great empire would fall" }],
+      "variants": [], "script_says": ["The god answered that a great empire would fall."]
+    }
+  ],
+  "terms": {}
+}

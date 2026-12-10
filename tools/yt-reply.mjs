@@ -11,9 +11,13 @@
 // Claude-ov outbox je samo predlog: kod proverava citat, dužinu, link i `@`, i sam dodaje potpis.
 // Javni log i grana stanja nose samo zbirne brojeve i ID-jeve komentara, nikad autora ni razlog.
 
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { stripAudioTags } from './audio-tags.mjs';
 import { BOT_DONE_CAP } from './contract.mjs';
-import { CHANNEL } from './medium.mjs';
-import { API, apiErrorMessage, errorReason } from './yt-stats.mjs';
+import { CHANNEL, descriptionOf } from './medium.mjs';
+import { API, ROOT, apiErrorMessage, errorReason } from './yt-stats.mjs';
 
 // ------------------------------------------------------------------ konstante prolaza
 
@@ -196,4 +200,62 @@ export async function fetchTitles(ids, token, { fetch: f = fetch } = {}) {
     for (const v of res.items ?? []) titles[v.id] = v.snippet?.title ?? '';
   }
   return titles;
+}
+
+// ------------------------------------------------------------------ baza znanja po epizodi (spec 5.4)
+
+export const KB_HEADER = '<!-- generisano: yt-reply --fetch; ne menjati -->';
+
+/**
+ * Narracija iz `script.md` kako je izgovorena: bez HTML komentara (glas, ALT outro, beleške), audio tagova
+ * (isti `stripAudioTags` kao `align.mjs`) i markdown naslova (`## OUTRO` nije izgovoren, tekst ispod jeste).
+ */
+export function scriptToNarration(md) {
+  const noComments = String(md).replace(/<!--[\s\S]*?-->/g, ' ');
+  return stripAudioTags(noComments).replace(/^#{1,6}\s.*$/gm, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Narracija starih epizoda bez skripte: rečenice iz `timing.json` (ASR prepis, `align.mjs --asr-script`). */
+export const timingToNarration = (timing) => (timing?.sentences ?? []).map((s) => s.text).join(' ');
+
+const readIf = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/^﻿/, '') : null);
+
+/**
+ * Baza znanja jedne epizode, iz komitovanih fajlova, pri svakom prolazu (nikad ručno). Citat odgovora tipa a
+ * mora doslovno da stoji ovde, pa baza nosi samo ono što epizoda zaista kaže: naslov, opis videa, narraciju,
+ * ceo research i tvrdnje iz `claims.json`. Šta fali piše se u zaglavlje, da se vidi koja epizoda je slaba.
+ * @param {string} slug
+ * @param {{root?: string, dir?: string}} [o] `dir` zamenjuje `root/episodes/<slug>` (fixture-i)
+ * @returns {{text: string, missing: string[]}}
+ */
+export function buildKb(slug, { root = ROOT, dir = path.join(root, 'episodes', slug) } = {}) {
+  const missing = [];
+  const sections = [];
+  const episode = JSON.parse(readIf(path.join(dir, 'episode.json')) ?? '{}');
+
+  const desc = descriptionOf(readIf(path.join(dir, 'publish.md')) ?? '');
+  if (desc) sections.push(['Description', desc]);
+  else missing.push('publish.md');
+
+  const script = readIf(path.join(dir, 'script.md'));
+  const timing = readIf(path.join(dir, 'timing.json'));
+  if (script === null) missing.push('script.md');
+  if (script !== null) sections.push(['Narration', scriptToNarration(script)]);
+  else if (timing !== null) sections.push(['Narration', timingToNarration(JSON.parse(timing))]);
+  else missing.push('timing.json');
+
+  const research = readIf(path.join(dir, 'research.md'));
+  if (research !== null) sections.push(['Research', research.trim()]);
+  else missing.push('research.md');
+
+  const claimsText = readIf(path.join(dir, 'claims.json'));
+  let claims = null;
+  try { claims = claimsText === null ? null : JSON.parse(claimsText); } catch { claims = null; }
+  if (claims?.claims?.length) sections.push(['Claims', claims.claims.map((c) => `- (${c.category}) ${c.text}`).join('\n')]);
+  else missing.push('claims.json');
+
+  const head = [KB_HEADER];
+  if (missing.length) head.push(`<!-- nedostaje: ${missing.join(', ')} -->`);
+  const body = sections.map(([h, t]) => `## ${h}\n\n${t}\n`).join('\n');
+  return { text: `${head.join('\n')}\n# ${episode.title ?? slug}\n\n${body}`, missing };
 }
