@@ -319,3 +319,78 @@ export function checkReply(entry, { inboxById, kbBySlug, faq }) {
   }
   return { ok: true, text: `${reply}${SIGNATURE}` };
 }
+
+// ------------------------------------------------------------------ objava i stanje (spec 5.5, 5.6)
+
+/** Odgovor u niti (comments.insert, 50 jedinica). Vraća ID novog komentara. */
+export async function postReply({ parentId, text, token, fetch: f = fetch }) {
+  const res = await ytRequest('POST', 'comments', { part: 'snippet' }, token,
+    { fetch: f, body: { snippet: { parentId, textOriginal: text } } });
+  return res.id;
+}
+
+/**
+ * Novo stanje: `done` dopunjen i skraćen na DONE_CAP najnovijih; prozor (`last_ok_started_at`) se pomera
+ * samo posle potpuno uspešnog prolaza, inače sledeći prolaz ponovo čita isti prozor, a `done` ga čuva od
+ * duplih odgovora.
+ */
+export function nextState(state, { startedAt, ok, done }) {
+  return {
+    version: 1,
+    last_ok_started_at: ok ? startedAt : (state.last_ok_started_at ?? null),
+    done: [...(state.done ?? []), ...done].slice(-DONE_CAP),
+  };
+}
+
+/**
+ * Objava po outbox-u, redom. Komentar čiji je ID već u stanju se preskače bez poziva (ponovljen `--post`,
+ * ručni prolaz posle crona). Svaki obrađen komentar iz inbox-a ide u `done`: objavljen sa `posted: true`,
+ * preskočen, odbijen i neuspeo sa `false`, pa se isti komentar ne procenjuje ponovo; neuspela objava se ne
+ * ponavlja, jer je odgovor možda ipak stigao (timeout) i ponovljen bi bio dupli. Posle MAX_REPLIES objava
+ * ostatak ostaje neobrađen, a prozor se ne pomera. Log dobija samo zbirne brojeve; u `--dry-run` i
+ * predložene odgovore (tekst bota, bez autora i ID-ja), a stanje se ne menja.
+ * @returns {Promise<{state: object, posted: number, rejected: number, skipped: number, failed: number,
+ *   reasons: Record<string, number>}>}
+ */
+export async function runPost({ inbox, outbox, kbBySlug, faq, state, token, fetch: f = fetch, dryRun = false,
+  startedAt, log = console.log, now = () => new Date() }) {
+  const inboxById = new Map(inbox.map((i) => [i.comment_id, i]));
+  const seen = new Set((state.done ?? []).map((d) => d.id));
+  const done = [];
+  const reasons = {};
+  let posted = 0; let rejected = 0; let skipped = 0; let failed = 0; let capped = false;
+  const mark = (id, ok) => {
+    if (!inboxById.has(id) || seen.has(id)) return;
+    seen.add(id);
+    done.push({ id, at: now().toISOString(), posted: ok });
+  };
+  for (const e of outbox) {
+    if (seen.has(e?.comment_id)) { skipped++; continue; }
+    if (e?.decision !== 'reply') { skipped++; mark(e?.comment_id, false); continue; }
+    const r = checkReply(e, { inboxById, kbBySlug, faq });
+    if (!r.ok) {
+      rejected++;
+      reasons[r.why] = (reasons[r.why] ?? 0) + 1;
+      mark(e.comment_id, false);
+      continue;
+    }
+    if (posted >= MAX_REPLIES) { capped = true; skipped++; continue; }
+    if (dryRun) {
+      posted++;
+      log(`--- predlog ${posted} (${e.category}) ---\n${r.text}`);
+      continue;
+    }
+    try {
+      await postReply({ parentId: e.comment_id, text: r.text, token, fetch: f });
+      posted++;
+      mark(e.comment_id, true);
+    } catch {
+      // Ni razlog ni ID ne idu u javni log; zbirni broj `failed` kaže da treba pogledati ručno.
+      failed++;
+      mark(e.comment_id, false);
+    }
+  }
+  if (dryRun) return { state, posted, rejected, skipped, failed, reasons };
+  const ok = failed === 0 && !capped;
+  return { state: nextState(state, { startedAt, ok, done }), posted, rejected, skipped, failed, reasons };
+}

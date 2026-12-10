@@ -18,7 +18,9 @@ import {
   ytRequest, fetchThreads, fetchReplies, botChannelId, fetchTitles,
   scriptToNarration, timingToNarration, buildKb,
   SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
+  postReply, runPost, nextState,
 } from '../tools/yt-reply.mjs';
+import { botStateErrors } from '../tools/contract.mjs';
 
 const H = 3600_000;
 const NOW = new Date('2026-12-10T02:17:00.000Z');
@@ -422,6 +424,105 @@ test('checkReply: jedan izmišljen citat pored tačnog obara odgovor', () => {
   const r = checkReply(entry({ evidence: [{ file: 'kb/emu-war.md', quote: EMU_QUOTE },
     { file: 'kb/emu-war.md', quote: 'Twenty emus were awarded medals of honour.' }] }), CHECK);
   assert.equal(r.why, 'citat-nije-u-bazi');
+});
+
+// ---- objava i stanje ----
+
+const STARTED = '2026-12-10T02:17:00.000Z';
+const EMPTY_STATE = { version: 1, last_ok_started_at: null, done: [] };
+const inboxItem = (id, slug = 'emu-war') => ({ comment_id: id, video_id: 'T1dXXCCkmfI', video_title: 'The Emu War', slug,
+  text: 'Q?', published_at: '2026-12-09T20:00:00Z' });
+const okReply = (id) => entry({ comment_id: id });
+const POSTED = (i) => ({ id: `Ugz.reply.${i}` });
+
+/** runPost nad zadatim ulazom, sa lažnim fetch-om koji vraća `responses` redom. */
+async function post({ inbox, outbox, state = EMPTY_STATE, responses = [POSTED(1), POSTED(2), POSTED(3)], dryRun = false }) {
+  const f = fakeFetch(responses);
+  const lines = [];
+  const res = await runPost({ inbox, outbox, kbBySlug: KB, faq: FAQ, state, token: 't', fetch: f, dryRun,
+    startedAt: STARTED, log: (s) => lines.push(s) });
+  return { ...res, calls: f.calls, lines };
+}
+
+test('postReply: POST comments?part=snippet sa parentId i tekstom, vraća ID novog komentara', async () => {
+  const f = fakeFetch([{ id: 'Ugz.new' }]);
+  assert.equal(await postReply({ parentId: 'emu', text: 'Hi', token: 't', fetch: f }), 'Ugz.new');
+  assert.equal(f.calls[0].init.method, 'POST');
+  assert.equal(f.calls[0].url.pathname.endsWith('/comments'), true);
+  assert.equal(f.calls[0].url.searchParams.get('part'), 'snippet');
+  assert.deepEqual(JSON.parse(f.calls[0].init.body), { snippet: { parentId: 'emu', textOriginal: 'Hi' } });
+});
+
+test('runPost: odgovor, preskok i odgovor sa linkom → tačno jedna objava, sva tri ID-ja u stanju', async () => {
+  const inbox = [inboxItem('c1'), inboxItem('c2'), inboxItem('c3')];
+  const outbox = [okReply('c1'), { comment_id: 'c2', decision: 'skip', category: 'other', reply: '', evidence: [], reason: 'x' },
+    entry({ comment_id: 'c3', category: 'd', reply: 'See example.com', evidence: [] })];
+  const r = await post({ inbox, outbox });
+  assert.equal(r.calls.length, 1);
+  assert.equal(JSON.parse(r.calls[0].init.body).snippet.textOriginal, `${okReply('c1').reply}${SIGNATURE}`);
+  assert.deepEqual([r.posted, r.rejected, r.skipped], [1, 1, 1]);
+  assert.deepEqual(r.state.done.map((d) => [d.id, d.posted]), [['c1', true], ['c2', false], ['c3', false]]);
+  assert.equal(r.state.last_ok_started_at, STARTED);
+  assert.deepEqual(botStateErrors(r.state), []);
+});
+
+test('runPost: drugi prolaz nad istim ulazom i novim stanjem ne objavljuje ništa (Review Focus 3)', async () => {
+  const inbox = [inboxItem('c1'), inboxItem('c2')];
+  const outbox = [okReply('c1'), okReply('c2')];
+  const first = await post({ inbox, outbox });
+  assert.equal(first.calls.length, 2);
+  const second = await post({ inbox, outbox, state: first.state });
+  assert.equal(second.calls.length, 0);
+  assert.equal(second.posted, 0);
+  assert.equal(second.state.done.length, 2, 'stanje bez duplih ID-jeva');
+});
+
+test('runPost: --dry-run ne zove API, ispisuje predlog sa potpisom i ne menja stanje', async () => {
+  const state = { version: 1, last_ok_started_at: '2026-12-09T02:17:00.000Z', done: [] };
+  const r = await post({ inbox: [inboxItem('c1')], outbox: [okReply('c1')], state, dryRun: true });
+  assert.equal(r.calls.length, 0);
+  assert.ok(r.lines.some((l) => l.includes(SIGNATURE.trim())), 'log nosi tekst sa potpisom');
+  assert.deepEqual(r.state, state);
+});
+
+test('runPost: najviše 20 objava po prolazu, a ostatak ostaje neobrađen za sledeći', async () => {
+  const ids = Array.from({ length: 25 }, (_, i) => `c${i}`);
+  const r = await post({ inbox: ids.map((id) => inboxItem(id)), outbox: ids.map(okReply),
+    responses: ids.map((_, i) => POSTED(i)) });
+  assert.equal(r.calls.length, 20);
+  assert.equal(r.posted, 20);
+  assert.equal(r.state.done.length, 20);
+  assert.equal(r.state.last_ok_started_at, null, 'prolaz koji nije stigao do kraja ne pomera prozor');
+});
+
+test('runPost: pad jedne objave ne zaustavlja prolaz; ID ide u stanje sa posted:false', async () => {
+  const bad = { status: 400, body: { error: { code: 400, message: 'no', errors: [{ reason: 'operationNotSupported' }] } } };
+  const r = await post({ inbox: [inboxItem('c1'), inboxItem('c2'), inboxItem('c3')], outbox: [okReply('c1'), okReply('c2'), okReply('c3')],
+    responses: [POSTED(1), bad, POSTED(3)] });
+  assert.equal(r.calls.length, 3);
+  assert.equal(r.posted, 2);
+  assert.equal(r.failed, 1);
+  assert.deepEqual(r.state.done.map((d) => [d.id, d.posted]), [['c1', true], ['c2', false], ['c3', true]]);
+  assert.equal(r.state.last_ok_started_at, null, 'delimičan neuspeh upiše objavljeno, a prozor ostaje');
+});
+
+test('runPost: log nosi samo zbirne brojeve, bez ID-ja komentara i razloga', async () => {
+  const outbox = [okReply('c1'), entry({ comment_id: 'c2', category: 'd', reply: 'See example.com', evidence: [] })];
+  const r = await post({ inbox: [inboxItem('c1'), inboxItem('c2')], outbox });
+  assert.ok(r.lines.every((l) => !l.includes('c1') && !l.includes('c2')), r.lines.join('\n'));
+  assert.deepEqual(r.reasons, { link: 1 });
+});
+
+test('nextState: ok pomera prozor, neuspeh ne; done čuva 1.000 najnovijih', () => {
+  const s = { version: 1, last_ok_started_at: '2026-12-09T02:17:00.000Z',
+    done: Array.from({ length: 1000 }, (_, i) => ({ id: `o${i}`, at: STARTED, posted: false })) };
+  const add = Array.from({ length: 5 }, (_, i) => ({ id: `n${i}`, at: STARTED, posted: true }));
+  assert.equal(nextState(s, { startedAt: STARTED, ok: false, done: add }).last_ok_started_at, '2026-12-09T02:17:00.000Z');
+  const n = nextState(s, { startedAt: STARTED, ok: true, done: add });
+  assert.equal(n.last_ok_started_at, STARTED);
+  assert.equal(n.done.length, 1000);
+  assert.equal(n.done[0].id, 'o5');
+  assert.equal(n.done.at(-1).id, 'n4');
 });
 
 test('checkReply: svaki oblik linka iz Review Focus 1 obara odgovor', () => {
