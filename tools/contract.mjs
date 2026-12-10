@@ -826,7 +826,7 @@ export function localizeSourceHash({ publishText, srt, titleN }) {
 }
 
 /**
- * Tuđ tekst za ispis u terminalu (naslovi iz pretrage, odgovor Gemini-ja, živi naslov sa YouTube-a): bez
+ * Tuđ tekst za ispis u terminalu (naslovi iz pretrage, živi naslov sa YouTube-a): bez
  * kontrolnih znakova (ANSI, novi red), bez backtickova, jedan red, najviše `max` znakova. Ispis čita i
  * agent, pa tuđ tekst ne sme da izgleda kao nov red ili markdown (7. dec 2026). Fajlovi čuvaju doslovan tekst.
  */

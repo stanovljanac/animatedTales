@@ -1,49 +1,59 @@
 // tools/localize.mjs
 //
-// Prevod izabranog naslova, opisa i titlova epizode na španski, brazilski portugalski i hindi (es/pt/hi),
-// kroz **besplatan Gemini API ključ** iz AI Studija (projekat bez billinga). Faza 5, 6. dec 2026.
+// Prevod izabranog naslova, opisa i titlova epizode na španski, brazilski portugalski i hindi (es/pt/hi).
+// Prevode Claude agenti u Claude Code-u, a ovaj alat priprema zadatke, proverava prevode i upisuje ih.
 //
-//   node tools/localize.mjs episodes/<slug> --title N [--force]
-//   node tools/localize.mjs --check-key
+//   node tools/localize.mjs episodes/<slug> --title N --prepare [--force]   zadaci u .cache/localize/
+//   node tools/localize.mjs episodes/<slug> --title N --check [text|es|pt|hi]   provera nacrta, bez upisa
+//   node tools/localize.mjs episodes/<slug> --title N --import               provera svega + upis u localize/
 //
-// Pet zahteva po epizodi: (1) naslov N + ceo opis → tri jezika + rečnik imena; (2–4) titlovi po jeziku
-// kao niz {i, text} uz rečnik — vremena se ne šalju, vraćaju se iz originala; (5) povratni prevod
-// naslova i opisa na engleski, za oko vlasnika. Svaki odgovor prolazi čiste provere (ispod); kad padne,
-// ide **jedan** popravni zahtev sa spiskom grešaka, a kad ni on ne prođe, ništa se ne upisuje.
+// Zašto agenti, a ne API (odluka vlasnika, 11. dec 2026): do tada je prevodio besplatan Gemini ključ. Na
+// greek-gods-compilation je prošao tek iz šestog pokušaja posle 14 neuspelih: besplatan nivo često vraća
+// HTTP 503 jer prednost imaju plaćeni korisnici, ponekad neispravan JSON, a rečnik imena mu odluta od
+// sopstvenog prevoda. Ključ je obrisan, Gemini se više ne koristi. Prevod na pretplati ne košta novac,
+// troši samo limit.
+//
+// Tok (TECH §5.11):
+//   1. --prepare      → .cache/localize/task-text.md: glavni agent piše text.json (rečnik imena + naslov
+//                       i opis na tri jezika). Rečnik pravi jedan agent, da sva tri jezika imaju ista imena.
+//   2. --prepare      → kad text.json prođe proveru: task-es.md, task-pt.md, task-hi.md, po jedan za
+//                       subagenta. Subagent prevodi titlove sa gotovim rečnikom i radi **povratni prevod**
+//                       naslova i opisa svog jezika. Povratni prevod tako radi neko ko nije prevodio, pa
+//                       je nezavisna provera smisla za vlasnika.
+//   3. --check <deo>  → subagent sam proveri svoj cues.<lang>.json pre nego što javi da je gotov.
+//   4. --import       → sve provere nad svim nacrtima; upis tek kad sve prođe. Pad jednog jezika traži
+//                       ponavljanje samo tog jezika.
 //
 // Provere (BLOCKING za alat): isti broj i indeksi titlova, bez praznih; granice YouTube-a (contract.mjs);
 // iste m:ss linije chaptera u opisu; rečnik dosledan; **brojevi** — smer original → prevod: svaki broj
 // zapisan ciframa u originalu mora postojati u prevodu istog teksta, poredi se vrednost (9,860 = 9.860 =
 // 9 860; devanagari cifre se svode na 0–9). Brojevi rečima se ne proveravaju, a višak cifara nije greška
 // („twenty thousand" sme da postane „20.000"). Naše skripte ključne brojke i godine pišu ciframa.
-// Smisao svake rečenice se NE proverava: bez prevoda gledaoci dobijaju YouTube-ov automatski prevod koji
-// niko ne proverava.
+// Smisao rečenice alat ne proverava: za to je povratni prevod, koji čita agent pa vlasnik.
 //
-// Šta Gemini dobija: samo izabrani naslov, opis (bez hashtagova) i tekst titlova epizode koja se
-// objavljuje — sve to ionako postaje javno. Besplatan nivo: Google sme da koristi ulaz i izlaz za razvoj
-// proizvoda, pa se nikad ne šalju ključevi, analitika, komentari, research ni skripte (schemas.md §7.3/5).
+// Zadaci nose samo izabrani naslov, opis (bez hashtagova) i tekst titlova: prevodiocu ne trebaju skripta
+// ni research, a tekst titlova već nosi sve što se kaže. Vremena titlova se ne šalju; vraćaju se iz originala.
 //
-// Izlaz: episodes/<slug>/localize/meta.json + subtitles.<lang>.srt (komituju se). Ključ: promenljiva
-// GEMINI_API_KEY ili %LOCALAPPDATA%\AnimatedTales\gemini-api-key.txt. Model: config.json → gemini.model.
+// Izlaz: episodes/<slug>/localize/meta.json + subtitles.<lang>.srt (komituju se). Nacrti u
+// episodes/<slug>/.cache/localize/ se ne komituju.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { YT_LANGS, localizeMetaErrors, localizeSourceHash, safeLine, ytTextErrors } from './contract.mjs';
+import { YT_LANGS, localizeMetaErrors, localizeSourceHash, ytTextErrors } from './contract.mjs';
 import { nameRe, parseChapters, parseDescription, parseTitles, wrapLines } from './publish.mjs';
-import { APP_DIR } from './yt-stats.mjs';
 
-export const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/';
-/** Verzija promptova ispod. Beleži se u meta.json; promena ne obara stare prevode. */
-export const PROMPT_VERSION = 1;
-export const GEMINI_KEY_ENV = 'GEMINI_API_KEY';
-export const GEMINI_KEY_FILE = path.join(APP_DIR, 'gemini-api-key.txt');
+/**
+ * Verzija zadataka ispod. Beleži se u meta.json; promena ne obara stare prevode.
+ * 1 = Gemini (7. dec 2026), 2 = Claude agenti (11. dec 2026).
+ */
+export const PROMPT_VERSION = 2;
+/** Nacrti i zadaci, relativno prema folderu epizode. `.cache/` je u .gitignore. */
+export const WORK_DIR = path.join('.cache', 'localize');
 
 /** YouTube `pt` je opšti portugalski (`pt-PT` je zaseban, i18nLanguages.list 7. dec 2026) → brazilski. */
 export const LANG_NAMES = { es: 'Spanish', pt: 'Brazilian Portuguese', hi: 'Hindi' };
-
-const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 // ------------------------------------------------------------------ provere
 
@@ -137,13 +147,24 @@ export function buildSrt(cues, texts) {
   return cues.map((c, k) => `${c.i}\n${c.time}\n${wrapCue(String(texts[k]).replace(/\s+/g, ' ').trim()).join('\n')}\n`).join('\n');
 }
 
-// ------------------------------------------------------------------ promptovi
+// ------------------------------------------------------------------ zadaci za agente
 
 const NUMBERS_RULE = '- Write every number with the digits 0-9, also in Hindi: never Devanagari digits, never number words, never Roman numerals. '
   + 'Keep every number that the English text writes with digits.';
 
-export function titlePrompt({ title, description }) {
-  return `TASK: TITLE_DESCRIPTION
+// Dve greške Gemini prevoda greek-gods-compilation (10. dec 2026) postale su pravila: hindi „ओलंपिक"
+// (Olimpijske igre) za planinu Olimp i pt „tirar a sorte grande" (dobiti glavni zgoditak) za „vući kocku".
+const NAME_RULE = '- A proper name is translated as that name, never as a similar common word (Olympus is a mountain, not the Olympic Games).';
+const IDIOM_RULE = '- Prefer plain wording to idioms: an idiom can mean something else (Portuguese "tirar a sorte grande" means "to win the jackpot", not "to draw lots").';
+
+const fence = (obj) => `\`\`\`json\n${JSON.stringify(obj, null, 1)}\n\`\`\``;
+const posix = (p) => String(p).replace(/\\/g, '/');
+
+/** Zadatak za glavnog agenta: rečnik imena + naslov i opis na tri jezika → text.json. */
+export function textTask({ title, description }, { dirRel, titleN }) {
+  const d = posix(dirRel);
+  return `# Task: translate the title and description (Animated Tales, es/pt/hi)
+
 You translate the YouTube title and description of one video from the English history and mythology channel "Animated Tales" into Spanish (es), Brazilian Portuguese (pt) and Hindi (hi), so that viewers find it by searching in their own language.
 
 Rules:
@@ -151,96 +172,86 @@ Rules:
 - Keep the channel name "Animated Tales" in English.
 ${NUMBERS_RULE}
 - The description ends with a "Chapters:" block. Keep the line "Chapters:" and every timestamp (m:ss) exactly as written, in the same order; translate only the chapter titles.
-- Title: at most 100 characters. Description: at most 4500 bytes in UTF-8. Never use the characters < or >.
-- Build a glossary of every proper name in the title and description (people, gods, places, peoples, named events): its usual form in each language. Use exactly these forms in your translations.
+- Title: at most 100 characters. Description: at most 4500 bytes in UTF-8 (Hindi takes 3 bytes per letter). Never use the characters < or >.
+${NAME_RULE}
+${IDIOM_RULE}
+- Glossary: every proper name in the title and description (people, gods, places, peoples, named events), with its usual form in each language. Wherever the English text has a glossary name, the translation must contain the glossary form exactly as written, accents included. The subtitle translators get this glossary, so it decides the names for the whole video.
 
-INPUT (JSON):
-${JSON.stringify({ title, description })}
+Input:
+${fence({ title, description })}
 
-Answer with JSON only, in this shape:
-{"glossary": {"<English name>": {"es": "...", "pt": "...", "hi": "..."}}, "es": {"title": "...", "description": "..."}, "pt": {"title": "...", "description": "..."}, "hi": {"title": "...", "description": "..."}}`;
+Write the answer as JSON to \`${d}/.cache/localize/text.json\`, in this shape:
+${fence({ model: '<your model id>', glossary: { '<English name>': { es: '…', pt: '…', hi: '…' } }, es: { title: '…', description: '…' }, pt: { title: '…', description: '…' }, hi: { title: '…', description: '…' } })}
+
+Then run \`node tools/localize.mjs ${d} --title ${titleN} --check text\` and fix the file until it prints OK.
+`;
 }
 
-export function cuesPrompt(lang, cues, glossary) {
+/** Zadatak za subagenta jednog jezika: titlovi sa gotovim rečnikom + povratni prevod tuđeg naslova i opisa. */
+export function cuesTask(lang, { cues, translated, glossary }, { dirRel, titleN }) {
+  const d = posix(dirRel);
+  const name = LANG_NAMES[lang];
   const names = Object.fromEntries(Object.entries(glossary ?? {}).map(([k, v]) => [k, v?.[lang]]).filter(([, v]) => v));
-  return `TASK: SUBTITLES ${lang}
-You translate the English subtitles of one video from the history and mythology channel "Animated Tales" into ${LANG_NAMES[lang]} (${lang}).
+  return `# Task: subtitles in ${name} (${lang}) and a back-translation (Animated Tales)
+
+## Part 1: subtitles
+
+You translate the English subtitles of one video from the history and mythology channel "Animated Tales" into ${name} (${lang}).
 
 Rules:
 - One output item per input item, with the same "i", in the same order. Never merge, split, drop or add items.
 - Items are consecutive fragments of spoken sentences. Translate so that they read naturally one after another, but keep each item's meaning inside that item.
 ${NUMBERS_RULE} Keep each such number in the same item.
-- Use exactly these forms of names: ${JSON.stringify(names)}
+- Use exactly these forms of names, accents included: ${JSON.stringify(names)}
+${NAME_RULE}
+${IDIOM_RULE}
 - Keep items short: a subtitle is read in a few seconds. Never use the characters < or >.
 
-INPUT (JSON):
-${JSON.stringify({ cues: cues.map((c) => ({ i: c.i, text: c.text })) })}
+Input (${cues.length} items):
+${fence({ cues: cues.map((c) => ({ i: c.i, text: c.text })) })}
 
-Answer with JSON only, in this shape:
-{"cues": [{"i": 1, "text": "..."}]}`;
+## Part 2: back-translation
+
+Another translator wrote the ${name} title and description below. Translate them back into English, literally, so that an English speaker can check what they say. Do not improve, shorten or correct them: if the ${name} text says something odd, the back-translation must show it.
+
+Input:
+${fence(translated)}
+
+## Answer
+
+Write one JSON file, \`${d}/.cache/localize/cues.${lang}.json\`, in this shape:
+${fence({ cues: [{ i: cues[0]?.i ?? 1, text: '…' }], back: { title: '…', description: '…' } })}
+
+Then run \`node tools/localize.mjs ${d} --title ${titleN} --check ${lang}\` and fix the file until it prints OK. Reply only with the last check result and anything in the ${name} title or description that the back-translation shows to be wrong. Do not paste the translation into your reply.
+`;
 }
 
-export function backPrompt(langs) {
-  return `TASK: BACK_TRANSLATION
-Translate each of these titles and descriptions back into English, literally, so that an English speaker can check what they say. Do not improve, shorten or correct them.
+// ------------------------------------------------------------------ provere nacrta
 
-INPUT (JSON):
-${JSON.stringify(langs)}
+const isText = (x) => typeof x === 'string' && x.trim() !== '';
 
-Answer with JSON only, with the same keys:
-{"<lang>": {"title": "...", "description": "..."}}`;
-}
-
-/** Popravni zahtev: isti zadatak + prethodni odgovor + spisak grešaka (srpski, uz legendu na engleskom). */
-export function fixPrompt(prompt, previous, errors) {
-  return `${prompt}
-
-TASK: FIX
-Your previous answer (below) broke the rules listed after it. The list is in Serbian: "fali broj N" = the number N is missing from that item; "m:ss linije" = the chapter timestamps differ; "ime X mora biti Y" = use the glossary form Y; "titl N" = subtitle item N; "naslov" = title; "opis" = description; "prazan" = empty. Return the complete corrected JSON in the same shape, changing only what is needed.
-
-PREVIOUS ANSWER:
-${JSON.stringify(previous)}
-
-ERRORS:
-${errors.map((e) => `- ${e}`).join('\n')}`;
-}
-
-// ------------------------------------------------------------------ Gemini
-
-function geminiError(status, body, model) {
-  const st = body?.error?.status ?? '';
-  const msg = body?.error?.message ?? '';
-  if (status === 429 || st === 'RESOURCE_EXHAUSTED') return 'Gemini: kvota besplatnog nivoa je potrošena (po minutu ili po danu) — sačekaj i pokreni ponovo';
-  if (/API key/i.test(msg) || st === 'UNAUTHENTICATED') return 'Gemini: ključ nije ispravan — napravi ga ponovo u AI Studiju (docs/TECH.md §5.11)';
-  if (status === 403 || st === 'PERMISSION_DENIED') return 'Gemini: ključ nema pristup Gemini API-ju — proveri projekat ključa u AI Studiju';
-  if (status === 404 || st === 'NOT_FOUND') return `Gemini: model „${model}" ne postoji — node tools/localize.mjs --check-key ispisuje dostupne`;
-  return `Gemini: HTTP ${status}${st ? ` (${st})` : ''} — ${msg || 'nepoznata greška'}`;
-}
-
-/** Jedan zahtev generateContent sa JSON odgovorom. Ključ u zaglavlju, nikad u URL-u. */
-export async function gemini(prompt, { model, key, fetch: f = fetch }) {
-  const res = await f(`${GEMINI_API}models/${model}:generateContent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
-    }),
-    signal: AbortSignal.timeout(180_000),
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(geminiError(res.status, body, model));
-  const cand = body.candidates?.[0];
-  const text = (cand?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('');
-  if (!text) {
-    const why = cand?.finishReason ?? body.promptFeedback?.blockReason ?? 'bez razloga';
-    throw new Error(`Gemini nije vratio tekst (${why})`);
+/** text.json: model, rečnik za sva tri jezika, naslov i opis po jeziku (textErrors). */
+export function textDraftErrors(en, draft) {
+  if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return ['text.json: koren nije objekat'];
+  const errs = [];
+  if (!isText(draft.model)) errs.push('model: upiši id modela koji je preveo');
+  const g = draft.glossary;
+  if (!g || typeof g !== 'object' || Array.isArray(g)) errs.push('glossary nije objekat');
+  else for (const [n, tr] of Object.entries(g)) for (const l of YT_LANGS) if (!isText(tr?.[l])) errs.push(`glossary „${n}": nema ${l}`);
+  for (const l of YT_LANGS) {
+    const x = draft[l];
+    if (!x || typeof x.title !== 'string' || typeof x.description !== 'string') { errs.push(`${l}: nema {title, description}`); continue; }
+    for (const e of textErrors(en, x, g, l)) errs.push(`${l}: ${e}`);
   }
-  try {
-    return JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
-  } catch {
-    throw new Error('Gemini nije vratio ispravan JSON — pokreni ponovo');
-  }
+  return errs;
+}
+
+/** cues.<lang>.json: titlovi (cueErrors) + povratni prevod naslova i opisa. */
+export function cueDraftErrors(cues, draft, glossary, lang) {
+  if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return [`cues.${lang}.json: koren nije objekat`];
+  const errs = cueErrors(cues, draft.cues, glossary, lang);
+  if (!isText(draft.back?.title) || !isText(draft.back?.description)) errs.push('back: nema povratnog prevoda {title, description}');
+  return errs;
 }
 
 // ------------------------------------------------------------------ tok
@@ -273,61 +284,32 @@ export function isFresh(dir, meta, titleN) {
     && YT_LANGS.every((l) => fs.existsSync(path.join(dir, 'localize', `subtitles.${l}.srt`)));
 }
 
-const shapeErrors = (out, keys) => keys.flatMap((l) => (out?.[l] && typeof out[l].title === 'string' && typeof out[l].description === 'string'
-  ? [] : [`${l}: nema {title, description}`]));
+const DRAFT_PARTS = ['text', ...YT_LANGS];
+const draftFile = (part) => (part === 'text' ? 'text.json' : `cues.${part}.json`);
 
-/**
- * Pet zahteva (+ najviše po jedan popravni) → { meta, srts }. Ne piše na disk.
- * @param {{dir: string, titleN: number, model: string, key: string, fetch?: Function, log?: Function}} o
- */
-export async function runLocalize({ dir, titleN, model, key, fetch: f = fetch, log = () => {} }) {
-  const src = loadSource(dir, titleN);
-  const en = { title: src.title, description: src.description };
-  const ask = async (label, prompt, validate) => {
-    log(`  Gemini: ${label}`);
-    const out = await gemini(prompt, { model, key, fetch: f });
-    const errs = validate(out);
-    if (!errs.length) return out;
-    log(`  Gemini: ${label} — ${errs.length} grešaka, popravni zahtev`);
-    const fixed = await gemini(fixPrompt(prompt, out, errs), { model, key, fetch: f });
-    const errs2 = validate(fixed);
-    if (errs2.length) throw new Error(`prevod (${label}) ne prolazi proveru ni posle popravke — ništa nije upisano:\n  - ${errs2.join('\n  - ')}`);
-    return fixed;
-  };
+/** JSON nacrt sa diska: null kad ne postoji, { error } kad nije ispravan JSON. */
+function readDraft(file) {
+  if (!fs.existsSync(file)) return null;
+  try { return { data: JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, '')) }; } catch (e) { return { error: e.message }; }
+}
 
-  const meta1 = await ask('naslov i opis', titlePrompt(en), (out) => {
-    const errs = shapeErrors(out, YT_LANGS);
-    if (out?.glossary === null || typeof out?.glossary !== 'object' || Array.isArray(out.glossary)) errs.push('glossary nije objekat');
-    else for (const [name, tr] of Object.entries(out.glossary)) for (const l of YT_LANGS) if (typeof tr?.[l] !== 'string' || !tr[l].trim()) errs.push(`glossary „${name}": nema ${l}`);
-    if (errs.length) return errs;
-    return YT_LANGS.flatMap((l) => textErrors(en, out[l], out.glossary, l).map((e) => `${l}: ${e}`));
-  });
-  const glossary = meta1.glossary;
-
-  const cueTexts = {};
-  for (const l of YT_LANGS) {
-    const out = await ask(`titlovi ${l}`, cuesPrompt(l, src.cues, glossary), (o) => cueErrors(src.cues, o?.cues, glossary, l).map((e) => `${l}: ${e}`));
-    cueTexts[l] = out.cues.map((c) => c.text);
-  }
-
-  const back = await ask('povratni prevod', backPrompt(Object.fromEntries(YT_LANGS.map((l) => [l, { title: meta1[l].title, description: meta1[l].description }]))),
-    (o) => shapeErrors(o, YT_LANGS));
-
+/** Nacrti → { meta, srts }. Ne piše na disk; nacrti moraju da prođu provere pre poziva. */
+export function buildLocalize({ src, titleN, text, cueDrafts }) {
   const meta = {
     source_hash: localizeSourceHash({ publishText: src.publishText, srt: src.srt, titleN }),
     title_n: titleN,
     title_en: src.title,
-    model,
+    model: text.model.trim(),
     prompt_version: PROMPT_VERSION,
-    glossary,
+    glossary: text.glossary,
     langs: Object.fromEntries(YT_LANGS.map((l) => [l, {
-      title: meta1[l].title,
-      description: meta1[l].description,
+      title: text[l].title,
+      description: text[l].description,
       cues: src.cues.length,
-      back: { title: back[l].title, description: back[l].description },
+      back: { title: cueDrafts[l].back.title, description: cueDrafts[l].back.description },
     }])),
   };
-  return { meta, srts: Object.fromEntries(YT_LANGS.map((l) => [l, buildSrt(src.cues, cueTexts[l])])) };
+  return { meta, srts: Object.fromEntries(YT_LANGS.map((l) => [l, buildSrt(src.cues, cueDrafts[l].cues.map((c) => c.text))])) };
 }
 
 /** Upis u episodes/<slug>/localize/ posle provere ugovora. */
@@ -340,100 +322,171 @@ export function writeLocalize(dir, { meta, srts }) {
   fs.writeFileSync(path.join(out, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);
 }
 
+/**
+ * Zadaci u .cache/localize/. Prvi put samo task-text.md; kad text.json prođe proveru, i task-<lang>.md
+ * sa gotovim rečnikom. Promena izvora (publish.md, subtitles.srt, naslov) briše stare nacrte, jer su
+ * prevod nečeg drugog.
+ * @returns {{ status: 'fresh'|'text'|'cues', cleared: boolean, textErrors: string[]|null, work: string }}
+ */
+export function prepareLocalize(dir, titleN, { force = false, dirRel = dir } = {}) {
+  const src = loadSource(dir, titleN);
+  const work = path.join(dir, WORK_DIR);
+  const metaFile = path.join(dir, 'localize', 'meta.json');
+  const meta = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : null;
+  if (!force && isFresh(dir, meta, titleN)) return { status: 'fresh', cleared: false, textErrors: null, work };
+
+  const source = { source_hash: localizeSourceHash({ publishText: src.publishText, srt: src.srt, titleN }), title_n: titleN, title_en: src.title };
+  fs.mkdirSync(work, { recursive: true });
+  const old = readDraft(path.join(work, 'source.json'))?.data;
+  let cleared = false;
+  if (old && (old.source_hash !== source.source_hash || old.title_n !== titleN)) {
+    for (const f of fs.readdirSync(work)) if (/^(text\.json|cues\.\w+\.json|task-[\w-]+\.md)$/.test(f)) fs.rmSync(path.join(work, f));
+    cleared = true;
+  }
+  fs.writeFileSync(path.join(work, 'source.json'), `${JSON.stringify(source, null, 2)}\n`);
+  const opts = { dirRel, titleN };
+  fs.writeFileSync(path.join(work, 'task-text.md'), textTask(src, opts));
+
+  const t = readDraft(path.join(work, 'text.json'));
+  if (!t) return { status: 'text', cleared, textErrors: null, work };
+  const tErrs = t.error ? [`text.json nije ispravan JSON: ${t.error}`] : textDraftErrors(src, t.data);
+  if (tErrs.length) return { status: 'text', cleared, textErrors: tErrs, work };
+  for (const l of YT_LANGS) {
+    const translated = { title: t.data[l].title, description: t.data[l].description };
+    fs.writeFileSync(path.join(work, `task-${l}.md`), cuesTask(l, { cues: src.cues, translated, glossary: t.data.glossary }, opts));
+  }
+  return { status: 'cues', cleared, textErrors: [], work };
+}
+
+/**
+ * Provera nacrta prema trenutnom izvoru. Za svaki deo: null = fajl ne postoji, [] = prolazi, inače greške.
+ * Titlovi se proveravaju tek uz ispravan text.json, jer rečnik dolazi odande.
+ */
+export function checkLocalize(dir, titleN) {
+  const src = loadSource(dir, titleN);
+  const work = path.join(dir, WORK_DIR);
+  const source = readDraft(path.join(work, 'source.json'))?.data;
+  if (!source) throw new Error('nema zadataka — prvo --prepare');
+  if (source.title_n !== titleN) throw new Error(`zadaci su za naslov ${source.title_n} — pokreni --prepare za naslov ${titleN}`);
+  if (source.source_hash !== localizeSourceHash({ publishText: src.publishText, srt: src.srt, titleN })) {
+    throw new Error('publish.md ili subtitles.srt su menjani posle --prepare — pokreni --prepare ponovo (stari nacrti se brišu)');
+  }
+  const parts = {};
+  const drafts = {};
+  for (const p of DRAFT_PARTS) {
+    const d = readDraft(path.join(work, draftFile(p)));
+    if (d === null) parts[p] = null;
+    else if (d.error) parts[p] = [`${draftFile(p)} nije ispravan JSON: ${d.error}`];
+    else drafts[p] = d.data;
+  }
+  if ('text' in drafts) parts.text = textDraftErrors(src, drafts.text);
+  const glossaryOk = Array.isArray(parts.text) && parts.text.length === 0;
+  for (const l of YT_LANGS) {
+    if (!(l in drafts)) continue;
+    parts[l] = glossaryOk ? cueDraftErrors(src.cues, drafts[l], drafts.text.glossary, l) : ['prvo text.json mora da prođe proveru (rečnik imena dolazi odande)'];
+  }
+  return { src, parts, drafts };
+}
+
+/** Sve provere nad svim nacrtima, pa upis u localize/. Kad ijedan deo fali ili padne, ništa se ne upisuje. */
+export function importLocalize(dir, titleN) {
+  const { src, parts, drafts } = checkLocalize(dir, titleN);
+  const bad = DRAFT_PARTS.filter((p) => parts[p] === null || parts[p].length);
+  if (bad.length) {
+    const lines = bad.map((p) => (parts[p] === null ? `${draftFile(p)}: ne postoji` : `${draftFile(p)}:\n    - ${parts[p].join('\n    - ')}`));
+    throw new Error(`prevod nije kompletan, ništa nije upisano:\n  ${lines.join('\n  ')}`);
+  }
+  const r = buildLocalize({ src, titleN, text: drafts.text, cueDrafts: Object.fromEntries(YT_LANGS.map((l) => [l, drafts[l]])) });
+  writeLocalize(dir, r);
+  return r;
+}
+
 // ------------------------------------------------------------------ CLI
 
-export const USAGE = `node tools/localize.mjs episodes/<slug> --title N [--force]
-                    naslov N iz publish.md + opis + subtitles.srt -> es/pt/hi u episodes/<slug>/localize/
-node tools/localize.mjs --check-key
-                    proba ključa i modela (bez generisanja)
-Ključ: ${GEMINI_KEY_ENV} ili ${GEMINI_KEY_FILE}   Model: config.json -> gemini.model   (docs/TECH.md §5.11)`;
-
-export const GEMINI_KEY_HELP = `Nema Gemini API ključa. Napravi ga (besplatno, ~3 minuta):
-  1. https://aistudio.google.com/apikey → Create API key, u projektu BEZ billinga
-     (billing na projektu gasi besplatan nivo i prevod počinje da se naplaćuje)
-  2. Sačuvaj ključ u ${GEMINI_KEY_FILE}
-     (ili promenljiva okruženja ${GEMINI_KEY_ENV})
-Gemini dobija samo naslov, opis i titlove epizode koja se objavljuje. Detaljnije: docs/TECH.md §5.11`;
+export const USAGE = `node tools/localize.mjs episodes/<slug> --title N --prepare [--force]
+                    zadaci u episodes/<slug>/.cache/localize/ (task-text.md, pa task-es/pt/hi.md)
+node tools/localize.mjs episodes/<slug> --title N --check [text|es|pt|hi]
+                    provera nacrta (text.json, cues.<lang>.json), bez upisa
+node tools/localize.mjs episodes/<slug> --title N --import
+                    sve provere + upis u episodes/<slug>/localize/   (docs/TECH.md §5.11)`;
 
 export function parseArgs(argv) {
-  const a = { dir: null, titleN: null, checkKey: false, force: false, help: false, error: null };
-  for (let i = 0; i < argv.length; i++) {
+  const a = { dir: null, titleN: null, mode: null, part: null, force: false, help: false, error: null };
+  const setMode = (m) => { if (a.mode && a.mode !== m) a.error = 'zadaj tačno jedno: --prepare, --check ili --import'; else a.mode = m; };
+  for (let i = 0; i < argv.length && !a.error; i++) {
     const x = argv[i];
     if (x === '--title') {
       const n = Number(argv[++i]);
       if (!Number.isInteger(n) || n < 1) { a.error = '--title traži broj naslova iz publish.md (1–5)'; break; }
       a.titleN = n;
-    } else if (x === '--check-key') a.checkKey = true;
-    else if (x === '--force') a.force = true;
+    } else if (x === '--prepare') setMode('prepare');
+    else if (x === '--import') setMode('import');
+    else if (x === '--check') {
+      setMode('check');
+      if (DRAFT_PARTS.includes(argv[i + 1])) a.part = argv[++i];
+    } else if (x === '--force') a.force = true;
     else if (x === '--help' || x === '-h') a.help = true;
     else if (!x.startsWith('--') && !a.dir) a.dir = x;
-    else { a.error = `nepoznat argument: ${x}`; break; }
+    else a.error = `nepoznat argument: ${x}`;
   }
-  if (!a.error && !a.help && !a.checkKey) {
+  if (!a.error && !a.help) {
     if (!a.dir) a.error = 'zadaj folder epizode (episodes/<slug>)';
     else if (!a.titleN) a.error = '--title N: koji naslov iz publish.md ide na YouTube (prevodi se samo on)';
+    else if (!a.mode) a.error = 'zadaj --prepare, --check ili --import';
+    else if (a.force && a.mode !== 'prepare') a.error = '--force ide samo uz --prepare';
   }
   return a;
 }
 
-export function loadGeminiKey({ env = process.env, file = GEMINI_KEY_FILE } = {}) {
-  const fromEnv = env[GEMINI_KEY_ENV]?.trim();
-  if (fromEnv) return fromEnv;
-  if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8').replace(/^﻿/, '').trim() || null;
-  return null;
-}
-
-async function checkKey(model, key) {
-  const get = (u) => fetch(u, { headers: { 'x-goog-api-key': key }, signal: AbortSignal.timeout(20_000) });
-  const res = await get(`${GEMINI_API}models/${model}`);
-  const body = await res.json().catch(() => ({}));
-  if (res.ok) {
-    console.log(`ključ radi: ${model} (${safeLine(body.displayName ?? '')}), ulaz do ${body.inputTokenLimit ?? '?'} tokena`);
-    console.log('Podsetnik: projekat ključa mora biti bez billinga — tada je prevod besplatan (i Google sme da koristi ulaz).');
-    return 0;
-  }
-  console.error(geminiError(res.status, body, model));
-  if (res.status === 404) {
-    const list = await (await get(`${GEMINI_API}models?pageSize=200`)).json().catch(() => ({}));
-    const names = (list.models ?? []).filter((m) => (m.supportedGenerationMethods ?? []).includes('generateContent'))
-      .map((m) => String(m.name).replace(/^models\//, '')).filter((n) => /flash/.test(n));
-    console.error(`dostupni flash modeli: ${names.map((n) => safeLine(n, 60)).join(', ') || '—'} → upiši jedan u config.json gemini.model`);
-  }
-  return 1;
-}
-
-async function main(argv) {
+function main(argv) {
   const args = parseArgs(argv);
   if (args.help) { console.log(USAGE); return 0; }
   if (args.error) { console.error(`${args.error}\n\n${USAGE}`); return 2; }
-  const config = JSON.parse(fs.readFileSync(path.join(HERE, 'config.json'), 'utf8'));
-  const model = config.gemini?.model;
-  if (!model) { console.error('config.json nema gemini.model'); return 1; }
-  const key = loadGeminiKey();
-  if (!key) { console.error(GEMINI_KEY_HELP); return 1; }
-  if (args.checkKey) return checkKey(model, key);
-
   const dir = path.resolve(args.dir);
-  const metaFile = path.join(dir, 'localize', 'meta.json');
-  const old = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : null;
-  if (!args.force && isFresh(dir, old, args.titleN)) {
-    console.log(`prevod je svež (isti publish.md, subtitles.srt i naslov ${args.titleN}) — --force za ponovni prevod`);
+  const rel = posix(path.relative(process.cwd(), dir) || '.');
+  const workRel = `${rel}/${posix(WORK_DIR)}`;
+
+  if (args.mode === 'prepare') {
+    const r = prepareLocalize(dir, args.titleN, { force: args.force, dirRel: rel });
+    if (r.status === 'fresh') {
+      console.log(`prevod je svež (isti publish.md, subtitles.srt i naslov ${args.titleN}) — --force za novi prevod`);
+      return 0;
+    }
+    if (r.cleared) console.log('izvor se promenio posle prošlog --prepare: stari nacrti su obrisani');
+    if (r.status === 'text') {
+      if (r.textErrors) console.log(`text.json ne prolazi proveru:\n  - ${r.textErrors.join('\n  - ')}`);
+      console.log(`korak 1 (glavni agent): ${workRel}/task-text.md → text.json, pa ponovo --prepare`);
+      return r.textErrors ? 1 : 0;
+    }
+    console.log(`text.json prolazi. korak 2 (tri subagenta, paralelno): ${YT_LANGS.map((l) => `${workRel}/task-${l}.md`).join(', ')}`);
+    console.log(`  → cues.<lang>.json, svaki subagent proveri svoj fajl (--check <lang>); zatim --import`);
     return 0;
   }
-  if (old && old.title_n !== args.titleN) console.log(`stari prevod je za naslov ${old.title_n}; prevodi se naslov ${args.titleN}`);
-  const r = await runLocalize({ dir, titleN: args.titleN, model, key, log: (x) => console.log(x) });
-  writeLocalize(dir, r);
-  console.log(`\nlocalize/ · ${model} · prompt v${PROMPT_VERSION} · ${Object.keys(r.meta.glossary).length} imena u rečniku`);
-  for (const l of YT_LANGS) {
-    console.log(`  ${l}: ${safeLine(r.meta.langs[l].title)}\n      ↩ ${safeLine(r.meta.langs[l].back.title)}`);
+
+  const { parts } = checkLocalize(dir, args.titleN);
+  if (args.mode === 'check') {
+    const show = args.part ? [args.part] : DRAFT_PARTS;
+    let bad = 0;
+    for (const p of show) {
+      const e = parts[p];
+      if (e === null) { console.log(`${draftFile(p)}: ne postoji`); if (args.part) bad++; continue; }
+      if (!e.length) { console.log(`${draftFile(p)}: OK`); continue; }
+      bad++;
+      console.log(`${draftFile(p)}: ${e.length} grešaka\n  - ${e.join('\n  - ')}`);
+    }
+    return bad ? 1 : 0;
   }
+
+  const r = importLocalize(dir, args.titleN);
+  console.log(`localize/ · ${r.meta.model} · zadaci v${PROMPT_VERSION} · ${Object.keys(r.meta.glossary).length} imena u rečniku`);
+  for (const l of YT_LANGS) console.log(`  ${l}: ${r.meta.langs[l].title}\n      ↩ ${r.meta.langs[l].back.title}`);
   console.log('Povratni prevod opisa je u localize/meta.json (langs.<jezik>.back) — pročitaj ga pre uploada.');
   return 0;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
-  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => {
+  try { process.exitCode = main(process.argv.slice(2)); } catch (err) {
     console.error(err.message ?? String(err));
     process.exitCode = 1;
-  });
+  }
 }

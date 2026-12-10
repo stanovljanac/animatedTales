@@ -411,6 +411,10 @@ HOW TO PLACE THEM:
 - Break where the story actually turns: a new place, a new time, a discovery, a reveal, a new question. Not at arbitrary intervals.
 - As a guide, roughly one chapter per 30–45 seconds of video; a 4-minute video usually has 5–8 chapters.
 - The outro (subscribe line) is not a chapter of its own; it belongs to the last chapter.
+- SIZE LIMIT: the whole DESCRIPTION (paragraphs + chapters) stays under about 1,800 bytes. The Hindi translation is about
+  2.7 times the bytes of the English and YouTube accepts at most 5,000 bytes, so a longer description cannot be localized
+  (`localize.mjs` stops). In a long video use fewer chapters (about one per 45–60 seconds) rather than shorter paragraphs:
+  the 15:50 Greek Gods compilation had 34 chapters, 2,170 bytes, and a 5,872-byte Hindi description (10 Dec 2026).
 
 CHAPTER NAMES:
 
@@ -439,9 +443,10 @@ YouTube Studio accepts SRT, VTT, SBV and similar caption formats. It does NOT ac
 Do not write or edit subtitles by hand. If the text is wrong, the script or timing.json is wrong: fix it there and run the tool again.
 
 Upload: `node tools/yt-publish.mjs` uploads `subtitles.srt` as the English track, together with the Spanish, Portuguese and
-Hindi tracks that `node tools/localize.mjs episodes/<slug> --title N` writes to `localize/` (docs/TECH.md §5.11–5.12).
+Hindi tracks that `node tools/localize.mjs episodes/<slug> --title N --import` writes to `localize/` after Claude agents
+translate them (`--prepare` makes the tasks; docs/TECH.md §5.11–5.12).
 Because the translations are made from this file and from the chosen title and description, any later change to
-`publish.md` or `subtitles.srt` makes them stale, and `yt-publish` refuses to upload until `localize` runs again.
+`publish.md` or `subtitles.srt` makes them stale, and `yt-publish` refuses to upload until the translation is redone.
 
 By hand, only when the tool is not used: YouTube Studio → the video → Subtitles → Add language (English) → Add → Upload file →
 With timing → `subtitles.srt`.

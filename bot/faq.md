@@ -35,10 +35,10 @@ The videos are narrated in English and have English subtitles. New uploads also 
 ## How the videos are made
 
 ### What tools do you use?
-The tools behind the channel are Google Flow, ElevenLabs, Claude, ChatGPT, Gemini, three.js, Remotion Studio and HyperFrames.
+The tools behind the channel are Google Flow, ElevenLabs, Claude, ChatGPT, three.js, Remotion Studio and HyperFrames.
 
 ### What is each tool used for?
-Google Flow creates the illustrations and turns them into short animated clips. ElevenLabs creates the narration voice. Claude helps with research, writing the script, checking the facts and writing the picture prompts. Gemini translates titles, descriptions and subtitles.
+Google Flow creates the illustrations and turns them into short animated clips. ElevenLabs creates the narration voice. Claude helps with research, writing the script, checking the facts and writing the picture prompts, and translates titles, descriptions and subtitles into Spanish, Portuguese and Hindi.
 
 ### What is ChatGPT used for?
 ChatGPT is the second opinion. It double-checks the plans, the videos and the choice of AI models, does extra research, compares options with their pros and cons, helps correct and complete the facts, and finds more sources.

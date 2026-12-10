@@ -98,7 +98,7 @@ Globalno:
 
 | Fajl | Sadržaj |
 |---|---|
-| `tools/config.json` | `ffmpegPath`, `fps`, `minShot/targetShot/maxShot`, `disk.published[]`, `backup.remote`, `gemini.model`, `youtube` (TECH §7) |
+| `tools/config.json` | `ffmpegPath`, `fps`, `minShot/targetShot/maxShot`, `disk.published[]`, `backup.remote`, `youtube` (TECH §7) |
 | `docs/ideas.md` | bodovana lista ideja + pokrivenost regiona/epoha |
 | `docs/series/greek-gods.md` | registar `locked_description` serije, lanac outroa, plan compilationa |
 | `docs/reference/*.md` | ugovori sadržaja (stil, kamera, uređaji, šabloni promptova) |
@@ -282,7 +282,7 @@ montaža zato uzima putanju iz `source_file`, a imena medija iz `episode.json`.
 | **Mediji** | + `flow/`, `shots/` | svi klipovi/slike prisutni (nema montaže bez delova) |
 | **Montirano** | + `final.mp4`, `qc-report.md`, `.cache/` | `assemble.mjs` |
 | **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md`, `community.md` | `publish.mjs` prolazi |
-| **Otpremljeno** | + `localize/`, `youtube.json` (video privatan ili zakazan) | `localize.mjs` → `yt-publish --dry-run` → OK vlasnika → `yt-publish` |
+| **Otpremljeno** | + `localize/`, `youtube.json` (video privatan ili zakazan) | `localize.mjs --prepare` → Claude agenti → `--import` → `yt-publish --dry-run` → OK vlasnika → `yt-publish` |
 | **Javno** | + `medium.json`, `short/`, `posted:` u `community.md` | video u feedu → Medium; community post objavljuje vlasnik; `status: "done"`; `disk.published` |
 
 ## 7. Integritet i migracije
