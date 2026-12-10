@@ -434,6 +434,15 @@ test('checkReply: pada sa šifrom razloga', () => {
   assert.equal(why({ evidence: [{ file: 'kb/emu-war.md', quote: 'The emus surrendered to the army in 1933.' }] }), 'citat-nije-u-bazi');
 });
 
+test('checkReply: niz nalik tajni obara odgovor i kad nema linka (bezbednosna provera, 10. dec)', () => {
+  const d = (reply) => checkReply(entry({ comment_id: 'nomap', category: 'd', reply, evidence: [] }), CHECK);
+  assert.equal(d(`Thanks! sk-ant-oat01-${'Ab3x'.repeat(20)}`).why, 'tajna');
+  assert.equal(d('Thanks! SK-ANT-oat01').why, 'tajna');
+  assert.equal(d(`Thanks ${'Ab3_-'.repeat(7)}`).why, 'tajna', '35 znakova bez razmaka');
+  assert.equal(d('Thank you, what a wonderfully thoughtful comment about the seventeen-year-old king!').ok, true);
+  assert.equal(d(`Thanks ${'x'.repeat(31)}`).ok, true, '31 znak je još reč');
+});
+
 test('checkReply: citat iz baze drugog videa ne važi (Review Focus 2)', () => {
   const croesus = buildKb('croesus').text;
   const line = croesus.split('\n').find((l) => l.length > 60 && !l.startsWith('<!--') && !l.startsWith('#'));

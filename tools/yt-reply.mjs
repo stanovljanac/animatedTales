@@ -326,6 +326,17 @@ const no = (why) => ({ ok: false, why });
  * iz baze (ono što bot ne zna, preskače). `why` je kratka šifra za zbirni log.
  * @returns {{ok: true, text: string} | {ok: false, why: string}}
  */
+/**
+ * Niz nalik tokenu: prefiks Claude tokena ili 32+ znaka bez razmaka iz azbuke tokena. Claude u CI-ju ima
+ * CLAUDE_CODE_OAUTH_TOKEN u okruženju, a odgovor c/d ne traži citat; token nema tačku, pa ga filter linkova ne
+ * vidi. Najduža engleska reč u odgovoru je daleko ispod 32 znaka (bezbednosna provera, 10. dec).
+ */
+const SECRET_RUN = 32;
+function looksLikeSecret(s) {
+  const t = s.normalize('NFKC').replace(/\p{Cf}/gu, '');
+  return /sk-ant-/i.test(t) || new RegExp(`[A-Za-z0-9_\\-+/=]{${SECRET_RUN},}`).test(t);
+}
+
 export function checkReply(entry, { inboxById, kbBySlug, faq }) {
   const item = inboxById.get(entry?.comment_id);
   if (!item) return no('nepoznat-id');
@@ -336,6 +347,7 @@ export function checkReply(entry, { inboxById, kbBySlug, faq }) {
   const reply = String(entry.reply ?? '').trim();
   const len = [...reply].length;
   if (len < 1 || len > REPLY_MAX[entry.category]) return no('duzina');
+  if (looksLikeSecret(reply)) return no('tajna');
   if (hasLink(reply)) return no('link');
   if (reply.normalize('NFKC').includes('@')) return no('pominjanje');
   if (entry.category === 'a' || entry.category === 'b') {
