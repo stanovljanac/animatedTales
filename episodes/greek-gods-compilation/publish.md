@@ -31,7 +31,7 @@ TITLE OPTIONS:
 DESCRIPTION:
 A Titan was warned that one of his children would overthrow him, so he swallowed them as they were born. One child got away, and this is the story of his family: twelve gods, four stories, one family.
 
-Zeus, Poseidon and Hades draw lots for the sky, the sea and the dead. Their sisters Hera, Demeter and Hestia are never given a lot, and one of them still makes the king of the sky back down. Athena comes out of her father's head after he swallows her mother, Apollo and Artemis come off a drifting rock after Hera hunts their mother across the earth, and Hephaestus, the son Hera threw off Olympus, catches Aphrodite and Ares in chains too fine for any god to see.
+Zeus, Poseidon and Hades draw lots for the sky, the sea and the dead. Their sisters Hera, Demeter and Hestia are never given a lot, and one of them still makes the king of the sky back down. Athena comes out of her father's head after he swallows her mother, Apollo and Artemis come off a drifting rock after Hera hunts their mother across the earth, and Hephaestus, the son Hera threw off Mount Olympus, catches Aphrodite and Ares in chains too fine for any god to see.
 
 The same prophecy that drove Cronus comes back for Zeus a generation later, and the stone Cronus swallowed in his son's place ends up at Delphi, where Apollo founded his oracle. Where Homer and Hesiod disagree, as they do about which brother was the eldest, the story says so.
 
@@ -39,38 +39,24 @@ This film joins all four parts of our Greek Gods series into one story, with a n
 
 Chapters:
 0:00 Twelve Gods, One Family
-0:24 Three Lots in a Helmet
 0:37 The Father Who Swallowed His Children
 1:24 Ten Years of War
 1:51 Drawing Lots for the Universe
-2:21 What Zeus Really Won
-2:40 Poseidon Never Accepted It
 3:05 Hades Drew Worst
-3:30 Why They Called Him Plouton
 3:58 Three Sisters, No Kingdom
-4:10 Hera Marries the Winner
-4:38 Girl, Wife and Widow
 5:04 Persephone Is Taken
-5:40 The Year Nothing Grew
 6:12 One Pomegranate Seed
 6:37 Hestia, the Goddess Who Stayed Home
-7:19 The Places Where People Live
 7:32 Zeus Swallows Metis
 8:16 Athena Born From Zeus's Head
 8:52 Athena Against Poseidon
 9:22 Hera Hunts Leto
-9:58 Nine Days of Labour
 10:38 Artemis, the Twin Who Came First
 10:56 Apollo's Oracle at Delphi
-11:19 The Island That Banned Birth
 11:51 Hephaestus, the Son Hera Threw Away
-12:18 The Golden Throne
 12:44 Aphrodite and the War God
-13:21 Chains Too Fine to See
 13:49 The Net Falls
-14:16 The Gods Come to Look
 14:50 Poseidon's Pledge
-15:15 A Throne and a Net
 15:29 Twelve Thrones Around One Fire
 
 HASHTAGS:

@@ -1,0 +1,143 @@
+{
+  "source_hash": "09e05f714f7b3ab0dfe24e4adb32cfe555a69080f812fddf901dbdc3a73e252d",
+  "title_n": 1,
+  "title_en": "The Complete Saga of the 12 Greek Gods: From Cronus's Prophecy to Hephaestus's Net",
+  "model": "gemini-2.5-flash",
+  "prompt_version": 1,
+  "glossary": {
+    "Cronus": {
+      "es": "Cronos",
+      "pt": "Cronos",
+      "hi": "क्रोनस"
+    },
+    "Hephaestus": {
+      "es": "Hefesto",
+      "pt": "Hefesto",
+      "hi": "हेफ़ेस्टस"
+    },
+    "Zeus": {
+      "es": "Zeus",
+      "pt": "Zeus",
+      "hi": "ज़ीस"
+    },
+    "Poseidon": {
+      "es": "Poseidón",
+      "pt": "Poseidon",
+      "hi": "पोसीडन"
+    },
+    "Hades": {
+      "es": "Hades",
+      "pt": "Hades",
+      "hi": "हेडिस"
+    },
+    "Hera": {
+      "es": "Hera",
+      "pt": "Hera",
+      "hi": "हेरा"
+    },
+    "Demeter": {
+      "es": "Deméter",
+      "pt": "Deméter",
+      "hi": "डिमीटर"
+    },
+    "Hestia": {
+      "es": "Hestia",
+      "pt": "Hestia",
+      "hi": "हेस्टिया"
+    },
+    "Athena": {
+      "es": "Atenea",
+      "pt": "Atena",
+      "hi": "एथीना"
+    },
+    "Apollo": {
+      "es": "Apolo",
+      "pt": "Apolo",
+      "hi": "अपोलो"
+    },
+    "Artemis": {
+      "es": "Artemisa",
+      "pt": "Ártemis",
+      "hi": "आर्टेमिस"
+    },
+    "Aphrodite": {
+      "es": "Afrodita",
+      "pt": "Afrodite",
+      "hi": "एफ़्रोडाइटी"
+    },
+    "Ares": {
+      "es": "Ares",
+      "pt": "Ares",
+      "hi": "एरीस"
+    },
+    "Mount Olympus": {
+      "es": "monte Olimpo",
+      "pt": "monte Olimpo",
+      "hi": "माउंट ओलंपस"
+    },
+    "Delphi": {
+      "es": "Delfos",
+      "pt": "Delfos",
+      "hi": "डेल्फी"
+    },
+    "Homer": {
+      "es": "Homero",
+      "pt": "Homero",
+      "hi": "होमर"
+    },
+    "Hesiod": {
+      "es": "Hesíodo",
+      "pt": "Hesíodo",
+      "hi": "हेसियोड"
+    },
+    "Animated Tales": {
+      "es": "Animated Tales",
+      "pt": "Animated Tales",
+      "hi": "Animated Tales"
+    },
+    "Persephone": {
+      "es": "Perséfone",
+      "pt": "Perséfone",
+      "hi": "पर्सिफ़ोन"
+    },
+    "Metis": {
+      "es": "Metis",
+      "pt": "Metis",
+      "hi": "मेटिस"
+    },
+    "Leto": {
+      "es": "Leto",
+      "pt": "Leto",
+      "hi": "लेटो"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "La saga completa de los 12 dioses griegos: De la profecía de Cronos a la red de Hefesto",
+      "description": "A un Titán le advirtieron que uno de sus hijos lo derrocaría, así que se los tragó según nacían. Un niño se escapó, y esta es la historia de su familia: doce dioses, cuatro historias, una familia.\n\nZeus, Poseidón y Hades echan a suertes el cielo, el mar y los muertos. A sus hermanas Hera, Deméter y Hestia nunca les toca ninguna suerte, y aun así una de ellas hace recular al rey del cielo. Atenea sale de la cabeza de su padre después de que este se trague a su madre, Apolo y Artemisa salen de una roca flotante después de que Hera persiga a su madre por la tierra, y Hefesto, el hijo que Hera arrojó del monte Olimpo, atrapa a Afrodita y a Ares en unas cadenas demasiado finas para que cualquier dios las vea.\n\nLa misma profecía que impulsó a Cronos regresa para Zeus una generación después, y la piedra que Cronos se tragó en lugar de su hijo acaba en Delfos, donde Apolo fundó su oráculo. Donde Homero y Hesíodo discrepan, como hacen sobre qué hermano era el mayor, la historia lo cuenta.\n\nEsta película une las cuatro partes de nuestra serie de los dioses griegos en una sola historia, con una nueva introducción y un nuevo final. Suscríbete a Animated Tales para ver más historias de historia, mitología, leyendas y el mundo antiguo.\n\nChapters:\n0:00 Doce dioses, una familia\n0:37 El padre que se tragó a sus hijos\n1:24 Diez años de guerra\n1:51 Echando a suertes el universo\n3:05 A Hades le tocó la peor parte\n3:58 Tres hermanas, ningún reino\n5:04 Secuestran a Perséfone\n6:12 Una semilla de granada\n6:37 Hestia, la diosa que se quedó en casa\n7:32 Zeus se traga a Metis\n8:16 Atenea nace de la cabeza de Zeus\n8:52 Atenea contra Poseidón\n9:22 Hera persigue a Leto\n10:38 Artemisa, la gemela que llegó primero\n10:56 El oráculo de Apolo en Delfos\n11:51 Hefesto, el hijo que Hera rechazó\n12:44 Afrodita y el dios de la guerra\n13:49 Cae la red\n14:50 La promesa de Poseidón\n15:29 Doce tronos alrededor de un fuego",
+      "cues": 265,
+      "back": {
+        "title": "The complete saga of the 12 Greek gods: From Cronus's prophecy to Hephaestus's net",
+        "description": "A Titan was warned that one of his children would overthrow him, so he swallowed them as they were born. One child escaped, and this is the story of his family: twelve gods, four stories, one family.\n\nZeus, Poseidon, and Hades draw lots for the sky, the sea, and the dead. Their sisters Hera, Demeter, and Hestia never get any luck, and even so one of them makes the king of the sky back down. Athena comes out of her father's head after he swallows her mother, Apollo and Artemis come out of a floating rock after Hera chases their mother across the earth, and Hephaestus, the son that Hera threw from Mount Olympus, traps Aphrodite and Ares in chains too fine for any god to see.\n\nThe same prophecy that impelled Cronus returns for Zeus a generation later, and the stone that Cronus swallowed instead of his son ends up in Delphi, where Apollo founded his oracle. Where Homer and Hesiod disagree, as they do about which brother was the oldest, the story tells it.\n\nThis movie unites the four parts of our Greek gods series into a single story, with a new introduction and a new ending. Subscribe to Animated Tales to see more stories of history, mythology, legends, and the ancient world.\n\nChapters:\n0:00 Twelve gods, one family\n0:37 The father who swallowed his children\n1:24 Ten years of war\n1:51 Drawing lots for the universe\n3:05 Hades got the worst part\n3:58 Three sisters, no kingdom\n5:04 Persephone is kidnapped\n6:12 A pomegranate seed\n6:37 Hestia, the goddess who stayed at home\n7:32 Zeus swallows Metis\n8:16 Athena is born from Zeus's head\n8:52 Athena against Poseidon\n9:22 Hera chases Leto\n10:38 Artemis, the twin who arrived first\n10:56 Apollo's oracle in Delphi\n11:51 Hephaestus, the son that Hera rejected\n12:44 Aphrodite and the god of war\n13:49 The net falls\n14:50 Poseidon's promise\n15:29 Twelve thrones around a fire"
+      }
+    },
+    "pt": {
+      "title": "A Saga Completa dos 12 Deuses Gregos: Da Profecia de Cronos à Rede de Hefesto",
+      "description": "Um Titã foi avisado de que um de seus filhos o derrocaria, então ele os engoliu assim que nasciam. Uma criança escapou, e esta é a história de sua família: doze deuses, quatro histórias, uma família.\n\nZeus, Poseidon e Hades sorteiam entre si o céu, o mar e os mortos. Suas irmãs Hera, Deméter e Hestia nunca recebem nenhuma parte, e uma delas ainda faz o rei do céu recuar. Atena sai da cabeça de seu pai depois que ele engole sua mãe, Apolo e Ártemis saem de uma rocha flutuante depois que Hera persegue sua mãe pela terra, e Hefesto, o filho que Hera jogou do monte Olimpo, pega Afrodite e Ares em correntes finas demais para qualquer deus ver.\n\nA mesma profecia que impulsionou Cronos volta para Zeus uma geração depois, e a pedra que Cronos engoliu no lugar de seu filho vai parar em Delfos, onde Apolo fundou seu oráculo. Onde Homero e Hesíodo discordam, assim como fazem sobre qual irmão era o mais velho, a história diz.\n\nEste filme une todas as quatro partes de nossa série de deuses gregos em uma única história, com uma nova abertura e um novo final. Inscreva-se em Animated Tales para mais histórias de história, mitologia, lendas e o mundo antigo.\n\nChapters:\n0:00 Doze deuses, uma família\n0:37 O pai que engoliu seus filhos\n1:24 Dez anos de guerra\n1:51 Tirando a sorte para o universo\n3:05 Hades tirou a pior parte\n3:58 Três irmãs, nenhum reino\n5:04 Perséfone é levada\n6:12 Uma semente de romã\n6:37 Hestia, a deusa que ficou em casa\n7:32 Zeus engole Metis\n8:16 Atena nasce da cabeça de Zeus\n8:52 Atena contra Poseidon\n9:22 Hera persegue Leto\n10:38 Ártemis, a gêmea que chegou primeiro\n10:56 O oráculo de Apolo em Delfos\n11:51 Hefesto, o filho que Hera jogou fora\n12:44 Afrodite e o deus da guerra\n13:49 A rede cai\n14:50 A promessa de Poseidon\n15:29 Doze tronos ao redor de um fogo",
+      "cues": 265,
+      "back": {
+        "title": "The Complete Saga of the 12 Greek Gods: From the Prophecy of Cronus to the Net of Hephaestus",
+        "description": "A Titan was warned that one of his children would overthrow him, so he swallowed them as soon as they were born. One child escaped, and this is the story of his family: twelve gods, four stories, one family.\n\nZeus, Poseidon, and Hades draw lots among themselves for the sky, the sea, and the dead. Their sisters Hera, Demeter, and Hestia never receive any share, and one of them still makes the king of the sky back down. Athena comes out of her father's head after he swallows her mother, Apollo and Artemis come out of a floating rock after Hera chases their mother across the earth, and Hephaestus, the son that Hera threw from Mount Olympus, catches Aphrodite and Ares in chains too thin for any god to see.\n\nThe same prophecy that drove Cronus returns to Zeus a generation later, and the stone that Cronus swallowed in place of his son ends up in Delphi, where Apollo founded his oracle. Where Homer and Hesiod disagree, just as they do about which brother was the oldest, the story says.\n\nThis movie unites all four parts of our Greek gods series into a single story, with a new opening and a new ending. Subscribe to Animated Tales for more stories of history, mythology, legends, and the ancient world.\n\nChapters:\n0:00 Twelve gods, one family\n0:37 The father who swallowed his children\n1:24 Ten years of war\n1:51 Drawing lots for the universe\n3:05 Hades got the worst part\n3:58 Three sisters, no kingdom\n5:04 Persephone is taken\n6:12 A pomegranate seed\n6:37 Hestia, the goddess who stayed home\n7:32 Zeus swallows Metis\n8:16 Athena is born from the head of Zeus\n8:52 Athena against Poseidon\n9:22 Hera chases Leto\n10:38 Artemis, the twin who arrived first\n10:56 Apollo's oracle in Delphi\n11:51 Hephaestus, the son that Hera threw away\n12:44 Aphrodite and the god of war\n13:49 The net falls\n14:50 Poseidon's promise\n15:29 Twelve thrones around a fire"
+      }
+    },
+    "hi": {
+      "title": "12 ग्रीक देवताओं की पूरी गाथा: क्रोनस की भविष्यवाणी से हेफ़ेस्टस के जाल तक",
+      "description": "एक टाइटन को चेतावनी दी गई थी कि उसका कोई बच्चा उसे सत्ता से हटा देगा, इसलिए उसने अपने बच्चों के जन्म लेते ही उन्हें निगल लिया। एक बच्चा बच निकला, और यह उसके परिवार की कहानी है: बारह देवता, चार कहानियाँ, एक परिवार।\n\nज़ीस, पोसीडन और हेडिस आकाश, समुद्र और मृतकों के लिए पासा फेंकते हैं। उनकी बहनों हेरा, डिमीटर और हेस्टिया को कभी कोई हिस्सा नहीं मिलता, और उनमें से एक फिर भी आकाश के राजा को पीछे हटने पर मजबूर कर देती है। एथीना अपने पिता की माँ को निगलने के बाद उनके सिर से बाहर आती है, अपोलो और आर्टेमिस एक तैरती हुई चट्टान पर आते हैं जब हेरा पृथ्वी पर उनकी माँ का शिकार करती है, और हेफ़ेस्टस, वह बेटा जिसे हेरा ने माउंट ओलंपस से फेंक दिया था, एफ़्रोडाइटी और एरीस को ऐसी जंजीरों में पकड़ लेता है जो किसी भी देवता को दिखाई न दें।\n\nवही भविष्यवाणी जो क्रोनस को ले आई थी, एक पीढ़ी बाद ज़ीस के लिए वापस आती है, और जिस पत्थर को क्रोनस ने अपने बेटे की जगह निगला था, वह डेल्फी में समाप्त होता है, जहाँ अपोलो ने अपनी भविष्यवाणी की जगह की स्थापना की थी। जहाँ होमर और हेसियोड असहमत हैं, जैसा कि वे इस बारे में करते हैं कि कौन सा भाई सबसे बड़ा था, कहानी वैसा ही कहती है।\n\nयह फिल्म हमारे ग्रीक गॉड्स श्रृंखला के सभी चार भागों को एक नई शुरुआत और अंत के साथ एक कहानी में जोड़ती है। इतिहास, पौराणिक कथाओं, किंवदंतियों और प्राचीन दुनिया की अधिक कहानियों के लिए Animated Tales की सदस्यता लें।\n\nChapters:\n0:00 बारह देवता, एक परिवार\n0:37 वह पिता जिसने अपने बच्चों को निगल लिया\n1:24 युद्ध के 10 वर्ष\n1:51 ब्रह्मांड के लिए पासा फेंकना\n3:05 हेडिस को सबसे बुरा हिस्सा मिला\n3:58 तीन बहनें, कोई राज्य नहीं\n5:04 पर्सिफ़ोन का अपहरण\n6:12 अनार का एक दाना\n6:37 हेस्टिया, वह देवी जो घर पर रहीं\n7:32 ज़ीस मेटिस को निगल जाते हैं\n8:16 ज़ीस के सिर से एथीना का जन्म\n8:52 पोसीडन के खिलाफ एथीना\n9:22 हेरा लेटो का शिकार करती है\n10:38 आर्टेमिस, वह जुड़वां जो पहले आई\n10:56 डेल्फी में अपोलो का भविष्यवक्ता स्थल\n11:51 हेफ़ेस्टस, वह बेटा जिसे हेरा ने दूर फेंक दिया था\n12:44 एफ़्रोडाइटी और युद्ध के देवता\n13:49 जाल गिरता है\n14:50 पोसीडन की प्रतिज्ञा\n15:29 एक आग के चारों ओर बारह सिंहासन",
+      "cues": 265,
+      "back": {
+        "title": "The complete saga of 12 Greek gods: From Cronus's prophecy to Hephaestus's trap",
+        "description": "A Titan was warned that any child of his would overthrow him, so he swallowed his children as soon as they were born. One child escaped, and this is the story of his family: twelve gods, four stories, one family.\n\nZeus, Poseidon, and Hades cast lots for the sky, the sea, and the dead. Their sisters Hera, Demeter, and Hestia never get any share, and one of them still forces the king of the sky to back down. Athena comes out of her father's head after he swallows her mother, Apollo and Artemis come upon a floating rock when Hera hunts their mother on earth, and Hephaestus, the son whom Hera threw from Mount Olympus, catches Aphrodite and Ares in chains that are invisible to any god.\n\nThe same prophecy that brought Cronus returns for Zeus a generation later, and the stone that Cronus swallowed in place of his son ends up in Delphi, where Apollo established his oracle. Where Homer and Hesiod disagree, as they do about which brother was the eldest, the story says just that.\n\nThis movie combines all four parts of our Greek Gods series into one story with a new beginning and end. Subscribe to Animated Tales for more stories of history, mythology, legends, and the ancient world.\n\nChapters:\n0:00 Twelve gods, one family\n0:37 The father who swallowed his children\n1:24 10 years of war\n1:51 Casting lots for the universe\n3:05 Hades got the worst part\n3:58 Three sisters, no kingdom\n5:04 Kidnapping of Persephone\n6:12 A seed of pomegranate\n6:37 Hestia, the goddess who stayed at home\n7:32 Zeus swallows Metis\n8:16 Birth of Athena from Zeus's head\n8:52 Athena against Poseidon\n9:22 Hera hunts Leto\n10:38 Artemis, the twin who came first\n10:56 Apollo's oracle site in Delphi\n11:51 Hephaestus, the son whom Hera threw away\n12:44 Aphrodite and the god of war\n13:49 The trap falls\n14:50 Poseidon's vow\n15:29 Twelve thrones around a fire"
+      }
+    }
+  }
+}

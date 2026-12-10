@@ -128,8 +128,14 @@ Pregled pre kompleta: video se ne menja. Shot 348 (klip mreže, QC „kandidat z
 ne sabijen pokret: generisan je za Part 3 outro i tamo iskorišćen ceo, a uvod uzima prvih 3.8s i reže usred leta zlatne niti,
 kao običan rez. Pauza 0.6s pred završnom rečenicom ostaje.
 
-- `publish.md`: 5 naslova (1–3 su parovi za Test & compare sa `shots/thumb3/1/2.jpg`), opis, 34 chaptera iz chaptera delova
-  prevedenih na vremena compilationa, plejlista Greek Mythology. Za upload su `thumb1-yt.jpg` … `thumb3-yt.jpg` (1280×720,
+- `publish.md`: 5 naslova (1–3 su parovi za Test & compare sa `shots/thumb3/1/2.jpg`), opis, 20 chaptera iz chaptera delova
+  prevedenih na vremena compilationa (10. dec 2026 svedeno sa 34: hindi prevod opisa je imao 5.872 bajta, a YouTube prima
+  5.000; hindi je ~2,7× bajtova engleskog, pa engleski opis mora ostati ispod ~1.800 bajtova). Isti dan u opisu
+  „threw off Olympus" → „threw off Mount Olympus": Gemini je goli „Olympus" na hindiju stalno prevodio kao „ओलंपिक"
+  (Olimpijske igre), i popravni zahtev to nije ispravio. Prevod (`localize/`, naslov 1) je prošao u šestom pokušaju
+  (Gemini 503 i nedosledan rečnik); u `meta.json` su ručno ispravljena dva mesta u portugalskom opisu: „tiram a sorte
+  grande para o céu" (= dobijaju glavni zgoditak) → „sorteiam entre si o céu", i chapter 12:44 „Afrodita" (španski oblik)
+  → „Afrodite" iz rečnika; plejlista Greek Mythology. Za upload su `thumb1-yt.jpg` … `thumb3-yt.jpg` (1280×720,
   ispod 2 MB); originali su 2,7–3 MB, a YouTube prima najviše 2 MB.
 - `medium.md`: porodica u celini i mesta gde se Hesiod i Homer razilaze, iz `research.md` sva četiri dela. Compilation nema
   `script.md`, pa alat ne meri prepisivanje; izmereno ručno prema skriptama sva četiri dela + `framing.md`: 0,6% (granica 12%).
