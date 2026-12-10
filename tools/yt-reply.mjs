@@ -274,19 +274,30 @@ export const normalizeForMatch = (s) => String(s).normalize('NFKC')
   .replace(/[‘’‛ʼ]/g, "'").replace(/[“”„]/g, '"').replace(/[‒–—―−]/g, '-')
   .replace(/\s+/g, ' ').trim().toLowerCase();
 
-const LINK_TLDS = 'com|net|org|io|be|co|tv|me|info';
+/** Domeni koji se pišu rečju („example dot xyz"); spisak samo za taj oblik, jer je „dot" i obična reč. */
+const SPELLED_TLDS = 'com|net|org|io|be|co|tv|me|info|xyz|ru|de|uk|us|ly|gg|ai|app|dev|site|online|shop|link';
+/**
+ * Fail-closed (bezbednosna provera, 10. dec): svaka reč, tačka i bar dva slova je domen, a ne samo spisak
+ * poznatih završetaka, jer domena ima na hiljade. Lažni pogodak („EE.UU.", „Node.js") samo utiša odgovor;
+ * propušten link bi bio javan. Skraćenice sa jednim slovom posle tačke (e.g., a.m., U.S., Ph.D.) prolaze.
+ */
 const LINK_RES = [
-  /https?:\/\//i, /\bwww\./i, /youtu\.be/i,
-  new RegExp(String.raw`[a-z0-9-]\.(?:${LINK_TLDS})\b`, 'i'),
-  /\bdot\s+(?:com|org|net)\b/i,
+  /https?:\/\//i,
+  /\bwww\s*\./i,
+  /youtu\.?be/i,
+  /[\p{L}\p{N}_-]\.\p{L}{2,}/u,
+  /[\p{L}\p{N}]\s*[[(]\s*(?:\.|dot)\s*[\])]\s*\p{L}{2,}/iu,
+  /[\p{L}\p{N}]\s+\.\s+\p{L}{2,}/u,
+  new RegExp(String.raw`\bdot\s+(?:${SPELLED_TLDS})\b`, 'i'),
 ];
 
 /**
- * Da li tekst nosi link, i prerušen (`WWW.Example.com`, `example dot com`, puna širina slova). Bot nikad ne
- * šalje link: link u odgovoru je najčešći oblik spama i jedini način da ubačeno uputstvo nekog nekud odvede.
+ * Da li tekst nosi link, i prerušen (`WWW.Example.com`, `example [.] com`, `example dot com`, puna širina
+ * slova, ideografska tačka). Bot nikad ne šalje link: link u odgovoru je najčešći oblik spama i jedini način da
+ * ubačeno uputstvo nekog nekud odvede.
  */
 export const hasLink = (s) => {
-  const t = String(s).normalize('NFKC');
+  const t = String(s).normalize('NFKC').replace(/[。｡]/g, '.');
   return LINK_RES.some((re) => re.test(t));
 };
 

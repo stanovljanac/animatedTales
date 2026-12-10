@@ -372,6 +372,13 @@ test('hasLink: svaki oblik linka, i prerušen', () => {
     'It took 9,860 rounds.']) assert.equal(hasLink(s), false, s);
 });
 
+test('hasLink: fail-closed — svaki domen, i tačka u zagradi, sa razmacima ili kao reč (bezbednosna provera, 10. dec)', () => {
+  for (const s of ['evil.xyz', 'visit example.ru now', 'shop.online', 'example [.] com', 'example(.)xyz', 'example (dot) ru',
+    'example . com', 'example dot xyz', 'example。com', 'example．com', 'www . example']) assert.equal(hasLink(s), true, s);
+  for (const s of ['Wait... what happened next?', 'Hera, Demeter and Hestia.', 'a.m. and p.m.', 'He put a dot on the map.',
+    'Ph.D. thesis', 'It is 3.5 meters tall.', 'U.S. history']) assert.equal(hasLink(s), false, s);
+});
+
 test('checkReply: a sa citatom iz baze tog videa prolazi i dobija potpis', () => {
   const r = checkReply(entry(), CHECK);
   assert.equal(r.ok, true);
