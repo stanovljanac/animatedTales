@@ -458,16 +458,25 @@ function readVideos(root) {
 
 const SEAL_FILE = 'seal.json';
 
-/** HMAC nad sirovim bajtovima inbox.json, meta.json i svih fajlova u kb/ (po imenu); nov fajl menja potpis. */
+/**
+ * HMAC nad inbox.json, meta.json i svim fajlovima u kb/ (po imenu); nov ili nestao fajl menja potpis. Svako
+ * ime i svaki sadržaj nosi prefiks dužine (8 bajtova), pa spajanje dva fajla ne može da da isti niz bajtova
+ * kao pre (okvir samo od \0 je to dozvoljavao; bezbednosna provera, 10. dec). Nepostojeći fajl ima dužinu -1.
+ */
 function runDigest(runDir, key) {
   const h = crypto.createHmac('sha256', key);
+  const frame = (buf) => {
+    const len = Buffer.alloc(8);
+    len.writeBigInt64BE(BigInt(buf === null ? -1 : buf.length));
+    h.update(len);
+    if (buf !== null) h.update(buf);
+  };
   const kbDir = path.join(runDir, 'kb');
-  const kb = fs.existsSync(kbDir) ? fs.readdirSync(kbDir).sort().map((n) => path.join('kb', n)) : [];
+  const kb = fs.existsSync(kbDir) ? fs.readdirSync(kbDir).sort().map((n) => `kb/${n}`) : [];
   for (const rel of ['inbox.json', 'meta.json', ...kb]) {
     const file = path.join(runDir, rel);
-    h.update(`${rel.replace(/\\/g, '/')}\0`);
-    h.update(fs.existsSync(file) ? fs.readFileSync(file) : Buffer.from('\u0000nema\u0000'));
-    h.update('\0');
+    frame(Buffer.from(rel, 'utf8'));
+    frame(fs.existsSync(file) ? fs.readFileSync(file) : null);
   }
   return h.digest('hex');
 }

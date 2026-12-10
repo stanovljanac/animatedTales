@@ -752,6 +752,19 @@ test('pečat: --post odbija bot/run/ menjan posle --fetch (inbox, meta, baza, no
   }
 });
 
+test('pečat: spajanje dva fajla baze uz okvir od \\0 ne daje isti potpis (bezbednosna provera, 10. dec)', (t) => {
+  const d = tmpDir(t);
+  fs.mkdirSync(path.join(d, 'kb'));
+  fs.writeFileSync(path.join(d, 'inbox.json'), '[]');
+  fs.writeFileSync(path.join(d, 'meta.json'), '{}');
+  fs.writeFileSync(path.join(d, 'kb', 'a.md'), 'AAA');
+  fs.writeFileSync(path.join(d, 'kb', 'b.md'), 'BBB');
+  sealRun(d, SEAL_KEY);
+  fs.rmSync(path.join(d, 'kb', 'b.md'));
+  fs.writeFileSync(path.join(d, 'kb', 'a.md'), 'AAA\0kb/b.md\0BBB');
+  assert.equal(checkSeal(d, SEAL_KEY), false);
+});
+
 test('pečat: bez ključa pečata nema objave; suvi hod sme bez ključa', async (t) => {
   const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')], outbox: [okReply('c1')] });
   const f = routeFetch({ comments: { id: 'Ugz.new' } });
