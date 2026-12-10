@@ -259,3 +259,63 @@ export function buildKb(slug, { root = ROOT, dir = path.join(root, 'episodes', s
   const body = sections.map(([h, t]) => `## ${h}\n\n${t}\n`).join('\n');
   return { text: `${head.join('\n')}\n# ${episode.title ?? slug}\n\n${body}`, missing };
 }
+
+// ------------------------------------------------------------------ provera odgovora (spec 5.5)
+
+/** Potpis svakog odgovora; dodaje ga kod, pa ga Claude ne može izostaviti (tekst vlasnika, 9. dec). */
+export const SIGNATURE = '\n\n🤖 This is an automatically generated answer based on Animated Tales FAQ rules.';
+/** Najviše znakova odgovora bez potpisa: činjenica traži dve-tri rečenice, zahvalnica jednu. */
+export const REPLY_MAX = { a: 400, b: 400, c: 200, d: 200 };
+/** Najkraći citat koji dokazuje odgovor: kraći se slučajno nađe bilo gde u bazi. */
+export const EVIDENCE_MIN = 20;
+
+/** Oblik teksta za poređenje citata: NFKC, tipografski navodnici i crte u ASCII, sažeti razmaci, mala slova. */
+export const normalizeForMatch = (s) => String(s).normalize('NFKC')
+  .replace(/[‘’‛ʼ]/g, "'").replace(/[“”„]/g, '"').replace(/[‒–—―−]/g, '-')
+  .replace(/\s+/g, ' ').trim().toLowerCase();
+
+const LINK_TLDS = 'com|net|org|io|be|co|tv|me|info';
+const LINK_RES = [
+  /https?:\/\//i, /\bwww\./i, /youtu\.be/i,
+  new RegExp(String.raw`[a-z0-9-]\.(?:${LINK_TLDS})\b`, 'i'),
+  /\bdot\s+(?:com|org|net)\b/i,
+];
+
+/**
+ * Da li tekst nosi link, i prerušen (`WWW.Example.com`, `example dot com`, puna širina slova). Bot nikad ne
+ * šalje link: link u odgovoru je najčešći oblik spama i jedini način da ubačeno uputstvo nekog nekud odvede.
+ */
+export const hasLink = (s) => {
+  const t = String(s).normalize('NFKC');
+  return LINK_RES.some((re) => re.test(t));
+};
+
+const no = (why) => ({ ok: false, why });
+
+/**
+ * Sme li odgovor iz outbox-a na YouTube. Claude-ov outbox je predlog, a ovo je granica: komentar iz inbox-a,
+ * kategorija a–d, dužina, bez linka i `@`, a za a i b svaki citat doslovno u bazi tog videa (a) ili u FAQ-u
+ * (b), i bar jedan od EVIDENCE_MIN znakova. Jedan izmišljen citat obara ceo odgovor: znak je da odgovor nije
+ * iz baze (ono što bot ne zna, preskače). `why` je kratka šifra za zbirni log.
+ * @returns {{ok: true, text: string} | {ok: false, why: string}}
+ */
+export function checkReply(entry, { inboxById, kbBySlug, faq }) {
+  const item = inboxById.get(entry?.comment_id);
+  if (!item) return no('nepoznat-id');
+  if (entry.decision !== 'reply') return no('odluka');
+  if (!Object.hasOwn(REPLY_MAX, entry.category)) return no('kategorija');
+  const kb = item.slug ? kbBySlug.get(item.slug) : undefined;
+  if (entry.category === 'a' && !kb) return no('bez-sluga');
+  const reply = String(entry.reply ?? '').trim();
+  const len = [...reply].length;
+  if (len < 1 || len > REPLY_MAX[entry.category]) return no('duzina');
+  if (hasLink(reply)) return no('link');
+  if (reply.normalize('NFKC').includes('@')) return no('pominjanje');
+  if (entry.category === 'a' || entry.category === 'b') {
+    const source = normalizeForMatch(entry.category === 'a' ? kb : faq);
+    const quotes = (Array.isArray(entry.evidence) ? entry.evidence : []).map((e) => normalizeForMatch(e?.quote ?? ''));
+    if (!quotes.some((q) => [...q].length >= EVIDENCE_MIN)) return no('bez-citata');
+    if (!quotes.every((q) => q && source.includes(q))) return no('citat-nije-u-bazi');
+  }
+  return { ok: true, text: `${reply}${SIGNATURE}` };
+}

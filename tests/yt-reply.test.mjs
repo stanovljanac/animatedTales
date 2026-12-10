@@ -17,6 +17,7 @@ import {
   windowStart, needsAllReplies, selectInbox,
   ytRequest, fetchThreads, fetchReplies, botChannelId, fetchTitles,
   scriptToNarration, timingToNarration, buildKb,
+  SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
 } from '../tools/yt-reply.mjs';
 
 const H = 3600_000;
@@ -334,4 +335,97 @@ test('buildKb: emu-war nosi narraciju iz script.md bez audio tagova', () => {
   const { text } = buildKb('emu-war');
   assert.match(text, /Australia sent soldiers with machine guns to defeat a bird\./);
   assert.doesNotMatch(text, /\[chuckles\]/);
+});
+
+// ---- provera odgovora (spec 5.5) ----
+
+const EMU_QUOTE = 'Australia sent soldiers with machine guns to defeat a bird.';
+const FAQ = '### What tools do you use?\nThe videos are made with Google Flow and ElevenLabs, with help from Claude.\n';
+const INBOX = [
+  { comment_id: 'emu', video_id: 'T1dXXCCkmfI', video_title: 'The Emu War', slug: 'emu-war', text: 'How many?', published_at: '2026-12-09T20:00:00Z' },
+  { comment_id: 'nomap', video_id: 'zzzzzzzzzzz', video_title: '', slug: null, text: 'Why?', published_at: '2026-12-09T20:00:00Z' },
+];
+const KB = new Map([['emu-war', buildKb('emu-war').text], ['croesus', buildKb('croesus').text]]);
+const CHECK = { inboxById: new Map(INBOX.map((i) => [i.comment_id, i])), kbBySlug: KB, faq: FAQ };
+
+const entry = (over = {}) => ({
+  comment_id: 'emu', decision: 'reply', category: 'a', reply: 'The army sent machine guns against the emus.',
+  evidence: [{ file: 'kb/emu-war.md', quote: EMU_QUOTE }], reason: 'episode', ...over,
+});
+
+test('provera: potpis, granice dužine i najkraći citat su tačno po spec 5.5', () => {
+  assert.equal(SIGNATURE, '\n\n🤖 This is an automatically generated answer based on Animated Tales FAQ rules.');
+  assert.deepEqual(REPLY_MAX, { a: 400, b: 400, c: 200, d: 200 });
+  assert.equal(EVIDENCE_MIN, 20);
+});
+
+test('normalizeForMatch: NFKC, tipografski navodnici i crte, razmaci, mala slova', () => {
+  assert.equal(normalizeForMatch('  Meredith’s  “Lewis” guns – ﬁne—OK '), 'meredith\'s "lewis" guns - fine-ok');
+});
+
+test('hasLink: svaki oblik linka, i prerušen', () => {
+  for (const s of ['see https://x.org', 'http://a.b', 'youtu.be/x', 'WWW.Example.com', 'example dot com',
+    'example.com/path', 'visit animatedtales.tv now', 'my.site.info']) assert.equal(hasLink(s), true, s);
+  for (const s of ['In 490 BC, a Persian army landed at Marathon.', 'Part 3. Me and Athena', 'e.g. the gods',
+    'It took 9,860 rounds.']) assert.equal(hasLink(s), false, s);
+});
+
+test('checkReply: a sa citatom iz baze tog videa prolazi i dobija potpis', () => {
+  const r = checkReply(entry(), CHECK);
+  assert.equal(r.ok, true);
+  assert.equal(r.text, `The army sent machine guns against the emus.${SIGNATURE}`);
+  assert.ok(r.text.endsWith(SIGNATURE));
+});
+
+test('checkReply: b sa citatom iz FAQ-a, c i d bez citata prolaze', () => {
+  const b = entry({ comment_id: 'nomap', category: 'b', reply: 'Google Flow and ElevenLabs.',
+    evidence: [{ file: 'bot/faq.md', quote: 'made with Google Flow and ElevenLabs' }] });
+  assert.equal(checkReply(b, CHECK).ok, true);
+  assert.equal(checkReply(entry({ category: 'c', reply: 'Thanks for the idea!', evidence: [] }), CHECK).ok, true);
+  assert.equal(checkReply(entry({ comment_id: 'nomap', category: 'd', reply: 'Thank you!', evidence: [] }), CHECK).ok, true);
+});
+
+test('checkReply: citat sa ’ u odgovoru, a sa \' u bazi, prolazi', () => {
+  const r = checkReply(entry({ evidence: [{ file: 'kb/emu-war.md', quote: 'Meredith’s men had suffered no casualties' }] }), CHECK);
+  assert.equal(r.ok, true);
+});
+
+test('checkReply: pada sa šifrom razloga', () => {
+  const why = (over) => checkReply(entry(over), CHECK).why;
+  assert.equal(why({ comment_id: 'nema' }), 'nepoznat-id');
+  assert.equal(why({ category: 'other' }), 'kategorija');
+  assert.equal(why({ decision: 'skip', reply: '' }), 'odluka');
+  assert.equal(why({ comment_id: 'nomap' }), 'bez-sluga');
+  assert.equal(why({ reply: 'x'.repeat(401) }), 'duzina');
+  assert.equal(why({ category: 'c', reply: 'x'.repeat(201), evidence: [] }), 'duzina');
+  assert.equal(why({ category: 'd', reply: '   ', evidence: [] }), 'duzina');
+  assert.equal(why({ reply: 'Watch @AnimatedTalesHistory for more.' }), 'pominjanje');
+  assert.equal(why({ evidence: [] }), 'bez-citata');
+  assert.equal(why({ evidence: [{ file: 'kb/emu-war.md', quote: 'Australia sent sold' }] }), 'bez-citata');
+  assert.equal(why({ evidence: [{ file: 'kb/emu-war.md', quote: 'The emus surrendered to the army in 1933.' }] }), 'citat-nije-u-bazi');
+});
+
+test('checkReply: citat iz baze drugog videa ne važi (Review Focus 2)', () => {
+  const croesus = buildKb('croesus').text;
+  const line = croesus.split('\n').find((l) => l.length > 60 && !l.startsWith('<!--') && !l.startsWith('#'));
+  const quote = line.slice(0, 40);
+  assert.ok(!normalizeForMatch(KB.get('emu-war')).includes(normalizeForMatch(quote)), 'citat zaista nije u emu-war bazi');
+  assert.equal(checkReply(entry({ evidence: [{ file: 'kb/croesus.md', quote }] }), CHECK).why, 'citat-nije-u-bazi');
+});
+
+test('checkReply: b citat mora iz FAQ-a, ne iz baze epizode', () => {
+  const r = checkReply(entry({ category: 'b', evidence: [{ file: 'kb/emu-war.md', quote: EMU_QUOTE }] }), CHECK);
+  assert.equal(r.why, 'citat-nije-u-bazi');
+});
+
+test('checkReply: jedan izmišljen citat pored tačnog obara odgovor', () => {
+  const r = checkReply(entry({ evidence: [{ file: 'kb/emu-war.md', quote: EMU_QUOTE },
+    { file: 'kb/emu-war.md', quote: 'Twenty emus were awarded medals of honour.' }] }), CHECK);
+  assert.equal(r.why, 'citat-nije-u-bazi');
+});
+
+test('checkReply: svaki oblik linka iz Review Focus 1 obara odgovor', () => {
+  for (const link of ['youtu.be/x', 'WWW.Example.com', 'example dot com', 'example.com/path', 'https://x.org']) {
+    assert.equal(checkReply(entry({ category: 'd', reply: `See ${link}`, evidence: [] }), CHECK).why, 'link', link);
+  }
 });
