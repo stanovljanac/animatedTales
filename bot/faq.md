@@ -35,10 +35,13 @@ The videos are narrated in English and have English subtitles. New uploads also 
 ## How the videos are made
 
 ### What tools do you use?
-The tools behind the channel are Google Flow, ElevenLabs, Claude, ChatGPT, Gemini, three.js, Remotion Studio and HyperFrames.
+The tools behind the channel are Google Flow, ElevenLabs, Claude, ChatGPT, Gemini, ffmpeg and Whisper.
 
 ### What is each tool used for?
 Google Flow creates the illustrations and turns them into short animated clips. ElevenLabs creates the narration voice. Claude helps with research, writing the script, checking the facts and writing the picture prompts. Gemini translates titles, descriptions and subtitles.
+
+### What do you use for editing the video and the sound?
+The editing is done with ffmpeg, driven by the creator's own scripts: it cuts each clip to its sentence, adds the slow camera zoom and the transitions, and mixes the narration with the quieter sound of the clips. Whisper listens to the narration and marks when every word is spoken, so the pictures and the subtitles change at the right moment.
 
 ### What is ChatGPT used for?
 ChatGPT is the second opinion. It double-checks the plans, the videos and the choice of AI models, does extra research, compares options with their pros and cons, helps correct and complete the facts, and finds more sources.
@@ -128,7 +131,7 @@ If a topic is not on the list of episodes above, the channel has no video about 
 ## Requests
 
 ### Can you make a video about my topic?
-Topic suggestions are welcome. They are read and go onto the channel's list of story ideas, but there is no promise about whether or when a suggested story will be made.
+Topic suggestions are welcome and can go onto the channel's list of story ideas, but there is no promise about whether or when a suggested story will be made.
 
 ### When is the next video coming out?
 There is no announced date. New episodes go up when they are finished.
@@ -142,7 +145,7 @@ Yes. Replies from the Animated Tales Bot account are written by an AI, and every
 Once a night, the bot reads the new comments from the last day. It answers only what it can back up from the channel's own episode research, scripts and this FAQ, and it does not reply to anything else.
 
 ### How was the bot built?
-The creator built the bot with Claude Code. A Node.js script reads new comments and posts replies through the YouTube Data API from a separate bot account, Claude by Anthropic writes the replies, and the whole job runs on a free nightly schedule on GitHub Actions.
+The creator built the bot with Claude Code. A small script reads new comments and posts replies through the YouTube Data API from a separate bot account, Claude by Anthropic writes the replies, and the whole job runs on a free nightly schedule on GitHub Actions.
 
 ### How does the bot avoid making things up?
 Every factual reply has to quote, word for word, the episode research or this FAQ that it is based on. An automatic check throws out any reply whose quote cannot be found there, and any reply that contains a link.
