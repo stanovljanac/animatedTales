@@ -97,6 +97,13 @@ test('Claude radi u zasebnom folderu sa samo bot/ fajlovima, bez mreže, shell-a
   assert.match(t, /CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"/);
 });
 
+// Zakucana verzija (10. dec 2026, posle prvog zelenog prolaza u Actions sa 2.1.341): noćni posao sa tuđim
+// tekstom i tokenom ne povlači sam novo izdanje paketa; nova verzija ide ručno, kroz suvi prolaz.
+test('Claude CLI se instalira u zakucanoj verziji', () => {
+  const t = step('npm install -g @anthropic-ai/claude-code').text;
+  assert.match(t, /npm install -g @anthropic-ai\/claude-code@\d+\.\d+\.\d+\s*$/m);
+});
+
 test('--fetch dobija --window-hours samo kad je ulaz zadat', () => {
   assert.match(FETCH.text, /WINDOW_HOURS: \$\{\{ inputs\.window_hours \}\}/);
   assert.match(FETCH.text, /if \[ -n "\$WINDOW_HOURS" \]/);

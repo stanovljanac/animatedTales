@@ -83,10 +83,11 @@ jobs:
           fi
 
       # npm paket je zvaničan način pored skripte za instalaciju (docs, setup), a ne izvršava preuzetu skriptu.
+      # Verzija je zakucana (10. dec 2026, prva zelena u Actions): nova ide ručno, kroz suvi prolaz (dry_run).
       - name: Claude Code CLI
         if: steps.fetch.outputs.inbox != '0'
         run: |
-          npm install -g @anthropic-ai/claude-code
+          npm install -g @anthropic-ai/claude-code@2.1.341
           claude --version
 
       - name: Odgovori
