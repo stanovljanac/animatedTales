@@ -13,11 +13,16 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { stripAudioTags } from './audio-tags.mjs';
-import { BOT_DONE_CAP } from './contract.mjs';
+import { BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors } from './contract.mjs';
 import { CHANNEL, descriptionOf } from './medium.mjs';
-import { API, ROOT, apiErrorMessage, errorReason } from './yt-stats.mjs';
+import { PUBLISH_SCOPES } from './yt-publish.mjs';
+import {
+  API, APP_DIR, CLIENT_FILE, OAUTH_HELP, ROOT, accessToken, apiErrorMessage, errorReason, loadClient, login, parseClient,
+  writeSecret,
+} from './yt-stats.mjs';
 
 // ------------------------------------------------------------------ konstante prolaza
 
@@ -404,4 +409,242 @@ export async function runPost({ inbox, outbox, kbBySlug, faq, state, token, fetc
   if (dryRun) return { state, posted, rejected, skipped, failed, reasons };
   const ok = failed === 0 && !capped;
   return { state: nextState(state, { startedAt, ok, done }), posted, rejected, skipped, failed, reasons };
+}
+
+// ------------------------------------------------------------------ komande (--fetch, --post) i zbirni log
+
+/** Refresh token bot naloga, pored tokena za statistiku i upload; agent ga ne otvara i ne ispisuje. */
+export const BOT_TOKEN_FILE = path.join(APP_DIR, 'yt-bot-token.json');
+
+const EMPTY_STATE = Object.freeze({ version: 1, last_ok_started_at: null, done: [] });
+const readJsonIf = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, '')) : null);
+const writeJson = (file, data) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+};
+
+/** Stanje sa grane `bot-state` (u CI-ju) ili lokalno; bez fajla je prazno, a neispravno zaustavlja prolaz. */
+function readState(file) {
+  const state = readJsonIf(file) ?? EMPTY_STATE;
+  const errs = botStateErrors(state);
+  if (errs.length) throw new Error(`state.json ne prolazi ugovor (schemas.md §8.4): ${errs.length} grešaka, prva: ${errs[0]}`);
+  return state;
+}
+
+/** `bot/videos.json`, proveren prema slugovima iz `episodes/`. */
+function readVideos(root) {
+  const videos = readJsonIf(path.join(root, 'bot', 'videos.json')) ?? {};
+  const slugs = new Set(fs.readdirSync(path.join(root, 'episodes'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name));
+  const errs = botVideosErrors(videos, slugs);
+  if (errs.length) throw new Error(`bot/videos.json ne prolazi ugovor (schemas.md §8.1): ${errs.join('; ')}`);
+  return videos;
+}
+
+/**
+ * Zbirni red za javni log: samo brojevi i šifre razloga, nikad autor, ID ni tekst komentara (spec 5.7).
+ * Prepoznaje oblik po polju: `counts` je rezultat `--fetch`, ostalo je rezultat `--post`.
+ */
+export function summaryLine(o) {
+  if (o.counts) {
+    const c = o.counts;
+    return `fetch: niti ${o.threads ?? 0} · inbox ${o.inbox.length} · preskočeno: vreme ${c.vreme}, autor ${c.autor}, `
+      + `odgovoreno ${c.odgovoreno}, obrađen ${c['obrađen']}, zatvoreno ${c.zatvoreno}`
+      + (o.unmapped ? ` · videa van bot/videos.json ${o.unmapped}` : '');
+  }
+  const reasons = Object.entries(o.reasons ?? {}).map(([k, v]) => `${k} ${v}`).join(', ');
+  const head = o.dryRun ? `post (suvi hod, ništa nije objavljeno): prošlo proveru ${o.posted}` : `post: objavljeno ${o.posted}`;
+  return `${head} · odbijeno ${o.rejected}${reasons ? ` (${reasons})` : ''} · preskočeno ${o.skipped} · neuspelo ${o.failed ?? 0}`;
+}
+
+/**
+ * `--fetch`: YouTube → filteri → `bot/run/` (inbox, baza znanja za videe iz inbox-a, meta sa početkom
+ * prolaza). Radni folder se prvo briše: stari outbox ne sme da se objavi uz nov inbox. Nit kojoj treba
+ * dopuna dobija comments.list pre konačnog izbora (fail-closed u selectInbox). Broj stavki ide i u
+ * GITHUB_OUTPUT (`inbox=N`), da posao preskoči Claude-a kad nema šta da se odgovori.
+ */
+export async function fetchCommand({ token, fetch: f = fetch, root = ROOT, runDir = path.join(root, 'bot', 'run'), statePath,
+  windowHours = null, now = new Date(), log = console.log, env = process.env }) {
+  const state = readState(statePath);
+  const videos = readVideos(root);
+  const botId = await botChannelId(token, { fetch: f });
+  const since = windowStart({ lastOk: state.last_ok_started_at, now, windowHours });
+  const threads = await fetchThreads({ channelId: MAIN_CHANNEL, since, token, fetch: f });
+  const ctx = { since, now, botId, done: new Set(state.done.map((d) => d.id)), videos };
+
+  const repliesById = new Map();
+  for (const id of selectInbox(threads, ctx).needReplies) repliesById.set(id, await fetchReplies(id, token, { fetch: f }));
+  const titles = await fetchTitles(selectInbox(threads, ctx, repliesById).inbox.map((i) => i.video_id), token, { fetch: f });
+  const { inbox, counts } = selectInbox(threads, { ...ctx, titles }, repliesById);
+  const errs = botInboxErrors(inbox);
+  if (errs.length) throw new Error(`inbox ne prolazi ugovor (schemas.md §8.2): ${errs.length} grešaka`);
+
+  const inWindow = threads.filter((t) => Date.parse(t.snippet?.topLevelComment?.snippet?.publishedAt) >= since.getTime());
+  const unmapped = new Set(inWindow.map((t) => t.snippet?.videoId ?? t.snippet?.topLevelComment?.snippet?.videoId)
+    .filter((id) => id && !Object.hasOwn(videos, id))).size;
+
+  fs.rmSync(runDir, { recursive: true, force: true });
+  fs.mkdirSync(path.join(runDir, 'kb'), { recursive: true });
+  writeJson(path.join(runDir, 'inbox.json'), inbox);
+  for (const slug of new Set(inbox.map((i) => i.slug).filter(Boolean))) {
+    fs.writeFileSync(path.join(runDir, 'kb', `${slug}.md`), buildKb(slug, { root }).text);
+  }
+  writeJson(path.join(runDir, 'meta.json'), { started_at: now.toISOString(), window_start: since.toISOString(), inbox: inbox.length });
+  if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `inbox=${inbox.length}\n`);
+
+  log(summaryLine({ counts, inbox, threads: threads.length, unmapped }));
+  if (unmapped) log(`upozorenje: ${unmapped} videa kanala sa novim komentarima nije u bot/videos.json — dopuni mapu (AGENTS §4)`);
+  return { inbox, counts, unmapped };
+}
+
+/**
+ * `--post`: `bot/run/` → provera → objava → stanje. Bez outbox-a uz pun inbox nema objave (Claude nije
+ * završio); prazan inbox bez outbox-a je uspešan prolaz, pa se prozor pomera i u noći bez komentara.
+ * Outbox van ugovora zaustavlja ceo prolaz: delimično pokvaren izlaz je znak da Claude nije pratio uputstvo.
+ * Izlaz 1 kad je ijedna objava pala, da se prolaz u Actions vidi kao crven; stanje se tada ipak upiše.
+ * @returns {Promise<{code: number, result?: object}>}
+ */
+export async function postCommand({ token, fetch: f = fetch, root = ROOT, runDir = path.join(root, 'bot', 'run'), statePath,
+  dryRun = false, log = console.log, faqPath = path.join(root, 'bot', 'faq.md') }) {
+  const inbox = readJsonIf(path.join(runDir, 'inbox.json'));
+  const meta = readJsonIf(path.join(runDir, 'meta.json'));
+  if (!inbox || !meta) { log('nema bot/run/inbox.json ili meta.json — prvo --fetch'); return { code: 1 }; }
+  const inboxErrs = botInboxErrors(inbox);
+  if (inboxErrs.length) { log(`inbox.json ne prolazi ugovor: ${inboxErrs.length} grešaka — ponovi --fetch`); return { code: 1 }; }
+  let outbox = readJsonIf(path.join(runDir, 'outbox.json'));
+  if (outbox === null) {
+    if (inbox.length) { log('nema bot/run/outbox.json, a inbox nije prazan — Claude korak nije završio; ništa nije objavljeno'); return { code: 1 }; }
+    outbox = [];
+  }
+  const outErrs = botOutboxErrors(outbox);
+  if (outErrs.length) {
+    // ID komentara se ne ispisuje ni u grešci (javni log); polje i indeks su dovoljni za popravku uputstva.
+    const shown = outErrs.slice(0, 5).map((e) => e.replace(/comment_id "[^"]*"/g, 'comment_id "…"'));
+    log(`outbox.json ne prolazi ugovor (schemas.md §8.3), ${outErrs.length} grešaka; ništa nije objavljeno:\n  ${shown.join('\n  ')}`);
+    return { code: 1 };
+  }
+  const state = readState(statePath);
+  const kbBySlug = new Map();
+  for (const slug of new Set(inbox.map((i) => i.slug).filter(Boolean))) {
+    const kb = path.join(runDir, 'kb', `${slug}.md`);
+    if (fs.existsSync(kb)) kbBySlug.set(slug, fs.readFileSync(kb, 'utf8'));
+  }
+  const faq = fs.existsSync(faqPath) ? fs.readFileSync(faqPath, 'utf8') : '';
+  const r = await runPost({ inbox, outbox, kbBySlug, faq, state, token, fetch: f, dryRun, startedAt: meta.started_at, log });
+  if (!dryRun) {
+    const errs = botStateErrors(r.state);
+    if (errs.length) throw new Error(`novo stanje ne prolazi ugovor: ${errs[0]}`);
+    writeJson(statePath, r.state);
+  }
+  log(summaryLine({ ...r, dryRun }));
+  return { code: r.failed ? 1 : 0, result: r };
+}
+
+// ------------------------------------------------------------------ CLI
+
+export const USAGE = `node tools/yt-reply.mjs --login [--client <client_secret_….json>]   prijava BOT naloga (jednom)
+node tools/yt-reply.mjs --fetch [--window-hours N] [--state bot/state.json]
+node tools/yt-reply.mjs --post [--dry-run] [--state bot/state.json]
+node tools/yt-reply.mjs --export-token | gh secret set YT_BOT_REFRESH_TOKEN
+Između --fetch i --post Claude prati bot/rules.md i piše bot/run/outbox.json. Spec: docs/superpowers/specs/2026-12-09-yt-comment-bot.md`;
+
+const COMMANDS = { '--login': 'login', '--fetch': 'fetch', '--post': 'post', '--export-token': 'export-token', '--help': 'help', '-h': 'help' };
+
+/** @returns {{cmd: string|null, dryRun: boolean, windowHours: number|null, state: string, client: string|null, error: string|null}} */
+export function parseArgs(argv) {
+  const a = { cmd: null, dryRun: false, windowHours: null, state: 'bot/state.json', client: null, error: null };
+  for (let i = 0; i < argv.length && !a.error; i++) {
+    const x = argv[i];
+    const val = () => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) { a.error = `${x} traži vrednost`; return null; } return v; };
+    if (Object.hasOwn(COMMANDS, x)) {
+      if (a.cmd && a.cmd !== COMMANDS[x]) a.error = 'samo jedna komanda po pozivu';
+      else a.cmd = COMMANDS[x];
+    } else if (x === '--dry-run') a.dryRun = true;
+    else if (x === '--window-hours') {
+      const v = argv[++i];
+      const n = Number(v);
+      if (v === undefined || !Number.isFinite(n) || n <= 0) a.error = '--window-hours traži broj sati veći od 0';
+      else a.windowHours = n;
+    } else if (x === '--state') a.state = val() ?? a.state;
+    else if (x === '--client') a.client = val();
+    else a.error = `nepoznat argument: ${x}`;
+  }
+  if (a.error || a.cmd === 'help') return a;
+  if (!a.cmd) a.error = 'zadaj komandu: --fetch, --post, --login ili --export-token';
+  else if (a.dryRun && a.cmd !== 'post') a.error = '--dry-run ide samo uz --post';
+  else if (a.windowHours !== null && a.cmd !== 'fetch') a.error = '--window-hours ide samo uz --fetch';
+  return a;
+}
+
+/**
+ * Prijava bota: prvo okruženje (GitHub Secrets, sva tri), pa lokalni OAuth klijent i BOT_TOKEN_FILE. Klijent
+ * se čita direktno, bez traženja po Downloads (to radi samo --login), da noćni prolaz ne dira ništa van svog.
+ */
+export function loadBotAuth({ env = process.env, file = BOT_TOKEN_FILE, clientFile = CLIENT_FILE } = {}) {
+  if (env.YT_BOT_CLIENT_ID && env.YT_BOT_CLIENT_SECRET && env.YT_BOT_REFRESH_TOKEN) {
+    return { client: { client_id: env.YT_BOT_CLIENT_ID, client_secret: env.YT_BOT_CLIENT_SECRET },
+      token: { refresh_token: env.YT_BOT_REFRESH_TOKEN }, source: 'env' };
+  }
+  if (!fs.existsSync(clientFile)) return { error: `nema OAuth klijenta (${clientFile}) — vidi docs/TECH.md §5.9` };
+  const client = parseClient(readJsonIf(clientFile));
+  if (client.error) return { error: client.error };
+  const saved = readJsonIf(file);
+  if (!saved?.refresh_token) return { error: 'bot nije prijavljen — node tools/yt-reply.mjs --login (nalogom „Animated Tales Bot")' };
+  return { client: { client_id: client.client_id, client_secret: client.client_secret }, token: { refresh_token: saved.refresh_token }, source: 'file' };
+}
+
+/** Refresh token sme samo u pipe (`| gh secret set`), nikad na ekran ni u istoriju terminala. */
+export const canExport = (isTTY) => !isTTY;
+
+const LOGIN_STEPS = `Otvori link ispod u pregledaču (Ctrl+klik) i prijavi se nalogom BOTA, ne glavnim nalogom kanala:
+  • izaberi nalog „Animated Tales Bot" (ako pita za kanal → Animated Tales Bot)
+  • „Google hasn't verified this app" → Advanced → Go to … (unsafe): to je tvoja aplikacija iz tvog projekta
+  • čekiraj dozvolu za YouTube → Continue (bot samo čita komentare i piše odgovore; nema putanju za brisanje)
+Alat čeka 5 minuta.`;
+
+async function main(argv) {
+  const args = parseArgs(argv);
+  if (args.cmd === 'help') { console.log(USAGE); return 0; }
+  if (args.error) { console.error(`${args.error}\n\n${USAGE}`); return 2; }
+
+  if (args.cmd === 'login') {
+    const c = loadClient({ explicit: args.client });
+    if (c.error) { console.error(c.source ? c.error : OAUTH_HELP); return 1; }
+    const tok = await login({ client: c.client, scopes: PUBLISH_SCOPES, title: 'yt-reply (Animated Tales Bot)',
+      onUrl: (url) => console.log(`\n${LOGIN_STEPS}\n\n${url}\n`) });
+    const id = await botChannelId(await accessToken({ client: c.client, token: tok }));
+    // Prijava glavnim nalogom bi pustila bota da piše kao kanal; takav token se ne čuva.
+    if (id === MAIN_CHANNEL) {
+      console.error('prijavljen je glavni kanal Animated Tales, ne bot — token NIJE sačuvan; pokreni --login ponovo i izaberi „Animated Tales Bot"');
+      return 1;
+    }
+    writeSecret(BOT_TOKEN_FILE, `${JSON.stringify(tok, null, 2)}\n`);
+    console.log(`prijava bota sačuvana: ${BOT_TOKEN_FILE}\nbot kanal: ${id}`);
+    return 0;
+  }
+  if (args.cmd === 'export-token') {
+    if (!canExport(process.stdout.isTTY)) {
+      console.error('--export-token piše token samo u pipe: node tools/yt-reply.mjs --export-token | gh secret set YT_BOT_REFRESH_TOKEN');
+      return 1;
+    }
+    const saved = readJsonIf(BOT_TOKEN_FILE);
+    if (!saved?.refresh_token) { console.error('bot nije prijavljen — node tools/yt-reply.mjs --login'); return 1; }
+    process.stdout.write(saved.refresh_token);
+    return 0;
+  }
+
+  const statePath = path.resolve(ROOT, args.state);
+  // Suvi hod ne zove YouTube, pa radi i bez prijave (lokalni pregled predloga).
+  if (args.cmd === 'post' && args.dryRun) return (await postCommand({ token: null, statePath, dryRun: true })).code;
+  const auth = loadBotAuth();
+  if (auth.error) { console.error(auth.error); return 1; }
+  const token = await accessToken(auth);
+  if (args.cmd === 'fetch') { await fetchCommand({ token, statePath, windowHours: args.windowHours }); return 0; }
+  return (await postCommand({ token, statePath, dryRun: false })).code;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => {
+    console.error(err.message ?? String(err));
+    process.exitCode = 1;
+  });
 }
