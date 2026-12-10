@@ -384,6 +384,14 @@ test('hasLink: fail-closed — svaki domen, i tačka u zagradi, sa razmacima ili
     'Ph.D. thesis', 'It is 3.5 meters tall.', 'U.S. history']) assert.equal(hasLink(s), false, s);
 });
 
+test('hasLink: nevidljivi znaci, tačke-dvojnici i razmak sa jedne strane tačke (bezbednosna provera, 10. dec)', () => {
+  for (const s of ['evil​.xyz', 'evil.‍xyz', 'ev­il.xyz', 'evil·xyz', 'evil․xyz', 'evil‧xyz',
+    'evil﹒xyz', 'evil⸱xyz', 'evil܁xyz', 'evil・xyz', 'evil∙xyz', 'evil⋅xyz',
+    'visit example .com', 'visit example. com', 'example .xyz', 'example. ru']) assert.equal(hasLink(s), true, JSON.stringify(s));
+  for (const s of ['The gods won. The end.', 'Gracias. De nada.', 'We loved it. Me too!', 'It was the AI. AI voices are used.',
+    'Croesus asked. Then he lost.']) assert.equal(hasLink(s), false, s);
+});
+
 test('checkReply: a sa citatom iz baze tog videa prolazi i dobija potpis', () => {
   const r = checkReply(entry(), CHECK);
   assert.equal(r.ok, true);

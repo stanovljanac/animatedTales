@@ -286,23 +286,32 @@ const SPELLED_TLDS = 'com|net|org|io|be|co|tv|me|info|xyz|ru|de|uk|us|ly|gg|ai|a
  * poznatih završetaka, jer domena ima na hiljade. Lažni pogodak („EE.UU.", „Node.js") samo utiša odgovor;
  * propušten link bi bio javan. Skraćenice sa jednim slovom posle tačke (e.g., a.m., U.S., Ph.D.) prolaze.
  */
+/**
+ * Završeci koji posle „tačka, razmak" znače domen („example. com"). Kratak spisak, jer je „tačka, razmak, reč"
+ * i obična granica rečenice; bez reči koje počinju rečenicu (me, de, us, co, be, ai).
+ */
+const SPACED_TLDS = 'com|net|org|io|xyz|ru|tv|info|ly|gg';
 const LINK_RES = [
   /https?:\/\//i,
   /\bwww\s*\./i,
   /youtu\.?be/i,
   /[\p{L}\p{N}_-]\.\p{L}{2,}/u,
   /[\p{L}\p{N}]\s*[[(]\s*(?:\.|dot)\s*[\])]\s*\p{L}{2,}/iu,
-  /[\p{L}\p{N}]\s+\.\s+\p{L}{2,}/u,
+  /[\p{L}\p{N}]\s+\.\s*\p{L}{2,}/u,
+  new RegExp(String.raw`[\p{L}\p{N}]\.\s+(?:${SPACED_TLDS})\b`, 'iu'),
   new RegExp(String.raw`\bdot\s+(?:${SPELLED_TLDS})\b`, 'i'),
 ];
+/** Znaci koji izgledaju kao tačka (srednja tačka, tačka za nabrajanje, sirijska, katakana…). */
+const DOT_LOOKALIKES = /[·•․‧∙⋅﹒．。｡܁܂⸱⸳・･]/g;
 
 /**
  * Da li tekst nosi link, i prerušen (`WWW.Example.com`, `example [.] com`, `example dot com`, puna širina
- * slova, ideografska tačka). Bot nikad ne šalje link: link u odgovoru je najčešći oblik spama i jedini način da
- * ubačeno uputstvo nekog nekud odvede.
+ * slova, tačka-dvojnik, nevidljiv znak usred domena). Bot nikad ne šalje link: link u odgovoru je najčešći
+ * oblik spama i jedini način da ubačeno uputstvo nekog nekud odvede. Preostaje razređeno pisanje
+ * („e v i l . c o m"): njega ne hvata ni ovo, pa odbranu nose i rules.md i Claude bez mreže.
  */
 export const hasLink = (s) => {
-  const t = String(s).normalize('NFKC').replace(/[。｡]/g, '.');
+  const t = String(s).normalize('NFKC').replace(/\p{Cf}/gu, '').replace(DOT_LOOKALIKES, '.');
   return LINK_RES.some((re) => re.test(t));
 };
 
