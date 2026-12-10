@@ -1,0 +1,157 @@
+# .github/workflows/yt-bot.yml
+#
+# Noćni bot za odgovore na komentare (spec docs/superpowers/specs/2026-12-09-yt-comment-bot.md, TECH §5.13).
+#
+# Granice (plan, Task 9; test tests/yt-bot-workflow.test.mjs):
+# - yt-reply.mjs (čitanje i objava) vidi samo YT_BOT_* tajne; Claude vidi samo CLAUDE_CODE_OAUTH_TOKEN; push stanja
+#   jedini dobija GITHUB_TOKEN. Nijedna tajna nije na nivou posla.
+# - Claude radi u zasebnom folderu u kome postoje samo bot/rules.md, bot/faq.md, inbox i baza znanja. Claude Code
+#   čita unutar radnog foldera bez pitanja u svakom režimu, a zabrana ne može da napravi izuzetak za bot/ (deny
+#   pobeđuje allow), pa se „čita samo bot/" postiže folderom; čitanje van foldera u dontAsk režimu je odbijeno
+#   (dokumentacija Claude Code-a, 10. dec 2026). Iz foldera se vraća samo outbox.json; inbox i bazu u repou čuva
+#   HMAC pečat iz --fetch.
+# - Ulazi ručnog pokretanja ulaze u skripte samo kroz env, nikad kao izraz u run:.
+# - Javni log: zbirni brojevi iz yt-reply.mjs; Claude-ov tekst ide u /dev/null.
+
+name: yt-bot
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Suvi hod: odgovori se samo ispisuju, ništa se ne objavljuje, stanje se ne pomera"
+        type: boolean
+        default: false
+      window_hours:
+        description: "Prozor u satima (prazno = od poslednjeg uspešnog prolaza, najviše 72h)"
+        type: string
+        default: ""
+
+concurrency: yt-bot
+
+permissions:
+  contents: write
+
+jobs:
+  yt-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Repo je javan, pa se grana stanja čita bez tokena. ls-remote razlikuje „grane nema" (izlaz 2, prvi prolaz,
+      # prazno stanje) od greške mreže (posao pada, da prazno stanje ne bi ponovo otvorilo već obrađen prozor).
+      - name: Stanje sa grane bot-state
+        run: |
+          set +e
+          git ls-remote --exit-code --heads origin bot-state > /dev/null
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            git fetch --quiet --depth 1 origin bot-state
+            git show FETCH_HEAD:bot/state.json > bot/state.json
+            cp bot/state.json "$RUNNER_TEMP/state-before.json"
+          elif [ "$rc" -eq 2 ]; then
+            echo "grane bot-state još nema: prazno stanje"
+          else
+            echo "čitanje grane bot-state nije uspelo (izlaz $rc)"
+            exit 1
+          fi
+
+      - name: Komentari
+        id: fetch
+        env:
+          YT_BOT_CLIENT_ID: ${{ secrets.YT_BOT_CLIENT_ID }}
+          YT_BOT_CLIENT_SECRET: ${{ secrets.YT_BOT_CLIENT_SECRET }}
+          YT_BOT_REFRESH_TOKEN: ${{ secrets.YT_BOT_REFRESH_TOKEN }}
+          WINDOW_HOURS: ${{ inputs.window_hours }}
+        run: |
+          if [ -n "$WINDOW_HOURS" ]; then
+            node tools/yt-reply.mjs --fetch --window-hours "$WINDOW_HOURS"
+          else
+            node tools/yt-reply.mjs --fetch
+          fi
+
+      # npm paket je zvaničan način pored skripte za instalaciju (docs, setup), a ne izvršava preuzetu skriptu.
+      - name: Claude Code CLI
+        if: steps.fetch.outputs.inbox != '0'
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+
+      - name: Odgovori
+        id: claude
+        if: steps.fetch.outputs.inbox != '0'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+          DISABLE_AUTOUPDATER: "1"
+        run: |
+          work="$RUNNER_TEMP/bot-claude"
+          rm -rf "$work"
+          mkdir -p "$work/bot/run"
+          cp bot/rules.md bot/faq.md "$work/bot/"
+          cp bot/run/inbox.json "$work/bot/run/"
+          cp -r bot/run/kb "$work/bot/run/kb"
+          cd "$work"
+          claude -p "Follow bot/rules.md exactly." \
+            --tools "Read,Write" \
+            --allowedTools "Edit(bot/run/outbox.json)" \
+            --disallowedTools "Bash" "WebFetch" "WebSearch" "Agent" \
+            --permission-mode dontAsk \
+            --max-turns 40 \
+            --no-session-persistence > /dev/null
+          cd "$GITHUB_WORKSPACE"
+          if [ -f "$work/bot/run/outbox.json" ]; then
+            cp "$work/bot/run/outbox.json" bot/run/outbox.json
+          fi
+
+      # Prazan inbox bez Claude-a je uspešan prolaz koji pomera prozor (ruling Task 7); pad Claude-a nije.
+      - name: Objava
+        if: steps.fetch.outputs.inbox == '0' || steps.claude.outcome == 'success'
+        env:
+          YT_BOT_CLIENT_ID: ${{ secrets.YT_BOT_CLIENT_ID }}
+          YT_BOT_CLIENT_SECRET: ${{ secrets.YT_BOT_CLIENT_SECRET }}
+          YT_BOT_REFRESH_TOKEN: ${{ secrets.YT_BOT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node tools/yt-reply.mjs --post --dry-run
+          else
+            node tools/yt-reply.mjs --post
+          fi
+
+      # Uvek (i posle pada objave stanje nosi done sa posted:false), osim u suvom hodu. Commit se pravi u privremenom
+      # stablu grane, bez sile: ako je grana u međuvremenu odmakla, push pada i ništa se ne prepisuje.
+      - name: Stanje na granu bot-state
+        if: always() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f bot/state.json ] || cmp -s bot/state.json "$RUNNER_TEMP/state-before.json"; then
+            echo "stanje nepromenjeno"
+            exit 0
+          fi
+          tree="$RUNNER_TEMP/bot-state"
+          rm -rf "$tree"
+          if git ls-remote --exit-code --heads origin bot-state > /dev/null; then
+            git clone --quiet --depth 1 --branch bot-state --single-branch "https://github.com/${GITHUB_REPOSITORY}.git" "$tree"
+          else
+            git init --quiet --initial-branch bot-state "$tree"
+          fi
+          mkdir -p "$tree/bot"
+          cp bot/state.json "$tree/bot/state.json"
+          cd "$tree"
+          git add -f bot/state.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "chore: yt-bot stanje"
+          git push --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:bot-state
