@@ -1,13 +1,12 @@
 # Poznati problemi
 
-Lagana lista **stvarno otvorenih** stavki, stanje 2026-12-07. Zatvoreno → obriši red (istorija je u git-u).
+Lagana lista **stvarno otvorenih** stavki, stanje 2026-12-10. Zatvoreno → obriši red (istorija je u git-u).
 Šire odluke i odstupanja: [`plan/00-INDEX.md`](plan/00-INDEX.md) · ugovor: [`reference/schemas.md`](reference/schemas.md) §5.
 
 ## Uraditi
 
 | ID | Problem | Sledeći korak |
 |---|---|---|
-| KI-01 | `main` zaostaje za radnom granom `fix/gen-len-i-qa-greek-gods-1` (broj: `git rev-list --count main..HEAD`; bilo 52 na dan 2026-11-22) | odluka vlasnika: merge ili PR |
 | KI-03 | `tools/config.json` → `ffmpegPath` je apsolutna putanja (`C:\Python311\…`); alati ne rade na drugoj mašini | detekcija: PATH → `imageio_ffmpeg` |
 | KI-04 | `plan/00-INDEX.md`: C13–C15 nisu štiklirani, a suvi hod je odrađen (tyr-and-fenrir, pa antikythera-mechanism) | ažurirati statuse |
 | KI-12 | Backup, prevodi i upload (7. dec 2026) nisu pušteni na pravim servisima: nema rclone-a, Gemini ključa ni `youtube.force-ssl` prijave; `/privacy` je komitovan u repou sajta, ali nije objavljen (fali kontakt adresa) | koraci vlasnika: TECH §5.9 (Branding, Publish app), §5.10 (rclone), §5.11 (ključ), §5.12 (`--login`, `--inspect` → blok `youtube` u `config.json`); zatim `disk --backup` + vraćanje emu-war, `localize` + `yt-publish --video T1dXXCCkmfI --dry-run` |
@@ -23,7 +22,7 @@ Lagana lista **stvarno otvorenih** stavki, stanje 2026-12-07. Zatvoreno → obri
 | KI-08 | **Flow** nema API-ja: klipovi i izbor slike su ručni; filter odbija klip pa treba Plan B/C | `flow-risk.mjs`, `alternatives.md`, `flow-filter.md` |
 | KI-09 | Nema CI-ja za testove ni `package.json`; testovi se pokreću ručno (jedini posao u Actions je `yt-bot`) | `node --test "tests/*.test.mjs"` pre svakog commita |
 | KI-10 | Ručno održavani spisci mogu da odlutaju: `config.json` → `disk.published[]`, `data.js` sajta (ledger, Series, shortsOrder), „Top 5" u `ideas.md` | proveri pri svakoj objavi |
-| KI-14 | **Bot za komentare** (TECH §5.13): `CLAUDE_CODE_OAUTH_TOKEN` važi godinu dana (datum isteka se upisuje ovde kad se tajna postavi, plan Task 12); GitHub gasi zakazan posao posle 60 dana bez aktivnosti repoa; komentari na čekanju (held for review) se ne vide; bot odgovara samo jednom po niti | obnova: `claude setup-token` → `gh secret set CLAUDE_CODE_OAUTH_TOKEN`; ugašen cron: Actions → yt-bot → *Enable workflow* |
+| KI-14 | **Bot za komentare** (TECH §5.13): `CLAUDE_CODE_OAUTH_TOKEN` važi godinu dana (datum isteka se upisuje ovde kad se tajna postavi, plan Task 12); GitHub gasi zakazan posao posle 60 dana bez aktivnosti repoa; komentari na čekanju (held for review) se ne vide; bot odgovara samo jednom po niti | obnova: `claude setup-token` → `gh secret set CLAUDE_CODE_OAUTH_TOKEN` (na ovoj mašini `claude` nije na PATH-u, živi u VS Code ekstenziji: `& (Get-ChildItem "$env:USERPROFILE\.vscode\extensions\anthropic.claude-code-*\resources\native-binary\claude.exe" \| Select-Object -Last 1).FullName setup-token`); ugašen cron: Actions → yt-bot → *Enable workflow* |
 | KI-11 | Legacy epizode (`night-when-rome-almost-fell`, `polynesian-navigation`, `croesus`, `marathon`) nemaju skriptu ni `timing.json`; starije epizode drže `shorts.md` u korenu | ne migrirati bez zahteva |
 
 ## Nepotvrđeno
