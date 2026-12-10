@@ -221,6 +221,14 @@ test('ytRequest: token ide u zaglavlje Authorization, nikad ključ u URL', async
   assert.equal(f.calls[0].url.origin + f.calls[0].url.pathname, 'https://www.googleapis.com/youtube/v3/commentThreads');
 });
 
+test('ytRequest: token ide samo na poznate endpointe Data API-ja, nikad na drugi host', async () => {
+  for (const bad of ['https://evil.example/x', '//evil.example/x', '../oauth2/v4/token', 'playlists']) {
+    const f = fakeFetch([{}]);
+    await assert.rejects(ytRequest('GET', bad, {}, 't', { fetch: f }), /endpoint/);
+    assert.equal(f.calls.length, 0, bad);
+  }
+});
+
 test('ytRequest: POST šalje JSON telo', async () => {
   const f = fakeFetch([{ id: 'novi' }]);
   const res = await ytRequest('POST', 'comments', { part: 'snippet' }, 't', { fetch: f, body: { a: 1 } });

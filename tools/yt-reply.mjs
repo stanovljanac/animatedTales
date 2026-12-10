@@ -106,12 +106,18 @@ export function selectInbox(threads, ctx, repliesById = new Map()) {
 
 // ------------------------------------------------------------------ YouTube Data API (spec 5.2)
 
+/** Jedini endpointi koje bot zove: čitanje niti, odgovora, svog kanala i naslova; upis odgovora. */
+export const YT_ENDPOINTS = ['commentThreads', 'comments', 'channels', 'videos'];
+
 /**
  * Jedan poziv Data API-ja sa OAuth tokenom bot naloga (zaglavlje `Authorization`, nikad ključ u URL-u,
  * jer je log Actions-a javan). Greška nosi `status` i `reason` kao `api()` u yt-stats.mjs.
  * @param {'GET'|'POST'} method
  */
 export async function ytRequest(method, endpoint, params, token, { fetch: f = fetch, body } = {}) {
+  // Token bot naloga sme da ode samo na endpointe koje bot koristi (bezbednosna provera, 10. dec): putanja
+  // ili pun URL bi preko `new URL(endpoint, API)` poslao zaglavlje Authorization na drugi host.
+  if (!YT_ENDPOINTS.includes(endpoint)) throw new Error(`nedozvoljen endpoint "${endpoint}" (dozvoljeno: ${YT_ENDPOINTS.join(', ')})`);
   const url = new URL(endpoint, API);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
   const headers = { Authorization: `Bearer ${token}`, Accept: 'application/json' };
