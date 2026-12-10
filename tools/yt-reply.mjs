@@ -295,7 +295,8 @@ const SPACED_TLDS = 'com|net|org|io|xyz|ru|tv|info|ly|gg';
 const LINK_RES = [
   /https?:\/\//i,
   /\bwww\s*\./i,
-  /youtu\.?be/i,
+  // Tačka je obavezna: bez nje bi i reč „YouTube" bila link (10. dec).
+  /youtu\s*\.\s*be/i,
   /[\p{L}\p{N}_-]\.\p{L}{2,}/u,
   /[\p{L}\p{N}]\s*[[(]\s*(?:\.|dot)\s*[\])]\s*\p{L}{2,}/iu,
   /[\p{L}\p{N}]\s+\.\s*\p{L}{2,}/u,

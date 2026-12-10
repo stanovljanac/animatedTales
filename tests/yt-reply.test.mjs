@@ -384,6 +384,13 @@ test('hasLink: fail-closed — svaki domen, i tačka u zagradi, sa razmacima ili
     'Ph.D. thesis', 'It is 3.5 meters tall.', 'U.S. history']) assert.equal(hasLink(s), false, s);
 });
 
+test('hasLink: reč YouTube nije link (bot sme da kaže „on YouTube")', () => {
+  assert.equal(hasLink('New uploads are marked with YouTube\'s label.'), false);
+  assert.equal(hasLink('Thanks for watching on YOUTUBE!'), false);
+  assert.equal(hasLink('youtu.be/abc'), true);
+  assert.equal(hasLink('youtu . be/abc'), true);
+});
+
 test('hasLink: nevidljivi znaci, tačke-dvojnici i razmak sa jedne strane tačke (bezbednosna provera, 10. dec)', () => {
   for (const s of ['evil​.xyz', 'evil.‍xyz', 'ev­il.xyz', 'evil·xyz', 'evil․xyz', 'evil‧xyz',
     'evil﹒xyz', 'evil⸱xyz', 'evil܁xyz', 'evil・xyz', 'evil∙xyz', 'evil⋅xyz',
