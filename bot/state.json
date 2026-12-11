@@ -1,11 +1,16 @@
 {
   "version": 1,
-  "last_ok_started_at": "2026-12-10T23:54:43.901Z",
+  "last_ok_started_at": "2026-12-11T18:16:22.462Z",
   "done": [
     {
       "id": "UgwORoGdTSd_69rGGld4AaABAg",
       "at": "2026-12-10T23:54:56.844Z",
       "posted": true
+    },
+    {
+      "id": "UgxjNDVo2nQ7E05bANN4AaABAg",
+      "at": "2026-12-11T18:16:37.085Z",
+      "posted": false
     }
   ]
 }
