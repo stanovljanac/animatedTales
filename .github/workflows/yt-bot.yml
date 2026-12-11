@@ -11,7 +11,7 @@
 #   (dokumentacija Claude Code-a, 10. dec 2026). Iz foldera se vraća samo outbox.json; inbox i bazu u repou čuva
 #   HMAC pečat iz --fetch.
 # - Ulazi ručnog pokretanja ulaze u skripte samo kroz env, nikad kao izraz u run:.
-# - Javni log: zbirni brojevi iz yt-reply.mjs; Claude-ov tekst ide u /dev/null.
+# - Javni log: zbirni brojevi iz yt-reply.mjs i ID i naslov neprepoznatog videa; Claude-ov tekst ide u /dev/null.
 
 name: yt-bot
 

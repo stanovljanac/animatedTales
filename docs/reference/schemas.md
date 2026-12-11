@@ -1534,7 +1534,7 @@ proverava `tests/check-fixtures.mjs`. Svi ugovori su **zatvoreni**: nepoznato po
 
 | Fajl | Piše | Čita | Gde živi |
 |---|---|---|---|
-| `bot/videos.json` | agent, ručno (nov video ili Short → u istoj sesiji) | `--fetch` | `main`, komituje se |
+| `bot/videos.json` | agent, ručno (izuzetak: video koji `--fetch` nije prepoznao) | `--fetch` | `main`, komituje se |
 | `bot/faq.md`, `bot/rules.md` | agent, ručno | Claude | `main`, komituje se |
 | `bot/run/inbox.json` | `--fetch` | Claude, `--post` | nikad se ne komituje (`.gitignore`) |
 | `bot/run/kb/<slug>.md` | `--fetch` (generisano, ne menja se) | Claude, `--post` | nikad se ne komituje |
@@ -1543,11 +1543,25 @@ proverava `tests/check-fixtures.mjs`. Svi ugovori su **zatvoreni**: nepoznato po
 | `bot/run/outbox.json` | Claude | `--post` | nikad se ne komituje |
 | `bot/state.json` | `--post` | `--fetch` | grana `bot-state` (javna), nikad `main` |
 
-### 8.1 `bot/videos.json`
+### 8.1 `bot/videos.json` i prepoznavanje videa
 
 Objekat: ključ je YouTube ID videa ili Shorta (11 znakova), vrednost slug epizode iz `episodes/` ili
-`null` (video kanala koji nije epizoda). Short nosi slug epizode iz koje je isečen. Komentar na videu
-sa `null` ili van mape sme da dobije samo odgovor b, c ili d.
+`null` (video kanala koji nije epizoda). Short nosi slug epizode iz koje je isečen.
+
+Od 11. dec 2026 mapa je **ručni izuzetak**: `--fetch` sam prepoznaje epizodu (`matchVideo` u `yt-reply.mjs`).
+Redom, i prvo pravilo koje nešto nađe odlučuje:
+
+1. `bot/videos.json`, i kad je vrednost `null`;
+2. `video_id` iz `episodes/<slug>/youtube.json`;
+3. naslov tačno, posle `titleKey` (`contract.mjs`): `title` iz `episode.json`, svih 5 iz `publish.md`, svi iz
+   svake sekcije `short/shorts.md`;
+4. početak opisa, bar 60 znakova: opis iz `publish.md` ili prvi red posle `DESCRIPTION:` u sekciji `shorts.md`;
+5. udeo istih reči u naslovu ≥ 0,6 (reči duže od 2 slova, prema kraćem naslovu), uz bar 3 zajedničke reči i bar
+   0,2 ispred druge epizode.
+
+Kad pravilo nađe dve epizode, ne bira se nijedna: pogrešan spoj daje netačan javni odgovor, a neprepoznat video
+samo tišinu. Komentar na videu koji je `null` ili neprepoznat sme da dobije samo odgovor b, c ili d, a log
+neprepoznat video navodi ID-jem i naslovom, da se upiše izuzetak.
 
 ### 8.2 `bot/run/inbox.json`
 
@@ -1558,7 +1572,7 @@ Niz stavki, `comment_id` jedinstven:
 | `comment_id` | string | ID top-level komentara (roditelj odgovora) |
 | `video_id` | string (11) | |
 | `video_title` | string | iz `videos.list`; prazan kad naslov nije poznat |
-| `slug` | slug · null | iz `bot/videos.json` |
+| `slug` | slug · null | prepoznata epizoda (§8.1) |
 | `text` | string | doslovan tekst komentara (`textFormat=plainText`) |
 | `published_at` | ISO vreme | |
 

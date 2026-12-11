@@ -9,7 +9,8 @@
 //
 // Granica poverenja: `--fetch` i `--post` imaju YouTube tajne, a Claude između njih nema mrežu ni tajne.
 // Claude-ov outbox je samo predlog: kod proverava citat, dužinu, link i `@`, i sam dodaje potpis.
-// Javni log i grana stanja nose samo zbirne brojeve i ID-jeve komentara, nikad autora ni razlog.
+// Javni log nosi zbirne brojeve i ID i naslov neprepoznatog videa, a grana stanja ID-jeve komentara; nikad autora,
+// tekst komentara ni razlog.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -17,7 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stripAudioTags } from './audio-tags.mjs';
-import { BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, titleKey } from './contract.mjs';
+import { BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, safeLine, titleKey } from './contract.mjs';
 import { CHANNEL, descriptionOf } from './medium.mjs';
 import { parseTitles } from './publish.mjs';
 import { PUBLISH_SCOPES } from './yt-publish.mjs';
@@ -194,19 +195,20 @@ export async function botChannelId(token, { fetch: f = fetch } = {}) {
 }
 
 /**
- * Naslovi videa (videos.list, 50 ID-jeva po pozivu, 1 jedinica). commentThreads ne nosi naslov, a
- * Claude-u naslov govori o čemu je video kad video nije u `bot/videos.json`.
- * @returns {Promise<Record<string, string>>}
+ * Naslov i opis videa (videos.list, 50 ID-jeva po pozivu, 1 jedinica). commentThreads ih ne nosi, a po njima
+ * se prepoznaje epizoda; Claude-u naslov govori o čemu je video kad epizoda nije prepoznata. Video koga API
+ * ne vrati (obrisan, privatan) nema unos.
+ * @returns {Promise<Record<string, {title: string, description: string}>>}
  */
-export async function fetchTitles(ids, token, { fetch: f = fetch } = {}) {
-  const titles = {};
+export async function fetchVideoInfo(ids, token, { fetch: f = fetch } = {}) {
+  const info = {};
   const unique = [...new Set(ids)];
   for (let i = 0; i < unique.length; i += 50) {
     const res = await ytRequest('GET', 'videos', { part: 'snippet', id: unique.slice(i, i + 50).join(','), maxResults: 50 },
       token, { fetch: f });
-    for (const v of res.items ?? []) titles[v.id] = v.snippet?.title ?? '';
+    for (const v of res.items ?? []) info[v.id] = { title: v.snippet?.title ?? '', description: v.snippet?.description ?? '' };
   }
-  return titles;
+  return info;
 }
 
 // ------------------------------------------------------------------ baza znanja po epizodi (spec 5.4)
@@ -615,7 +617,7 @@ export function summaryLine(o) {
     const c = o.counts;
     return `fetch: niti ${o.threads ?? 0} · inbox ${o.inbox.length} · preskočeno: vreme ${c.vreme}, autor ${c.autor}, `
       + `odgovoreno ${c.odgovoreno}, obrađen ${c['obrađen']}, zatvoreno ${c.zatvoreno}`
-      + (o.unmapped ? ` · videa van bot/videos.json ${o.unmapped}` : '');
+      + (o.unmatched?.length ? ` · neprepoznato ${o.unmatched.length}` : '');
   }
   const reasons = Object.entries(o.reasons ?? {}).map(([k, v]) => `${k} ${v}`).join(', ');
   const head = o.dryRun ? `post (suvi hod, ništa nije objavljeno): prošlo proveru ${o.posted}` : `post: objavljeno ${o.posted}`;
@@ -627,27 +629,38 @@ export function summaryLine(o) {
  * prolaza). Radni folder se prvo briše: stari outbox ne sme da se objavi uz nov inbox. Nit kojoj treba
  * dopuna dobija comments.list pre konačnog izbora (fail-closed u selectInbox). Broj stavki ide i u
  * GITHUB_OUTPUT (`inbox=N`), da posao preskoči Claude-a kad nema šta da se odgovori.
+ *
+ * Epizodu videa bot prepoznaje sam (`matchVideo`, 11. dec 2026), da nov video i Short ne čekaju ručni upis.
+ * Log imenuje samo neprepoznate videe: ID i naslov su javni, a bez njih se ne zna koji izuzetak fali.
  */
 export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = ROOT, runDir = path.join(root, 'bot', 'run'), statePath,
   windowHours = null, now = new Date(), log = console.log, env = process.env }) {
   if (!sealKey) throw new Error('nema ključa pečata (refresh token bota)');
   const state = readState(statePath);
-  const videos = readVideos(root);
+  const overrides = readVideos(root);
   const botId = await botChannelId(token, { fetch: f });
   const since = windowStart({ lastOk: state.last_ok_started_at, now, windowHours });
   const threads = await fetchThreads({ channelId: MAIN_CHANNEL, since, token, fetch: f });
-  const ctx = { since, now, botId, done: new Set(state.done.map((d) => d.id)), videos };
+  const ctx = { since, now, botId, done: new Set(state.done.map((d) => d.id)), videos: {} };
 
   const repliesById = new Map();
   for (const id of selectInbox(threads, ctx).needReplies) repliesById.set(id, await fetchReplies(id, token, { fetch: f }));
-  const titles = await fetchTitles(selectInbox(threads, ctx, repliesById).inbox.map((i) => i.video_id), token, { fetch: f });
-  const { inbox, counts } = selectInbox(threads, { ...ctx, titles }, repliesById);
+  const ids = [...new Set(selectInbox(threads, ctx, repliesById).inbox.map((i) => i.video_id))];
+  const info = await fetchVideoInfo(ids, token, { fetch: f });
+  const index = episodeIndex(root);
+  const videos = {};
+  const titles = {};
+  const unmatched = [];
+  for (const id of ids) {
+    const { title, description } = info[id] ?? { title: '', description: '' };
+    const { slug, how } = matchVideo({ id, title, description }, index, overrides);
+    videos[id] = slug;
+    titles[id] = title;
+    if (how === null) unmatched.push({ id, title });
+  }
+  const { inbox, counts } = selectInbox(threads, { ...ctx, videos, titles }, repliesById);
   const errs = botInboxErrors(inbox);
   if (errs.length) throw new Error(`inbox ne prolazi ugovor (schemas.md §8.2): ${errs.length} grešaka`);
-
-  const inWindow = threads.filter((t) => Date.parse(t.snippet?.topLevelComment?.snippet?.publishedAt) >= since.getTime());
-  const unmapped = new Set(inWindow.map((t) => t.snippet?.videoId ?? t.snippet?.topLevelComment?.snippet?.videoId)
-    .filter((id) => id && !Object.hasOwn(videos, id))).size;
 
   fs.rmSync(runDir, { recursive: true, force: true });
   fs.mkdirSync(path.join(runDir, 'kb'), { recursive: true });
@@ -659,9 +672,9 @@ export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = RO
   sealRun(runDir, sealKey);
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `inbox=${inbox.length}\n`);
 
-  log(summaryLine({ counts, inbox, threads: threads.length, unmapped }));
-  if (unmapped) log(`upozorenje: ${unmapped} videa kanala sa novim komentarima nije u bot/videos.json — dopuni mapu (AGENTS §4)`);
-  return { inbox, counts, unmapped };
+  log(summaryLine({ counts, inbox, threads: threads.length, unmatched }));
+  for (const v of unmatched) log(`neprepoznat video ${v.id} „${safeLine(v.title)}" — izuzetak u bot/videos.json`);
+  return { inbox, counts, unmatched };
 }
 
 /**

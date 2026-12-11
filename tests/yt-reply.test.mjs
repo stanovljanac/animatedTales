@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import {
   WINDOW_HOURS, WINDOW_CAP_HOURS, MAX_PAGES, MAX_REPLIES, DONE_CAP, MAIN_CHANNEL, TEXT_MAX,
   windowStart, needsAllReplies, selectInbox,
-  ytRequest, fetchThreads, fetchReplies, botChannelId, fetchTitles,
+  ytRequest, fetchThreads, fetchReplies, botChannelId, fetchVideoInfo,
   scriptToNarration, timingToNarration, buildKb,
   shortSections, episodeIndex, matchVideo,
   SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
@@ -279,19 +279,19 @@ test('botChannelId: kanal naloga čiji je token (channels.list mine=true)', asyn
   await assert.rejects(botChannelId('t', { fetch: fakeFetch([{ items: [] }]) }), /kanal/);
 });
 
-test('fetchTitles: naslovi videa u paketima od 50 (videos.list)', async () => {
+test('fetchVideoInfo: naslov i opis videa u paketima od 50 (videos.list)', async () => {
   const ids = Array.from({ length: 51 }, (_, i) => `v${String(i).padStart(10, '0')}`);
   const f = fakeFetch([
-    { items: ids.slice(0, 50).map((id) => ({ id, snippet: { title: `T ${id}` } })) },
-    { items: [{ id: ids[50], snippet: { title: 'Poslednji' } }] },
+    { items: ids.slice(0, 50).map((id) => ({ id, snippet: { title: `T ${id}`, description: `D ${id}` } })) },
+    { items: [{ id: ids[50], snippet: { title: 'Poslednji', description: '' } }] },
   ]);
-  const titles = await fetchTitles(ids, 't', { fetch: f });
+  const info = await fetchVideoInfo(ids, 't', { fetch: f });
   assert.equal(f.calls.length, 2);
   assert.equal(f.calls[0].url.searchParams.get('id').split(',').length, 50);
-  assert.equal(titles[ids[50]], 'Poslednji');
-  assert.equal(titles[ids[0]], `T ${ids[0]}`);
+  assert.deepEqual(info[ids[50]], { title: 'Poslednji', description: '' });
+  assert.deepEqual(info[ids[0]], { title: 'T v0000000000', description: 'D v0000000000' });
   const none = fakeFetch([{}]);
-  assert.deepEqual(await fetchTitles([], 't', { fetch: none }), {});
+  assert.deepEqual(await fetchVideoInfo([], 't', { fetch: none }), {});
   assert.equal(none.calls.length, 0);
 });
 
@@ -625,9 +625,10 @@ test('summaryLine: samo brojevi, nikad autor ni ID komentara (Review Focus 5)', 
     thread({ id: 'UgxVisible1', author: OWNER_TEST }), thread({ id: 'UgxMain2', author: MAIN_CHANNEL }), thread({ id: 'UgxBot3', author: BOT }),
   ], ctx());
   assert.equal(counts.autor, 2);
-  const line = summaryLine({ counts, inbox, threads: 3, unmapped: 1 });
+  const line = summaryLine({ counts, inbox, threads: 3, unmatched: [{ id: 'newVideo123', title: 'Behind the Scenes' }] });
   assert.match(line, /autor 2/);
   assert.match(line, /inbox 1/);
+  assert.match(line, /neprepoznato 1/);
   for (const secret of [OWNER_TEST, BOT, MAIN_CHANNEL, 'UgxVisible1', 'Test Viewer']) assert.ok(!line.includes(secret), secret);
   const post = summaryLine({ posted: 2, rejected: 1, skipped: 3, failed: 0, reasons: { link: 1 } });
   assert.match(post, /objavljeno 2/);
@@ -699,7 +700,7 @@ test('fetchCommand: inbox, baza znanja i meta u bot/run/, dopuna niti, naslovi, 
   assert.equal(inbox[0].video_title, 'Title T1dXXCCkmfI');
   assert.equal(inbox[1].slug, null);
   assert.equal(r.counts.odgovoreno, 1, 'šesti odgovor kanala iz comments.list');
-  assert.equal(r.unmapped, 1);
+  assert.deepEqual(r.unmatched, [{ id: 'newVideo123', title: 'Title newVideo123' }]);
   assert.ok(fs.existsSync(path.join(runDir, 'kb', 'emu-war.md')));
   assert.equal(fs.readdirSync(path.join(runDir, 'kb')).length, 1, 'baza samo za videe iz inbox-a');
   assert.equal(fs.existsSync(path.join(runDir, 'outbox.json')), false);
@@ -978,4 +979,75 @@ test('matchVideo: prazan ključ ne poklapa ništa', (t) => {
   writeEpisode(root, 'emu-war', EMU);
   writeEpisode(root, 'bez-naslova', { episode: { title: '' }, publish: { titles: ['#shorts 😱'], description: '#history' } });
   assert.deepEqual(matchVideo(video({ title: '#shorts 😱', description: '' }), episodeIndex(root), {}), { slug: null, how: null });
+});
+
+/** --fetch nad privremenim repoom: jedna epizoda (emu-war) i videi `{id: {title, description}}`. */
+async function fetchInto(t, { threads, videos, map }) {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', EMU);
+  if (map) {
+    fs.mkdirSync(path.join(root, 'bot'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'bot', 'videos.json'), JSON.stringify(map));
+  }
+  const f = routeFetch({
+    channels: { items: [{ id: BOT }] },
+    commentThreads: { items: threads },
+    videos: (u) => ({ items: u.searchParams.get('id').split(',').filter((id) => videos[id]).map((id) => ({ id, snippet: videos[id] })) }),
+  });
+  const lines = [];
+  const r = await fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, root, statePath: path.join(root, 'state.json'), now: NOW,
+    log: (s) => lines.push(s), env: {} });
+  const kb = fs.readdirSync(path.join(root, 'bot', 'run', 'kb'));
+  return { ...r, lines, kb };
+}
+
+test('--fetch: nov video bez mape dobija slug po naslovu i svoju bazu znanja', async (t) => {
+  const r = await fetchInto(t, {
+    threads: [thread({ id: 'Ugx.short', videoId: 'newVideo123' })],
+    videos: { newVideo123: { title: 'Ten Rounds for Every Bird 😱 #shorts', description: '' } },
+  });
+  assert.equal(r.inbox[0].slug, 'emu-war');
+  assert.equal(r.inbox[0].video_title, 'Ten Rounds for Every Bird 😱 #shorts');
+  assert.deepEqual(r.kb, ['emu-war.md']);
+  assert.deepEqual(r.unmatched, []);
+  assert.doesNotMatch(r.lines.join('\n'), /neprepoznat/);
+});
+
+test('--fetch: nov video bez mape dobija slug po opisu', async (t) => {
+  const r = await fetchInto(t, {
+    threads: [thread({ id: 'Ugx.long', videoId: 'newVideo123' })],
+    videos: { newVideo123: { title: 'A Completely Rewritten Headline', description: EMU.publish.description } },
+  });
+  assert.equal(r.inbox[0].slug, 'emu-war');
+});
+
+test('--fetch: neprepoznat video → slug null, log navodi ID i naslov u jednom redu, bez teksta komentara', async (t) => {
+  const r = await fetchInto(t, {
+    threads: [
+      thread({ id: 'Ugx.a', videoId: 'newVideo123', text: 'tajni tekst gledaoca' }),
+      thread({ id: 'Ugx.b', videoId: 'newVideo123' }),
+      // Obrisan ili privatan video: videos.list ga ne vraća.
+      thread({ id: 'Ugx.c', videoId: 'goneVideo12' }),
+    ],
+    videos: { newVideo123: { title: 'Behind\n::error::the Scenes', description: '' } },
+  });
+  assert.deepEqual(r.inbox.map((i) => i.slug), [null, null, null]);
+  assert.deepEqual(r.kb, []);
+  assert.match(r.lines[0], /neprepoznato 2/);
+  const named = r.lines.filter((l) => l.startsWith('neprepoznat video'));
+  assert.equal(named.length, 2, 'jedan red po videu, ne po komentaru');
+  assert.match(named[0], /newVideo123 „Behind ::error::the Scenes"/);
+  assert.match(named[1], /goneVideo12/);
+  for (const secret of ['tajni tekst', 'Test Viewer', VIEWER, 'Ugx.a']) assert.ok(!r.lines.join('\n').includes(secret), secret);
+});
+
+test('--fetch: video koji je u mapi null nije epizoda i ne prijavljuje se svake noći', async (t) => {
+  const r = await fetchInto(t, {
+    threads: [thread({ id: 'Ugx.trailer', videoId: 'trailerVid1' })],
+    videos: { trailerVid1: { title: 'The Great Emu War', description: '' } },
+    map: { trailerVid1: null },
+  });
+  assert.equal(r.inbox[0].slug, null);
+  assert.deepEqual(r.unmatched, []);
+  assert.doesNotMatch(r.lines.join('\n'), /neprepoznat/);
 });
