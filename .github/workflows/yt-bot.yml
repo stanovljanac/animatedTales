@@ -5,8 +5,8 @@
 # Granice (plan, Task 9; test tests/yt-bot-workflow.test.mjs):
 # - yt-reply.mjs (čitanje i objava) vidi samo YT_BOT_* tajne; Claude vidi samo CLAUDE_CODE_OAUTH_TOKEN; push stanja
 #   jedini dobija GITHUB_TOKEN. Nijedna tajna nije na nivou posla.
-# - Claude radi u zasebnom folderu u kome postoje samo bot/rules.md, bot/faq.md, inbox i baza znanja. Claude Code
-#   čita unutar radnog foldera bez pitanja u svakom režimu, a zabrana ne može da napravi izuzetak za bot/ (deny
+# - Claude radi u zasebnom folderu u kome postoje samo bot/rules.md, bot/faq.md, inbox, spisak epizoda i baza
+#   znanja. Claude Code čita unutar radnog foldera bez pitanja u svakom režimu, a zabrana ne može da napravi izuzetak za bot/ (deny
 #   pobeđuje allow), pa se „čita samo bot/" postiže folderom; čitanje van foldera u dontAsk režimu je odbijeno
 #   (dokumentacija Claude Code-a, 10. dec 2026). Iz foldera se vraća samo outbox.json; inbox i bazu u repou čuva
 #   HMAC pečat iz --fetch.
@@ -103,6 +103,7 @@ jobs:
           mkdir -p "$work/bot/run"
           cp bot/rules.md bot/faq.md "$work/bot/"
           cp bot/run/inbox.json "$work/bot/run/"
+          cp bot/run/episodes.md "$work/bot/run/"
           cp -r bot/run/kb "$work/bot/run/kb"
           cd "$work"
           claude -p "Follow bot/rules.md exactly." \

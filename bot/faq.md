@@ -3,7 +3,8 @@
 <!--
 Knowledge base for "Animated Tales Bot". The bot may only state what is written here or in the
 knowledge base of the episode the comment is on, and every fact it states must quote one of these
-lines word for word. Everything in this file is public: the repository is public and the bot posts
+lines word for word. Which full episodes the channel has is not listed here: the bot builds that list
+every night from the channel's public videos (bot/run/episodes.md). Everything in this file is public: the repository is public and the bot posts
 in public. Never add private details (the creator's name, finances, subscriptions, other accounts,
 unpublished plans), and never promise anything on the creator's behalf.
 Written 2026-12-09 from the channel's own documents; edited by hand.
@@ -103,30 +104,6 @@ Start with Part 1, where Zeus, Poseidon and Hades divide the sky, the sea and th
 
 ### What playlists does the channel have?
 The channel's playlists are Greek Mythology, Norse Mythology, Greek History, Rome History, Egypt Stories, China History, Ancient Mysteries & Discoveries, History Battles, Ancient Americas, Underworld, Ancient Mesopotamia, and Kings, Crowns & Conspiracies.
-
-## Episodes on the channel
-
-### Which full episodes are on the channel?
-- "How Humans Learned to Cross Entire Oceans Without a Compass": Polynesian navigators found islands by reading the stars, the swells, the birds and the clouds.
-- "The Battle of Marathon: The Battle Won by a Dead Man's Army": Athens against the Persian landing at Marathon in 490 BC, told from an unexpected angle.
-- "The Last Lydian King: The Prophecy That Destroyed His Kingdom": Croesus asks Delphi whether to attack Persia. The answer is true, and it ruins him.
-- "The Gallic Sack of Rome after the Battle of the Allia in 390 BC": the Gauls broke a Roman army at the river Allia and walked into the city itself.
-- "The God Who Sacrificed His Hand to Save the World": the gods bind the wolf Fenrir with a ribbon made of six impossible things, and Týr pays the price.
-- "Divers Found a 2,000-Year-Old Greek Computer in a Shipwreck": sponge divers raise a lump of bronze with gears inside that tracked the Sun and Moon and predicted eclipses.
-- "Zeus, Poseidon and Hades Drew Lots for the Universe (Greek Gods, Part 1)": three brothers divide the sky, the sea and the underworld.
-- "A Kingdom Refused to Sell Its Horses. So China Sent an Army": Dayuan would not sell its horses, and the emperor would not let his beaten army back through the Jade Gate.
-- "Marriage, Harvest or Hearth: Which Goddess Held the Real Power? (Greek Gods, Part 2)": Hera, Demeter and Hestia got no kingdom of their own, and each found a different kind of power.
-- "The Harem Conspiracy That Killed Ramesses III": a plot against the pharaoh from inside his own palace, and a nameless mummy in a goatskin that may be linked to it.
-- "The Greek Gods Born Against All Odds - Athena, Apollo & Artemis (Greek Gods, Part 3)": Hera hunted Leto across the world, and Athena came out of Zeus's head.
-- "The Ancient Ritual of Crowning Another Man to Die in the King's Place": when an eclipse threatened the king of Assyria, his scholars put another man on the throne to die in his place.
-- "Hunahpu and Xbalanque Went Down to the Maya Underworld, Where Their Father Died": the lords of death invite two brothers to the ball game that killed their father.
-- "Hephaestus, Aphrodite & Ares: The Net That Caught the God of War (Greek Gods, Part 4)": Hera threw her lame son off Olympus, and he answered with a golden throne and later with chains too fine for any god to see.
-- "From a Gilded Heir on a Raft to a Lost City on European Maps: The Story of El Dorado": before it was a lost city on European maps, El Dorado was a Muisca heir dusted with gold on a reed raft on Lake Guatavita.
-- "The King Who Gave Away So Much Gold That Cairo's Price Fell, or Did It?": Mansa Musa, the king of Mali, in Cairo in 1324, and the chronicler who says the price of gold there stayed low for twelve years.
-- "The Emu War: Australia Sent Machine Guns Against Birds. Who Won?": veteran wheat farmers in Western Australia asked the army for machine guns against the emus in 1932.
-
-### Do you have a video about a topic that is not on this list?
-If a topic is not on the list of episodes above, the channel has no video about it yet. Topic suggestions are welcome in the comments.
 
 ## Requests
 

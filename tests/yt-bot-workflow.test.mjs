@@ -83,6 +83,7 @@ test('Claude radi u zasebnom folderu sa samo bot/ fajlovima, bez mreže, shell-a
   assert.match(t, /\$RUNNER_TEMP\/bot-claude/);
   assert.match(t, /cp bot\/rules\.md bot\/faq\.md "\$work\/bot\/"/);
   assert.match(t, /cp bot\/run\/inbox\.json "\$work\/bot\/run\/"/);
+  assert.match(t, /cp bot\/run\/episodes\.md "\$work\/bot\/run\/"/);
   assert.match(t, /cp -r bot\/run\/kb "\$work\/bot\/run\/kb"/);
   assert.match(t, /cd "\$work"/);
   assert.match(t, /--tools "Read,Write"/);

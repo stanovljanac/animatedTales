@@ -73,3 +73,15 @@ test('bez obećanja u ime tvorca kanala (vlasnik, 9. dec)', () => {
     assert.doesNotMatch(text, /suggestions[^.]*\bare read\b/i);
   }
 });
+
+test('faq.md nema ručni spisak epizoda: spisak pravi --fetch iz kanala (11. dec 2026)', () => {
+  assert.ok(!FAQ.includes('### Which full episodes are on the channel?'));
+  assert.ok(!FAQ.includes('### Do you have a video about a topic that is not on this list?'));
+  assert.ok(!FAQ.includes('## Episodes on the channel'), 'prazan odeljak');
+});
+
+test('rules.md imenuje bot/run/episodes.md kao izvor za b i kao file u evidence', () => {
+  assert.match(RULES, /`bot\/run\/episodes\.md`[^\n]*which full episodes the channel has/);
+  assert.match(RULES, /from `bot\/faq\.md` or `bot\/run\/episodes\.md` \(`b`\)/);
+  assert.match(RULES, /\| `evidence` \|[^\n]*`bot\/run\/episodes\.md`/);
+});
