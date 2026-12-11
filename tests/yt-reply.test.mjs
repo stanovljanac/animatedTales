@@ -605,6 +605,10 @@ test('parseArgs: greške', () => {
   assert.match(parseArgs(['--post', '--window-hours', '2']).error, /--window-hours/);
   assert.match(parseArgs(['--check']).error, /--check traži/);
   assert.match(parseArgs(['--check', '--dry-run']).error, /--check traži/);
+  assert.match(parseArgs(['--check', 'episodes/a', '--check', 'episodes/b']).error, /--check samo jednom/);
+  assert.match(parseArgs(['--check', 'episodes/a', '--state', 's.json']).error, /--state i --client ne idu uz --check/);
+  assert.match(parseArgs(['--check', 'episodes/a', '--client', 'c.json']).error, /--state i --client ne idu uz --check/);
+  assert.match(parseArgs(['--fetch', '--check', 'episodes/a']).error, /jedna komanda/);
 });
 
 test('BOT_TOKEN_FILE: token bota je van repoa, pored ostalih tokena', () => {
@@ -672,8 +676,9 @@ test('CLI: --help ispisuje upotrebu, nepoznat argument izlazi sa 2', () => {
 
 /** Lažni fetch koji odgovara po endpointu; beleži pozive. */
 /** Video iz videos.list sa part=snippet,contentDetails,status, kako ga vraća Data API. */
-const uploadItem = ({ id, title, description = '', published, duration, privacy = 'public' }) => ({
-  id, snippet: { title, description, publishedAt: published }, contentDetails: { duration }, status: { privacyStatus: privacy },
+const uploadItem = ({ id, title, description = '', published, duration, privacy = 'public', live = 'none' }) => ({
+  id, snippet: { title, description, publishedAt: published, liveBroadcastContent: live }, contentDetails: { duration },
+  status: { privacyStatus: privacy },
 });
 const EMU_UPLOAD = { id: 'longVideo01', title: 'The Emu War #history', description: 'In 1932, Australia sent soldiers. Six days later…',
   published: '2026-12-04T15:00:00Z', duration: 'PT6M40S' };
@@ -1011,6 +1016,46 @@ test('matchVideo: dve epizode sa istim naslovom → nema pogotka, ni kad opis li
   assert.deepEqual(matchVideo(v, episodeIndex(root), {}), { slug: null, how: null });
 });
 
+test('matchVideo: nov deo serije bez fajlova na disku ne ide starom delu (pregled grane, 11. dec 2026)', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'greek-gods-part-1', { episode: { title: 'Zeus, Poseidon, Hades: The Lottery for the Universe (Greek Gods, Part 1)' },
+    publish: { titles: ['Zeus, Poseidon and Hades Drew Lots for the Universe (Greek Gods, Part 1)', 'The Three Brothers and the Lottery'] } });
+  writeEpisode(root, 'tyr-and-fenrir', { episode: { title: 'Týr and Fenrir: The Binding of the Wolf' } });
+  const index = episodeIndex(root);
+  const slugFor = (title) => matchVideo(video({ title }), index, {}).slug;
+  assert.equal(slugFor('Athena and Poseidon: The Contest for Athens (Greek Gods, Part 5)'), null);
+  assert.equal(slugFor('Hades and Persephone: The Universe Below (Greek Gods, Part 5)'), null);
+  assert.equal(slugFor('Odin and the Wolf: The Binding of Fenrir, Part 2'), null, 'broj dela isključuje epizodu bez broja');
+  assert.equal(slugFor('Zeus, Poseidon and Hades Drew the Lots for the Universe (Greek Gods, Part 1)'), 'greek-gods-part-1', 'isti deo i dalje prolazi');
+  assert.equal(slugFor('Zeus, Poseidon and Hades Drew Lots for the Whole Universe'), 'greek-gods-part-1', 'naslov bez broja dela');
+});
+
+test('matchVideo: reči bez teme („the", „and", „for") ne broje u udelu', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'croesus', { episode: { title: 'The King and the Oracle for the Ages' } });
+  writeEpisode(root, 'emu-war', EMU);
+  // Sa „the", „and" i „for" bile bi 4 zajedničke reči od 5; bez njih ostaju „king" i „ages".
+  assert.deepEqual(matchVideo(video({ title: 'The King and the Ages for the Win' }), episodeIndex(root), {}), { slug: null, how: null });
+});
+
+test('episodeIndex: neispravan JSON preskače tu epizodu i javlja je, ostale ostaju', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', EMU);
+  writeEpisode(root, 'u-izradi', { episode: { title: 'Work in Progress' } });
+  fs.writeFileSync(path.join(root, 'episodes', 'u-izradi', 'episode.json'), '{"title": ');
+  const skipped = [];
+  const index = episodeIndex(root, { onSkip: (slug, err) => skipped.push([slug, err.name]) });
+  assert.deepEqual(index.map((e) => e.slug), ['emu-war']);
+  assert.deepEqual(skipped, [['u-izradi', 'SyntaxError']]);
+});
+
+test('episodeEntry: names su glavni likovi iz protagonists, svaki sa svim oblicima', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'tyr-and-fenrir', { episode: { title: 'Týr and Fenrir', protagonists: [['Týr', 'Tyr'], 'Fenrir'] } });
+  writeEpisode(root, 'bez-likova', { episode: { title: 'Bez likova' } });
+  assert.deepEqual(episodeIndex(root).map((e) => [e.slug, e.names]), [['bez-likova', []], ['tyr-and-fenrir', [['Týr', 'Tyr'], ['Fenrir']]]]);
+});
+
 test('matchVideo: prazan ključ ne poklapa ništa', (t) => {
   const root = tmpDir(t);
   writeEpisode(root, 'emu-war', EMU);
@@ -1019,9 +1064,10 @@ test('matchVideo: prazan ključ ne poklapa ništa', (t) => {
 });
 
 /** --fetch nad privremenim repoom: jedna epizoda (emu-war) i videi `{id: {title, description}}`. */
-async function fetchInto(t, { threads, videos, map }) {
+async function fetchInto(t, { threads, videos, map, setup = () => {}, uploads }) {
   const root = tmpDir(t);
   writeEpisode(root, 'emu-war', EMU);
+  setup(root);
   if (map) {
     fs.mkdirSync(path.join(root, 'bot'), { recursive: true });
     fs.writeFileSync(path.join(root, 'bot', 'videos.json'), JSON.stringify(map));
@@ -1030,12 +1076,12 @@ async function fetchInto(t, { threads, videos, map }) {
     channels: { items: [{ id: BOT }] },
     commentThreads: { items: threads },
     videos: (u) => ({ items: u.searchParams.get('id').split(',').filter((id) => videos[id]).map((id) => ({ id, snippet: videos[id] })) }),
-  }));
+  }, uploads));
   const lines = [];
   const r = await fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, root, statePath: path.join(root, 'state.json'), now: NOW,
     log: (s) => lines.push(s), env: {} });
   const kb = fs.readdirSync(path.join(root, 'bot', 'run', 'kb'));
-  return { ...r, lines, kb };
+  return { ...r, lines, kb, root };
 }
 
 test('--fetch: nov video bez mape dobija slug po naslovu i svoju bazu znanja', async (t) => {
@@ -1048,6 +1094,22 @@ test('--fetch: nov video bez mape dobija slug po naslovu i svoju bazu znanja', a
   assert.deepEqual(r.kb, ['emu-war.md']);
   assert.deepEqual(r.unmatched, []);
   assert.doesNotMatch(r.lines.join('\n'), /neprepoznat/);
+});
+
+test('--fetch: spisak nosi glavne likove prepoznate epizode; neispravna epizoda se preskače uz red u logu', async (t) => {
+  const r = await fetchInto(t, {
+    threads: [], videos: {},
+    setup: (root) => {
+      writeEpisode(root, 'emu-war', { ...EMU, episode: { title: 'The Great Emu War', protagonists: [['Emus', 'Emu'], 'Major Meredith'] } });
+      fs.mkdirSync(path.join(root, 'episodes', 'u-izradi'), { recursive: true });
+      fs.writeFileSync(path.join(root, 'episodes', 'u-izradi', 'episode.json'), '{"title": "Tajna u izradi", ');
+    },
+    uploads: [{ ...EMU_UPLOAD, title: 'The Great Emu War #history' }],
+  });
+  const episodes = fs.readFileSync(path.join(r.root, 'bot', 'run', 'episodes.md'), 'utf8');
+  assert.match(episodes, /^- "The Great Emu War" \(main characters: Major Meredith\): In 1932, Australia sent soldiers\.$/m);
+  assert.ok(r.lines.includes('epizoda u-izradi preskočena: fajl se ne čita (SyntaxError)'));
+  assert.doesNotMatch(r.lines.join('\n'), /Tajna/, 'log ne nosi isečak fajla');
 });
 
 test('--fetch: nov video bez mape dobija slug po opisu', async (t) => {
@@ -1116,6 +1178,51 @@ test('fetchUploads: sve stranice liste otpremanja glavnog kanala, pa videos.list
   assert.deepEqual(vids, ['aaaaaaaaaa1,privatni001,bbbbbbbbbb2,obrisan0001']);
 });
 
+test('fetchUploads: zakazana premijera (public, upcoming) ne ulazi u spisak', async () => {
+  const f = routeFetch({
+    playlistItems: { items: [{ contentDetails: { videoId: 'premijera01' } }, { contentDetails: { videoId: 'emitovan001' } }] },
+    videos: { items: [
+      uploadItem({ id: 'premijera01', title: 'Premijera', published: '2026-12-20T10:00:00Z', duration: 'PT9M', live: 'upcoming' }),
+      uploadItem({ id: 'emitovan001', title: 'Emitovan', published: '2026-12-01T10:00:00Z', duration: 'PT9M' }),
+    ] },
+  });
+  assert.deepEqual((await fetchUploads('t', { fetch: f })).map((u) => u.id), ['emitovan001']);
+});
+
+test('fetchUploads: granica stranica sa još stranica → greška, a ne odsečen spisak', async () => {
+  let n = 0;
+  const f = routeFetch({
+    playlistItems: () => ({ items: [{ contentDetails: { videoId: `vid${String(n).padStart(8, '0')}` } }], nextPageToken: `P${++n}` }),
+    videos: { items: [] },
+  });
+  await assert.rejects(fetchUploads('t', { fetch: f }), /više od 1000 videa/);
+  assert.equal(f.calls.filter((c) => c.url.pathname.endsWith('/videos')).length, 0, 'videos.list se ne zove');
+});
+
+test('episodesList: glavni likovi koje naslov ne imenuje idu u red, imenovani se ne ponavljaju', () => {
+  const text = episodesList([
+    { id: 'mansamusa01', title: "The King Who Gave Away So Much Gold That Cairo's Price Fell", published_at: '2026-11-30T15:00:00Z',
+      duration_s: 480, description: 'In 1324 a king from West Africa rode into Cairo.', names: ['Mansa Musa'] },
+    { id: 'greekgods01', title: 'Zeus, Poseidon and Hades Drew Lots (Greek Gods, Part 1)', published_at: '2026-10-01T15:00:00Z',
+      duration_s: 420, description: 'Three brothers drew lots.', names: ['Zeus', 'Poseidon', 'Hades', 'Cronus'] },
+    { id: 'drugioblik1', title: 'Tyr and Fenrir', published_at: '2026-09-01T15:00:00Z', duration_s: 300, description: '',
+      names: [['Týr', 'Tyr'], ['Fenrir']] },
+    { id: 'prvioblik01', title: 'Odin and Fenrir', published_at: '2026-09-02T15:00:00Z', duration_s: 300, description: 'X.',
+      names: ['Týr', ['Fenrir']] },
+  ]);
+  assert.deepEqual(text.split('\n').slice(2, 6), [
+    '- "Tyr and Fenrir"',
+    '- "Odin and Fenrir" (main characters: Týr): X.',
+    '- "Zeus, Poseidon and Hades Drew Lots (Greek Gods, Part 1)" (main characters: Cronus): Three brothers drew lots.',
+    '- "The King Who Gave Away So Much Gold That Cairo\'s Price Fell" (main characters: Mansa Musa): In 1324 a king from West Africa rode into Cairo.',
+  ]);
+});
+
+test('EPISODES_HEADER ne dozvoljava tvrdnju da kanal nema video o temi (pregled grane, 11. dec 2026)', () => {
+  assert.doesNotMatch(EPISODES_HEADER, /has no (full )?episode|is not on this list/i);
+  assert.match(EPISODES_HEADER, /never proves that the channel has no video/);
+});
+
 test('episodesList: samo dugi, po datumu, bez hashtagova, prva rečenica', () => {
   const text = episodesList([
     { id: 'eldorado001', title: 'The Story of El Dorado #history #gold', published_at: '2026-11-26T15:00:00Z', duration_s: 610,
@@ -1127,7 +1234,7 @@ test('episodesList: samo dugi, po datumu, bez hashtagova, prva rečenica', () =>
     { id: 'nodesc00001', title: 'Without a Description', published_at: '2026-12-01T15:00:00Z', duration_s: 900, description: '' },
   ]);
   assert.equal(text, [
-    'These are all full episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet.',
+    'These are the full episodes on the channel, built from its public videos. A topic can be inside an episode without being named here, so this list never proves that the channel has no video about something.',
     '',
     '- "The Battle of Marathon": What if the dead kept fighting?',
     '- "The Story of El Dorado": El Dorado was not a city.',

@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { stripAudioTags } from './audio-tags.mjs';
 import { BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, safeLine, titleKey } from './contract.mjs';
 import { CHANNEL, descriptionOf } from './medium.mjs';
-import { parseTitles } from './publish.mjs';
+import { forms, nameRe, parseTitles } from './publish.mjs';
 import { PUBLISH_SCOPES } from './yt-publish.mjs';
 import {
   API, APP_DIR, CLIENT_FILE, OAUTH_HELP, ROOT, SHORT_MAX_S, accessToken, apiErrorMessage, errorReason, loadClient, login,
@@ -217,13 +217,17 @@ export async function fetchVideoInfo(ids, token, { fetch: f = fetch } = {}) {
 
 /** Lista otpremanja kanala ima ID kanala sa „UU" umesto „UC"; tako ne treba poziv channels.list. */
 const UPLOADS_PLAYLIST = `UU${MAIN_CHANNEL.slice(2)}`;
-/** Zaštita od beskonačnog listanja: 20 stranica po 50 je hiljadu videa. */
+/**
+ * Zaštita od beskonačnog listanja: 20 stranica po 50 je hiljadu videa. Kad je granica dostignuta, a lista ima još
+ * stranica, `fetchUploads` pada: odsečen spisak bi izostavio epizode (pregled grane, 11. dec 2026).
+ */
 const UPLOAD_PAGES = 20;
 
 /**
  * Javni videi glavnog kanala (dizajn 11. dec 2026, 5.2): lista otpremanja, pa naslov, opis, datum i trajanje
  * iz videos.list. Bot nije vlasnik kanala, pa privatne i zakazane ne vidi (provereno uživo 11. dec: 45 od 45
- * javnih); `privacyStatus` se ipak proverava, jer spisak ne sme da najavi video koji još nije javan.
+ * javnih); `privacyStatus` se ipak proverava, jer spisak ne sme da najavi video koji još nije javan. Zakazana
+ * premijera je `public` i već ima trajanje, pa se traži i `liveBroadcastContent: 'none'` (video je emitovan).
  * Oko 3 jedinice po prolazu.
  * @returns {Promise<{id: string, title: string, description: string, published_at: string, duration_s: number|null}[]>}
  */
@@ -238,12 +242,13 @@ export async function fetchUploads(token, { fetch: f = fetch } = {}) {
     pageToken = res.nextPageToken;
     if (!pageToken) break;
   }
+  if (pageToken) throw new Error(`lista otpremanja ima više od ${UPLOAD_PAGES * 50} videa — spisak bi bio odsečen; podigni UPLOAD_PAGES`);
   const out = [];
   for (let i = 0; i < ids.length; i += 50) {
     const res = await ytRequest('GET', 'videos', { part: 'snippet,contentDetails,status', id: ids.slice(i, i + 50).join(','), maxResults: 50 },
       token, { fetch: f });
     for (const v of res.items ?? []) {
-      if (v.status?.privacyStatus !== 'public') continue;
+      if (v.status?.privacyStatus !== 'public' || v.snippet?.liveBroadcastContent !== 'none') continue;
       out.push({ id: v.id, title: v.snippet?.title ?? '', description: v.snippet?.description ?? '',
         published_at: v.snippet?.publishedAt ?? '', duration_s: parseDuration(v.contentDetails?.duration) });
     }
@@ -251,23 +256,32 @@ export async function fetchUploads(token, { fetch: f = fetch } = {}) {
   return out;
 }
 
-/** Tačan tekst zaglavlja: Claude po njemu sme da kaže da kanal nema epizodu o temi koje nema na spisku. */
-export const EPISODES_HEADER = 'These are all full episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet.';
+/**
+ * Tačan tekst zaglavlja. Spisak dokazuje samo ono što je na njemu: prva rečenica opisa je udica, a ne sažetak,
+ * pa tema može biti u epizodi a da je spisak ne imenuje. Zato zaglavlje ne dozvoljava tvrdnju „kanal nema video
+ * o tome" (pregled grane, 11. dec 2026: spisak nije imenovao Mansa Musu, Fenrira ni Persijance).
+ */
+export const EPISODES_HEADER = 'These are the full episodes on the channel, built from its public videos. A topic can be inside an episode without being named here, so this list never proves that the channel has no video about something.';
 
 /**
- * `bot/run/episodes.md`: dugi videi kanala po datumu objave, svaki sa naslovom (bez hashtagova) i prvom rečenicom
- * opisa. Pravi se svake noći iz kanala, a ne pri publishu: tako bot zna samo za ono što je stvarno javno, i ne
- * najavljuje video čija je objava odložena. Shortovi ne ulaze, jer nisu cele epizode.
+ * `bot/run/episodes.md`: dugi videi kanala po datumu objave, svaki sa naslovom (bez hashtagova), glavnim likovima
+ * koje naslov ne imenuje ni u jednom obliku (`names`, iz `episode.json` `protagonists` prepoznate epizode; ispisuje
+ * se prvi oblik) i prvom rečenicom opisa. Pravi se svake noći iz kanala, a ne pri publishu: tako bot zna samo za ono
+ * što je stvarno javno, i ne najavljuje video čija je objava odložena. Shortovi ne ulaze, jer nisu cele epizode.
+ * @param {{title: string, description: string, published_at: string, duration_s: number|null, names?: (string|string[])[]}[]} uploads
  */
 export function episodesList(uploads) {
   const lines = uploads.filter((u) => u.duration_s > SHORT_MAX_S)
     .sort((a, b) => String(a.published_at).localeCompare(String(b.published_at)))
     .map((u) => {
       const title = safeLine(String(u.title).replace(/#[\p{L}\p{N}_]+/gu, ' '));
+      // Ime koje naslov već nosi se ne ponavlja; ostala su jedini trag da je lik u epizodi („The King Who …").
+      const names = (u.names ?? []).filter((n) => !forms(n).some((x) => nameRe(x).test(title))).map((n) => safeLine(forms(n)[0]));
+      const head = names.length ? `- "${title}" (main characters: ${names.join(', ')})` : `- "${title}"`;
       // Prva rečenica prvog pasusa; opis bez tačke daje ceo pasus (safeLine ga skraćuje).
       const paragraph = String(u.description).trim().split('\n')[0];
       const sentence = safeLine(paragraph.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? paragraph, 300);
-      return sentence ? `- "${title}": ${sentence}` : `- "${title}"`;
+      return sentence ? `${head}: ${sentence}` : head;
     });
   return `${EPISODES_HEADER}\n\n${lines.join('\n')}\n`;
 }
@@ -341,6 +355,13 @@ const WORDS_MIN = 0.6;
 const WORDS_LEAD = 0.2;
 /** Bez ovoga „The King …" liči 2/3 na „The Substitute King": kratak naslov se poklopi preko „the" i jedne reči. */
 const WORDS_COMMON_MIN = 3;
+/**
+ * Reči koje ne nose temu, pa ne broje u udelu. „Athena and Poseidon: The Contest for Athens (Greek Gods, Part 5)"
+ * se poklapao sa Part 1 preko „and", „the", „for" i „part" (pregled grane, 11. dec 2026). Imena serije („greek",
+ * „gods") ostaju: različite delove razdvaja broj dela (`partOf`).
+ */
+const FILLER_WORDS = new Set(['the', 'and', 'for', 'who', 'how', 'why', 'what', 'when', 'did', 'was', 'were', 'are', 'with',
+  'from', 'that', 'this', 'his', 'her', 'its', 'into', 'than', 'they', 'their', 'not', 'but', 'part']);
 
 /**
  * Sekcije `## N. …` iz `short/shorts.md`: svaka je jedan Short sa svojih pet naslova i opisom. Odeljci bez
@@ -359,13 +380,15 @@ export function shortSections(text) {
 /**
  * Po čemu se video prepoznaje kao ova epizoda. Naslovi su svih 5 opcija, jer se iz fajlova ne vidi koju je
  * vlasnik izabrao, a za Short se izbor nigde ne beleži. `titles` i `descHeads` su već ključevi (`titleKey`).
- * @returns {{slug: string, videoId: string|null, titles: string[], descHeads: string[]}}
+ * `names` su glavni likovi (`protagonists`, svaki sa svim svojim oblicima) za spisak epizoda.
+ * @returns {{slug: string, videoId: string|null, titles: string[], descHeads: string[], names: string[][]}}
  */
 export function episodeEntry(dir, slug) {
+  const episode = readJsonIf(path.join(dir, 'episode.json'));
   const publish = readIf(path.join(dir, 'publish.md')) ?? '';
   const shorts = shortSections(readIf(path.join(dir, 'short', 'shorts.md')) ?? '');
   const titles = [
-    readJsonIf(path.join(dir, 'episode.json'))?.title,
+    episode?.title,
     ...parseTitles(publish).map((t) => t.title),
     ...shorts.flatMap((s) => s.titles),
   ];
@@ -375,19 +398,39 @@ export function episodeEntry(dir, slug) {
     titles: [...new Set(titles.map(titleKey))].filter(Boolean),
     descHeads: [descriptionOf(publish), ...shorts.map((s) => s.description)].map(titleKey)
       .filter((d) => d.length >= DESC_HEAD_MIN).map((d) => d.slice(0, DESC_HEAD_MAX)),
+    names: (Array.isArray(episode?.protagonists) ? episode.protagonists : [])
+      .map((p) => forms(p).map(String).filter(Boolean)).filter((f) => f.length),
   };
 }
 
-/** Sve epizode sa diska; folder bez `episode.json` nije epizoda. */
-export function episodeIndex(root) {
+/**
+ * Sve epizode sa diska; folder bez `episode.json` nije epizoda. Epizoda čiji se fajl ne čita (neispravan JSON u
+ * izradi) se preskače i javlja kroz `onSkip`, umesto da obori noćni prolaz za sve videe (pregled grane, 11. dec 2026).
+ * @param {string} root
+ * @param {{onSkip?: (slug: string, err: Error) => void}} [opts]
+ */
+export function episodeIndex(root, { onSkip = () => {} } = {}) {
   const base = path.join(root, 'episodes');
   return fs.readdirSync(base).sort()
     .filter((slug) => fs.existsSync(path.join(base, slug, 'episode.json')))
-    .map((slug) => episodeEntry(path.join(base, slug), slug));
+    .flatMap((slug) => {
+      try {
+        return [episodeEntry(path.join(base, slug), slug)];
+      } catch (err) {
+        onSkip(slug, err);
+        return [];
+      }
+    });
 }
 
-/** Reči duže od 2 slova; navodnik i crtica dele reč, pa je „Hephaestus's" isto što i „Hephaestus". */
-const wordSet = (key) => new Set((key.match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length > 2));
+/**
+ * Reči duže od 2 slova, bez reči koje ne nose temu; navodnik i crtica dele reč, pa je „Hephaestus's" isto što i
+ * „Hephaestus".
+ */
+const wordSet = (key) => new Set((key.match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length > 2 && !FILLER_WORDS.has(w)));
+
+/** Broj dela iz ključa naslova („… part 5" → „5"), ili null. */
+const partOf = (key) => key.match(/(?<![\p{L}\p{N}])part (\d+)(?![\p{L}\p{N}])/u)?.[1] ?? null;
 
 /** Udeo zajedničkih reči prema kraćem naslovu: dopisana reč ne kvari pogodak. Premalo zajedničkih reči daje 0. */
 function wordShare(a, b) {
@@ -418,9 +461,13 @@ export function matchVideo(video, index, overrides) {
     if (hits.length === 1) return { slug: hits[0].slug, how };
     if (hits.length > 1) return { slug: null, how: null };
   }
+  // Video sa brojem dela se poredi samo sa naslovima istog dela: nov deo serije, čiji fajlovi još nisu na disku,
+  // ne sme da ode starom delu (Part 5 → Part 1, „Fenrir, Part 2" → tyr-and-fenrir; pregled grane, 11. dec 2026).
   const words = wordSet(title);
+  const part = partOf(title);
   const [best, second] = index
-    .map((e) => ({ slug: e.slug, share: Math.max(0, ...e.titles.map((t) => wordShare(words, wordSet(t)))) }))
+    .map((e) => ({ slug: e.slug, share: Math.max(0, ...e.titles.filter((t) => part === null || partOf(t) === part)
+      .map((t) => wordShare(words, wordSet(t)))) }))
     .sort((a, b) => b.share - a.share);
   // 1 − 0,8 je u binarnom zapisu malo ispod 0,2, pa razmak ima toleranciju.
   const clear = best && best.share >= WORDS_MIN && best.share - (second?.share ?? 0) >= WORDS_LEAD - 1e-9;
@@ -708,7 +755,8 @@ export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = RO
   for (const id of selectInbox(threads, ctx).needReplies) repliesById.set(id, await fetchReplies(id, token, { fetch: f }));
   const ids = [...new Set(selectInbox(threads, ctx, repliesById).inbox.map((i) => i.video_id))];
   const info = await fetchVideoInfo(ids, token, { fetch: f });
-  const index = episodeIndex(root);
+  // Samo slug i vrsta greške: poruka JSON.parse nosi isečak fajla, a log je javan.
+  const index = episodeIndex(root, { onSkip: (slug, err) => log(`epizoda ${slug} preskočena: fajl se ne čita (${err.name})`) });
   const videos = {};
   const titles = {};
   const unmatched = [];
@@ -724,7 +772,12 @@ export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = RO
   if (errs.length) throw new Error(`inbox ne prolazi ugovor (schemas.md §8.2): ${errs.length} grešaka`);
   // Pre brisanja bot/run/: greška ovde ostavlja prethodni prolaz netaknut. Prazan spisak je greška, a ne
   // prazan kanal: po njemu bi bot svakome rekao da kanal nema epizodu o temi.
-  const episodes = episodesList(await fetchUploads(token, { fetch: f }));
+  // Glavni likovi prepoznate epizode idu u red spiska: prva rečenica opisa je udica i često ne imenuje nikoga.
+  const uploads = (await fetchUploads(token, { fetch: f })).map((u) => {
+    const { slug } = matchVideo(u, index, overrides);
+    return { ...u, names: index.find((e) => e.slug === slug)?.names ?? [] };
+  });
+  const episodes = episodesList(uploads);
   if (episodes.trimEnd() === EPISODES_HEADER) throw new Error('lista otpremanja kanala nema nijedan javan dug video — spisak epizoda se ne piše');
 
   fs.rmSync(runDir, { recursive: true, force: true });
@@ -857,11 +910,12 @@ const COMMANDS = { '--login': 'login', '--fetch': 'fetch', '--post': 'post', '--
 /** @returns {{cmd: string|null, dir?: string, dryRun: boolean, windowHours: number|null, state: string, client: string|null, error: string|null}} */
 export function parseArgs(argv) {
   const a = { cmd: null, dryRun: false, windowHours: null, state: 'bot/state.json', client: null, error: null };
+  let stateGiven = false;
   for (let i = 0; i < argv.length && !a.error; i++) {
     const x = argv[i];
     const val = () => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) { a.error = `${x} traži vrednost`; return null; } return v; };
     if (x === '--check') {
-      if (a.cmd && a.cmd !== 'check') a.error = 'samo jedna komanda po pozivu';
+      if (a.cmd) { a.error = a.cmd === 'check' ? '--check samo jednom (jedna epizoda po pozivu)' : 'samo jedna komanda po pozivu'; break; }
       a.cmd = 'check';
       const v = argv[++i];
       if (v === undefined || v.startsWith('--')) a.error = '--check traži putanju epizode (episodes/<slug>)';
@@ -875,7 +929,7 @@ export function parseArgs(argv) {
       const n = Number(v);
       if (v === undefined || !Number.isFinite(n) || n <= 0) a.error = '--window-hours traži broj sati veći od 0';
       else a.windowHours = n;
-    } else if (x === '--state') a.state = val() ?? a.state;
+    } else if (x === '--state') { a.state = val() ?? a.state; stateGiven = true; }
     else if (x === '--client') a.client = val();
     else a.error = `nepoznat argument: ${x}`;
   }
@@ -883,6 +937,8 @@ export function parseArgs(argv) {
   if (!a.cmd) a.error = 'zadaj komandu: --fetch, --post, --check, --login ili --export-token';
   else if (a.dryRun && a.cmd !== 'post') a.error = '--dry-run ide samo uz --post';
   else if (a.windowHours !== null && a.cmd !== 'fetch') a.error = '--window-hours ide samo uz --fetch';
+  // --check ne čita stanje ni prijavu; tiho prihvaćen argument bi sugerisao da nešto menja.
+  else if (a.cmd === 'check' && (stateGiven || a.client !== null)) a.error = '--state i --client ne idu uz --check';
   return a;
 }
 

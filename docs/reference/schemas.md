@@ -1557,8 +1557,10 @@ Redom, i prvo pravilo koje nešto nađe odlučuje:
 3. naslov tačno, posle `titleKey` (`contract.mjs`): `title` iz `episode.json`, svih 5 iz `publish.md`, svi iz
    svake sekcije `short/shorts.md`;
 4. početak opisa, bar 60 znakova: opis iz `publish.md` ili prvi red posle `DESCRIPTION:` u sekciji `shorts.md`;
-5. udeo istih reči u naslovu ≥ 0,6 (reči duže od 2 slova, prema kraćem naslovu), uz bar 3 zajedničke reči i bar
-   0,2 ispred druge epizode.
+5. udeo istih reči u naslovu ≥ 0,6 (reči duže od 2 slova, bez reči koje ne nose temu: `the`, `and`, `for`, `part`…;
+   prema kraćem naslovu), uz bar 3 zajedničke reči i bar 0,2 ispred druge epizode. Video čiji naslov ima „Part N"
+   poredi se samo sa naslovima istog dela, pa nov deo serije čiji fajlovi još nisu na disku ne ide starom delu
+   (11. dec 2026, posle pregleda grane).
 
 Kad pravilo nađe dve epizode, ne bira se nijedna: pogrešan spoj daje netačan javni odgovor, a neprepoznat video
 samo tišinu. Komentar na videu koji je `null` ili neprepoznat sme da dobije samo odgovor b, c ili d, a log
@@ -1567,10 +1569,15 @@ neprepoznat video navodi ID-jem i naslovom, da se upiše izuzetak.
 ### 8.1a `bot/run/episodes.md`
 
 Spisak celih epizoda koji `--fetch` pravi svake noći iz liste otpremanja kanala (`playlistItems`, pa `videos.list`):
-samo javni videi duži od 180 s, po datumu objave. Prvi red je tačno zaglavlje `EPISODES_HEADER` („These are all full
-episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet."), pa prazan red,
-pa po red `- "<naslov bez hashtagova>": <prva rečenica opisa>`. Kad lista nema nijedan javan dug video ili API vrati
-grešku, `--fetch` pada pre brisanja `bot/run/`: bez spiska bot ne sme da tvrdi da kanal nema video o nečemu.
+samo javni i emitovani (`liveBroadcastContent: "none"`, ne zakazana premijera) videi duži od 180 s, po datumu objave.
+Prvi red je tačno zaglavlje `EPISODES_HEADER` („These are the full episodes on the channel, built from its public
+videos. A topic can be inside an episode without being named here, so this list never proves that the channel has no
+video about something."), pa prazan red, pa po red `- "<naslov bez hashtagova>" (main characters: <imena>): <prva
+rečenica opisa>`. Imena su prvi oblik svakog lika iz `protagonists` prepoznate epizode (§8.1) koga naslov ne imenuje ni
+u jednom obliku; bez takvih imena deo u zagradi izostaje, a bez opisa i deo posle dvotačke. Spisak pokazuje šta kanal
+ima, nikad šta nema (11. dec 2026, posle pregleda grane: prva rečenica opisa je udica i nije imenovala Mansa Musu,
+Fenrira ni Persijance). Kad lista nema nijedan javan dug video, kad ima više stranica od granice (1.000 videa) ili API
+vrati grešku, `--fetch` pada pre brisanja `bot/run/`.
 
 ### 8.2 `bot/run/inbox.json`
 

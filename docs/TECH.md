@@ -444,8 +444,11 @@ pohvala. Sve ostalo je tišina. Spec: `docs/superpowers/specs/2026-12-09-yt-comm
 2. `--fetch`: niti iz prozora (`commentThreads.list`, do 5 stranica), dopuna niti kojoj fali deo odgovora
    (`comments.list`), naslov i opis videa (`videos.list`). Filteri idu redom vreme → autor (glavni kanal, bot) → obrađen →
    odgovoreno → zatvoreno. Epizodu videa bot prepoznaje sam (schemas §8.1): `bot/videos.json` → `youtube.json` →
-   naslov → početak opisa → udeo reči. Spisak epizoda pravi iz liste otpremanja kanala (`playlistItems`, samo javni
-   dugi videi). Izlaz je `bot/run/`: `inbox.json`, `episodes.md`, `kb/<slug>.md` (opis iz `publish.md`, narracija iz
+   naslov → početak opisa → udeo reči (bez reči koje ne nose temu; video sa „Part N" samo prema naslovima istog dela).
+   Spisak epizoda pravi iz liste otpremanja kanala (`playlistItems`, samo javni i emitovani dugi videi), sa glavnim
+   likovima prepoznate epizode (`episode.json` `protagonists`) koje naslov ne imenuje. Spisak pokazuje šta kanal ima,
+   nikad šta nema: bot ne tvrdi da video o temi ne postoji, nego temu koje nema na spisku vodi kao predlog (c).
+   Epizoda sa neispravnim JSON-om se preskače uz red u logu. Izlaz je `bot/run/`: `inbox.json`, `episodes.md`, `kb/<slug>.md` (opis iz `publish.md`, narracija iz
    `script.md` ili `timing.json`, `research.md`, `claims.json`), `meta.json` i HMAC pečat `seal.json`.
 3. `claude -p` radi u zasebnom privremenom folderu u kome su samo `bot/rules.md`, `bot/faq.md`, inbox, spisak
    epizoda i baza, pa piše `outbox.json`. Kad je inbox prazan, korak se preskače.
@@ -488,10 +491,12 @@ Claude se poziva jednom po noći kad ima komentara, iz Pro pretplate.
 - Tajna (vlasnik): `node tools/yt-reply.mjs --export-token | gh secret set YT_BOT_REFRESH_TOKEN`; alat piše samo u pipe.
 
 **Nova epizoda** (11. dec 2026). Bot zna o videu kroz fajlove epizode na `main`, a nov video i Short prepoznaje sam.
-Zato se publish završava sa `node tools/yt-reply.mjs --check episodes/<slug>`, pa commit i push na `main` (AGENTS §4).
-`--check` je lokalan i bez mreže: ispisuje naslove po kojima bot prepoznaje video i svaki Short i šta fali u bazi
-znanja. BLOCKING (izlaz 1): nijedan naslov za prepoznavanje, ili fajlovi koje bot čita nisu komitovani i isti kao na
-`origin/main`. ADVISORY: nema `research.md`, nema `short/shorts.md`. Spisak epizoda se ne piše pri publishu: bot
+Zato se publish završava sa `node tools/yt-reply.mjs --check episodes/<slug>`, pa commit i push na `main`, pa ponovo
+`--check` (AGENTS §4). `--check` je lokalan i bez mreže: ispisuje naslove po kojima bot prepoznaje video i svaki Short
+i šta fali u bazi znanja. BLOCKING (izlaz 1): nijedan naslov za prepoznavanje, ili fajlovi koje bot čita nisu
+komitovani i isti kao na `origin/main`. Pre pusha je drugi BLOCKING očekivan; BLOCKING 0 dolazi tek posle pusha.
+ADVISORY: nema `research.md`, nema `short/shorts.md`. Glavne likove za spisak epizoda bot uzima iz `episode.json`
+`protagonists`, koje `publish.mjs` već traži. Spisak epizoda se ne piše pri publishu: bot
 uzima samo ono što je javno, pa ne najavljuje video čija je objava odložena. Kad noćni log javi `neprepoznat video`,
 ID ide u `bot/videos.json` kao izuzetak. Neprepoznat video dobija samo b, c ili d.
 

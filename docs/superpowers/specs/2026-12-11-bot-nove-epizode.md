@@ -73,7 +73,10 @@ epizode bez `shorts.md` ili sa naslovom van `publish.md` (pravljene pre tih fajl
 vlasnik, pa vidi samo javne videe — proveriti uživo) i trajanja (`videos.list`). Greška pri čitanju obara `--fetch`
 kao i svaka druga greška API-ja **(predlog: bez spiska bot ne sme da tvrdi „nemamo video o tome")**. Dugi videi (> 180 s), po datumu: naslov bez hashtagova i prva rečenica YouTube opisa.
 Zaglavlje: „These are all full episodes on the channel. If a topic is not on this list, the channel has no full episode
-about it yet." Fajl ulazi u pečat `bot/run/`. U `bot/faq.md` se brišu ručni spisak i pitanje „not on this list".
+about it yet." **Izmena 11. dec 2026, posle pregleda grane (vlasnik):** prva rečenica opisa je udica, pa spisak nije
+imenovao Mansa Musu, Fenrira ni Persijance; uz takvo zaglavlje bot bi javno rekao „nema videa". Red sada nosi i glavne
+likove (`protagonists`) koje naslov ne imenuje, a zaglavlje i `rules.md` (pravilo 12) zabranjuju tvrdnju da video ne
+postoji: tema koje nema na spisku je predlog (c). Tačan tekst zaglavlja je u `schemas.md` §8.1a. Fajl ulazi u pečat `bot/run/`. U `bot/faq.md` se brišu ručni spisak i pitanje „not on this list".
 Claude ga čita (rules.md, workflow ga kopira u svoj folder), a provera citata za `b` traži citat u `faq.md` ili u
 `episodes.md`.
 

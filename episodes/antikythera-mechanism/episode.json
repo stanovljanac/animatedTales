@@ -1,6 +1,7 @@
 {
   "slug": "antikythera-mechanism",
   "title": "The Ancient Machine That Shouldn't Exist",
+  "protagonists": [["Antikythera mechanism", "Antikythera"]],
   "status": "in-progress",
   "voice": null,
   "narration_file": "narration.mp3",

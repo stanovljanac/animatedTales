@@ -1,6 +1,7 @@
 {
   "slug": "greek-gods-part-1",
   "title": "Zeus, Poseidon, Hades: The Lottery for the Universe (Greek Gods, Part 1)",
+  "protagonists": ["Zeus", "Poseidon", "Hades"],
   "status": "draft",
   "voice": null,
   "narration_file": "narration.mp3",

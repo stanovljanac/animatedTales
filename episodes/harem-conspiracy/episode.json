@@ -1,6 +1,7 @@
 {
   "slug": "harem-conspiracy",
   "title": "The Harem Conspiracy",
+  "protagonists": ["Ramesses III", "Tiye", "Pentawer"],
   "status": "done",
   "voice": null,
   "narration_file": "narration.mp3",

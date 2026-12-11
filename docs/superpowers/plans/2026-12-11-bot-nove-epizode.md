@@ -18,9 +18,9 @@ ostatak `bot/run/`) i komandu `--check <dir>`. Claude čita spisak; provera cita
 - Redosled prepoznavanja, prvi pogodak važi: `bot/videos.json` (i `null`) → `episodes/<slug>/youtube.json` `video_id` → naslov tačno posle `titleKey` → početak opisa ≥ 60 znakova → udeo istih reči ≥ 0,6, bar 3 zajedničke reči i bar 0,2 ispred druge epizode.
 - Pogodak je jedinstven slug; dva sluga = nema pogotka; prazan ključ (naslov samo od hashtagova i emodžija) ne poklapa ništa.
 - Naslovi epizode: `episode.json` `title`, svih 5 iz `publish.md`, svi iz svake sekcije `short/shorts.md`. Opisi: `publish.md` (`descriptionOf`) i prvi red posle `DESCRIPTION:` u svakoj sekciji `shorts.md`.
-- Reči za udeo: posle `titleKey`, duže od 2 slova; udeo = presek / manji od dva skupa.
+- Reči za udeo: posle `titleKey`, duže od 2 slova; udeo = presek / manji od dva skupa. *Posle pregleda grane (11. dec 2026): bez reči koje ne nose temu (`the`, `and`, `for`, `part`…), a video sa „Part N" se poredi samo sa naslovima istog dela.*
 - Dug video: trajanje > `SHORT_MAX_S` (180 s, `tools/yt-stats.mjs`).
-- Zaglavlje spiska, tačno: `These are all full episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet.`
+- Zaglavlje spiska, tačno: `These are all full episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet.` *Zamenjeno posle pregleda grane (11. dec 2026, vlasnik): zaglavlje ne dozvoljava tvrdnju „nema videa", red nosi i glavne likove; tačan tekst u `schemas.md` §8.1a.*
 - Javni log: zbirni brojevi; za neprepoznat video ID i naslov (javni podaci), nikad autor ni tekst komentara.
 - `--check`: BLOCKING (izlaz 1) = nema nijednog naslova za prepoznavanje, ili fajlovi epizode nisu komitovani i isti kao na lokalnom refu `origin/main`; ADVISORY = nema `research.md`, nema `short/shorts.md`.
 - Komentari u kodu na srpskom, sa razlogom i datumom (11. dec 2026); deljeni helperi u `tools/contract.mjs`.

@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { BOT_CATEGORIES } from '../tools/contract.mjs';
-import { buildKb, hasLink } from '../tools/yt-reply.mjs';
+import { buildKb, episodeIndex, hasLink } from '../tools/yt-reply.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -59,12 +59,17 @@ test('bot/faq.md: alati drugog kanala nisu na spisku (vlasnik, 10. dec)', () => 
   assert.match(FAQ, /Whisper/);
 });
 
-test('bez imena vlasnika u faq.md, rules.md i bazi znanja svake epizode iz bot/videos.json', () => {
+// Od 11. dec 2026 bot sam prepoznaje svaku epizodu sa diska, pa provera ide preko celog indeksa, a ne samo
+// preko ručne mape (pregled grane: nova epizoda bi inače otišla Claude-u i u javne citate bez ove provere).
+test('bez imena vlasnika u faq.md, rules.md i bazi znanja i glavnim likovima svake epizode koju bot prepoznaje', () => {
   const name = new RegExp(`\\b${OWNER}\\b`, 'i');
   assert.doesNotMatch(FAQ, name);
   assert.doesNotMatch(RULES, name);
-  const slugs = new Set(Object.values(JSON.parse(read('bot/videos.json'))).filter(Boolean));
+  const index = episodeIndex(ROOT);
+  const slugs = new Set([...Object.values(JSON.parse(read('bot/videos.json'))).filter(Boolean), ...index.map((e) => e.slug)]);
+  assert.ok(slugs.size >= index.length && index.length > 0);
   for (const slug of slugs) assert.doesNotMatch(buildKb(slug).text, name, slug);
+  for (const e of index) assert.doesNotMatch(e.names.flat().join(' '), name, e.slug);
 });
 
 test('bez obećanja u ime tvorca kanala (vlasnik, 9. dec)', () => {
@@ -81,7 +86,14 @@ test('faq.md nema ručni spisak epizoda: spisak pravi --fetch iz kanala (11. dec
 });
 
 test('rules.md imenuje bot/run/episodes.md kao izvor za b i kao file u evidence', () => {
-  assert.match(RULES, /`bot\/run\/episodes\.md`[^\n]*which full episodes the channel has/);
+  assert.match(RULES, /`bot\/run\/episodes\.md`: the channel's full episodes/);
   assert.match(RULES, /from `bot\/faq\.md` or `bot\/run\/episodes\.md` \(`b`\)/);
   assert.match(RULES, /\| `evidence` \|[^\n]*`bot\/run\/episodes\.md`/);
+});
+
+// Spisak dokazuje samo ono što je na njemu (pregled grane, 11. dec 2026: nije imenovao Mansa Musu ni Fenrira).
+test('rules.md: bot nikad ne tvrdi da kanal nema video o temi; tema koje nema na spisku je c', () => {
+  assert.doesNotMatch(RULES, /has no full episode on the channel yet/);
+  assert.match(RULES, /Never say that the channel has no video, episode or Short about something/);
+  assert.match(RULES, /When no line names it, the comment is a request for a topic: `c`\./);
 });

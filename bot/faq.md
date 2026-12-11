@@ -22,7 +22,7 @@ Animated Tales is made by a single creator working with AI tools. There is no st
 The first video, "How Humans Learned to Cross Entire Oceans Without a Compass", went up on 10 August 2026.
 
 ### How long are the videos?
-Full episodes usually run about three to five minutes, and no episode is longer than eight minutes. A shorter strong story is better than a long padded one.
+Full episodes usually run about three to five minutes, and a single episode runs at most eight minutes. A compilation that joins several parts of a series runs longer. A shorter strong story is better than a long padded one.
 
 ### What are the Shorts?
 Every Short is cut from a full episode of the channel. The full story is always in the long video the Short comes from.

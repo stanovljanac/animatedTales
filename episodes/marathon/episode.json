@@ -1,6 +1,7 @@
 {
   "slug": "marathon",
   "title": "The Battle Won by a Dead Man's Army",
+  "protagonists": [["Athenians", "Athenian"], ["Persians", "Persian"]],
   "status": "done",
   "voice": null,
   "narration_file": "narration.mp3",
