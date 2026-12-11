@@ -33,7 +33,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  YT_CAPTION_NAMES, YT_LANGS, YT_SNIPPET_WRITABLE, YT_VIDEO_ID, localizeMetaErrors, safeLine, ytTextErrors, youtubeStateErrors,
+  YT_CAPTION_NAMES, YT_LANGS, YT_SNIPPET_WRITABLE, YT_VIDEO_ID, buildDescription, localizeMetaErrors, safeLine, ytTextErrors,
+  youtubeStateErrors,
 } from './contract.mjs';
 import { isFresh } from './localize.mjs';
 import { forms, parseChapters, parseDescription, parseHashtags, parsePlaylists, parseTitles, validateChapters } from './publish.mjs';
@@ -73,8 +74,8 @@ export function nextOffset(range) {
   return m ? Number(m[1]) + 1 : 0;
 }
 
-/** Opis za YouTube: DESCRIPTION iz publish.md (sa Chapters) + hashtagovi u poslednjem redu. */
-export const buildDescription = (desc, hashtags) => (hashtags.length ? `${desc}\n\n${hashtags.join(' ')}` : desc);
+/** Opis za YouTube: DESCRIPTION iz publish.md (sa Chapters) + hashtagovi u poslednjem redu (contract.mjs). */
+export { buildDescription };
 
 /** Tagovi: hashtagovi bez `#` + prvo ime svakog glavnog lika, bez ponavljanja (veličina slova se ne broji). */
 export function buildTags(hashtags, protagonists = []) {

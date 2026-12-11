@@ -41,8 +41,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { YT_LANGS, YT_LIMITS, localizeMetaErrors, localizeSourceHash, ytTextErrors } from './contract.mjs';
-import { nameRe, parseChapters, parseDescription, parseTitles, wrapLines } from './publish.mjs';
+import {
+  YT_LANGS, YT_LIMITS, buildDescription, descriptionBytesFor, localizeMetaErrors, localizeSourceHash, ytTextErrors,
+} from './contract.mjs';
+import { nameRe, parseChapters, parseDescription, parseHashtags, parseTitles, wrapLines } from './publish.mjs';
 
 /**
  * Verzija zadataka ispod. Beleži se u meta.json; promena ne obara stare prevode.
@@ -86,9 +88,14 @@ export function glossaryErrors(en, tr, glossary, lang) {
   return errs;
 }
 
-/** Naslov i opis jednog jezika prema originalu. */
+/**
+ * Naslov i opis jednog jezika prema originalu. Opis se meri sa hashtagovima originala (`en.hashtags`), tačno kako ga
+ * `yt-publish` šalje, da `--import` i otpremanje kažu isto (pregled grane, 11. dec 2026).
+ */
 export function textErrors(en, tr, glossary, lang) {
-  const errs = ytTextErrors({ title: tr?.title, description: tr?.description ?? '' });
+  const tags = en.hashtags ?? [];
+  const errs = ytTextErrors({ title: tr?.title, description: buildDescription(tr?.description ?? '', tags) })
+    .map((e) => (tags.length ? e.replace(/^opis ima/, 'opis sa hashtagovima ima') : e));
   if (typeof tr?.description !== 'string' || !tr.description.trim()) errs.push('opis je prazan');
   const a = chapterTimes(en.description);
   const b = chapterTimes(tr?.description ?? '');
@@ -161,7 +168,7 @@ const fence = (obj) => `\`\`\`json\n${JSON.stringify(obj, null, 1)}\n\`\`\``;
 const posix = (p) => String(p).replace(/\\/g, '/');
 
 /** Zadatak za glavnog agenta: rečnik imena + naslov i opis na tri jezika → text.json. */
-export function textTask({ title, description }, { dirRel, titleN }) {
+export function textTask({ title, description, hashtags = [] }, { dirRel, titleN }) {
   const d = posix(dirRel);
   return `# Task: translate the title and description (Animated Tales, es/pt/hi)
 
@@ -172,7 +179,7 @@ Rules:
 - Keep the channel name "Animated Tales" in English.
 ${NUMBERS_RULE}
 - The description ends with a "Chapters:" block. Keep the line "Chapters:" and every timestamp (m:ss) exactly as written, in the same order; translate only the chapter titles.
-- Title: at most ${YT_LIMITS.title} characters. Description: at most ${YT_LIMITS.descriptionBytes} bytes in UTF-8 (Hindi takes 3 bytes per letter); the English description is kept short enough for that, so translate every sentence rather than shorten. Never use the characters < or >.
+- Title: at most ${YT_LIMITS.title} characters. Description: at most ${descriptionBytesFor(hashtags)} bytes in UTF-8 (Hindi takes 3 bytes per letter; the channel's hashtags are added after it, up to YouTube's ${YT_LIMITS.descriptionBytes}); the English description is kept short enough for that, so translate every sentence rather than shorten. Never use the characters < or >.
 ${NAME_RULE}
 ${IDIOM_RULE}
 - Glossary: every proper name in the title and description (people, gods, places, peoples, named events), with its usual form in each language. Wherever the English text has a glossary name, the translation must contain the glossary form exactly as written, accents included. The subtitle translators get this glossary, so it decides the names for the whole video.
@@ -271,7 +278,7 @@ export function loadSource(dir, titleN) {
   if (!description) throw new Error('publish.md nema DESCRIPTION');
   const cues = parseSrt(srt);
   if (!cues.length) throw new Error('subtitles.srt nema titlova');
-  return { publishText, srt, title: t.title, description, cues };
+  return { publishText, srt, title: t.title, description, hashtags: parseHashtags(publishText), cues };
 }
 
 /** Prevod je svež kad je otisak izvora isti i svi fajlovi postoje. */

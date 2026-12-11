@@ -1515,7 +1515,9 @@ postojeće polje poslatog dela (`part`) koje se ne pošalje; odgovor `videos.lis
 **2. Dopuna ne šalje `status`.** Deo koji nije u `part` ostaje netaknut, pa privatnost, AI oznaka i
 „za decu" postojećeg videa ne mogu da se promene slučajno.
 
-**3. Opis se meri u bajtovima.** YouTube prima 5000 bajtova; hindi je 3 bajta po slovu.
+**3. Opis se meri u bajtovima.** YouTube prima 5000 bajtova; hindi je 3 bajta po slovu. Meri se opis kakav se šalje:
+DESCRIPTION sa hashtagovima u poslednjem redu (`buildDescription` u `contract.mjs`), i za prevode, pa `localize.mjs`
+prevodu ostavlja `descriptionBytesFor(hashtags)` bajtova (11. dec 2026).
 
 **4. `youtube.json` nikad ne ide u `medium.json`.** Tamo `video_id` znači „video je javan"
 (`disk.mjs`, `community.mjs`, `medium.mjs`); privatan upload bi ga lažno objavio.

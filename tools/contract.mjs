@@ -720,6 +720,17 @@ export const YT_LANGS = ['es', 'pt', 'hi'];
 export const YT_LIMITS = { title: 100, descriptionBytes: 5000, tags: 500 };
 
 /**
+ * Opis za YouTube: DESCRIPTION (sa Chapters) + hashtagovi u poslednjem redu, isti i za prevode. Ovde je, a ne u
+ * `yt-publish.mjs`, jer i `localize.mjs` meri prevod sa hashtagovima, a `yt-publish` već uvozi `localize`
+ * (pregled grane, 11. dec 2026: provera prevoda bez hashtagova je pustila opis koji otpremanje odbija).
+ */
+export const buildDescription = (desc, hashtags) => (hashtags.length ? `${desc}\n\n${hashtags.join(' ')}` : desc);
+
+/** Koliko bajtova prevedenog opisa staje kad mu se dodaju hashtagovi (`buildDescription`). */
+export const descriptionBytesFor = (hashtags) =>
+  YT_LIMITS.descriptionBytes - Buffer.byteLength(buildDescription('', hashtags), 'utf8');
+
+/**
  * Jedina polja `snippet`-a koja alat ikad šalje — i u insert-u i u update-u. `videos.update` briše
  * svako postojeće polje poslatog dela koje se ne pošalje, a odgovor `videos.list` nosi i polja samo za
  * čitanje (`publishedAt`, `channelId`, `thumbnails`, `localized`…). Zato se payload gradi po ovoj listi,

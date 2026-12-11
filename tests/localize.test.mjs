@@ -12,13 +12,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
   PROMPT_VERSION, WORK_DIR, parseSrt, buildSrt, numberValues, missingNumbers, chapterTimes, glossaryErrors,
   textErrors, cueErrors, textTask, cuesTask, textDraftErrors, cueDraftErrors, prepareLocalize, checkLocalize,
   importLocalize, loadSource, isFresh, parseArgs,
 } from '../tools/localize.mjs';
-import { localizeMetaErrors, localizeSourceHash, YT_LANGS, YT_LIMITS } from '../tools/contract.mjs';
+import { buildDescription, descriptionBytesFor, localizeMetaErrors, localizeSourceHash, YT_LANGS, YT_LIMITS } from '../tools/contract.mjs';
 
 // ------------------------------------------------------------------ brojevi
 
@@ -100,6 +101,30 @@ test('textErrors: granice YouTube-a, iste m:ss linije, brojevi, rečnik', () => 
   assert.match(textErrors(en, { ...ok, description: 'Intro.\n\nChapters:\n0:00 Inicio' }, g, 'es').join('\n'), /m:ss/);
   assert.match(textErrors(en, { ...ok, title: 'La Guerra del Emú' }, g, 'es').join('\n'), /naslov.*1932/);
   assert.match(textErrors(en, { ...ok, title: 'x'.repeat(101) + ' 1932 Guerra del Emú' }, g, 'es').join('\n'), /naslov ima/);
+});
+
+// yt-publish dodaje hashtagove i prevodu, pa ga meri prema 5.000 bajtova; --import mora da meri isto, inače kaže
+// OK za opis koji otpremanje odbije (pregled grane, 11. dec 2026).
+test('textErrors i textTask: opis se meri sa hashtagovima originala, kao u yt-publish', () => {
+  const hashtags = ['#history', '#myth'];
+  const room = descriptionBytesFor(hashtags);
+  assert.equal(room, YT_LIMITS.descriptionBytes - Buffer.byteLength('\n\n#history #myth'));
+  const en = { title: 'T', description: 'Intro.', hashtags };
+  const fits = { title: 'T', description: `Intro.${'x'.repeat(room - 'Intro.'.length)}` };
+  assert.deepEqual(textErrors(en, fits, {}, 'es'), []);
+  assert.equal(Buffer.byteLength(buildDescription(fits.description, hashtags)), YT_LIMITS.descriptionBytes);
+  const over = { ...fits, description: `${fits.description}x` };
+  assert.match(textErrors(en, over, {}, 'es').join('\n'), /opis sa hashtagovima ima 5001 bajtova/);
+  assert.match(textTask({ title: 'T', description: 'D', hashtags }, PATHS), new RegExp(`Description: at most ${room} bytes`));
+});
+
+test('loadSource: hashtagovi iz publish.md idu uz izvor (greek-gods-compilation)', () => {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'episodes', 'greek-gods-compilation');
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'localize', 'meta.json'), 'utf8'));
+  const src = loadSource(dir, meta.title_n);
+  assert.ok(src.hashtags.length > 0);
+  // Današnji hindi opis kompilacije (4.740 B) staje i sa hashtagovima.
+  assert.deepEqual(textErrors(src, meta.langs.hi, {}, 'hi').filter((e) => /bajtova/.test(e)), []);
 });
 
 // ------------------------------------------------------------------ privremena epizoda
