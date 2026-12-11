@@ -1,7 +1,7 @@
 {
   "slug": "croesus",
   "title": "The Last Lydian King, Croesus",
-  "protagonists": ["Croesus"],
+  "protagonists": ["Croesus", "Cyrus"],
   "status": "done",
   "voice": null,
   "narration_file": "narration.mp3",

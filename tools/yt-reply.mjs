@@ -545,6 +545,22 @@ function looksLikeSecret(s) {
   return /sk-ant-/i.test(t) || new RegExp(`[A-Za-z0-9_\\-+/=]{${SECRET_RUN},}`).test(t);
 }
 
+/**
+ * Tvrdnja da kanal nema video o temi (rules.md pravilo 12). Spisak epizoda to ne dokazuje, a c i d nemaju citat, pa
+ * je kod jedina granica; b je tu jer citat zaglavlja („the channel has no video about something") prolazi proveru
+ * citata. Samo engleski oblici; odbijanje znači tišinu (pregled grane, 11. dec 2026). Proba: nijedan red FAQ-a ni
+ * „No problem, glad you liked the video!" ne pada.
+ */
+const NO_VIDEO_RES = [
+  /\b(?:no|not\s+(?:a|an|any)|never\s+(?:made|had)\s+(?:a|an|any))\s+(?:full\s+)?(?:videos?|episodes?|shorts?)\s+(?:about|on|of|covering|for|yet)\b/i,
+  /(?:n't|\bnot)\s+(?:yet\s+)?(?:have|has|got|made|covered|done|uploaded)\b/i,
+  /\bnot yet\b|\byet to (?:make|cover|do)\b/i,
+];
+export const claimsNoVideo = (s) => {
+  const t = String(s).normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[‘’]/g, "'");
+  return NO_VIDEO_RES.some((re) => re.test(t));
+};
+
 export function checkReply(entry, { inboxById, kbBySlug, faq }) {
   const item = inboxById.get(entry?.comment_id);
   if (!item) return no('nepoznat-id');
@@ -558,6 +574,8 @@ export function checkReply(entry, { inboxById, kbBySlug, faq }) {
   if (looksLikeSecret(reply)) return no('tajna');
   if (hasLink(reply)) return no('link');
   if (reply.normalize('NFKC').includes('@')) return no('pominjanje');
+  // a je o priči („the episode doesn't show…" je dozvoljeno); b, c i d ne smeju da tvrde da video ne postoji.
+  if (entry.category !== 'a' && claimsNoVideo(reply)) return no('nema-videa');
   if (entry.category === 'a' || entry.category === 'b') {
     const source = normalizeForMatch(entry.category === 'a' ? kb : faq);
     const quotes = (Array.isArray(entry.evidence) ? entry.evidence : []).map((e) => normalizeForMatch(e?.quote ?? ''));
@@ -767,6 +785,17 @@ export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = RO
     titles[id] = title;
     if (how === null) unmatched.push({ id, title });
   }
+  // Baza se gradi pre inbox-a: epizoda čiji se fajl ne čita (i iz ručne mape) ostaje bez sluga, pa njeni komentari
+  // dobijaju samo b, c ili d, umesto da jedan fajl obori ceo prolaz (pregled grane, 11. dec 2026).
+  const kbText = new Map();
+  for (const slug of new Set(Object.values(videos).filter(Boolean))) {
+    try {
+      kbText.set(slug, buildKb(slug, { root }).text);
+    } catch (err) {
+      log(`epizoda ${slug} bez baze znanja: fajl se ne čita (${err.name})`);
+      for (const id of ids) if (videos[id] === slug) videos[id] = null;
+    }
+  }
   const { inbox, counts } = selectInbox(threads, { ...ctx, videos, titles }, repliesById);
   const errs = botInboxErrors(inbox);
   if (errs.length) throw new Error(`inbox ne prolazi ugovor (schemas.md §8.2): ${errs.length} grešaka`);
@@ -785,7 +814,7 @@ export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = RO
   writeJson(path.join(runDir, 'inbox.json'), inbox);
   fs.writeFileSync(path.join(runDir, 'episodes.md'), episodes);
   for (const slug of new Set(inbox.map((i) => i.slug).filter(Boolean))) {
-    fs.writeFileSync(path.join(runDir, 'kb', `${slug}.md`), buildKb(slug, { root }).text);
+    fs.writeFileSync(path.join(runDir, 'kb', `${slug}.md`), kbText.get(slug));
   }
   writeJson(path.join(runDir, 'meta.json'), { started_at: now.toISOString(), window_start: since.toISOString(), inbox: inbox.length });
   sealRun(runDir, sealKey);

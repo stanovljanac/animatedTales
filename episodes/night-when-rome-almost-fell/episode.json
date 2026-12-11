@@ -1,7 +1,7 @@
 {
   "slug": "night-when-rome-almost-fell",
   "title": "The Night Rome Nearly Lost Everything",
-  "protagonists": [["Gauls", "Gaul", "Gallic"], ["Romans", "Roman", "Rome"]],
+  "protagonists": [["Gauls", "Gaul", "Gallic"], ["Romans", "Roman", "Rome"], "Brennus"],
   "status": "done",
   "voice": null,
   "narration_file": "narration.mp3",

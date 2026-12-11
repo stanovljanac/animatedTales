@@ -378,7 +378,8 @@ od 5–8 minuta i ~25–35 hiljada za compilation od 16 minuta, plus hladan star
    korake 3–5.
 
 **Provere** (BLOCKING za alat): isti broj i indeksi titlova, bez praznih; granice YouTube-a (naslov 100 znakova, opis
-**5000 bajtova** — hindi je 3 bajta po slovu, tagovi 500); iste `m:ss` linije chaptera; rečnik dosledan; svaki broj
+**5000 bajtova** zajedno sa hashtagovima koje `yt-publish` dodaje i prevodu — hindi je 3 bajta po slovu, tagovi 500);
+iste `m:ss` linije chaptera; rečnik dosledan; svaki broj
 zapisan ciframa u originalu postoji u prevodu po vrednosti (9,860 = 9.860 = 9 860; devanagari cifre se svode na 0–9);
 model upisan; povratni prevod postoji. Smisao rečenice alat ne proverava: to je povratni prevod, za agenta i vlasnika.
 Zadaci nose i dva pravila iz grešaka Gemini prevoda (10. dec 2026): ime se prevodi kao ime, a ne kao slična reč
@@ -462,7 +463,8 @@ pohvala. Sve ostalo je tišina. Spec: `docs/superpowers/specs/2026-12-09-yt-comm
 prozor. Od duplih odgovora čuva `done`, poslednjih 1.000 ID-jeva sa `posted`.
 
 **Šifre odbijanja** (u logu samo zbirno, nikad po komentaru): `nepoznat-id`, `odluka`, `kategorija`, `bez-sluga`,
-`duzina`, `tajna`, `link`, `pominjanje`, `bez-citata`, `citat-nije-u-bazi`.
+`duzina`, `tajna`, `link`, `pominjanje`, `nema-videa` (b, c ili d tvrdi da kanal nema video o temi; engleski oblici,
+11. dec 2026), `bez-citata`, `citat-nije-u-bazi`.
 
 **Tajne i granice:**
 - `YT_BOT_CLIENT_ID`, `YT_BOT_CLIENT_SECRET` i `YT_BOT_REFRESH_TOKEN` dobijaju samo koraci `--fetch` i `--post`.

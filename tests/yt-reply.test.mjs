@@ -20,7 +20,7 @@ import {
   shortSections, episodeIndex, matchVideo,
   YT_ENDPOINTS, fetchUploads, episodesList, EPISODES_HEADER,
   checkEpisode, formatCheck,
-  SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
+  SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply, claimsNoVideo,
   postReply, runPost, nextState,
   BOT_TOKEN_FILE, parseArgs, loadBotAuth, summaryLine, canExport, fetchCommand, postCommand, sealRun, checkSeal,
 } from '../tools/yt-reply.mjs';
@@ -422,6 +422,26 @@ test('checkReply: b sa citatom iz FAQ-a, c i d bez citata prolaze', () => {
   assert.equal(checkReply(b, CHECK).ok, true);
   assert.equal(checkReply(entry({ category: 'c', reply: 'Thanks for the idea!', evidence: [] }), CHECK).ok, true);
   assert.equal(checkReply(entry({ comment_id: 'nomap', category: 'd', reply: 'Thank you!', evidence: [] }), CHECK).ok, true);
+});
+
+test('checkReply: b, c i d ne smeju da tvrde da kanal nema video o temi (pravilo 12, pregled grane 11. dec)', () => {
+  const why = (category, reply, evidence = []) => checkReply(entry({ comment_id: 'nomap', category, reply, evidence }), CHECK).why;
+  for (const reply of ["There's no video about that yet, but thanks!", 'We don’t have an episode on Cleopatra.',
+    'Not yet, but thanks for the idea!', "The channel hasn't covered that."]) {
+    assert.equal(why('c', reply), 'nema-videa', reply);
+    assert.equal(why('d', reply), 'nema-videa', reply);
+  }
+  assert.equal(why('b', 'The channel has no video about Atlantis.',
+    [{ file: 'bot/faq.md', quote: 'made with Google Flow and ElevenLabs' }]), 'nema-videa');
+  for (const reply of ['Thanks for the idea!', 'No problem, glad you liked the video!', 'Thanks, there is no studio behind the videos.']) {
+    assert.equal(checkReply(entry({ comment_id: 'nomap', category: 'd', reply, evidence: [] }), CHECK).ok, true, reply);
+  }
+});
+
+test('claimsNoVideo: nijedan red bot/faq.md ne pada (b citira FAQ doslovno)', () => {
+  const faq = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'bot', 'faq.md'), 'utf8');
+  const hits = faq.split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#') && claimsNoVideo(l));
+  assert.deepEqual(hits, []);
 });
 
 test('checkReply: citat sa ’ u odgovoru, a sa \' u bazi, prolazi', () => {
@@ -1110,6 +1130,19 @@ test('--fetch: spisak nosi glavne likove prepoznate epizode; neispravna epizoda 
   assert.match(episodes, /^- "The Great Emu War" \(main characters: Major Meredith\): In 1932, Australia sent soldiers\.$/m);
   assert.ok(r.lines.includes('epizoda u-izradi preskočena: fajl se ne čita (SyntaxError)'));
   assert.doesNotMatch(r.lines.join('\n'), /Tajna/, 'log ne nosi isečak fajla');
+});
+
+test('--fetch: epizoda iz mape sa neispravnim fajlom ostaje bez sluga i baze, prolaz ide dalje', async (t) => {
+  const r = await fetchInto(t, {
+    threads: [thread({ id: 'Ugx.map', videoId: 'newVideo123' })],
+    videos: { newVideo123: { title: 'Ten Rounds for Every Bird', description: '' } },
+    map: { newVideo123: 'emu-war' },
+    setup: (root) => fs.writeFileSync(path.join(root, 'episodes', 'emu-war', 'episode.json'), '{"title": "Tajna", '),
+  });
+  assert.equal(r.inbox[0].slug, null);
+  assert.deepEqual(r.kb, []);
+  assert.ok(r.lines.includes('epizoda emu-war bez baze znanja: fajl se ne čita (SyntaxError)'));
+  assert.doesNotMatch(r.lines.join('\n'), /Tajna/);
 });
 
 test('--fetch: nov video bez mape dobija slug po opisu', async (t) => {
