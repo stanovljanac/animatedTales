@@ -424,23 +424,76 @@ test('checkReply: b sa citatom iz FAQ-a, c i d bez citata prolaze', () => {
   assert.equal(checkReply(entry({ comment_id: 'nomap', category: 'd', reply: 'Thank you!', evidence: [] }), CHECK).ok, true);
 });
 
-test('checkReply: b, c i d ne smeju da tvrde da kanal nema video o temi (pravilo 12, pregled grane 11. dec)', () => {
-  const why = (category, reply, evidence = []) => checkReply(entry({ comment_id: 'nomap', category, reply, evidence }), CHECK).why;
-  for (const reply of ["There's no video about that yet, but thanks!", 'We don’t have an episode on Cleopatra.',
-    'Not yet, but thanks for the idea!', "The channel hasn't covered that."]) {
-    assert.equal(why('c', reply), 'nema-videa', reply);
-    assert.equal(why('d', reply), 'nema-videa', reply);
+// Pravilo 12 u kodu. c i d su fail-closed (lažno odbijanje je samo tišina); a i b samo izričit oblik. Rečenice iz
+// vlasnikove provere 12. dec 2026 su prolazile prvi obrazac (engleski, bez n't, bez reči između „no" i „episode").
+test('claimsNoVideo: c i d — svaka rečenica sa negacijom i rečju video/kanal pada, na en/es/pt/hi', () => {
+  for (const reply of [
+    "Thanks for the idea! There isn't a video about Hannibal on the channel.",
+    "Thanks! There's no Hannibal episode at the moment, but the idea is noted.",
+    'Thanks for the idea! Nothing about Hannibal exists on the channel.',
+    '¡Gracias por la idea! El canal todavía no tiene un video sobre Aníbal.',
+    'Obrigado pela ideia! O canal ainda não tem um vídeo sobre Aníbal.',
+    'विचार के लिए धन्यवाद! चैनल पर अभी हन्नीबल पर कोई वीडियो नहीं है।',
+    "There's no video about that yet, but thanks!",
+    'We don’t have an episode on Cleopatra.',
+    'Not yet, but thanks for the idea!',
+    "Thanks! We haven't covered that.",
+    "The channel hasn't covered that.",
+  ]) {
+    assert.equal(claimsNoVideo(reply, 'c'), true, reply);
+    assert.equal(claimsNoVideo(reply, 'd'), true, reply);
   }
-  assert.equal(why('b', 'The channel has no video about Atlantis.',
-    [{ file: 'bot/faq.md', quote: 'made with Google Flow and ElevenLabs' }]), 'nema-videa');
-  for (const reply of ['Thanks for the idea!', 'No problem, glad you liked the video!', 'Thanks, there is no studio behind the videos.']) {
-    assert.equal(checkReply(entry({ comment_id: 'nomap', category: 'd', reply, evidence: [] }), CHECK).ok, true, reply);
+  for (const reply of ['Thanks for the idea!', '¡Gracias por la idea!', 'Thank you so much!',
+    "Thank you so much! We couldn't have asked for a kinder comment.",
+    'Thanks! The full story is in the long video the Short comes from.']) {
+    assert.equal(claimsNoVideo(reply, 'c'), false, reply);
+    assert.equal(claimsNoVideo(reply, 'd'), false, reply);
   }
 });
 
-test('claimsNoVideo: nijedan red bot/faq.md ne pada (b citira FAQ doslovno)', () => {
-  const faq = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'bot', 'faq.md'), 'utf8');
-  const hits = faq.split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#') && claimsNoVideo(l));
+test('claimsNoVideo: a i b — izričit oblik pada, priča i FAQ ne', () => {
+  for (const reply of [
+    'The channel has no video about Hannibal yet, but this episode covers Marathon.',
+    'The channel has no video about Atlantis.',
+    "We don't have an episode on Cleopatra.",
+    "There isn't a video about Hannibal on the channel.",
+    "There's no Hannibal episode at the moment.",
+    'El canal no tiene un video sobre Aníbal.',
+    'O canal não tem um vídeo sobre Aníbal.',
+  ]) {
+    assert.equal(claimsNoVideo(reply, 'a'), true, reply);
+    assert.equal(claimsNoVideo(reply, 'b'), true, reply);
+  }
+  for (const reply of [
+    "No, it's not made by a studio: Animated Tales is made by a single creator working with AI tools.",
+    "In the story, Týr does not hesitate: he puts his hand in Fenrir's mouth.",
+    'The episode does not say how old he was.',
+    'Sima Qian: the army was not short of food and battle deaths were not many.',
+  ]) {
+    assert.equal(claimsNoVideo(reply, 'a'), false, reply);
+    assert.equal(claimsNoVideo(reply, 'b'), false, reply);
+  }
+});
+
+test('checkReply: tvrdnja „nema videa" pada sa nema-videa u svakoj kategoriji', () => {
+  const why = (over) => checkReply(entry(over), CHECK).why;
+  assert.equal(why({ comment_id: 'nomap', category: 'c', reply: "Thanks for the idea! There isn't a video about Hannibal on the channel.", evidence: [] }), 'nema-videa');
+  assert.equal(why({ comment_id: 'nomap', category: 'd', reply: 'Not yet, but thanks!', evidence: [] }), 'nema-videa');
+  assert.equal(why({ comment_id: 'nomap', category: 'b', reply: 'The channel has no video about Atlantis.',
+    evidence: [{ file: 'bot/faq.md', quote: 'made with Google Flow and ElevenLabs' }] }), 'nema-videa');
+  assert.equal(why({ reply: 'The channel has no video about Hannibal yet, but this episode covers Marathon.' }), 'nema-videa');
+  assert.equal(checkReply(entry({ comment_id: 'nomap', category: 'd', reply: "Thank you so much! We couldn't have asked for a kinder comment.",
+    evidence: [] }), CHECK).ok, true);
+});
+
+test('claimsNoVideo: nijedan red bot/faq.md ni rečenica baze znanja ne pada kao b ili a', () => {
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const faq = fs.readFileSync(path.join(root, 'bot', 'faq.md'), 'utf8');
+  assert.deepEqual(faq.split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#') && claimsNoVideo(l, 'b')), []);
+  const hits = [];
+  for (const e of episodeIndex(root)) {
+    for (const s of buildKb(e.slug, { root }).text.split(/(?<=[.!?])\s+/)) if (claimsNoVideo(s, 'a')) hits.push(`${e.slug}: ${s.slice(0, 80)}`);
+  }
   assert.deepEqual(hits, []);
 });
 

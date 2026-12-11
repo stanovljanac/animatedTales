@@ -66,6 +66,8 @@ Give every comment exactly one category.
     that the list does not describe. When a viewer asks whether there is a video about a topic and a line of
     `bot/run/episodes.md` names it (in the title, the main characters or the first sentence), the comment is `b` and
     the reply names that episode by its title. When no line names it, the comment is a request for a topic: `c`.
+    A `c` or `d` reply never mentions which videos, episodes or Shorts the channel has or does not have; the code
+    drops any such reply.
 
 ## 5. Output
 

@@ -547,18 +547,39 @@ function looksLikeSecret(s) {
 
 /**
  * Tvrdnja da kanal nema video o temi (rules.md pravilo 12). Spisak epizoda to ne dokazuje, a c i d nemaju citat, pa
- * je kod jedina granica; b je tu jer citat zaglavlja („the channel has no video about something") prolazi proveru
- * citata. Samo engleski oblici; odbijanje znači tišinu (pregled grane, 11. dec 2026). Proba: nijedan red FAQ-a ni
- * „No problem, glad you liked the video!" ne pada.
+ * je kod jedina granica. Odbijanje znači tišinu, a propuštena tvrdnja je javna, pa:
+ * - c i d (zahvalnica, predlog) nikad ne moraju da govore šta kanal ima: odbija se svaka rečenica u kojoj su i
+ *   negacija i reč video/epizoda/Short/kanal ili glagol „obraditi/napraviti", i rečenica koja počinje golim „ne"
+ *   („Not yet, but thanks!"), na en/es/pt/hi (fail-closed; vlasnikova provera 12. dec 2026:
+ *   „There isn't a video about…", „no Hannibal episode", „Nothing about … on the channel", „El canal todavía no
+ *   tiene un video" su prolazili prvi obrazac);
+ * - a i b nose citat, pa samo izričit oblik „nema (ni jednog) videa o …" (sa n't, es i pt), da odgovor o priči
+ *   („the episode does not show…") i FAQ („No, it's not made by a studio") ne padnu.
  */
-const NO_VIDEO_RES = [
-  /\b(?:no|not\s+(?:a|an|any)|never\s+(?:made|had)\s+(?:a|an|any))\s+(?:full\s+)?(?:videos?|episodes?|shorts?)\s+(?:about|on|of|covering|for|yet)\b/i,
-  /(?:n't|\bnot)\s+(?:yet\s+)?(?:have|has|got|made|covered|done|uploaded)\b/i,
-  /\bnot yet\b|\byet to (?:make|cover|do)\b/i,
+const B = '(?<![\\p{L}\\p{N}\\p{M}])';
+const E = '(?![\\p{L}\\p{N}\\p{M}])';
+const NEGATION = new RegExp(`${B}(?:no|not|nothing|never|none|yet|cannot|nada|nunca|ningún|ninguna|ninguno|todavía|aún|aun|não|nao|nenhum|nenhuma|ainda|नहीं|न)${E}|n't${E}`, 'iu');
+const VIDEO_WORD = new RegExp(`${B}(?:videos?|vídeos?|episodes?|episodios?|episódios?|shorts?|channels?|canal|canales|canais|वीडियो|एपिसोड|चैनल|शॉर्ट्स?)${E}`, 'iu');
+/** „We haven't covered that", „Todavía no lo hemos hecho": tvrdnja bez reči video. */
+const COVER_VERB = new RegExp(`${B}(?:cover|covers|covered|covering|made|make|making|done|planned|uploaded|hecho|hacer|cubierto|feito|fazer|coberto|बनाया|बनाई)${E}`, 'iu');
+/** Rečenica koja počinje golim „ne" je odgovor na „imate li video o X?" („Not yet, but thanks!"). */
+const BARE_NO = new RegExp(`^(?:no|nope|not\\s+yet|not\\s+so\\s+far|todavía\\s+no|aún\\s+no|ainda\\s+não|ainda\\s+nao|não|nao|नहीं)${E}`, 'iu');
+const NO_VIDEO_AB = [
+  new RegExp(`(?:${B}no|${B}not|n't|${B}never|${B}nothing)(?:\\s+(?:have|has|got|made|covered|done|had))?(?:\\s+(?:a|an|any|single))?`
+    // Bez „short": „the army was not short of food" (heavenly-horses) je jedini lažni pogodak u 4.242 rečenice baza.
+    + `(?:\\s+[\\p{L}\\p{N}'-]+){0,2}?\\s+(?:full\\s+)?(?:videos?|episodes?)\\s+`
+    + `(?:about|on|of|covering|for|yet|at\\s+the\\s+moment|so\\s+far|right\\s+now)${E}`, 'iu'),
+  new RegExp(`${B}(?:no|não|nao)\\s+(?:(?:tiene|tenemos|hay|existe|tem|temos|há|existe)\\s+)?(?:(?:un|una|um|uma|ningún|ninguna|nenhum|nenhuma)\\s+)?`
+    + `(?:videos?|vídeos?|episodios?|episódios?)${E}`, 'iu'),
 ];
-export const claimsNoVideo = (s) => {
+const sentences = (t) => t.split(/[.!?¡¿…;\n।]+/u).map((s) => s.trim()).filter(Boolean);
+/** @param {string} s @param {'a'|'b'|'c'|'d'} category */
+export const claimsNoVideo = (s, category) => {
   const t = String(s).normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[‘’]/g, "'");
-  return NO_VIDEO_RES.some((re) => re.test(t));
+  if (category === 'c' || category === 'd') {
+    return sentences(t).some((x) => BARE_NO.test(x) || (NEGATION.test(x) && (VIDEO_WORD.test(x) || COVER_VERB.test(x))));
+  }
+  return NO_VIDEO_AB.some((re) => re.test(t));
 };
 
 export function checkReply(entry, { inboxById, kbBySlug, faq }) {
@@ -574,8 +595,8 @@ export function checkReply(entry, { inboxById, kbBySlug, faq }) {
   if (looksLikeSecret(reply)) return no('tajna');
   if (hasLink(reply)) return no('link');
   if (reply.normalize('NFKC').includes('@')) return no('pominjanje');
-  // a je o priči („the episode doesn't show…" je dozvoljeno); b, c i d ne smeju da tvrde da video ne postoji.
-  if (entry.category !== 'a' && claimsNoVideo(reply)) return no('nema-videa');
+  // Nijedna kategorija ne sme da tvrdi da video ne postoji; c i d strože od a i b (claimsNoVideo).
+  if (claimsNoVideo(reply, entry.category)) return no('nema-videa');
   if (entry.category === 'a' || entry.category === 'b') {
     const source = normalizeForMatch(entry.category === 'a' ? kb : faq);
     const quotes = (Array.isArray(entry.evidence) ? entry.evidence : []).map((e) => normalizeForMatch(e?.quote ?? ''));
