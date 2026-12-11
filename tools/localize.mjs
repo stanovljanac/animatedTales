@@ -41,7 +41,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { YT_LANGS, localizeMetaErrors, localizeSourceHash, ytTextErrors } from './contract.mjs';
+import { YT_LANGS, YT_LIMITS, localizeMetaErrors, localizeSourceHash, ytTextErrors } from './contract.mjs';
 import { nameRe, parseChapters, parseDescription, parseTitles, wrapLines } from './publish.mjs';
 
 /**
@@ -172,7 +172,7 @@ Rules:
 - Keep the channel name "Animated Tales" in English.
 ${NUMBERS_RULE}
 - The description ends with a "Chapters:" block. Keep the line "Chapters:" and every timestamp (m:ss) exactly as written, in the same order; translate only the chapter titles.
-- Title: at most 100 characters. Description: at most 4500 bytes in UTF-8 (Hindi takes 3 bytes per letter). Never use the characters < or >.
+- Title: at most ${YT_LIMITS.title} characters. Description: at most ${YT_LIMITS.descriptionBytes} bytes in UTF-8 (Hindi takes 3 bytes per letter); the English description is kept short enough for that, so translate every sentence rather than shorten. Never use the characters < or >.
 ${NAME_RULE}
 ${IDIOM_RULE}
 - Glossary: every proper name in the title and description (people, gods, places, peoples, named events), with its usual form in each language. Wherever the English text has a glossary name, the translation must contain the glossary form exactly as written, accents included. The subtitle translators get this glossary, so it decides the names for the whole video.

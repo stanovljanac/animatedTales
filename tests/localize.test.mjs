@@ -18,7 +18,7 @@ import {
   textErrors, cueErrors, textTask, cuesTask, textDraftErrors, cueDraftErrors, prepareLocalize, checkLocalize,
   importLocalize, loadSource, isFresh, parseArgs,
 } from '../tools/localize.mjs';
-import { localizeMetaErrors, localizeSourceHash, YT_LANGS } from '../tools/contract.mjs';
+import { localizeMetaErrors, localizeSourceHash, YT_LANGS, YT_LIMITS } from '../tools/contract.mjs';
 
 // ------------------------------------------------------------------ brojevi
 
@@ -165,6 +165,15 @@ test('textTask: cifre 0–9 i za hindi, brazilski portugalski, rečnik, putanja 
   assert.match(t, /episodes\/emu-war\/\.cache\/localize\/text\.json/);
   assert.match(t, /node tools\/localize\.mjs episodes\/emu-war --title 1 --check text/);
   assert.match(t, /The Emu War of 1932/);
+});
+
+// Bilo je 4.500 uz proveru od 5.000: dozvoljen engleski opis (1.800 B) daje oko 4.860 B na hindiju, pa je uputstvo
+// teralo prevodioca da skraćuje, suprotno „Do not drop sentences" (pregled grane, 11. dec 2026).
+test('textTask: granica opisa u uputstvu je ista kao u proveri (YT_LIMITS)', () => {
+  const t = textTask({ title: 'T', description: 'D' }, PATHS);
+  assert.match(t, new RegExp(`Description: at most ${YT_LIMITS.descriptionBytes} bytes`));
+  assert.match(t, new RegExp(`Title: at most ${YT_LIMITS.title} characters`));
+  assert.doesNotMatch(t, /4500/);
 });
 
 test('cuesTask: imena iz rečnika za taj jezik, bez vremena titlova, povratni prevod bez engleskog originala', () => {
