@@ -61,7 +61,7 @@ baze ni procesa u pozadini (Task Scheduler za Medium je ukinut 23. nov 2026; obj
 | **YouTube Data API v3 (bot)** | isti OAuth klijent, token **bot naloga** `yt-bot-token.json` (`youtube.force-ssl`); u Actions tajne `YT_BOT_*` | `yt-reply.mjs` — čitanje komentara i odgovori (§5.13) |
 | **Claude Code CLI** (GitHub Actions) | `CLAUDE_CODE_OAUTH_TOKEN` iz `claude setup-token` (Pro pretplata) | `yt-bot.yml` — piše predloge odgovora (§5.13) |
 | **rclone** | `winget install Rclone.Rclone`; remote `gdrive` sa **sopstvenim** client_id, scope `drive.file` | `disk.mjs --backup` → Google Drive vlasnika (§5.10) |
-| **Gemini API** | besplatan ključ iz AI Studija (projekat **bez billinga**) u `%LOCALAPPDATA%\AnimatedTales\gemini-api-key.txt` ili `GEMINI_API_KEY`; model u `config.json` | `localize.mjs` — prevod es/pt/hi i povratna provera (§5.11) |
+| **Claude Code** (subagenti, alat `Agent`) | pretplata vlasnika, bez API billinga | prevod es/pt/hi i povratni prevod; `localize.mjs` priprema zadatke i proverava (§5.11). Gemini ključ ukinut 11. dec 2026 |
 | **Git** | `.gitignore` izbacuje sve medije | repo drži samo ugovore, alate, tekstove |
 
 Nema `package.json`, `npm install`, bundlera ni CI-ja. Sve se pokreće sa `node tools/<alat>.mjs`.
@@ -120,7 +120,7 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `disk.mjs` | izveštaj o veličini (+ kolona backup); čišćenje `.cache` javnih epizoda; `--backup` → `rclone copy` na Drive (§5.10) | da (`backupArgs`, filteri, stanje) |
 | `yt-stats.mjs` | YouTube Data API → `analytics/snapshots/<datum>.json`; YouTube Analytics (OAuth, `--login`) → `analytics/yt-analytics.json`; sve + epizode + `ideas.md` → `analytics/report.md`; `--comments` | snimak, spoj, PKCE, izvedene veličine, Spearman, izveštaj |
 | `idea-scan.mjs` | upit → top 25 YouTube pretrage → `analytics/idea-scan/<pečat>-<upit>.json` + ispis brojeva za M7 (§5.8) | zapis, izvedene veličine, slični naslovi |
-| `localize.mjs` | naslov N iz `publish.md` + opis + `subtitles.srt` → Gemini → `localize/` (es/pt/hi, povratni prevod) (§5.11) | promptovi, provere brojeva/chaptera/rečnika, SRT |
+| `localize.mjs` | naslov N iz `publish.md` + opis + `subtitles.srt` → zadaci za Claude agente (`--prepare`) → provera nacrta (`--check`) → `localize/` (es/pt/hi, povratni prevod) (`--import`) (§5.11) | zadaci, provere nacrta, brojeva/chaptera/rečnika, SRT, ceo tok nad privremenom epizodom |
 | `yt-publish.mjs` | epizoda → YouTube: nov video (privatan, AI oznaka) ili dopuna postojećeg; stanje u `youtube.json` (§5.12) | telo inserta, snippet po allowlisti, plan titlova, delovi upload-a |
 | `yt-reply.mjs` | `--fetch`: komentari → `bot/run/` (inbox, baza znanja, pečat); `--post`: outbox → provera → odgovori sa bot naloga, stanje (§5.13) | prozor, filteri, baza, citati, linkovi, pečat, stanje |
 | `whisper_words.py` | wav → JSON sa rečima; **na stdout samo jedna linija** | — |
@@ -145,7 +145,7 @@ node tools/medium.mjs     episodes/<slug> --check | --post | --watch      ·  --
 node tools/disk.mjs       --report | --clean [slug] [--yes] | --backup [slug ...] [--dry-run]
 node tools/yt-stats.mjs   [--comments] [--no-analytics] | --report | --check-key | --login [--client f.json]
 node tools/idea-scan.mjs  --query "<upit>" [--query …] [--idea N]
-node tools/localize.mjs   episodes/<slug> --title N [--force] | --check-key
+node tools/localize.mjs   episodes/<slug> --title N --prepare [--force] | --check [text|es|pt|hi] | --import
 node tools/yt-publish.mjs episodes/<slug> --title N --thumb <putanja> [--at <ISO>] [--dry-run] [--new-upload]
 node tools/yt-publish.mjs episodes/<slug> --video <ID> [--thumb <putanja>] [--dry-run] | --inspect <ID> | --login
 node tools/yt-reply.mjs   --fetch [--window-hours N] | --post [--dry-run]   [--state bot/state.json]
@@ -350,36 +350,49 @@ lokalni zbir (7. dec 2026: 25 foldera, 14.652 MB). Slug mora biti postojeća epi
 --dry-run`. Provera kopije: `rclone check --one-way episodes/<slug> gdrive:AnimatedTales/episodes/<slug>` (uz iste
 `--exclude`). Ni vraćanje ni `_stare/` nisu provereni na pravom Drive-u (rclone nije instaliran, 7. dec 2026).
 
-### 5.11 Prevodi naslova, opisa i titlova (`localize.mjs`, 7. dec 2026)
+### 5.11 Prevodi naslova, opisa i titlova (`localize.mjs`, 7. dec 2026; Claude agenti od 11. dec 2026)
 
 **Jezici** es, pt, hi (odluka vlasnika, 6. dec 2026). YouTube kod `pt` je „Portuguese", a `pt-PT` je zaseban, pa se `pt`
 piše kao brazilski portugalski.
 
-**Ko prevodi.** Besplatan Gemini API ključ iz AI Studija, u projektu **bez billinga**: uključen billing gasi besplatan
-nivo. AI Pro nema programski pristup (prijava Gemini CLI-ja Pro nalogom ugašena 18. juna 2026), a Claude se za ovo ne
-troši. Na besplatnom nivou Google sme da koristi ulaz i izlaz za razvoj proizvoda i ljudi ih mogu čitati, zato alat šalje
-**fiksan skup polja** koji ionako postaje javan: izabrani naslov, opis (bez hashtagova) i tekst titlova. Nikad
-ključeve, tokene, `analytics/`, komentare, `research.md` ni skripte (schemas.md §7.3).
+**Ko prevodi.** Claude agenti u Claude Code-u: glavni agent i tri subagenta (alat `Agent`), po jedan za jezik. Odluka
+vlasnika od 11. dec 2026: do tada je prevodio besplatan Gemini API ključ, ali je na greek-gods-compilation prošao tek iz
+šestog pokušaja posle 14 neuspelih. Besplatan nivo je često vraćao HTTP 503, jer prednost imaju plaćeni korisnici,
+ponekad i neispravan JSON, a rečnik imena mu je odlutao od sopstvenog prevoda. Gemini ključ je obrisan i Gemini se više
+ne koristi. Na pretplati prevod ne košta novac, troši samo limit: procena je ~10–15 hiljada izlaznih tokena za epizodu
+od 5–8 minuta i ~25–35 hiljada za compilation od 16 minuta, plus hladan start svakog subagenta.
 
-**Tok.** `node tools/localize.mjs episodes/<slug> --title N` → pet zahteva: (1) naslov N + ceo opis → tri jezika +
-rečnik imena; (2–4) titlovi po jeziku kao niz `{i, text}` uz rečnik (vremena se ne šalju, vraćaju se iz originala);
-(5) povratni prevod naslova i opisa na engleski, za oko vlasnika. Svaki odgovor prolazi provere; kad padne, ide
-**jedan** popravni zahtev sa spiskom grešaka, a kad ni on ne prođe, ništa se ne upisuje.
+**Tok** (agent ga vodi sam, bez posebnog zahteva, kad vlasnik izabere naslov N):
+
+1. `node tools/localize.mjs episodes/<slug> --title N --prepare` → `episodes/<slug>/.cache/localize/task-text.md`.
+2. Glavni agent napravi **rečnik imena** i prevede naslov i opis na sva tri jezika → `text.json`
+   (`--check text` dok ne prođe). Rečnik pravi jedan agent, da sva tri jezika imaju ista imena.
+3. Ponovo `--prepare` → `task-es.md`, `task-pt.md`, `task-hi.md` sa gotovim rečnikom.
+4. **Tri subagenta paralelno**, svaki sa uputstvom „pročitaj `task-<lang>.md` i uradi zadatak". Subagent prevodi titlove
+   kao niz `{i, text}` (vremena se ne šalju, vraćaju se iz originala) i radi **povratni prevod** naslova i opisa svog
+   jezika na engleski. Povratni prevod tako radi neko ko nije prevodio, pa je nezavisna provera smisla. Subagent sam
+   proveri svoj fajl (`--check <lang>`) i javi samo rezultat provere i greške koje je povratni prevod otkrio.
+5. `node tools/localize.mjs episodes/<slug> --title N --import` → sve provere, pa upis u `localize/`. Kad ijedan deo
+   fali ili padne, ništa se ne upisuje, a ponavlja se samo taj deo.
+6. Glavni agent pročita povratni prevod sva tri opisa. Kad nađe grešku u smislu, ispravlja `text.json` i ponavlja
+   korake 3–5.
 
 **Provere** (BLOCKING za alat): isti broj i indeksi titlova, bez praznih; granice YouTube-a (naslov 100 znakova, opis
 **5000 bajtova** — hindi je 3 bajta po slovu, tagovi 500); iste `m:ss` linije chaptera; rečnik dosledan; svaki broj
-zapisan ciframa u originalu postoji u prevodu po vrednosti (9,860 = 9.860 = 9 860; devanagari cifre se svode na 0–9).
-Smisao rečenice alat ne proverava: to je povratni prevod, za vlasnika.
+zapisan ciframa u originalu postoji u prevodu po vrednosti (9,860 = 9.860 = 9 860; devanagari cifre se svode na 0–9);
+model upisan; povratni prevod postoji. Smisao rečenice alat ne proverava: to je povratni prevod, za agenta i vlasnika.
+Zadaci nose i dva pravila iz grešaka Gemini prevoda (10. dec 2026): ime se prevodi kao ime, a ne kao slična reč
+(hindi „ओलंपिक" = Olimpijske igre umesto Olimpa), i jednostavne reči umesto idioma (pt „tirar a sorte grande" = dobiti
+glavni zgoditak).
 
-**Izlaz:** `localize/meta.json` (`source_hash`, `model`, `prompt_version`, `title_n`, `title_en`, `glossary`, `langs`) +
-`localize/subtitles.<lang>.srt` (najviše 42 znaka u redu), komituju se. `source_hash` je sha256 nad naslovom N,
-`publish.md` i `subtitles.srt` (CRLF → LF): kad se ijedno promeni, prevod je zastareo i `yt-publish` odbija upis.
-Ponovno pokretanje sa svežim prevodom ne zove Gemini (`--force` ga tera).
+**Šta zadaci nose:** samo izabrani naslov, opis (bez hashtagova) i tekst titlova. Prevodiocu ne trebaju skripta ni
+research, jer tekst titlova već nosi sve što se kaže.
 
-**Kako se pravi ključ** (vlasnik, jednom): <https://aistudio.google.com/apikey> → *Create API key* u **novom projektu
-bez billinga** → ključ u `%LOCALAPPDATA%\AnimatedTales\gemini-api-key.txt` (ili `GEMINI_API_KEY`) → `node
-tools/localize.mjs --check-key`. Model je `config.json` → `gemini.model` (`gemini-2.5-flash`, pretpostavka bez ključa
-7. dec 2026); kad model ne postoji, `--check-key` ispiše dostupne flash modele.
+**Izlaz:** `localize/meta.json` (`source_hash`, `model`, `prompt_version` (2 = Claude agenti), `title_n`, `title_en`,
+`glossary`, `langs`) + `localize/subtitles.<lang>.srt` (najviše 42 znaka u redu), komituju se. Nacrti i zadaci u
+`.cache/localize/` se ne komituju. `source_hash` je sha256 nad naslovom N, `publish.md` i `subtitles.srt` (CRLF → LF):
+kad se ijedno promeni, prevod je zastareo i `yt-publish` odbija upis. `--prepare` posle promene izvora briše stare
+nacrte, jer su prevod nečeg drugog. Svež prevod se ne pravi ponovo bez `--force`.
 
 ### 5.12 YouTube upload i dopuna (`yt-publish.mjs`, 7. dec 2026)
 
@@ -512,7 +525,6 @@ negacijom · `R7` `still_motion` ≠ `camera_motion` · `R8` **cena** (klip > 10
 | `minShot` / `targetShot` / `maxShot` | 3 / 8 / 10 | planer reza |
 | `disk.published` | spisak slugova | epizode čiji se `.cache` sme čistiti |
 | `backup.remote` | `gdrive:AnimatedTales` | rclone remote i folder za `disk.mjs --backup` (§5.10) |
-| `gemini.model` | `gemini-2.5-flash` | model za `localize.mjs` (§5.11) |
 | `youtube` | `categoryId`, `license`, `embeddable`, `publicStatsViewable` (+ `selfDeclaredMadeForKids: false`) | podrazumevane vrednosti novog upload-a; upisuje se iz `yt-publish.mjs --inspect` (§5.12) |
 
 Cene i dužine generisanja žive u kodu (`contract.mjs`: `GEN_TIERS` = 3…15 s, `GEN_COST` = 3 kr/s do 10 s, 6 kr/s iznad),
@@ -551,7 +563,7 @@ Pun tekst je u `schemas.md` §5 i `plan/00-INDEX.md`; ovde samo odluka → razlo
 | **Compilation je rez, ne novo generisanje** | nula kredita; isti template kroz `assemble.mjs` | series §8 |
 | **ADVISORY ne obara** | šumni linter se uči da se ignoriše; kvote tek posle 3 epizode podataka | C07 |
 | **`videos.update` po allowlisti, `status` nikad u dopuni** | neposlato polje poslatog dela se briše | §5.12, schemas §7.3 |
-| **Gemini dobija samo javno** (besplatan ključ, bez billinga) | Google sme da koristi ulaz i izlaz besplatnog nivoa | §5.11 |
+| **Prevode Claude agenti, ne spoljni API** (od 11. dec 2026) | besplatan Gemini je bio nepouzdan (503, rečnik); povratni prevod radi subagent koji nije prevodio | §5.11 |
 | **Backup = `rclone copy` + `_stare/<pečat>/`** (nikad `sync`) | greška na disku ne sme da obriše kopiju | §5.10 |
 
 ## 10. Kako se proširuje

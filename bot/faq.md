@@ -35,10 +35,10 @@ The videos are narrated in English and have English subtitles. New uploads also 
 ## How the videos are made
 
 ### What tools do you use?
-The tools behind the channel are Google Flow, ElevenLabs, Claude, ChatGPT, Gemini, ffmpeg and Whisper.
+The tools behind the channel are Google Flow, ElevenLabs, Claude, ChatGPT, ffmpeg and Whisper.
 
 ### What is each tool used for?
-Google Flow creates the illustrations and turns them into short animated clips. ElevenLabs creates the narration voice. Claude helps with research, writing the script, checking the facts and writing the picture prompts. Gemini translates titles, descriptions and subtitles.
+Google Flow creates the illustrations and turns them into short animated clips. ElevenLabs creates the narration voice. Claude helps with research, writing the script, checking the facts and writing the picture prompts, and translates titles, descriptions and subtitles into Spanish, Portuguese and Hindi.
 
 ### What do you use for editing the video and the sound?
 The editing is done with ffmpeg, driven by the creator's own scripts: it cuts each clip to its sentence, adds the slow camera zoom and the transitions, and mixes the narration with the quieter sound of the clips. Whisper listens to the narration and marks when every word is spoken, so the pictures and the subtitles change at the right moment.

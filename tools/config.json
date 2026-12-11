@@ -7,9 +7,6 @@
   "backup": {
     "remote": "gdrive:AnimatedTales"
   },
-  "gemini": {
-    "model": "gemini-2.5-flash"
-  },
   "disk": {
     "published": [
       "antikythera-mechanism", "greek-gods-part-1", "greek-gods-part-2", "greek-gods-part-3",

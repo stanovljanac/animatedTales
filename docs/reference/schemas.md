@@ -1471,7 +1471,7 @@ ostaje V5 i za predanje, jer bi to bila priča koju niko nije video. A3 za jedan
 ## 7. `youtube.json` i `localize/` — upload i prevodi (od 2026-12-06)
 
 Upload na YouTube (`tools/yt-publish.mjs`) i prevodi naslova, opisa i titlova na es/pt/hi
-(`tools/localize.mjs`, besplatan Gemini API ključ). Izvor istine za oblik je `tools/contract.mjs`
+(`tools/localize.mjs`; prevode Claude agenti, od 11. dec 2026). Izvor istine za oblik je `tools/contract.mjs`
 (`youtubeStateErrors`, `localizeMetaErrors`, `ytTextErrors`, `YT_LANGS`, `YT_LIMITS`,
 `YT_SNIPPET_WRITABLE`); fixture-i: `tests/fixtures/youtube.sample.json`,
 `tests/fixtures/localize-meta.sample.json`; proverava ih `tests/check-fixtures.mjs`.
@@ -1498,10 +1498,10 @@ Upload na YouTube (`tools/yt-publish.mjs`) i prevodi naslova, opisa i titlova na
 | `source_hash` | sha256 hex | `publish.md` + `subtitles.srt` + izabrani `title_n` (`localizeSourceHash`): promena naslova ili izvora = zastareo prevod |
 | `title_n` | ceo broj ≥ 1 | koji engleski naslov je preveden |
 | `title_en` | string | taj naslov doslovno; `yt-publish --video` ga poredi sa živim naslovom |
-| `model` | string | Gemini model (`config.json` → `gemini.model`) |
-| `prompt_version` | ceo broj ≥ 1 | promena modela ili verzije ne obara stare prevode |
-| `glossary` | `{ [ime]: {es, pt, hi} }` | rečnik imena iz prvog zahteva; prazan je `{}` |
-| `langs` | `{ es, pt, hi }` | po jeziku: `title`, `description` (sa chapterima), `cues` (broj titlova), `back` (povratni prevod `{title, description}` za oko vlasnika) |
+| `model` | string | model koji je preveo (`text.json` → `model`, npr. `claude-opus-5-5`); prevodi od 7. do 10. dec 2026 nose `gemini-2.5-flash` |
+| `prompt_version` | ceo broj ≥ 1 | 1 = Gemini, 2 = Claude agenti; promena modela ili verzije ne obara stare prevode |
+| `glossary` | `{ [ime]: {es, pt, hi} }` | rečnik imena koji pravi glavni agent uz naslov i opis; prazan je `{}` |
+| `langs` | `{ es, pt, hi }` | po jeziku: `title`, `description` (sa chapterima), `cues` (broj titlova), `back` (povratni prevod `{title, description}` za oko vlasnika; radi ga subagent tog jezika, ne onaj ko je preveo opis) |
 
 `localize/subtitles.<lang>.srt`: isti broj titlova, isti indeksi i ista vremena kao `subtitles.srt`;
 menja se samo tekst.
@@ -1520,9 +1520,9 @@ postojeće polje poslatog dela (`part`) koje se ne pošalje; odgovor `videos.lis
 **4. `youtube.json` nikad ne ide u `medium.json`.** Tamo `video_id` znači „video je javan"
 (`disk.mjs`, `community.mjs`, `medium.mjs`); privatan upload bi ga lažno objavio.
 
-**5. Gemini dobija samo ono što ionako postaje javno:** izabrani naslov, opis i `subtitles.srt`
-epizode koja se objavljuje. Nikad ključeve, tokene, `analytics/`, komentare, `research.md` ni
-skripte neobjavljenih epizoda.
+**5. Zadaci prevoda nose samo ono što ionako postaje javno:** izabrani naslov, opis i `subtitles.srt`
+epizode koja se objavljuje. Skripta i research ne idu u zadatke, jer prevodiocu ne trebaju. Od 11. dec 2026
+prevode Claude agenti, a ne spoljni API (Gemini ključ ukinut).
 
 ## 8. `bot/` — odgovori na komentare (od 2026-12-09)
 

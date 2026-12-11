@@ -2,8 +2,8 @@
   "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "title_n": 1,
   "title_en": "The Emu War: Australia Sent Machine Guns Against Birds. Who Won?",
-  "model": "gemini-2.5-flash",
-  "prompt_version": 1,
+  "model": "claude-opus-5-5",
+  "prompt_version": 2,
   "glossary": {
     "Emu War": { "es": "Guerra del Emú", "pt": "Guerra dos Emus", "hi": "एमु युद्ध" },
     "Meredith": { "es": "Meredith", "pt": "Meredith", "hi": "मेरेडिथ" }

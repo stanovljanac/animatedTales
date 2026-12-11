@@ -227,17 +227,17 @@ export function prepare(dir, { titleN = null } = {}) {
   const pubText = fs.readFileSync(pubFile, 'utf8').replace(/\r\n/g, '\n');
   const meta = readJson(path.join(dir, 'localize', 'meta.json'));
   const rel = relDir(dir);
-  if (!meta) throw new Error(`nema localize/meta.json — pokreni node tools/localize.mjs ${rel} --title N`);
+  if (!meta) throw new Error(`nema localize/meta.json — prevedi: node tools/localize.mjs ${rel} --title N --prepare (TECH §5.11)`);
   const metaErrs = localizeMetaErrors(meta);
   if (metaErrs.length) throw new Error(`localize/meta.json ne prolazi ugovor: ${metaErrs.join('; ')}`);
   if (titleN !== null && meta.title_n !== titleN) {
-    throw new Error(`prevod je za naslov ${meta.title_n}, a upload traži naslov ${titleN} — pokreni node tools/localize.mjs ${rel} --title ${titleN}`);
+    throw new Error(`prevod je za naslov ${meta.title_n}, a upload traži naslov ${titleN} — prevedi ponovo: node tools/localize.mjs ${rel} --title ${titleN} --prepare`);
   }
   if (!isFresh(dir, meta, meta.title_n)) {
-    throw new Error(`prevod je zastareo (publish.md ili subtitles.srt su menjani posle prevoda) — pokreni node tools/localize.mjs ${rel} --title ${meta.title_n}`);
+    throw new Error(`prevod je zastareo (publish.md ili subtitles.srt su menjani posle prevoda) — prevedi ponovo: node tools/localize.mjs ${rel} --title ${meta.title_n} --prepare`);
   }
   const title = parseTitles(pubText).find((t) => t.n === meta.title_n)?.title;
-  if (title !== meta.title_en) throw new Error(`naslov ${meta.title_n} u publish.md nije onaj iz localize/meta.json — pokreni localize ponovo`);
+  if (title !== meta.title_en) throw new Error(`naslov ${meta.title_n} u publish.md nije onaj iz localize/meta.json — prevedi ponovo (localize.mjs --prepare)`);
   const description = parseDescription(pubText);
   const timing = readJson(path.join(dir, 'timing.json'));
   const chErr = validateChapters(parseChapters(description), timing?.duration ?? null);
@@ -284,7 +284,7 @@ async function completeVideo({ dir, prep, state, videoId, token, fetch: f, dryRu
   if (!live) throw new Error(`video ${videoId} nije pronađen na nalogu (ili još nije obrađen) — proveri ID i nalog prijave`);
   if (String(live.snippet?.title).trim() !== prep.meta.title_en.trim()) {
     throw new Error(`živi naslov „${safeLine(live.snippet?.title)}" nije preveden naslov „${safeLine(prep.meta.title_en)}" `
-      + `(localize/meta.json title_n ${prep.meta.title_n}) — pokreni node tools/localize.mjs ${relDir(dir)} --title N za naslov koji je javan`);
+      + `(localize/meta.json title_n ${prep.meta.title_n}) — prevedi: node tools/localize.mjs ${relDir(dir)} --title N --prepare za naslov koji je javan`);
   }
   const upd = snippetForUpdate(live.snippet);
   const merged = mergeLocalizations(live.localizations, prep.localizations);

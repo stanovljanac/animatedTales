@@ -2,9 +2,10 @@
 //
 //   node --test "tests/*.test.mjs"
 //
-// tools/localize.mjs: prevod izabranog naslova, opisa i titlova na es/pt/hi kroz besplatan Gemini API
-// ključ. Lažni `fetch`, bez mreže. Najvažnije: provera brojeva (smer original → prevod, po vrednosti),
-// isti titlovi i vremena, i da Gemini dobija samo javna polja.
+// tools/localize.mjs: prevod izabranog naslova, opisa i titlova na es/pt/hi koji rade Claude agenti (od 11. dec
+// 2026). Alat priprema zadatke, proverava nacrte i upisuje localize/. Najvažnije: provera brojeva (smer
+// original → prevod, po vrednosti), isti titlovi i vremena, ništa se ne upisuje dok ijedan deo pada, i da
+// zadaci nose samo javna polja.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,9 +14,9 @@ import os from 'node:os';
 import path from 'node:path';
 
 import {
-  GEMINI_API, PROMPT_VERSION, parseSrt, buildSrt, numberValues, missingNumbers, chapterTimes, glossaryErrors,
-  textErrors, cueErrors, titlePrompt, cuesPrompt, backPrompt, gemini, runLocalize, writeLocalize, loadSource, isFresh,
-  parseArgs,
+  PROMPT_VERSION, WORK_DIR, parseSrt, buildSrt, numberValues, missingNumbers, chapterTimes, glossaryErrors,
+  textErrors, cueErrors, textTask, cuesTask, textDraftErrors, cueDraftErrors, prepareLocalize, checkLocalize,
+  importLocalize, loadSource, isFresh, parseArgs,
 } from '../tools/localize.mjs';
 import { localizeMetaErrors, localizeSourceHash, YT_LANGS } from '../tools/contract.mjs';
 
@@ -101,44 +102,7 @@ test('textErrors: granice YouTube-a, iste m:ss linije, brojevi, rečnik', () => 
   assert.match(textErrors(en, { ...ok, title: 'x'.repeat(101) + ' 1932 Guerra del Emú' }, g, 'es').join('\n'), /naslov ima/);
 });
 
-// ------------------------------------------------------------------ promptovi i Gemini
-
-test('promptovi: cifre 0–9 i za hindi, rečnik, i šalju samo zadata polja', () => {
-  const p1 = titlePrompt({ title: 'T 1932', description: 'D' });
-  assert.match(p1, /^TASK: TITLE_DESCRIPTION/);
-  assert.match(p1, /digits 0-9/i);
-  assert.match(p1, /Brazilian Portuguese/);
-  assert.match(p1, /glossary/i);
-  const p2 = cuesPrompt('hi', [{ i: 1, text: 'In 1932' }], { Emu: { es: 'Emú', pt: 'Emu', hi: 'एमु' } });
-  assert.match(p2, /^TASK: SUBTITLES hi/);
-  assert.match(p2, /digits 0-9/i);
-  assert.match(p2, /एमु/);
-  assert.doesNotMatch(p2, /-->/, 'vremena titlova se ne šalju');
-  assert.match(backPrompt({ es: { title: 'a', description: 'b' } }), /^TASK: BACK_TRANSLATION/);
-});
-
-test('gemini: POST generateContent, ključ u zaglavlju (ne u URL-u), JSON odgovor; greška kaže šta da se uradi', async () => {
-  const calls = [];
-  const f = async (url, opts) => {
-    calls.push({ url: String(url), opts });
-    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"a":1}' }] }, finishReason: 'STOP' }] }) };
-  };
-  assert.deepEqual(await gemini('PROMPT', { model: 'gemini-x', key: 'AIzaK', fetch: f }), { a: 1 });
-  assert.equal(calls[0].url, `${GEMINI_API}models/gemini-x:generateContent`);
-  assert.equal(calls[0].opts.method, 'POST');
-  assert.equal(calls[0].opts.headers['x-goog-api-key'], 'AIzaK');
-  assert.doesNotMatch(calls[0].url, /AIzaK/);
-  const body = JSON.parse(calls[0].opts.body);
-  assert.equal(body.generationConfig.responseMimeType, 'application/json');
-  assert.equal(body.contents[0].parts[0].text, 'PROMPT');
-
-  const quota = async () => ({ ok: false, status: 429, json: async () => ({ error: { code: 429, status: 'RESOURCE_EXHAUSTED', message: 'quota' } }) });
-  await assert.rejects(gemini('P', { model: 'm', key: 'k', fetch: quota }), /kvota/);
-  const blocked = async () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ finishReason: 'SAFETY' }] }) });
-  await assert.rejects(gemini('P', { model: 'm', key: 'k', fetch: blocked }), /SAFETY/);
-});
-
-// ------------------------------------------------------------------ ceo tok nad privremenom epizodom
+// ------------------------------------------------------------------ privremena epizoda
 
 const PUBLISH = `TITLE OPTIONS:
 1. The Emu War of 1932 — a
@@ -174,89 +138,158 @@ const TR = {
     cues: ['ऑस्ट्रेलिया ने एक पक्षी को हराने के लिए मशीन गन के साथ सैनिक भेजे।', 'पक्षी जीत गए।', '1932 में, पश्चिमी ऑस्ट्रेलिया के किसान मुसीबत में थे।'] },
 };
 
-/** Lažan Gemini: odgovara po prvom redu prompta; `broken` vraća prvi put španske titlove bez 1932. */
-function fakeGemini({ broken = false } = {}) {
-  const prompts = [];
-  let brokeOnce = false;
-  const f = async (url, opts) => {
-    const text = JSON.parse(opts.body).contents[0].parts[0].text;
-    prompts.push(text);
-    const head = text.split('\n')[0];
-    let out;
-    if (head === 'TASK: TITLE_DESCRIPTION') {
-      out = { glossary: G, ...Object.fromEntries(YT_LANGS.map((l) => [l, { title: TR[l].title, description: TR[l].description }])) };
-    } else if (head.startsWith('TASK: SUBTITLES')) {
-      const l = head.split(' ')[2];
-      let cues = TR[l].cues.map((t, i) => ({ i: i + 1, text: t }));
-      if (broken && l === 'es' && !brokeOnce) { brokeOnce = true; cues = cues.map((c) => (c.i === 3 ? { ...c, text: 'En aquel año, los granjeros tenían problemas.' } : c)); }
-      out = { cues };
-    } else if (head === 'TASK: BACK_TRANSLATION') {
-      out = Object.fromEntries(YT_LANGS.map((l) => [l, { title: 'The Emu War of 1932', description: 'In 1932, Australia sent soldiers.' }]));
-    } else throw new Error(`nepoznat zadatak: ${head}`);
-    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] }, finishReason: 'STOP' }] }) };
-  };
-  f.prompts = prompts;
-  return f;
-}
+const PATHS = { dirRel: 'episodes/emu-war', titleN: 1 };
+const textDraft = (over = {}) => ({
+  model: 'claude-opus-5-5',
+  glossary: G,
+  ...Object.fromEntries(YT_LANGS.map((l) => [l, { title: TR[l].title, description: TR[l].description }])),
+  ...over,
+});
+const cueDraft = (l, over = {}) => ({
+  cues: TR[l].cues.map((t, i) => ({ i: i + 1, text: t })),
+  back: { title: 'The Emu War of 1932', description: 'In 1932, Australia sent soldiers.' },
+  ...over,
+});
+const work = (dir) => path.join(dir, WORK_DIR);
+const put = (dir, name, obj) => fs.writeFileSync(path.join(work(dir), name), JSON.stringify(obj));
 
-test('runLocalize: pet zahteva, meta.json po ugovoru, titlovi sa istim vremenima; Gemini ne vidi skriptu ni research', async () => {
+// ------------------------------------------------------------------ zadaci za agente
+
+test('textTask: cifre 0–9 i za hindi, brazilski portugalski, rečnik, putanja text.json i komanda provere', () => {
+  const t = textTask({ title: 'The Emu War of 1932', description: 'D' }, PATHS);
+  assert.match(t, /digits 0-9/i);
+  assert.match(t, /Brazilian Portuguese/);
+  assert.match(t, /glossary/i);
+  assert.match(t, /Olympic Games/, 'pravilo o imenu, iz greške ओलंपिक (10. dec 2026)');
+  assert.match(t, /tirar a sorte grande/, 'pravilo o idiomu, iz greške u pt opisu');
+  assert.match(t, /episodes\/emu-war\/\.cache\/localize\/text\.json/);
+  assert.match(t, /node tools\/localize\.mjs episodes\/emu-war --title 1 --check text/);
+  assert.match(t, /The Emu War of 1932/);
+});
+
+test('cuesTask: imena iz rečnika za taj jezik, bez vremena titlova, povratni prevod bez engleskog originala', () => {
+  const cues = parseSrt(SRT);
+  const t = cuesTask('hi', { cues, translated: { title: TR.hi.title, description: TR.hi.description }, glossary: G }, PATHS);
+  assert.match(t, /Hindi \(hi\)/);
+  assert.match(t, /एमु युद्ध/);
+  assert.doesNotMatch(t, /Guerra del Emú/, 'samo imena tog jezika');
+  assert.doesNotMatch(t, /-->/, 'vremena titlova se ne šalju');
+  assert.match(t, /"i": 3/);
+  assert.match(t, /1932 का एमु युद्ध/, 'naslov koji se vraća na engleski');
+  assert.doesNotMatch(t, /The Emu War of 1932/, 'povratni prevod ne vidi engleski original');
+  assert.match(t, /cues\.hi\.json/);
+  assert.match(t, /--title 1 --check hi/);
+});
+
+// ------------------------------------------------------------------ provere nacrta
+
+test('textDraftErrors: ispravan nacrt prolazi; bez modela, rupa u rečniku i izgubljen broj padaju', () => {
+  const en = { title: 'The Emu War of 1932', description: 'In 1932, Australia sent soldiers. The Emu War lasted six days.\n\nChapters:\n0:00 Start\n0:24 Birds' };
+  assert.deepEqual(textDraftErrors(en, textDraft()), []);
+  assert.match(textDraftErrors(en, textDraft({ model: '' })).join('\n'), /model/);
+  assert.match(textDraftErrors(en, textDraft({ glossary: { 'Emu War': { es: 'Guerra del Emú', pt: 'Guerra dos Emus' } } })).join('\n'), /Emu War.*hi/);
+  assert.match(textDraftErrors(en, textDraft({ es: { title: 'La Guerra del Emú', description: TR.es.description } })).join('\n'), /es: naslov: fali broj 1932/);
+  assert.match(textDraftErrors(en, textDraft({ pt: undefined })).join('\n'), /pt: nema \{title, description\}/);
+  assert.match(textDraftErrors(en, []).join('\n'), /koren/);
+});
+
+test('cueDraftErrors: titlovi kao cueErrors, plus obavezan povratni prevod', () => {
+  const cues = parseSrt(SRT);
+  assert.deepEqual(cueDraftErrors(cues, cueDraft('es'), G, 'es'), []);
+  assert.match(cueDraftErrors(cues, cueDraft('es', { back: undefined }), G, 'es').join('\n'), /back/);
+  assert.match(cueDraftErrors(cues, cueDraft('es', { cues: [{ i: 1, text: 'a' }] }), G, 'es').join('\n'), /3.*1/);
+});
+
+// ------------------------------------------------------------------ ceo tok nad privremenom epizodom
+
+test('prepare: prvo samo task-text.md; posle ispravnog text.json i zadaci po jeziku; zadaci ne nose skriptu, research ni hashtagove', () => {
   const dir = episode();
-  const f = fakeGemini();
-  const r = await runLocalize({ dir, titleN: 1, model: 'gemini-x', key: 'k', fetch: f });
-  assert.equal(f.prompts.length, 5);
-  assert.deepEqual(localizeMetaErrors(r.meta), []);
-  assert.equal(r.meta.title_n, 1);
-  assert.equal(r.meta.title_en, 'The Emu War of 1932');
-  assert.equal(r.meta.prompt_version, PROMPT_VERSION);
-  assert.equal(r.meta.source_hash, localizeSourceHash({ publishText: PUBLISH, srt: SRT, titleN: 1 }));
-  assert.equal(r.meta.langs.hi.cues, 3);
-  assert.deepEqual(parseSrt(r.srts.es).map((c) => c.time), parseSrt(SRT).map((c) => c.time));
-  const all = f.prompts.join('\n');
+  const r1 = prepareLocalize(dir, 1, { dirRel: 'episodes/x' });
+  assert.equal(r1.status, 'text');
+  assert.ok(fs.existsSync(path.join(work(dir), 'task-text.md')));
+  assert.ok(!fs.existsSync(path.join(work(dir), 'task-es.md')));
+
+  put(dir, 'text.json', textDraft({ hi: { title: 'एमु युद्ध', description: TR.hi.description } }));
+  const r2 = prepareLocalize(dir, 1, { dirRel: 'episodes/x' });
+  assert.equal(r2.status, 'text', 'hindi naslov bez 1932 ne pušta zadatke za titlove');
+  assert.match(r2.textErrors.join('\n'), /hi: naslov: fali broj 1932/);
+
+  put(dir, 'text.json', textDraft());
+  const r3 = prepareLocalize(dir, 1, { dirRel: 'episodes/x' });
+  assert.equal(r3.status, 'cues');
+  const all = fs.readdirSync(work(dir)).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(path.join(work(dir), f), 'utf8')).join('\n');
+  assert.equal(fs.readdirSync(work(dir)).filter((f) => /^task-/.test(f)).length, 4);
   assert.doesNotMatch(all, /SECRET-(SCRIPT|RESEARCH)-MARKER/);
   assert.doesNotMatch(all, /#AnimatedTales/, 'hashtagovi se ne prevode');
   assert.doesNotMatch(all, /Second Title/, 'samo izabrani naslov');
 });
 
-test('runLocalize: titlovi sa izgubljenim brojem dobijaju jedan popravni zahtev sa spiskom grešaka', async () => {
-  const f = fakeGemini({ broken: true });
-  const r = await runLocalize({ dir: episode(), titleN: 1, model: 'gemini-x', key: 'k', fetch: f });
-  assert.equal(f.prompts.length, 6);
-  assert.match(f.prompts.find((p) => /FIX/.test(p)), /1932/);
-  assert.match(parseSrt(r.srts.es)[2].text, /1932/);
-});
-
-test('runLocalize: kad ni popravka ne prođe, ništa se ne vraća za upis', async () => {
-  const always = fakeGemini();
-  const f = async (url, opts) => {
-    const res = await always(url, opts);
-    const body = await res.json();
-    const head = JSON.parse(opts.body).contents[0].parts[0].text.split('\n')[0];
-    if (head === 'TASK: TITLE_DESCRIPTION') {
-      const out = JSON.parse(body.candidates[0].content.parts[0].text);
-      out.es.title = 'Sin año';
-      body.candidates[0].content.parts[0].text = JSON.stringify(out);
-    }
-    return { ok: true, status: 200, json: async () => body };
-  };
-  await assert.rejects(runLocalize({ dir: episode(), titleN: 1, model: 'm', key: 'k', fetch: f }), /es.*naslov.*1932/);
-});
-
-test('runLocalize: nepostojeći broj naslova je greška pre ijednog zahteva', async () => {
-  const f = fakeGemini();
-  await assert.rejects(runLocalize({ dir: episode(), titleN: 7, model: 'm', key: 'k', fetch: f }), /naslov 7/);
-  assert.equal(f.prompts.length, 0);
-});
-
-test('writeLocalize + isFresh: upis u localize/, isti izvor = svež; promena naslova ili titlova = zastareo', async () => {
+test('check: fajl koji ne postoji je null, ispravan [], greške po delu; titlovi čekaju ispravan text.json', () => {
   const dir = episode();
-  const r = await runLocalize({ dir, titleN: 1, model: 'gemini-x', key: 'k', fetch: fakeGemini() });
-  writeLocalize(dir, r);
-  for (const l of YT_LANGS) assert.ok(fs.existsSync(path.join(dir, 'localize', `subtitles.${l}.srt`)), l);
+  assert.throws(() => checkLocalize(dir, 1), /--prepare/);
+  prepareLocalize(dir, 1);
+  put(dir, 'cues.es.json', cueDraft('es'));
+  let { parts } = checkLocalize(dir, 1);
+  assert.equal(parts.text, null);
+  assert.match(parts.es.join('\n'), /prvo text\.json/);
+  put(dir, 'text.json', textDraft());
+  fs.writeFileSync(path.join(work(dir), 'cues.pt.json'), '{"cues": [');
+  put(dir, 'cues.hi.json', cueDraft('hi', { cues: cueDraft('hi').cues.map((c) => (c.i === 3 ? { ...c, text: 'किसान मुसीबत में थे।' } : c)) }));
+  ({ parts } = checkLocalize(dir, 1));
+  assert.deepEqual(parts.text, []);
+  assert.deepEqual(parts.es, []);
+  assert.match(parts.pt.join('\n'), /nije ispravan JSON/);
+  assert.match(parts.hi.join('\n'), /titl 3: fali broj 1932/);
+});
+
+test('import: kad fali ili padne ijedan deo, ništa se ne upisuje', () => {
+  const dir = episode();
+  prepareLocalize(dir, 1);
+  put(dir, 'text.json', textDraft());
+  put(dir, 'cues.es.json', cueDraft('es'));
+  put(dir, 'cues.pt.json', cueDraft('pt'));
+  assert.throws(() => importLocalize(dir, 1), /ništa nije upisano[\s\S]*cues\.hi\.json: ne postoji/);
+  assert.ok(!fs.existsSync(path.join(dir, 'localize')));
+});
+
+test('import: meta.json po ugovoru (model iz text.json, povratni prevod od subagenta), titlovi sa istim vremenima; posle toga svež', () => {
+  const dir = episode();
+  prepareLocalize(dir, 1);
+  put(dir, 'text.json', textDraft());
+  for (const l of YT_LANGS) put(dir, `cues.${l}.json`, cueDraft(l, { back: { title: `back ${l}`, description: 'd' } }));
+  const r = importLocalize(dir, 1);
+  assert.deepEqual(localizeMetaErrors(r.meta), []);
+  assert.equal(r.meta.model, 'claude-opus-5-5');
+  assert.equal(r.meta.prompt_version, PROMPT_VERSION);
+  assert.equal(r.meta.title_en, 'The Emu War of 1932');
+  assert.equal(r.meta.source_hash, localizeSourceHash({ publishText: PUBLISH, srt: SRT, titleN: 1 }));
+  assert.equal(r.meta.langs.pt.back.title, 'back pt');
+  assert.equal(r.meta.langs.hi.cues, 3);
+  for (const l of YT_LANGS) {
+    const srt = fs.readFileSync(path.join(dir, 'localize', `subtitles.${l}.srt`), 'utf8');
+    assert.deepEqual(parseSrt(srt).map((c) => c.time), parseSrt(SRT).map((c) => c.time), l);
+  }
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'localize', 'meta.json'), 'utf8'));
   assert.equal(isFresh(dir, meta, 1), true);
   assert.equal(isFresh(dir, meta, 2), false, 'drugi naslov');
+  assert.equal(prepareLocalize(dir, 1).status, 'fresh');
+  assert.equal(prepareLocalize(dir, 1, { force: true }).status, 'cues', '--force: novi zadaci, nacrti ostaju jer je izvor isti');
   fs.appendFileSync(path.join(dir, 'subtitles.srt'), '\n');
   assert.equal(isFresh(dir, meta, 1), false, 'promenjeni titlovi');
+});
+
+test('promena izvora posle --prepare: provera traži novi --prepare, a on briše stare nacrte', () => {
+  const dir = episode();
+  prepareLocalize(dir, 1);
+  put(dir, 'text.json', textDraft());
+  prepareLocalize(dir, 1);
+  fs.writeFileSync(path.join(dir, 'publish.md'), PUBLISH.replace('six days', 'six long days'));
+  assert.throws(() => checkLocalize(dir, 1), /--prepare ponovo/);
+  const r = prepareLocalize(dir, 1);
+  assert.equal(r.cleared, true);
+  assert.equal(r.status, 'text');
+  assert.ok(!fs.existsSync(path.join(work(dir), 'text.json')));
+  assert.ok(!fs.existsSync(path.join(work(dir), 'task-es.md')));
 });
 
 test('loadSource: izabrani naslov, opis sa chapterima, titlovi; bez publish.md ili subtitles.srt je greška', () => {
@@ -266,14 +299,21 @@ test('loadSource: izabrani naslov, opis sa chapterima, titlovi; bez publish.md i
   assert.match(s.description, /Chapters:\n0:00 Start/);
   assert.doesNotMatch(s.description, /#AnimatedTales/);
   assert.equal(s.cues.length, 3);
+  assert.throws(() => loadSource(dir, 7), /naslov 7/);
   fs.rmSync(path.join(dir, 'subtitles.srt'));
   assert.throws(() => loadSource(dir, 1), /subtitles\.srt/);
 });
 
-test('parseArgs: epizoda, --title N obavezan osim uz --check-key, --force', () => {
-  assert.deepEqual(parseArgs(['episodes/emu-war', '--title', '1']), { dir: 'episodes/emu-war', titleN: 1, checkKey: false, force: false, help: false, error: null });
-  assert.equal(parseArgs(['--check-key']).error, null);
-  assert.match(parseArgs(['episodes/emu-war']).error, /--title/);
-  assert.match(parseArgs(['episodes/emu-war', '--title', 'x']).error, /--title/);
-  assert.equal(parseArgs(['episodes/emu-war', '--title', '2', '--force']).force, true);
+test('parseArgs: epizoda, --title N i tačno jedan od --prepare/--check/--import; --force samo uz --prepare', () => {
+  assert.deepEqual(parseArgs(['episodes/emu-war', '--title', '1', '--prepare']),
+    { dir: 'episodes/emu-war', titleN: 1, mode: 'prepare', part: null, force: false, help: false, error: null });
+  assert.equal(parseArgs(['episodes/emu-war', '--title', '1', '--check', 'hi']).part, 'hi');
+  assert.equal(parseArgs(['episodes/emu-war', '--title', '1', '--check']).part, null);
+  assert.equal(parseArgs(['episodes/emu-war', '--title', '2', '--prepare', '--force']).force, true);
+  assert.match(parseArgs(['episodes/emu-war', '--title', '1']).error, /--prepare/);
+  assert.match(parseArgs(['episodes/emu-war', '--prepare']).error, /--title/);
+  assert.match(parseArgs(['episodes/emu-war', '--title', 'x', '--prepare']).error, /--title/);
+  assert.match(parseArgs(['episodes/emu-war', '--title', '1', '--prepare', '--import']).error, /tačno jedno/);
+  assert.match(parseArgs(['episodes/emu-war', '--title', '1', '--import', '--force']).error, /--force/);
+  assert.match(parseArgs(['--check-key']).error, /nepoznat/, 'Gemini ključ više ne postoji');
 });

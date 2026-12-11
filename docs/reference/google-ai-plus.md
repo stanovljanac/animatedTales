@@ -9,7 +9,7 @@ Ovo je prvo jer je najskuplja pogrešna pretpostavka:
 
 | Ideja | Status |
 |---|---|
-| Gemini API ključ uz pretplatu | **Ne.** API se plaća odvojeno. Cloud krediti idu uz Pro ($10/mes) i Ultra ($100/mes), uz Plus ne idu. **Besplatan ključ iz AI Studija** (projekat bez billinga) postoji nezavisno od pretplate i od 7. dec 2026 ga koristi `localize.mjs` za prevode (TECH §5.11); uključen billing gasi besplatan nivo, a Google sme da koristi ulaz i izlaz, pa ključ dobija samo javan sadržaj. |
+| Gemini API ključ uz pretplatu | **Ne.** API se plaća odvojeno. Cloud krediti idu uz Pro ($10/mes) i Ultra ($100/mes), uz Plus ne idu. **Besplatan ključ iz AI Studija** (projekat bez billinga) postoji nezavisno od pretplate. `localize.mjs` ga je koristio za prevode od 7. do 10. dec 2026; **ukinut je 11. dec 2026** (nepouzdan: HTTP 503, nedosledan rečnik), a prevode od tada rade Claude agenti (TECH §5.11). |
 | Gemini CLI sa višim kvotama | **Ne.** AI Plus je izričito nepodržan za CLI kvote, a prijava Gemini CLI-ja Pro nalogom je ugašena 18. juna 2026. |
 | Dokupiti Flow kredite | **Ponuđeno u Flow-u, cena nepoznata.** Za Plus je pisalo „AI credits aren't available for purchase"; Flow help page kaže da Plus, Pro i Ultra mogu da dokupe AI kredite u podržanim regionima, a kad krediti ponestanu Flow ispiše „You can wait until they refresh or top up" (viđeno 2026-11-21). Cena i dostupnost u Srbiji nisu proverene. |
 | Skriptovati Flow | **Ne.** Nema javnog API-ja; sve je ručno kroz UI. |
@@ -19,7 +19,7 @@ dodaje nijedan alat u lanac; ona menja **ekonomiju faze 07** i otvara dve stvari
 do sada bile odložene.
 
 > Jedini programski put ka Gemini-ju je besplatan API ključ iz AI Studija (iznad). On postoji
-> nezavisno od pretplate i ne postaje bolji sa njom. (Ranija beleška o besplatnom nivou Gemini
+> nezavisno od pretplate i ne postaje bolji sa njom; od 11. dec 2026 se ne koristi. (Ranija beleška o besplatnom nivou Gemini
 > CLI-ja uz lični nalog ne važi za Pro nalog, 7. dec 2026.)
 
 ## 2. Krediti — model
