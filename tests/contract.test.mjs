@@ -23,6 +23,7 @@ import {
   YT_LANGS, YT_LIMITS, YT_SNIPPET_WRITABLE, YT_CAPTION_NAMES, ytTagsLength, ytTextErrors,
   youtubeStateErrors, localizeMetaErrors,
   BOT_CATEGORIES, BOT_DONE_CAP, botVideosErrors, botInboxErrors, botOutboxErrors, botStateErrors,
+  titleKey,
 } from '../tools/contract.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -382,4 +383,19 @@ test('bot/videos.json u repou: svaki ključ je YouTube ID, svaki slug postoji u 
   const videos = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'bot', 'videos.json'), 'utf8'));
   assert.deepEqual(botVideosErrors(videos, EPISODE_SLUGS), []);
   assert.ok(Object.keys(videos).length >= 40, 'mapa pokriva duge videe i Shortove sa snimka 5. dec');
+});
+
+// ---------------------------------------------------------------- titleKey (11. dec 2026)
+
+test('titleKey: isti naslov sa YouTube-a i iz publish.md daje isti ključ (crte, navodnici, hashtagovi, veličina slova)', () => {
+  const want = 'the battle of marathon - the battle won';
+  assert.equal(titleKey('The Battle of Marathon - The Battle Won #history #greece'), want);
+  assert.equal(titleKey('the battle of marathon — the battle won'), want);
+  assert.equal(titleKey('“The Slow One”: Hephaestus’s Net, 10,000 Rounds?'), '"the slow one" hephaestus\'s net 10 000 rounds');
+});
+
+test('titleKey: naslov samo od hashtagova i emodžija nema ključ', () => {
+  assert.equal(titleKey('#shorts 😱'), '');
+  // ❤️ nosi nevidljiv birač varijante (U+FE0F), koji ne sme da ostane kao „ključ".
+  assert.equal(titleKey('#shorts ❤️'), '');
 });

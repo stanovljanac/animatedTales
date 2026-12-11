@@ -58,7 +58,8 @@ Za svaki video sa komentarom u prozoru, redom; prvi pogodak važi:
    Naslovi epizode: `episode.json` `title`, 5 iz `publish.md`, svi iz `short/shorts.md`.
 4. **Početak opisa** (≥ 60 znakova) prema opisu iz `publish.md` ili `DESCRIPTION:` Shorta u `shorts.md`.
 5. **Udeo istih reči** u naslovu (reči duže od 2 slova) ≥ 0,6, a najbolja epizoda bar 0,2 ispred druge **(predlog:
-   pragovi iz probe 11. dec; uhvatili su ručno izmenjen naslov Emu War Shorta, nijedan pogrešan)**.
+   pragovi iz probe 11. dec; uhvatili su ručno izmenjen naslov Emu War Shorta, nijedan pogrešan)**, uz bar 3 zajedničke
+   reči (dodato u izvođenju: „The King …" je ličio 2/3 na „The Substitute King").
 
 Pogodak mora biti jedinstven slug; dva sluga = nema pogotka. Neprepoznat video ide u inbox sa `slug: null` (kao do
 sad: zahvalnica i FAQ, bez pitanja o priči), a log ga navodi ID-jem i naslovom, da se dopiše izuzetak.

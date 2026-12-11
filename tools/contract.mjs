@@ -28,6 +28,16 @@ export const countWords = (text) =>
 /** Kanonsko poređenje teksta (schemas.md §0.7): sažeta belina, ignorisana veličina slova. */
 export const normalize = (s) => String(s).replace(/\s+/g, ' ').trim().toLowerCase();
 
+/**
+ * Ključ naslova ili opisa sa YouTube-a (11. dec 2026): isti tekst iz publish.md i sa kanala daje isti ključ.
+ * Vlasnik na Shortove dopisuje hashtagove i emodžije, a editor menja crte i navodnike, pa strogi
+ * `normalize` ne bi prepoznao sopstveni naslov. Naslov samo od hashtagova i emodžija daje prazan ključ.
+ */
+export const titleKey = (s) => normalize(String(s ?? '').normalize('NFKC')
+  .replace(/#[\p{L}\p{N}_]+/gu, ' ')
+  .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
+  .replace(/[^\p{L}\p{N}'"-]+/gu, ' '));
+
 /** Kanonska kvantizacija na frejm (schemas.md §0.2). */
 export const q = (t, fps) => Math.round((Math.round(t * fps) / fps) * 1000) / 1000;
 

@@ -17,8 +17,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stripAudioTags } from './audio-tags.mjs';
-import { BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors } from './contract.mjs';
+import { BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, titleKey } from './contract.mjs';
 import { CHANNEL, descriptionOf } from './medium.mjs';
+import { parseTitles } from './publish.mjs';
 import { PUBLISH_SCOPES } from './yt-publish.mjs';
 import {
   API, APP_DIR, CLIENT_FILE, OAUTH_HELP, ROOT, accessToken, apiErrorMessage, errorReason, loadClient, login, parseClient,
@@ -264,6 +265,103 @@ export function buildKb(slug, { root = ROOT, dir = path.join(root, 'episodes', s
   if (missing.length) head.push(`<!-- nedostaje: ${missing.join(', ')} -->`);
   const body = sections.map(([h, t]) => `## ${h}\n\n${t}\n`).join('\n');
   return { text: `${head.join('\n')}\n# ${episode.title ?? slug}\n\n${body}`, missing };
+}
+
+// ------------------------------------------------------------------ prepoznavanje videa (dizajn 11. dec 2026, 5.1)
+
+/** Kraći početak opisa nije dokaz: opšta rečenica („Full story on the channel.") stoji ispod više videa. */
+const DESC_HEAD_MIN = 60;
+/** Dovoljno za jedinstven početak, a kraće od prve izmene koju vlasnik obično napravi u opisu. */
+const DESC_HEAD_MAX = 80;
+/** Pragovi iz probe nad 44 videa (11. dec 2026): uhvatili su ručno izmenjen naslov, a nijedan pogrešan. */
+const WORDS_MIN = 0.6;
+const WORDS_LEAD = 0.2;
+/** Bez ovoga „The King …" liči 2/3 na „The Substitute King": kratak naslov se poklopi preko „the" i jedne reči. */
+const WORDS_COMMON_MIN = 3;
+
+/**
+ * Sekcije `## N. …` iz `short/shorts.md`: svaka je jedan Short sa svojih pet naslova i opisom. Odeljci bez
+ * broja („Ruta do Shorta") su beleške za vlasnika.
+ * @returns {{name: string, titles: string[], description: string}[]}
+ */
+export function shortSections(text) {
+  return String(text).replace(/\r\n/g, '\n').split(/^(?=## )/m).flatMap((section) => {
+    const name = section.match(/^## (\d+\..*)/)?.[1].trim();
+    if (!name) return [];
+    const description = section.match(/^DESCRIPTION:\s*\n(.+)/m)?.[1].trim() ?? '';
+    return [{ name, titles: parseTitles(section).map((t) => t.title), description }];
+  });
+}
+
+/**
+ * Po čemu se video prepoznaje kao ova epizoda. Naslovi su svih 5 opcija, jer se iz fajlova ne vidi koju je
+ * vlasnik izabrao, a za Short se izbor nigde ne beleži. `titles` i `descHeads` su već ključevi (`titleKey`).
+ * @returns {{slug: string, videoId: string|null, titles: string[], descHeads: string[]}}
+ */
+export function episodeEntry(dir, slug) {
+  const publish = readIf(path.join(dir, 'publish.md')) ?? '';
+  const shorts = shortSections(readIf(path.join(dir, 'short', 'shorts.md')) ?? '');
+  const titles = [
+    readJsonIf(path.join(dir, 'episode.json'))?.title,
+    ...parseTitles(publish).map((t) => t.title),
+    ...shorts.flatMap((s) => s.titles),
+  ];
+  return {
+    slug,
+    videoId: readJsonIf(path.join(dir, 'youtube.json'))?.video_id ?? null,
+    titles: [...new Set(titles.map(titleKey))].filter(Boolean),
+    descHeads: [descriptionOf(publish), ...shorts.map((s) => s.description)].map(titleKey)
+      .filter((d) => d.length >= DESC_HEAD_MIN).map((d) => d.slice(0, DESC_HEAD_MAX)),
+  };
+}
+
+/** Sve epizode sa diska; folder bez `episode.json` nije epizoda. */
+export function episodeIndex(root) {
+  const base = path.join(root, 'episodes');
+  return fs.readdirSync(base).sort()
+    .filter((slug) => fs.existsSync(path.join(base, slug, 'episode.json')))
+    .map((slug) => episodeEntry(path.join(base, slug), slug));
+}
+
+/** Reči duže od 2 slova; navodnik i crtica dele reč, pa je „Hephaestus's" isto što i „Hephaestus". */
+const wordSet = (key) => new Set((key.match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length > 2));
+
+/** Udeo zajedničkih reči prema kraćem naslovu: dopisana reč ne kvari pogodak. Premalo zajedničkih reči daje 0. */
+function wordShare(a, b) {
+  const common = [...a].filter((w) => b.has(w)).length;
+  return common >= WORDS_COMMON_MIN ? common / Math.min(a.size, b.size) : 0;
+}
+
+/**
+ * Koja je epizoda ovaj video. Prvo pravilo koje nešto nađe odlučuje; kad nađe dve epizode, ne bira se
+ * nijedna i ne ide se na slabije pravilo: pogrešno spojen video daje netačan javni odgovor, a neprepoznat
+ * samo tišinu i red u logu. Izuzetak se tada upisuje u `bot/videos.json`.
+ * @param {{id: string, title: string, description: string}} video
+ * @param {ReturnType<typeof episodeIndex>} index
+ * @param {Record<string, string|null>} overrides `bot/videos.json`; `null` = video nije epizoda
+ * @returns {{slug: string|null, how: 'mapa'|'youtube.json'|'naslov'|'opis'|'reči'|null}}
+ */
+export function matchVideo(video, index, overrides) {
+  if (Object.hasOwn(overrides, video.id)) return { slug: overrides[video.id], how: 'mapa' };
+  const title = titleKey(video.title);
+  const description = titleKey(video.description);
+  const rules = [
+    ['youtube.json', (e) => e.videoId === video.id],
+    ['naslov', (e) => e.titles.includes(title)],
+    ['opis', (e) => e.descHeads.some((head) => description.startsWith(head))],
+  ];
+  for (const [how, matches] of rules) {
+    const hits = index.filter(matches);
+    if (hits.length === 1) return { slug: hits[0].slug, how };
+    if (hits.length > 1) return { slug: null, how: null };
+  }
+  const words = wordSet(title);
+  const [best, second] = index
+    .map((e) => ({ slug: e.slug, share: Math.max(0, ...e.titles.map((t) => wordShare(words, wordSet(t)))) }))
+    .sort((a, b) => b.share - a.share);
+  // 1 − 0,8 je u binarnom zapisu malo ispod 0,2, pa razmak ima toleranciju.
+  const clear = best && best.share >= WORDS_MIN && best.share - (second?.share ?? 0) >= WORDS_LEAD - 1e-9;
+  return clear ? { slug: best.slug, how: 'reči' } : { slug: null, how: null };
 }
 
 // ------------------------------------------------------------------ provera odgovora (spec 5.5)

@@ -15,7 +15,7 @@ ostatak `bot/run/`) i komandu `--check <dir>`. Claude čita spisak; provera cita
 
 ## Global Constraints
 
-- Redosled prepoznavanja, prvi pogodak važi: `bot/videos.json` (i `null`) → `episodes/<slug>/youtube.json` `video_id` → naslov tačno posle `titleKey` → početak opisa ≥ 60 znakova → udeo istih reči ≥ 0,6 i bar 0,2 ispred druge epizode.
+- Redosled prepoznavanja, prvi pogodak važi: `bot/videos.json` (i `null`) → `episodes/<slug>/youtube.json` `video_id` → naslov tačno posle `titleKey` → početak opisa ≥ 60 znakova → udeo istih reči ≥ 0,6, bar 3 zajedničke reči i bar 0,2 ispred druge epizode.
 - Pogodak je jedinstven slug; dva sluga = nema pogotka; prazan ključ (naslov samo od hashtagova i emodžija) ne poklapa ništa.
 - Naslovi epizode: `episode.json` `title`, svih 5 iz `publish.md`, svi iz svake sekcije `short/shorts.md`. Opisi: `publish.md` (`descriptionOf`) i prvi red posle `DESCRIPTION:` u svakoj sekciji `shorts.md`.
 - Reči za udeo: posle `titleKey`, duže od 2 slova; udeo = presek / manji od dva skupa.

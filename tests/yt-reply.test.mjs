@@ -17,6 +17,7 @@ import {
   windowStart, needsAllReplies, selectInbox,
   ytRequest, fetchThreads, fetchReplies, botChannelId, fetchTitles,
   scriptToNarration, timingToNarration, buildKb,
+  shortSections, episodeIndex, matchVideo,
   SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
   postReply, runPost, nextState,
   BOT_TOKEN_FILE, parseArgs, loadBotAuth, summaryLine, canExport, fetchCommand, postCommand, sealRun, checkSeal,
@@ -842,4 +843,139 @@ test('postCommand: neuspela objava se upiše u stanje, a izlaz je 1 da se prolaz
   const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
   assert.deepEqual(state.done.map((x) => [x.id, x.posted]), [['c1', false]]);
   assert.equal(state.last_ok_started_at, null);
+});
+
+// ------------------------------------------------------------------ prepoznavanje videa (dizajn 11. dec 2026, 5.1)
+
+/** Blok naslova i opisa kakav imaju i publish.md i svaka sekcija shorts.md. */
+const optionsBlock = ({ titles, description }) => [
+  'TITLE OPTIONS:', ...titles.map((t, i) => `${i + 1}. ${t} — the hook`), '',
+  'DESCRIPTION:', description, '', 'Chapters:', '0:00 Intro', '', 'HASHTAGS:', '#History', '',
+].join('\n');
+
+/** Epizoda na disku; `shorts` je niz sekcija za short/shorts.md. */
+function writeEpisode(root, slug, { episode = { title: slug }, publish, shorts, youtube } = {}) {
+  const dir = path.join(root, 'episodes', slug);
+  fs.mkdirSync(path.join(dir, 'short'), { recursive: true });
+  if (episode) fs.writeFileSync(path.join(dir, 'episode.json'), JSON.stringify(episode));
+  if (publish) fs.writeFileSync(path.join(dir, 'publish.md'), `# Publish\n\n${optionsBlock(publish)}`);
+  if (shorts) {
+    fs.writeFileSync(path.join(dir, 'short', 'shorts.md'), `# Shorts\n\n## Ruta do Shorta\n\nUvod.\n\n---\n\n${
+      shorts.map((s, i) => `## ${i + 1}. Short ${i + 1} (montaža)\n\n${optionsBlock(s)}`).join('\n---\n\n')}`);
+  }
+  if (youtube) fs.writeFileSync(path.join(dir, 'youtube.json'), JSON.stringify(youtube));
+}
+
+const EMU = {
+  episode: { title: 'The Great Emu War' },
+  publish: {
+    titles: ['Australia Sent Machine Guns Against Birds. Who Won?', 'An Army Went Home Twice'],
+    description: 'In 1932 Australia sent soldiers with machine guns to stop twenty thousand emus from eating the wheat.',
+  },
+  shorts: [
+    { titles: ['Ten Rounds for Every Bird'], description: 'The major counted his bullets and then he counted the birds, and the numbers did not look good at all.' },
+    {
+      titles: ['Why Did Australian Farmers Ask the Army for Machine Guns in 1932?', 'The Gun Jammed After a Dozen Birds'],
+      description: 'The farmers were veterans of the Great War, so they did not ask for help with fences. They asked for guns.\n\nFull story in the linked video.',
+    },
+  ],
+};
+
+/** Korpus od dve epizode bez zajedničkih reči u naslovima. */
+function twoEpisodes(t) {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', EMU);
+  writeEpisode(root, 'croesus', { episode: { title: 'Croesus and the Oracle' }, youtube: { video_id: 'CROESUSvid1' } });
+  return episodeIndex(root);
+}
+
+const video = (over = {}) => ({ id: 'NEWvideo001', title: 'Something Else Entirely', description: '', ...over });
+
+test('shortSections: tri sekcije greek-gods-part-4', () => {
+  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'episodes', 'greek-gods-part-4', 'short', 'shorts.md');
+  const s = shortSections(fs.readFileSync(file, 'utf8'));
+  assert.deepEqual(s.map((x) => x.titles.length), [5, 5, 5]);
+  assert.match(s[1].name, /Lanci koje niko ne vidi/);
+  assert.equal(s[2].titles[1], "Only Poseidon Did Not Laugh at Hephaestus's Net");
+  assert.match(s[0].description, /^Hephaestus was born lame, and Hera was ashamed of him\..* no other god knew he was alive\.$/);
+});
+
+test('episodeIndex: folder bez episode.json se preskače', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', EMU);
+  writeEpisode(root, 'samo-beleske', { episode: null, publish: EMU.publish });
+  assert.deepEqual(episodeIndex(root).map((e) => e.slug), ['emu-war']);
+});
+
+test('matchVideo: mapa pobeđuje youtube.json i naslov, a null znači „nije epizoda"', (t) => {
+  const index = twoEpisodes(t);
+  const v = video({ id: 'CROESUSvid1', title: 'Croesus and the Oracle' });
+  assert.deepEqual(matchVideo(v, index, { CROESUSvid1: 'emu-war' }), { slug: 'emu-war', how: 'mapa' });
+  assert.deepEqual(matchVideo(v, index, { CROESUSvid1: null }), { slug: null, how: 'mapa' });
+});
+
+test('matchVideo: ID iz youtube.json pobeđuje naslov druge epizode', (t) => {
+  const v = video({ id: 'CROESUSvid1', title: 'The Great Emu War' });
+  assert.deepEqual(matchVideo(v, twoEpisodes(t), {}), { slug: 'croesus', how: 'youtube.json' });
+});
+
+test('matchVideo: naslov iz episode.json, iz publish.md i iz druge sekcije shorts.md', (t) => {
+  const index = twoEpisodes(t);
+  for (const title of ['The Great Emu War', 'An Army Went Home Twice #history', 'The gun jammed after a dozen birds 😱 #shorts']) {
+    assert.deepEqual(matchVideo(video({ title }), index, {}), { slug: 'emu-war', how: 'naslov' }, title);
+  }
+});
+
+test('matchVideo: početak opisa videa i opisa Shorta', (t) => {
+  const index = twoEpisodes(t);
+  for (const description of [
+    `${EMU.publish.description}\n\nChapters:\n0:00 Intro`,
+    `${EMU.shorts[1].description}\n\n#emu #shorts`,
+  ]) assert.deepEqual(matchVideo(video({ description }), index, {}), { slug: 'emu-war', how: 'opis' });
+});
+
+test('matchVideo: opis kraći od 60 znakova ne poklapa (opšta rečenica stoji ispod više videa)', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', { publish: { titles: ['Birds Against an Army'], description: 'Full story on the channel.' } });
+  assert.deepEqual(matchVideo(video({ description: 'Full story on the channel.' }), episodeIndex(root), {}), { slug: null, how: null });
+});
+
+test('matchVideo: udeo reči hvata ručno izmenjen naslov', (t) => {
+  const v = video({ title: 'Why did Australian Farmers Ask the Army for Machine Guns Campaign in 1932' });
+  assert.deepEqual(matchVideo(v, twoEpisodes(t), {}), { slug: 'emu-war', how: 'reči' });
+});
+
+test('matchVideo: udeo reči traži 0,6 i bar 0,2 ispred druge epizode', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'titans', { episode: { title: 'Zeus Against the Titans of Crete' } });
+  writeEpisode(root, 'giants', { episode: { title: 'Zeus Against the Giants of Crete' } });
+  writeEpisode(root, 'croesus', { episode: { title: 'The Last Lydian King and the Oracle at Delphi' } });
+  const index = episodeIndex(root);
+  const slugFor = (title) => matchVideo(video({ title }), index, {}).slug;
+  assert.equal(slugFor('Zeus Against the Monsters of Crete'), null, '4/5 prema 4/5');
+  assert.equal(slugFor('Zeus Against the Titans of Crete Explained'), 'titans', '5/5 prema 4/5: tačno 0,2 je dovoljno');
+  assert.equal(slugFor('The Last Lydian Coin Hoard Found in Sardis'), null, '3/7 prema 1/5: ispod 0,6');
+});
+
+test('matchVideo: dve zajedničke reči nisu dokaz („The King …" nije The Substitute King)', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'substitute-king', { episode: { title: 'The Substitute King' } });
+  writeEpisode(root, 'emu-war', EMU);
+  const v = video({ title: "The King Who Gave Away So Much Gold That Cairo's Price Fell" });
+  assert.deepEqual(matchVideo(v, episodeIndex(root), {}), { slug: null, how: null });
+});
+
+test('matchVideo: dve epizode sa istim naslovom → nema pogotka, ni kad opis liči na jednu', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', EMU);
+  writeEpisode(root, 'emu-war-2', { episode: { title: 'The Great Emu War' } });
+  const v = video({ title: 'The Great Emu War', description: EMU.publish.description });
+  assert.deepEqual(matchVideo(v, episodeIndex(root), {}), { slug: null, how: null });
+});
+
+test('matchVideo: prazan ključ ne poklapa ništa', (t) => {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', EMU);
+  writeEpisode(root, 'bez-naslova', { episode: { title: '' }, publish: { titles: ['#shorts 😱'], description: '#history' } });
+  assert.deepEqual(matchVideo(video({ title: '#shorts 😱', description: '' }), episodeIndex(root), {}), { slug: null, how: null });
 });
