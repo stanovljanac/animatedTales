@@ -85,7 +85,7 @@ docs/
   PRD.md TECH.md DB.md AGENTS.md known_issues.md      (ovaj komplet)
 episodes/<slug>/   po jedna epizoda (vidi DB.md)
 analytics/    snimci kanala (snapshots/), map.json, idea-scan/ (uzorci pretrage); van gita: report.md, comments/, yt-analytics.json — yt-stats.mjs, idea-scan.mjs
-bot/          faq.md, rules.md, videos.json (bot za komentare, §5.13); van gita: run/, state.json (stanje na grani bot-state)
+bot/          faq.md, rules.md, videos.json (ručni izuzeci; bot za komentare, §5.13); van gita: run/, state.json (stanje na grani bot-state)
 .github/      workflows/yt-bot.yml (noćni posao bota)
 assets/       banner, logo, audio (nije u gitu: medij)
 .claude/      settings.json (dozvole) + skills/at-script, at-storyboard, at-qa, at-assemble
@@ -442,14 +442,16 @@ pohvala. Sve ostalo je tišina. Spec: `docs/superpowers/specs/2026-12-09-yt-comm
 **Tok posla:**
 1. Stanje `bot/state.json` sa grane `bot-state` (kad grane nema, prazno stanje).
 2. `--fetch`: niti iz prozora (`commentThreads.list`, do 5 stranica), dopuna niti kojoj fali deo odgovora
-   (`comments.list`), naslovi videa (`videos.list`). Filteri idu redom vreme → autor (glavni kanal, bot) → obrađen →
-   odgovoreno → zatvoreno. Izlaz je `bot/run/`: `inbox.json`, `kb/<slug>.md` (opis iz `publish.md`, narracija iz
+   (`comments.list`), naslov i opis videa (`videos.list`). Filteri idu redom vreme → autor (glavni kanal, bot) → obrađen →
+   odgovoreno → zatvoreno. Epizodu videa bot prepoznaje sam (schemas §8.1): `bot/videos.json` → `youtube.json` →
+   naslov → početak opisa → udeo reči. Spisak epizoda pravi iz liste otpremanja kanala (`playlistItems`, samo javni
+   dugi videi). Izlaz je `bot/run/`: `inbox.json`, `episodes.md`, `kb/<slug>.md` (opis iz `publish.md`, narracija iz
    `script.md` ili `timing.json`, `research.md`, `claims.json`), `meta.json` i HMAC pečat `seal.json`.
-3. `claude -p` radi u zasebnom privremenom folderu u kome su samo `bot/rules.md`, `bot/faq.md`, inbox i baza, pa piše
-   `outbox.json`. Kad je inbox prazan, korak se preskače.
+3. `claude -p` radi u zasebnom privremenom folderu u kome su samo `bot/rules.md`, `bot/faq.md`, inbox, spisak
+   epizoda i baza, pa piše `outbox.json`. Kad je inbox prazan, korak se preskače.
 4. `--post`: proverava pečat i ugovor outbox-a, pa svaki odgovor kroz `checkReply`. Uslovi: kategorija a–d, dužina
    (a/b do 400, c/d do 200 znakova), bez linka, `@` i niza nalik tokenu; za a i b citat od 20+ znakova doslovno iz baze
-   tog videa (a) ili iz `bot/faq.md` (b). Kod dodaje potpis i objavljuje (`comments.insert`), najviše 20 po prolazu.
+   tog videa (a) ili iz `bot/faq.md` ili `bot/run/episodes.md` (b). Kod dodaje potpis i objavljuje (`comments.insert`), najviše 20 po prolazu.
 5. Novo stanje ide na `bot-state`, osim u suvom hodu.
 
 **Prozor.** Počinje od `last_ok_started_at` poslednjeg potpuno uspešnog prolaza. Bez stanja je 24 h, a nikad više od 72 h.
@@ -463,14 +465,16 @@ prozor. Od duplih odgovora čuva `done`, poslednjih 1.000 ID-jeva sa `posted`.
 - `YT_BOT_CLIENT_ID`, `YT_BOT_CLIENT_SECRET` i `YT_BOT_REFRESH_TOKEN` dobijaju samo koraci `--fetch` i `--post`.
 - `CLAUDE_CODE_OAUTH_TOKEN` dobija samo Claude korak, a `GITHUB_TOKEN` samo push stanja.
 - Claude ne vidi YouTube tajne ni ostatak repoa: nema shell, mrežu ni Edit, a piše samo `bot/run/outbox.json`.
-- Inbox i bazu Claude ne može neprimećeno da promeni: ključ pečata je refresh token bota.
-- Token bota ide samo na `commentThreads`, `comments`, `channels` i `videos` (`YT_ENDPOINTS`).
-- Javni log nosi samo zbirne brojeve; Claude-ov tekst ide u `/dev/null`.
+- Inbox, spisak epizoda i bazu Claude ne može neprimećeno da promeni: ključ pečata je refresh token bota.
+- Token bota ide samo na `commentThreads`, `comments`, `channels`, `videos` i `playlistItems` (`YT_ENDPOINTS`).
+- Javni log nosi zbirne brojeve i ID i naslov neprepoznatog videa (javni podaci), nikad autora ni tekst komentara;
+  Claude-ov tekst ide u `/dev/null`.
 
-**Trošak.** Po prolazu najviše oko 1.010 jedinica od 10.000 dnevnih, koje dele i `yt-stats` i `yt-publish`:
+**Trošak.** Po prolazu najviše oko 1.015 jedinica od 10.000 dnevnih, koje dele i `yt-stats` i `yt-publish`:
 - `commentThreads.list`: 1 jedinica po stranici, najviše 5;
 - dopuna niti: 1 jedinica;
 - `videos.list`: 1 jedinica na 50 ID-jeva;
+- spisak epizoda: `playlistItems.list` i `videos.list`, oko 3 jedinice;
 - `comments.insert`: 50 jedinica po odgovoru.
 
 Claude se poziva jednom po noći kad ima komentara, iz Pro pretplate.
@@ -483,8 +487,13 @@ Claude se poziva jednom po noći kad ima komentara, iz Pro pretplate.
   `%LOCALAPPDATA%\AnimatedTales\yt-bot-token.json`, a `--login` odbija token glavnog kanala.
 - Tajna (vlasnik): `node tools/yt-reply.mjs --export-token | gh secret set YT_BOT_REFRESH_TOKEN`; alat piše samo u pipe.
 
-**Nova epizoda.** Bot zna o videu samo kroz `bot/videos.json` (AGENTS §4) i fajlove epizode na `main`. Video van mape
-dobija samo b, c ili d.
+**Nova epizoda** (11. dec 2026). Bot zna o videu kroz fajlove epizode na `main`, a nov video i Short prepoznaje sam.
+Zato se publish završava sa `node tools/yt-reply.mjs --check episodes/<slug>`, pa commit i push na `main` (AGENTS §4).
+`--check` je lokalan i bez mreže: ispisuje naslove po kojima bot prepoznaje video i svaki Short i šta fali u bazi
+znanja. BLOCKING (izlaz 1): nijedan naslov za prepoznavanje, ili fajlovi koje bot čita nisu komitovani i isti kao na
+`origin/main`. ADVISORY: nema `research.md`, nema `short/shorts.md`. Spisak epizoda se ne piše pri publishu: bot
+uzima samo ono što je javno, pa ne najavljuje video čija je objava odložena. Kad noćni log javi `neprepoznat video`,
+ID ide u `bot/videos.json` kao izuzetak. Neprepoznat video dobija samo b, c ili d.
 
 ## 6. Sistem provera
 

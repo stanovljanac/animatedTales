@@ -19,6 +19,7 @@ import {
   scriptToNarration, timingToNarration, buildKb,
   shortSections, episodeIndex, matchVideo,
   YT_ENDPOINTS, fetchUploads, episodesList, EPISODES_HEADER,
+  checkEpisode, formatCheck,
   SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
   postReply, runPost, nextState,
   BOT_TOKEN_FILE, parseArgs, loadBotAuth, summaryLine, canExport, fetchCommand, postCommand, sealRun, checkSeal,
@@ -589,6 +590,8 @@ test('parseArgs: komande, zastavice i podrazumevano stanje', () => {
   assert.equal(parseArgs(['--export-token']).cmd, 'export-token');
   assert.equal(parseArgs(['--help']).cmd, 'help');
   assert.equal(parseArgs(['-h']).cmd, 'help');
+  assert.deepEqual(parseArgs(['--check', 'episodes/emu-war']),
+    { cmd: 'check', dir: 'episodes/emu-war', dryRun: false, windowHours: null, state: 'bot/state.json', client: null, error: null });
 });
 
 test('parseArgs: greške', () => {
@@ -600,6 +603,8 @@ test('parseArgs: greške', () => {
   assert.match(parseArgs(['--fetch', '--post']).error, /jedna komanda/);
   assert.match(parseArgs(['--fetch', '--dry-run']).error, /--dry-run/);
   assert.match(parseArgs(['--post', '--window-hours', '2']).error, /--window-hours/);
+  assert.match(parseArgs(['--check']).error, /--check traži/);
+  assert.match(parseArgs(['--check', '--dry-run']).error, /--check traži/);
 });
 
 test('BOT_TOKEN_FILE: token bota je van repoa, pored ostalih tokena', () => {
@@ -1186,4 +1191,82 @@ test('--fetch pada kad kanal nema nijedan javan dug video (bot bi tvrdio da kana
   await assert.rejects(fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir: path.join(d, 'run'), statePath: path.join(d, 'state.json'),
     now: NOW, log: () => {}, env: {} }), /dug/);
   assert.equal(fs.existsSync(path.join(d, 'run')), false);
+});
+
+// ------------------------------------------------------------------ --check na kraju publisha (dizajn 11. dec 2026, 5.3)
+
+/** Lažan git: izlazni kodovi za ls-files i diff, uz zapis poziva. */
+function fakeGit({ tracked = 0, diff = 0 } = {}) {
+  const calls = [];
+  const git = (args) => {
+    calls.push(args);
+    return { code: { 'ls-files': tracked, diff }[args[0]] ?? 0, stdout: '' };
+  };
+  git.calls = calls;
+  return git;
+}
+
+/** emu-war sa svim izvorima baze znanja. */
+function fullEpisode(t, over = {}) {
+  const root = tmpDir(t);
+  writeEpisode(root, 'emu-war', { ...EMU, ...over });
+  const dir = path.join(root, 'episodes', 'emu-war');
+  fs.writeFileSync(path.join(dir, 'script.md'), 'In 1932 Australia sent soldiers with machine guns to defeat a bird.\n');
+  fs.writeFileSync(path.join(dir, 'research.md'), '# Research\n\nNotes.\n');
+  fs.writeFileSync(path.join(dir, 'claims.json'), JSON.stringify({ claims: [{ category: 'RECORD', text: 'The army went in 1932.' }] }));
+  return { root, dir };
+}
+
+test('checkEpisode: kompletna epizoda na main-u → bez blocking', (t) => {
+  const { root, dir } = fullEpisode(t);
+  const git = fakeGit();
+  const r = checkEpisode(dir, { root, git });
+  assert.deepEqual(r.titles, ['The Great Emu War', 'Australia Sent Machine Guns Against Birds. Who Won?', 'An Army Went Home Twice']);
+  assert.deepEqual(r.shorts, [
+    { name: '1. Short 1 (montaža)', titles: ['Ten Rounds for Every Bird'] },
+    { name: '2. Short 2 (montaža)', titles: ['Why Did Australian Farmers Ask the Army for Machine Guns in 1932?', 'The Gun Jammed After a Dozen Birds'] },
+  ]);
+  assert.deepEqual([r.missing, r.blocking, r.advisory], [[], [], []]);
+  const files = ['claims.json', 'episode.json', 'publish.md', 'research.md', 'script.md', 'short/shorts.md'].map((f) => `episodes/emu-war/${f}`);
+  assert.deepEqual(git.calls, [['ls-files', '--error-unmatch', '--', ...files], ['diff', '--quiet', 'origin/main', '--', ...files]]);
+});
+
+test('checkEpisode: bez naslova → blocking', (t) => {
+  const { root, dir } = fullEpisode(t, { episode: { title: '' }, publish: undefined, shorts: undefined });
+  const r = checkEpisode(dir, { root, git: fakeGit() });
+  assert.equal(r.blocking.length, 1);
+  assert.match(r.blocking[0], /nijedan naslov/);
+});
+
+test('checkEpisode: nije na origin/main → blocking (i kad fajl bota nije ni komitovan)', (t) => {
+  const { root, dir } = fullEpisode(t);
+  const diff = checkEpisode(dir, { root, git: fakeGit({ diff: 1 }) });
+  assert.equal(diff.blocking.length, 1);
+  assert.match(diff.blocking[0], /origin\/main/);
+  const untracked = checkEpisode(dir, { root, git: fakeGit({ tracked: 1 }) });
+  assert.equal(untracked.blocking.length, 1);
+  assert.match(untracked.blocking[0], /komitovan/);
+});
+
+test('checkEpisode: bez shorts.md i research.md → samo advisory', (t) => {
+  const { root, dir } = fullEpisode(t, { shorts: undefined });
+  fs.rmSync(path.join(dir, 'research.md'));
+  fs.rmSync(path.join(dir, 'short'), { recursive: true });
+  const r = checkEpisode(dir, { root, git: fakeGit() });
+  assert.deepEqual(r.blocking, []);
+  assert.deepEqual(r.missing, ['research.md']);
+  assert.equal(r.advisory.length, 2);
+  assert.match(r.advisory.join('\n'), /research\.md/);
+  assert.match(r.advisory.join('\n'), /shorts\.md/);
+});
+
+test('formatCheck: naslovi, Shortovi, baza, pa BLOCKING i ADVISORY', (t) => {
+  const { root, dir } = fullEpisode(t);
+  const ok = formatCheck(checkEpisode(dir, { root, git: fakeGit() }), 'episodes/emu-war');
+  assert.match(ok, /Australia Sent Machine Guns Against Birds\. Who Won\?/);
+  assert.match(ok, /1\. Short 1 \(montaža\)[\s\S]*Ten Rounds for Every Bird/);
+  assert.match(ok, /BLOCKING 0/);
+  const bad = formatCheck(checkEpisode(dir, { root, git: fakeGit({ diff: 1 }) }), 'episodes/emu-war');
+  assert.match(bad, /BLOCKING 1/);
+  assert.match(bad, /origin\/main/);
 });

@@ -12,6 +12,7 @@
 // Javni log nosi zbirne brojeve i ID i naslov neprepoznatog videa, a grana stanja ID-jeve komentara; nikad autora,
 // tekst komentara ni razlog.
 
+import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -793,23 +794,79 @@ export async function postCommand({ token, sealKey = null, fetch: f = fetch, roo
   return { code: r.failed ? 1 : 0, result: r };
 }
 
+// ------------------------------------------------------------------ --check na kraju publisha (dizajn 11. dec 2026, 5.3)
+
+/** Fajlovi epizode koje bot čita: indeks prepoznavanja (`episodeEntry`) i baza znanja (`buildKb`). */
+const BOT_FILES = ['claims.json', 'episode.json', 'publish.md', 'research.md', 'script.md', 'short/shorts.md', 'timing.json', 'youtube.json'];
+
+/**
+ * Šta će bot znati o epizodi, lokalno i bez mreže: naslovi po kojima prepoznaje video i svaki Short, šta fali u
+ * bazi znanja i da li su fajlovi koje bot čita komitovani i isti kao na `origin/main` (noćni posao čita samo
+ * main). Proverava se samo ono što bot čita, pa nekomitovan fajl koji mu ne treba ne zaustavlja publish.
+ * `origin/main` je lokalni ref; osvežava ga push.
+ * @param {(args: string[]) => {code: number, stdout: string}} o.git git u korenu repoa
+ */
+export function checkEpisode(dir, { root = ROOT, git }) {
+  const slug = path.basename(path.resolve(dir));
+  const publish = readIf(path.join(dir, 'publish.md')) ?? '';
+  const shorts = shortSections(readIf(path.join(dir, 'short', 'shorts.md')) ?? '');
+  const titles = [...new Set([readJsonIf(path.join(dir, 'episode.json'))?.title, ...parseTitles(publish).map((t) => t.title)])]
+    .filter((t) => titleKey(t));
+  const { missing } = buildKb(slug, { root, dir });
+  const blocking = [];
+  const advisory = [];
+  if (!episodeEntry(dir, slug).titles.length) {
+    blocking.push('nijedan naslov za prepoznavanje (episode.json, publish.md, short/shorts.md): bot ne bi prepoznao ni video ni Short');
+  }
+  const files = BOT_FILES.filter((f) => fs.existsSync(path.join(dir, f)))
+    .map((f) => path.relative(root, path.join(dir, f)).split(path.sep).join('/'));
+  if (git(['ls-files', '--error-unmatch', '--', ...files]).code !== 0) {
+    blocking.push('fajlovi koje bot čita nisu svi komitovani: commit, pa push na main');
+  } else if (git(['diff', '--quiet', 'origin/main', '--', ...files]).code !== 0) {
+    blocking.push('fajlovi koje bot čita nisu isti kao na origin/main: push na main (noćni posao čita samo main)');
+  }
+  if (missing.includes('research.md')) advisory.push('nema research.md: bot odgovara o priči samo iz opisa i narracije');
+  if (!shorts.length) advisory.push('nema short/shorts.md: Short se prepoznaje samo po opisu ili kao izuzetak u bot/videos.json');
+  return { titles, shorts: shorts.map(({ name, titles: t }) => ({ name, titles: t })), missing, blocking, advisory };
+}
+
+/** Ispis --check za vlasnika i agenta. */
+export function formatCheck(r, rel) {
+  const out = [`--check ${rel}: šta će bot znati`, '', 'Video, naslovi po kojima ga prepoznaje:'];
+  out.push(...(r.titles.length ? r.titles.map((t) => `  - ${t}`) : ['  (nijedan)']));
+  out.push('', 'Shortovi:');
+  if (!r.shorts.length) out.push('  (nema short/shorts.md)');
+  for (const s of r.shorts) out.push(`  ${s.name}`, ...s.titles.map((t) => `    - ${t}`));
+  out.push('', `Baza znanja: ${r.missing.length ? `nedostaje ${r.missing.join(', ')}` : 'svi izvori'}`);
+  out.push('', `BLOCKING ${r.blocking.length}`, ...r.blocking.map((b) => `  - ${b}`));
+  out.push(`ADVISORY ${r.advisory.length}`, ...r.advisory.map((a) => `  - ${a}`));
+  return out.join('\n');
+}
+
 // ------------------------------------------------------------------ CLI
 
 export const USAGE = `node tools/yt-reply.mjs --login [--client <client_secret_….json>]   prijava BOT naloga (jednom)
 node tools/yt-reply.mjs --fetch [--window-hours N] [--state bot/state.json]
 node tools/yt-reply.mjs --post [--dry-run] [--state bot/state.json]
 node tools/yt-reply.mjs --export-token | gh secret set YT_BOT_REFRESH_TOKEN
+node tools/yt-reply.mjs --check episodes/<slug>                  kraj publisha: šta će bot znati o epizodi
 Između --fetch i --post Claude prati bot/rules.md i piše bot/run/outbox.json. Spec: docs/superpowers/specs/2026-12-09-yt-comment-bot.md`;
 
 const COMMANDS = { '--login': 'login', '--fetch': 'fetch', '--post': 'post', '--export-token': 'export-token', '--help': 'help', '-h': 'help' };
 
-/** @returns {{cmd: string|null, dryRun: boolean, windowHours: number|null, state: string, client: string|null, error: string|null}} */
+/** @returns {{cmd: string|null, dir?: string, dryRun: boolean, windowHours: number|null, state: string, client: string|null, error: string|null}} */
 export function parseArgs(argv) {
   const a = { cmd: null, dryRun: false, windowHours: null, state: 'bot/state.json', client: null, error: null };
   for (let i = 0; i < argv.length && !a.error; i++) {
     const x = argv[i];
     const val = () => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) { a.error = `${x} traži vrednost`; return null; } return v; };
-    if (Object.hasOwn(COMMANDS, x)) {
+    if (x === '--check') {
+      if (a.cmd && a.cmd !== 'check') a.error = 'samo jedna komanda po pozivu';
+      a.cmd = 'check';
+      const v = argv[++i];
+      if (v === undefined || v.startsWith('--')) a.error = '--check traži putanju epizode (episodes/<slug>)';
+      else a.dir = v;
+    } else if (Object.hasOwn(COMMANDS, x)) {
       if (a.cmd && a.cmd !== COMMANDS[x]) a.error = 'samo jedna komanda po pozivu';
       else a.cmd = COMMANDS[x];
     } else if (x === '--dry-run') a.dryRun = true;
@@ -823,7 +880,7 @@ export function parseArgs(argv) {
     else a.error = `nepoznat argument: ${x}`;
   }
   if (a.error || a.cmd === 'help') return a;
-  if (!a.cmd) a.error = 'zadaj komandu: --fetch, --post, --login ili --export-token';
+  if (!a.cmd) a.error = 'zadaj komandu: --fetch, --post, --check, --login ili --export-token';
   else if (a.dryRun && a.cmd !== 'post') a.error = '--dry-run ide samo uz --post';
   else if (a.windowHours !== null && a.cmd !== 'fetch') a.error = '--window-hours ide samo uz --fetch';
   return a;
@@ -874,6 +931,17 @@ async function main(argv) {
     writeSecret(BOT_TOKEN_FILE, `${JSON.stringify(tok, null, 2)}\n`);
     console.log(`prijava bota sačuvana: ${BOT_TOKEN_FILE}\nbot kanal: ${id}`);
     return 0;
+  }
+  if (args.cmd === 'check') {
+    const dir = path.resolve(args.dir);
+    if (!fs.existsSync(path.join(dir, 'episode.json'))) { console.error(`${args.dir}: nije folder epizode (nema episode.json)`); return 2; }
+    const git = (a) => {
+      const r = spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' });
+      return { code: r.status ?? 1, stdout: r.stdout ?? '' };
+    };
+    const r = checkEpisode(dir, { root: ROOT, git });
+    console.log(formatCheck(r, path.relative(ROOT, dir).split(path.sep).join('/')));
+    return r.blocking.length ? 1 : 0;
   }
   if (args.cmd === 'export-token') {
     if (!canExport(process.stdout.isTTY)) {

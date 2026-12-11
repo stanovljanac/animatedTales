@@ -693,6 +693,11 @@ CHAPTERS:
 - Does every name tell the viewer what that part is about, without spoiling the ending?
 - Did `node tools/publish.mjs episodes/<slug>` pass, for both the chapters and the titles?
 
+BOT (at the very end, after the Shorts in `short/shorts.md`):
+
+- Does `node tools/yt-reply.mjs --check episodes/<slug>` list the video's titles and every Short's titles, with BLOCKING 0
+  after the commit and the push to `main`? The comment bot reads only `main` (docs/TECH.md §5.13).
+
 DESCRIPTION:
 
 - Does the first sentence create curiosity?

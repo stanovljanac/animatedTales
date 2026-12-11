@@ -6,10 +6,10 @@
 # - yt-reply.mjs (čitanje i objava) vidi samo YT_BOT_* tajne; Claude vidi samo CLAUDE_CODE_OAUTH_TOKEN; push stanja
 #   jedini dobija GITHUB_TOKEN. Nijedna tajna nije na nivou posla.
 # - Claude radi u zasebnom folderu u kome postoje samo bot/rules.md, bot/faq.md, inbox, spisak epizoda i baza
-#   znanja. Claude Code čita unutar radnog foldera bez pitanja u svakom režimu, a zabrana ne može da napravi izuzetak za bot/ (deny
-#   pobeđuje allow), pa se „čita samo bot/" postiže folderom; čitanje van foldera u dontAsk režimu je odbijeno
-#   (dokumentacija Claude Code-a, 10. dec 2026). Iz foldera se vraća samo outbox.json; inbox i bazu u repou čuva
-#   HMAC pečat iz --fetch.
+#   znanja. Claude Code čita unutar radnog foldera bez pitanja u svakom režimu, a zabrana ne može da napravi
+#   izuzetak za bot/ (deny pobeđuje allow), pa se „čita samo bot/" postiže folderom; čitanje van foldera u dontAsk
+#   režimu je odbijeno (dokumentacija Claude Code-a, 10. dec 2026). Iz foldera se vraća samo outbox.json; inbox,
+#   spisak epizoda i bazu u repou čuva HMAC pečat iz --fetch.
 # - Ulazi ručnog pokretanja ulaze u skripte samo kroz env, nikad kao izraz u run:.
 # - Javni log: zbirni brojevi iz yt-reply.mjs i ID i naslov neprepoznatog videa; Claude-ov tekst ide u /dev/null.
 
