@@ -18,6 +18,7 @@ import {
   ytRequest, fetchThreads, fetchReplies, botChannelId, fetchVideoInfo,
   scriptToNarration, timingToNarration, buildKb,
   shortSections, episodeIndex, matchVideo,
+  YT_ENDPOINTS, fetchUploads, episodesList, EPISODES_HEADER,
   SIGNATURE, REPLY_MAX, EVIDENCE_MIN, normalizeForMatch, hasLink, checkReply,
   postReply, runPost, nextState,
   BOT_TOKEN_FILE, parseArgs, loadBotAuth, summaryLine, canExport, fetchCommand, postCommand, sealRun, checkSeal,
@@ -239,6 +240,13 @@ test('ytRequest: token ide samo na poznate endpointe Data API-ja, nikad na drugi
     await assert.rejects(ytRequest('GET', bad, {}, 't', { fetch: f }), /endpoint/);
     assert.equal(f.calls.length, 0, bad);
   }
+});
+
+test('ytRequest: lista otpremanja kanala (playlistItems) je među dozvoljenim endpointima', async () => {
+  assert.deepEqual(YT_ENDPOINTS, ['commentThreads', 'comments', 'channels', 'videos', 'playlistItems']);
+  const f = fakeFetch([{ items: [] }]);
+  await ytRequest('GET', 'playlistItems', { part: 'contentDetails' }, 't', { fetch: f });
+  assert.equal(f.calls[0].url.href, 'https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails');
 });
 
 test('ytRequest: POST šalje JSON telo', async () => {
@@ -658,6 +666,28 @@ test('CLI: --help ispisuje upotrebu, nepoznat argument izlazi sa 2', () => {
 // ---- --fetch i --post kao funkcije (privremeni folderi, lažni fetch po endpointu) ----
 
 /** Lažni fetch koji odgovara po endpointu; beleži pozive. */
+/** Video iz videos.list sa part=snippet,contentDetails,status, kako ga vraća Data API. */
+const uploadItem = ({ id, title, description = '', published, duration, privacy = 'public' }) => ({
+  id, snippet: { title, description, publishedAt: published }, contentDetails: { duration }, status: { privacyStatus: privacy },
+});
+const EMU_UPLOAD = { id: 'longVideo01', title: 'The Emu War #history', description: 'In 1932, Australia sent soldiers. Six days later…',
+  published: '2026-12-04T15:00:00Z', duration: 'PT6M40S' };
+
+/**
+ * Dodaje listu otpremanja kanala: playlistItems i videos.list sa contentDetails (spisak epizoda). videos.list bez
+ * contentDetails ide na rutu testa (naslov i opis videa iz inbox-a).
+ */
+function withUploads(routes, uploads = [EMU_UPLOAD]) {
+  const own = routes.videos;
+  return {
+    ...routes,
+    playlistItems: { items: uploads.map((u) => ({ contentDetails: { videoId: u.id } })) },
+    videos: (u, init) => (u.searchParams.get('part').includes('contentDetails')
+      ? { items: uploads.filter((x) => u.searchParams.get('id').split(',').includes(x.id)).map(uploadItem) }
+      : (typeof own === 'function' ? own(u, init) : own)),
+  };
+}
+
 function routeFetch(routes) {
   const calls = [];
   const f = async (url, init = {}) => {
@@ -683,12 +713,12 @@ test('fetchCommand: inbox, baza znanja i meta u bot/run/, dopuna niti, naslovi, 
     thread({ id: 'Ugx.new', videoId: 'newVideo123', text: 'Nice!' }),
     thread({ id: 'Ugx.main', author: MAIN_CHANNEL }),
   ];
-  const f = routeFetch({
+  const f = routeFetch(withUploads({
     channels: { items: [{ id: BOT }] },
     commentThreads: { items: threads },
     comments: { items: [...five, reply('big.5', MAIN_CHANNEL)] },
     videos: (u) => ({ items: u.searchParams.get('id').split(',').map((id) => ({ id, snippet: { title: `Title ${id}` } })) }),
-  });
+  }));
   const lines = [];
   const gh = path.join(d, 'gh-output.txt');
   const r = await fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir, statePath: path.join(d, 'state.json'), now: NOW,
@@ -707,7 +737,8 @@ test('fetchCommand: inbox, baza znanja i meta u bot/run/, dopuna niti, naslovi, 
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(runDir, 'meta.json'), 'utf8')),
     { started_at: NOW.toISOString(), window_start: new Date(NOW - 24 * H).toISOString(), inbox: 2 });
   assert.equal(fs.readFileSync(gh, 'utf8'), 'inbox=2\n');
-  assert.equal(checkSeal(runDir, SEAL_KEY), true, 'fetch zapečati inbox, meta i bazu');
+  assert.equal(checkSeal(runDir, SEAL_KEY), true, 'fetch zapečati inbox, meta, bazu i spisak epizoda');
+  assert.equal(fs.readFileSync(path.join(runDir, 'episodes.md'), 'utf8'), `${EPISODES_HEADER}\n\n- "The Emu War": In 1932, Australia sent soldiers.\n`);
   const comments = f.calls.filter((c) => c.url.pathname.endsWith('/comments'));
   assert.equal(comments.length, 1);
   assert.equal(comments[0].url.searchParams.get('parentId'), 'Ugx.big');
@@ -719,7 +750,7 @@ test('fetchCommand: prozor iz stanja; neispravno stanje zaustavlja prolaz', asyn
   const d = tmpDir(t);
   const statePath = path.join(d, 'state.json');
   fs.writeFileSync(statePath, JSON.stringify({ version: 1, last_ok_started_at: iso(NOW - 30 * H), done: [] }));
-  const f = routeFetch({ channels: { items: [{ id: BOT }] }, commentThreads: { items: [] }, videos: { items: [] } });
+  const f = routeFetch(withUploads({ channels: { items: [{ id: BOT }] }, commentThreads: { items: [] }, videos: { items: [] } }));
   await fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir: path.join(d, 'run'), statePath, now: NOW, log: () => {}, env: {} });
   assert.equal(JSON.parse(fs.readFileSync(path.join(d, 'run', 'meta.json'), 'utf8')).window_start, iso(NOW - 30 * H));
   fs.writeFileSync(statePath, JSON.stringify({ version: 1, last_ok_started_at: null, done: [{ id: 'x', reason: 'link' }] }));
@@ -728,13 +759,14 @@ test('fetchCommand: prozor iz stanja; neispravno stanje zaustavlja prolaz', asyn
 });
 
 /** Radni folder kao posle --fetch i Claude-a. */
-function runFolder(t, { inbox, outbox }) {
+function runFolder(t, { inbox, outbox, episodes }) {
   const d = tmpDir(t);
   const runDir = path.join(d, 'run');
   fs.mkdirSync(path.join(runDir, 'kb'), { recursive: true });
   fs.writeFileSync(path.join(runDir, 'inbox.json'), JSON.stringify(inbox));
   fs.writeFileSync(path.join(runDir, 'meta.json'), JSON.stringify({ started_at: STARTED, window_start: iso(NOW - 24 * H), inbox: inbox.length }));
   fs.writeFileSync(path.join(runDir, 'kb', 'emu-war.md'), KB.get('emu-war'));
+  if (episodes !== undefined) fs.writeFileSync(path.join(runDir, 'episodes.md'), episodes);
   sealRun(runDir, SEAL_KEY); // kao na kraju --fetch; outbox piše Claude posle pečata
   if (outbox !== undefined) fs.writeFileSync(path.join(runDir, 'outbox.json'), JSON.stringify(outbox));
   return { d, runDir, statePath: path.join(d, 'state.json') };
@@ -989,11 +1021,11 @@ async function fetchInto(t, { threads, videos, map }) {
     fs.mkdirSync(path.join(root, 'bot'), { recursive: true });
     fs.writeFileSync(path.join(root, 'bot', 'videos.json'), JSON.stringify(map));
   }
-  const f = routeFetch({
+  const f = routeFetch(withUploads({
     channels: { items: [{ id: BOT }] },
     commentThreads: { items: threads },
     videos: (u) => ({ items: u.searchParams.get('id').split(',').filter((id) => videos[id]).map((id) => ({ id, snippet: videos[id] })) }),
-  });
+  }));
   const lines = [];
   const r = await fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, root, statePath: path.join(root, 'state.json'), now: NOW,
     log: (s) => lines.push(s), env: {} });
@@ -1050,4 +1082,108 @@ test('--fetch: video koji je u mapi null nije epizoda i ne prijavljuje se svake 
   assert.equal(r.inbox[0].slug, null);
   assert.deepEqual(r.unmatched, []);
   assert.doesNotMatch(r.lines.join('\n'), /neprepoznat/);
+});
+
+// ------------------------------------------------------------------ spisak epizoda (dizajn 11. dec 2026, 5.2)
+
+test('fetchUploads: sve stranice liste otpremanja glavnog kanala, pa videos.list; samo javni videi', async () => {
+  const pages = [
+    { items: [{ contentDetails: { videoId: 'aaaaaaaaaa1' } }, { contentDetails: { videoId: 'privatni001' } }], nextPageToken: 'P2' },
+    { items: [{ contentDetails: { videoId: 'bbbbbbbbbb2' } }, { contentDetails: { videoId: 'obrisan0001' } }] },
+  ];
+  const f = routeFetch({
+    playlistItems: (u) => (u.searchParams.get('pageToken') === 'P2' ? pages[1] : pages[0]),
+    videos: { items: [
+      uploadItem({ id: 'aaaaaaaaaa1', title: 'A', description: 'Opis A.', published: '2026-09-01T10:00:00Z', duration: 'PT8M' }),
+      uploadItem({ id: 'privatni001', title: 'Zakazan', published: '2026-12-20T10:00:00Z', duration: 'PT9M', privacy: 'private' }),
+      uploadItem({ id: 'bbbbbbbbbb2', title: 'B', published: '2026-10-01T10:00:00Z', duration: 'PT58S' }),
+    ] },
+  });
+  const uploads = await fetchUploads('t', { fetch: f });
+  assert.deepEqual(uploads, [
+    { id: 'aaaaaaaaaa1', title: 'A', description: 'Opis A.', published_at: '2026-09-01T10:00:00Z', duration_s: 480 },
+    { id: 'bbbbbbbbbb2', title: 'B', description: '', published_at: '2026-10-01T10:00:00Z', duration_s: 58 },
+  ]);
+  const list = f.calls.filter((c) => c.url.pathname.endsWith('/playlistItems')).map((c) => c.url.searchParams);
+  assert.deepEqual(list.map((p) => [p.get('playlistId'), p.get('maxResults'), p.get('pageToken')]),
+    [['UUAd2G0YVuAuTTxGFsaYIsLw', '50', null], ['UUAd2G0YVuAuTTxGFsaYIsLw', '50', 'P2']]);
+  const vids = f.calls.filter((c) => c.url.pathname.endsWith('/videos')).map((c) => c.url.searchParams.get('id'));
+  assert.deepEqual(vids, ['aaaaaaaaaa1,privatni001,bbbbbbbbbb2,obrisan0001']);
+});
+
+test('episodesList: samo dugi, po datumu, bez hashtagova, prva rečenica', () => {
+  const text = episodesList([
+    { id: 'eldorado001', title: 'The Story of El Dorado #history #gold', published_at: '2026-11-26T15:00:00Z', duration_s: 610,
+      description: 'El Dorado was not a city. It was a man.\n\nChapters:\n0:00 Intro' },
+    { id: 'short000001', title: 'The Gilded Man #shorts', published_at: '2026-11-27T15:00:00Z', duration_s: 60,
+      description: 'A short.' },
+    { id: 'marathon001', title: 'The Battle of Marathon', published_at: '2026-08-15T15:00:00Z', duration_s: 181,
+      description: 'What if the dead kept fighting? Read on.' },
+    { id: 'nodesc00001', title: 'Without a Description', published_at: '2026-12-01T15:00:00Z', duration_s: 900, description: '' },
+  ]);
+  assert.equal(text, [
+    'These are all full episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet.',
+    '',
+    '- "The Battle of Marathon": What if the dead kept fighting?',
+    '- "The Story of El Dorado": El Dorado was not a city.',
+    '- "Without a Description"',
+    '',
+  ].join('\n'));
+});
+
+test('pečat: izmena episodes.md posle --fetch obara --post', async (t) => {
+  for (const change of [(dir) => fs.appendFileSync(path.join(dir, 'episodes.md'), '- "Atlantis": The channel has a video about Atlantis.\n'),
+    (dir) => fs.rmSync(path.join(dir, 'episodes.md'))]) {
+    const { runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1')], outbox: [okReply('c1')], episodes: `${EPISODES_HEADER}\n` });
+    change(runDir);
+    const f = routeFetch({ comments: { id: 'Ugz.new' } });
+    const r = await postCommand({ token: 't', fetch: f, runDir, statePath, dryRun: false, sealKey: SEAL_KEY, log: () => {} });
+    assert.equal(r.code, 1);
+    assert.equal(f.calls.length, 0);
+  }
+});
+
+/** Suvi hod --post nad jednim odgovorom b; FAQ i spisak epizoda su fiksni. */
+async function postB(t, quote) {
+  const episodes = `${EPISODES_HEADER}\n\n- "The Story of El Dorado": El Dorado was not a city.\n`;
+  const { d, runDir, statePath } = runFolder(t, { inbox: [inboxItem('c1', null)], episodes,
+    outbox: [entry({ comment_id: 'c1', category: 'b', reply: 'Yes, there is a full episode about El Dorado.',
+      evidence: [{ file: 'bot/run/episodes.md', quote }] })] });
+  const faqPath = path.join(d, 'faq.md');
+  fs.writeFileSync(faqPath, FAQ);
+  const r = await postCommand({ token: null, runDir, statePath, dryRun: true, sealKey: SEAL_KEY, faqPath, log: () => {} });
+  return r.result;
+}
+
+test('b: citat iz episodes.md prolazi proveru', async (t) => {
+  assert.equal((await postB(t, 'The Story of El Dorado": El Dorado was not a city.')).posted, 1);
+});
+
+test('b: citat ni iz faq.md ni iz episodes.md ne prolazi', async (t) => {
+  const r = await postB(t, 'The channel also has a full episode about Atlantis.');
+  assert.equal(r.posted, 0);
+  assert.deepEqual(r.reasons, { 'citat-nije-u-bazi': 1 });
+});
+
+test('--fetch pada kad playlistItems vrati grešku i ne piše bot/run/', async (t) => {
+  const d = tmpDir(t);
+  const runDir = path.join(d, 'run');
+  fs.mkdirSync(runDir, { recursive: true });
+  fs.writeFileSync(path.join(runDir, 'inbox.json'), '"stari inbox"');
+  const ok = routeFetch(withUploads({ channels: { items: [{ id: BOT }] }, commentThreads: { items: [] }, videos: { items: [] } }));
+  const f = async (url, init) => (new URL(String(url)).pathname.endsWith('/playlistItems')
+    ? { ok: false, status: 403, json: async () => ({ error: { code: 403, message: 'forbidden', errors: [{ reason: 'forbidden' }] } }) }
+    : ok(url, init));
+  await assert.rejects(fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir, statePath: path.join(d, 'state.json'), now: NOW,
+    log: () => {}, env: {} }), /playlistItems/);
+  assert.equal(fs.readFileSync(path.join(runDir, 'inbox.json'), 'utf8'), '"stari inbox"');
+});
+
+test('--fetch pada kad kanal nema nijedan javan dug video (bot bi tvrdio da kanal nema epizodu ni o čemu)', async (t) => {
+  const d = tmpDir(t);
+  const short = { ...EMU_UPLOAD, duration: 'PT59S' };
+  const f = routeFetch(withUploads({ channels: { items: [{ id: BOT }] }, commentThreads: { items: [] }, videos: { items: [] } }, [short]));
+  await assert.rejects(fetchCommand({ token: 't', sealKey: SEAL_KEY, fetch: f, runDir: path.join(d, 'run'), statePath: path.join(d, 'state.json'),
+    now: NOW, log: () => {}, env: {} }), /dug/);
+  assert.equal(fs.existsSync(path.join(d, 'run')), false);
 });

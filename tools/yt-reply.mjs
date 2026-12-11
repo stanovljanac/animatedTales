@@ -23,8 +23,8 @@ import { CHANNEL, descriptionOf } from './medium.mjs';
 import { parseTitles } from './publish.mjs';
 import { PUBLISH_SCOPES } from './yt-publish.mjs';
 import {
-  API, APP_DIR, CLIENT_FILE, OAUTH_HELP, ROOT, accessToken, apiErrorMessage, errorReason, loadClient, login, parseClient,
-  writeSecret,
+  API, APP_DIR, CLIENT_FILE, OAUTH_HELP, ROOT, SHORT_MAX_S, accessToken, apiErrorMessage, errorReason, loadClient, login,
+  parseClient, parseDuration, writeSecret,
 } from './yt-stats.mjs';
 
 // ------------------------------------------------------------------ konstante prolaza
@@ -118,8 +118,11 @@ export function selectInbox(threads, ctx, repliesById = new Map()) {
 
 // ------------------------------------------------------------------ YouTube Data API (spec 5.2)
 
-/** Jedini endpointi koje bot zove: čitanje niti, odgovora, svog kanala i naslova; upis odgovora. */
-export const YT_ENDPOINTS = ['commentThreads', 'comments', 'channels', 'videos'];
+/**
+ * Jedini endpointi koje bot zove: čitanje niti, odgovora, svog kanala, naslova i liste otpremanja kanala
+ * (spisak epizoda, 11. dec 2026); upis odgovora.
+ */
+export const YT_ENDPOINTS = ['commentThreads', 'comments', 'channels', 'videos', 'playlistItems'];
 
 /**
  * Jedan poziv Data API-ja sa OAuth tokenom bot naloga (zaglavlje `Authorization`, nikad ključ u URL-u,
@@ -209,6 +212,63 @@ export async function fetchVideoInfo(ids, token, { fetch: f = fetch } = {}) {
     for (const v of res.items ?? []) info[v.id] = { title: v.snippet?.title ?? '', description: v.snippet?.description ?? '' };
   }
   return info;
+}
+
+/** Lista otpremanja kanala ima ID kanala sa „UU" umesto „UC"; tako ne treba poziv channels.list. */
+const UPLOADS_PLAYLIST = `UU${MAIN_CHANNEL.slice(2)}`;
+/** Zaštita od beskonačnog listanja: 20 stranica po 50 je hiljadu videa. */
+const UPLOAD_PAGES = 20;
+
+/**
+ * Javni videi glavnog kanala (dizajn 11. dec 2026, 5.2): lista otpremanja, pa naslov, opis, datum i trajanje
+ * iz videos.list. Bot nije vlasnik kanala, pa privatne i zakazane ne vidi (provereno uživo 11. dec: 45 od 45
+ * javnih); `privacyStatus` se ipak proverava, jer spisak ne sme da najavi video koji još nije javan.
+ * Oko 3 jedinice po prolazu.
+ * @returns {Promise<{id: string, title: string, description: string, published_at: string, duration_s: number|null}[]>}
+ */
+export async function fetchUploads(token, { fetch: f = fetch } = {}) {
+  const ids = [];
+  let pageToken;
+  for (let p = 0; p < UPLOAD_PAGES; p++) {
+    const res = await ytRequest('GET', 'playlistItems', {
+      part: 'contentDetails', playlistId: UPLOADS_PLAYLIST, maxResults: 50, pageToken,
+    }, token, { fetch: f });
+    ids.push(...(res.items ?? []).map((i) => i.contentDetails?.videoId).filter(Boolean));
+    pageToken = res.nextPageToken;
+    if (!pageToken) break;
+  }
+  const out = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const res = await ytRequest('GET', 'videos', { part: 'snippet,contentDetails,status', id: ids.slice(i, i + 50).join(','), maxResults: 50 },
+      token, { fetch: f });
+    for (const v of res.items ?? []) {
+      if (v.status?.privacyStatus !== 'public') continue;
+      out.push({ id: v.id, title: v.snippet?.title ?? '', description: v.snippet?.description ?? '',
+        published_at: v.snippet?.publishedAt ?? '', duration_s: parseDuration(v.contentDetails?.duration) });
+    }
+  }
+  return out;
+}
+
+/** Tačan tekst zaglavlja: Claude po njemu sme da kaže da kanal nema epizodu o temi koje nema na spisku. */
+export const EPISODES_HEADER = 'These are all full episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet.';
+
+/**
+ * `bot/run/episodes.md`: dugi videi kanala po datumu objave, svaki sa naslovom (bez hashtagova) i prvom rečenicom
+ * opisa. Pravi se svake noći iz kanala, a ne pri publishu: tako bot zna samo za ono što je stvarno javno, i ne
+ * najavljuje video čija je objava odložena. Shortovi ne ulaze, jer nisu cele epizode.
+ */
+export function episodesList(uploads) {
+  const lines = uploads.filter((u) => u.duration_s > SHORT_MAX_S)
+    .sort((a, b) => String(a.published_at).localeCompare(String(b.published_at)))
+    .map((u) => {
+      const title = safeLine(String(u.title).replace(/#[\p{L}\p{N}_]+/gu, ' '));
+      // Prva rečenica prvog pasusa; opis bez tačke daje ceo pasus (safeLine ga skraćuje).
+      const paragraph = String(u.description).trim().split('\n')[0];
+      const sentence = safeLine(paragraph.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? paragraph, 300);
+      return sentence ? `- "${title}": ${sentence}` : `- "${title}"`;
+    });
+  return `${EPISODES_HEADER}\n\n${lines.join('\n')}\n`;
 }
 
 // ------------------------------------------------------------------ baza znanja po epizodi (spec 5.4)
@@ -571,7 +631,7 @@ function readVideos(root) {
 const SEAL_FILE = 'seal.json';
 
 /**
- * HMAC nad inbox.json, meta.json i svim fajlovima u kb/ (po imenu); nov ili nestao fajl menja potpis. Svako
+ * HMAC nad inbox.json, meta.json, episodes.md i svim fajlovima u kb/ (po imenu); nov ili nestao fajl menja potpis. Svako
  * ime i svaki sadržaj nosi prefiks dužine (8 bajtova), pa spajanje dva fajla ne može da da isti niz bajtova
  * kao pre (okvir samo od \0 je to dozvoljavao; bezbednosna provera, 10. dec). Nepostojeći fajl ima dužinu -1.
  */
@@ -585,7 +645,7 @@ function runDigest(runDir, key) {
   };
   const kbDir = path.join(runDir, 'kb');
   const kb = fs.existsSync(kbDir) ? fs.readdirSync(kbDir).sort().map((n) => `kb/${n}`) : [];
-  for (const rel of ['inbox.json', 'meta.json', ...kb]) {
+  for (const rel of ['inbox.json', 'meta.json', 'episodes.md', ...kb]) {
     const file = path.join(runDir, rel);
     frame(Buffer.from(rel, 'utf8'));
     frame(fs.existsSync(file) ? fs.readFileSync(file) : null);
@@ -661,10 +721,15 @@ export async function fetchCommand({ token, sealKey, fetch: f = fetch, root = RO
   const { inbox, counts } = selectInbox(threads, { ...ctx, videos, titles }, repliesById);
   const errs = botInboxErrors(inbox);
   if (errs.length) throw new Error(`inbox ne prolazi ugovor (schemas.md §8.2): ${errs.length} grešaka`);
+  // Pre brisanja bot/run/: greška ovde ostavlja prethodni prolaz netaknut. Prazan spisak je greška, a ne
+  // prazan kanal: po njemu bi bot svakome rekao da kanal nema epizodu o temi.
+  const episodes = episodesList(await fetchUploads(token, { fetch: f }));
+  if (episodes.trimEnd() === EPISODES_HEADER) throw new Error('lista otpremanja kanala nema nijedan javan dug video — spisak epizoda se ne piše');
 
   fs.rmSync(runDir, { recursive: true, force: true });
   fs.mkdirSync(path.join(runDir, 'kb'), { recursive: true });
   writeJson(path.join(runDir, 'inbox.json'), inbox);
+  fs.writeFileSync(path.join(runDir, 'episodes.md'), episodes);
   for (const slug of new Set(inbox.map((i) => i.slug).filter(Boolean))) {
     fs.writeFileSync(path.join(runDir, 'kb', `${slug}.md`), buildKb(slug, { root }).text);
   }
@@ -715,7 +780,9 @@ export async function postCommand({ token, sealKey = null, fetch: f = fetch, roo
     const kb = path.join(runDir, 'kb', `${slug}.md`);
     if (fs.existsSync(kb)) kbBySlug.set(slug, fs.readFileSync(kb, 'utf8'));
   }
-  const faq = fs.existsSync(faqPath) ? fs.readFileSync(faqPath, 'utf8') : '';
+  // Odgovor b se dokazuje iz FAQ-a ili iz spiska epizoda koji je --fetch napravio iz kanala (i zapečatio).
+  const episodesPath = path.join(runDir, 'episodes.md');
+  const faq = [faqPath, episodesPath].filter((p) => fs.existsSync(p)).map((p) => fs.readFileSync(p, 'utf8')).join('\n\n');
   const r = await runPost({ inbox, outbox, kbBySlug, faq, state, token, fetch: f, dryRun, startedAt: meta.started_at, log });
   if (!dryRun) {
     const errs = botStateErrors(r.state);

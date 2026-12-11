@@ -1538,8 +1538,9 @@ proverava `tests/check-fixtures.mjs`. Svi ugovori su **zatvoreni**: nepoznato po
 | `bot/faq.md`, `bot/rules.md` | agent, ručno | Claude | `main`, komituje se |
 | `bot/run/inbox.json` | `--fetch` | Claude, `--post` | nikad se ne komituje (`.gitignore`) |
 | `bot/run/kb/<slug>.md` | `--fetch` (generisano, ne menja se) | Claude, `--post` | nikad se ne komituje |
+| `bot/run/episodes.md` | `--fetch` (javni dugi videi kanala, od 11. dec 2026) | Claude, `--post` (citat za b) | nikad se ne komituje |
 | `bot/run/meta.json` | `--fetch` (`started_at` prolaza) | `--post` | nikad se ne komituje |
-| `bot/run/seal.json` | `--fetch` (`{hmac}` nad inbox, meta i `kb/`) | `--post` (bez poklapanja nema objave) | nikad se ne komituje |
+| `bot/run/seal.json` | `--fetch` (`{hmac}` nad inbox, meta, `episodes.md` i `kb/`) | `--post` (bez poklapanja nema objave) | nikad se ne komituje |
 | `bot/run/outbox.json` | Claude | `--post` | nikad se ne komituje |
 | `bot/state.json` | `--post` | `--fetch` | grana `bot-state` (javna), nikad `main` |
 
@@ -1562,6 +1563,14 @@ Redom, i prvo pravilo koje nešto nađe odlučuje:
 Kad pravilo nađe dve epizode, ne bira se nijedna: pogrešan spoj daje netačan javni odgovor, a neprepoznat video
 samo tišinu. Komentar na videu koji je `null` ili neprepoznat sme da dobije samo odgovor b, c ili d, a log
 neprepoznat video navodi ID-jem i naslovom, da se upiše izuzetak.
+
+### 8.1a `bot/run/episodes.md`
+
+Spisak celih epizoda koji `--fetch` pravi svake noći iz liste otpremanja kanala (`playlistItems`, pa `videos.list`):
+samo javni videi duži od 180 s, po datumu objave. Prvi red je tačno zaglavlje `EPISODES_HEADER` („These are all full
+episodes on the channel. If a topic is not on this list, the channel has no full episode about it yet."), pa prazan red,
+pa po red `- "<naslov bez hashtagova>": <prva rečenica opisa>`. Kad lista nema nijedan javan dug video ili API vrati
+grešku, `--fetch` pada pre brisanja `bot/run/`: bez spiska bot ne sme da tvrdi da kanal nema video o nečemu.
 
 ### 8.2 `bot/run/inbox.json`
 
@@ -1589,7 +1598,7 @@ Niz, po jedna stavka za svaki komentar iz inbox-a, `comment_id` jedinstven:
 | `decision` | `reply` · `skip` | |
 | `category` | `a` · `b` · `c` · `d` · `other` | a epizoda, b FAQ, c zahtev za temu, d pohvala; `other` je tišina |
 | `reply` | string | tekst bez potpisa (potpis dodaje kod); prazan tačno kad je `skip` |
-| `evidence` | `{file, quote}[]` | za a i b doslovan citat iz `kb/<slug>.md` ili `faq.md`; inače `[]` |
+| `evidence` | `{file, quote}[]` | za a doslovan citat iz `kb/<slug>.md`, za b iz `faq.md` ili `bot/run/episodes.md`; inače `[]` |
 | `reason` | string | kratko obrazloženje; ostaje u `bot/run/`, nikad u logu ni na grani stanja |
 
 ### 8.4 `bot/state.json`
@@ -1610,6 +1619,6 @@ svake objave; Claude ne može da ga zaobiđe sadržajem outbox-a.
 
 **3. Claude korak nema ni YouTube tajne ni `GITHUB_TOKEN`**; `--fetch` i `--post` nemaju Claude token.
 
-**4. `bot/run/` je zapečaćen.** `--fetch` potpisuje `inbox.json`, `meta.json` i sve u `kb/` HMAC-om
+**4. `bot/run/` je zapečaćen.** `--fetch` potpisuje `inbox.json`, `meta.json`, `episodes.md` i sve u `kb/` HMAC-om
 (ključ je refresh token bota, koji Claude korak nema). `--post` ne objavljuje ništa kad potpis ne
 odgovara: izmenjen inbox bi značio odgovor u tuđoj niti, izmenjena baza lažan citat (10. dec 2026).
