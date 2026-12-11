@@ -7,6 +7,13 @@
   "backup": {
     "remote": "gdrive:AnimatedTales"
   },
+  "youtube": {
+    "categoryId": "1",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false
+  },
   "disk": {
     "published": [
       "antikythera-mechanism", "greek-gods-part-1", "greek-gods-part-2", "greek-gods-part-3",
