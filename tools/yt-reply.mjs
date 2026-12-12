@@ -552,8 +552,9 @@ function looksLikeSecret(s) {
  *   negacija i reč video/epizoda/Short/kanal ili glagol „obraditi/napraviti", i rečenica koja počinje golim „ne"
  *   („Not yet, but thanks!"), na en/es/pt/hi (fail-closed; vlasnikova provera 12. dec 2026:
  *   „There isn't a video about…", „no Hannibal episode", „Nothing about … on the channel", „El canal todavía no
- *   tiene un video" su prolazili prvi obrazac);
- * - a i b nose citat, pa samo izričit oblik „nema (ni jednog) videa o …" (sa n't, es i pt), da odgovor o priči
+ *   tiene un video" su prolazili prvi obrazac); isto važi za „još ne" bez tih reči (`isNotYet`);
+ * - a i b nose citat, pa samo izričit oblik: „nema (ni jednog) videa o …" (sa n't, es i pt), „there is no … episode",
+ *   „does not have his own episode", „the channel has not covered …" (engleski), da odgovor o priči
  *   („the episode does not show…") i FAQ („No, it's not made by a studio") ne padnu.
  */
 const B = '(?<![\\p{L}\\p{N}\\p{M}])';
@@ -564,7 +565,24 @@ const VIDEO_WORD = new RegExp(`${B}(?:videos?|vídeos?|episodes?|episodios?|epis
 const COVER_VERB = new RegExp(`${B}(?:cover|covers|covered|covering|made|make|making|done|planned|uploaded|hecho|hacer|cubierto|feito|fazer|coberto|बनाया|बनाई)${E}`, 'iu');
 /** Rečenica koja počinje golim „ne" je odgovor na „imate li video o X?" („Not yet, but thanks!"). */
 const BARE_NO = new RegExp(`^(?:no|nope|not\\s+yet|not\\s+so\\s+far|todavía\\s+no|aún\\s+no|ainda\\s+não|ainda\\s+nao|não|nao|नहीं)${E}`, 'iu');
+/**
+ * „Još ne": negacija + „yet", „so far", „todavía", „aún" ili „ainda" u istoj rečenici. „We haven't told that story yet"
+ * kaže da videa nema i bez reči video; samo „yet" („Yet another great idea") nije tvrdnja, pa se traži i negacija.
+ */
+const NOT = new RegExp(`${B}(?:no|not|never|não|nao)${E}|n't${E}`, 'iu');
+const SO_FAR = new RegExp(`${B}(?:yet|so\\s+far|todavía|aún|ainda)${E}`, 'iu');
+const isNotYet = (x) => SO_FAR.test(x) && NOT.test(x);
+/** Video kao imenica posle „a/no", do dve reči između („a Hannibal episode"); „short of" je pridev, ne Short. */
+const A_VIDEO = `(?:[\\p{L}\\p{N}'-]+\\s+){0,2}?(?:videos?|episodes?|shorts?(?!\\s+of${E}))${E}`;
 const NO_VIDEO_AB = [
+  // „There is no Short about …", „There isn't an episode dedicated to …": „there is" ne traži „about" iza imenice.
+  new RegExp(`${B}there(?:'s|\\s+is|\\s+are)(?:\\s+(?:currently|still))?\\s+(?:no|not\\s+(?:a|an|any))\\s+${A_VIDEO}`, 'iu'),
+  new RegExp(`${B}there\\s+(?:isn't|aren't)\\s+(?:a|an|any)\\s+${A_VIDEO}`, 'iu'),
+  // „does not have his own episode", „don't have one about …"; „doesn't have a fixed schedule" (FAQ) nema ni jedno.
+  new RegExp(`(?:${B}(?:not|never)|n't)\\s+(?:yet\\s+)?(?:have|had|got|made|done)\\s+(?:one\\s+(?:about|on|yet)${E}|anything\\s+(?:about|on)${E}`
+    + `|(?:a|an|any|his|her|its|their)\\s+${A_VIDEO})`, 'iu'),
+  // Kanal kao subjekat: „The channel has not covered …". Bez njega bi pala priča („Pliny has not covered …").
+  new RegExp(`${B}(?:channel|we|animated\\s+tales)\\s+(?:has|have)(?:n't|\\s+not|\\s+never)\\s+(?:yet\\s+)?(?:covered|featured|told)${E}`, 'iu'),
   new RegExp(`(?:${B}no|${B}not|n't|${B}never|${B}nothing)(?:\\s+(?:have|has|got|made|covered|done|had))?(?:\\s+(?:a|an|any|single))?`
     // Bez „short": „the army was not short of food" (heavenly-horses) je jedini lažni pogodak u 4.242 rečenice baza.
     + `(?:\\s+[\\p{L}\\p{N}'-]+){0,2}?\\s+(?:full\\s+)?(?:videos?|episodes?)\\s+`
@@ -577,7 +595,8 @@ const sentences = (t) => t.split(/[.!?¡¿…;\n।]+/u).map((s) => s.trim()).fi
 export const claimsNoVideo = (s, category) => {
   const t = String(s).normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[‘’]/g, "'");
   if (category === 'c' || category === 'd') {
-    return sentences(t).some((x) => BARE_NO.test(x) || (NEGATION.test(x) && (VIDEO_WORD.test(x) || COVER_VERB.test(x))));
+    return sentences(t).some((x) => BARE_NO.test(x) || isNotYet(x)
+      || (NEGATION.test(x) && (VIDEO_WORD.test(x) || COVER_VERB.test(x))));
   }
   return NO_VIDEO_AB.some((re) => re.test(t));
 };

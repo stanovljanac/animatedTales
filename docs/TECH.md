@@ -465,7 +465,8 @@ prozor. Od duplih odgovora čuva `done`, poslednjih 1.000 ID-jeva sa `posted`.
 **Šifre odbijanja** (u logu samo zbirno, nikad po komentaru): `nepoznat-id`, `odluka`, `kategorija`, `bez-sluga`,
 `duzina`, `tajna`, `link`, `pominjanje`, `nema-videa` (odgovor tvrdi da kanal nema video o temi, rules.md pravilo 12:
 c i d fail-closed — rečenica sa negacijom i rečju video/epizoda/Short/kanal ili glagolom „obraditi/napraviti", ili
-koja počinje golim „ne", na en/es/pt/hi; a i b samo izričit oblik „nema videa o …", da odgovor o priči i FAQ ne padnu;
+koja počinje golim „ne" ili kaže „još ne", na en/es/pt/hi; a i b samo izričit oblik („nema videa o …", „there is no …
+episode", „the channel has not covered …"), da odgovor o priči i FAQ ne padnu; drugi jezici nemaju proveru u kodu;
 12. dec 2026), `bez-citata`, `citat-nije-u-bazi`.
 
 **Tajne i granice:**

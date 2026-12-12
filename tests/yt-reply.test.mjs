@@ -475,6 +475,51 @@ test('claimsNoVideo: a i b — izričit oblik pada, priča i FAQ ne', () => {
   }
 });
 
+// Druga provera 12. dec 2026: b nosi citat iz FAQ-a, ali kod ne zna da li citat dokazuje odgovor, pa su ovi oblici
+// prolazili. Dozvoljeni red je parafraza FAQ-a ili priče sa istim rečima („not a full episode", „does not have a …").
+test('claimsNoVideo: a i b — tvrdnja bez „about" iza reči video, sa „one" i sa kanalom kao subjektom', () => {
+  for (const reply of [
+    "There isn't an episode dedicated to Hannibal.",
+    "There's no Hannibal video.",
+    'There is no Short about Hannibal.',
+    'There are currently no episodes featuring Hannibal.',
+    'Hannibal does not have his own episode.',
+    "The channel doesn't have a Hannibal episode.",
+    "We don't have one about Hannibal yet.",
+    "We haven't made anything about Hannibal.",
+    'The channel has not covered Hannibal.',
+    'Animated Tales has never covered Hannibal.',
+  ]) {
+    assert.equal(claimsNoVideo(reply, 'a'), true, reply);
+    assert.equal(claimsNoVideo(reply, 'b'), true, reply);
+  }
+  for (const reply of [
+    'A Short is not a full episode. The full story is always in the long video.',
+    'No episode is longer than eight minutes.',
+    "The channel doesn't have a fixed upload schedule: new episodes come out when they are finished.",
+    'There is no studio and no team behind it.',
+    'There is no announced date. New episodes go up when they are finished.',
+    'The bot does not answer questions it has no source for.',
+    'The king did not have a son of his own.',
+  ]) {
+    assert.equal(claimsNoVideo(reply, 'a'), false, reply);
+    assert.equal(claimsNoVideo(reply, 'b'), false, reply);
+  }
+});
+
+test('claimsNoVideo: c i d — „još ne" pada i kad rečenica nema reč video ni glagol obraditi', () => {
+  for (const reply of ["Great idea! We haven't told that story yet.", "Great idea! Hannibal hasn't appeared here so far.",
+    '¡Buena idea! Esa historia aún no la hemos contado.', 'Boa ideia! Essa história ainda não contamos.']) {
+    assert.equal(claimsNoVideo(reply, 'c'), true, reply);
+    assert.equal(claimsNoVideo(reply, 'd'), true, reply);
+  }
+  for (const reply of ['Thank you for the idea! Asian history has so many great stories.', 'Yet another great idea, thank you!',
+    'Thank you! You have been so kind so far.']) {
+    assert.equal(claimsNoVideo(reply, 'c'), false, reply);
+    assert.equal(claimsNoVideo(reply, 'd'), false, reply);
+  }
+});
+
 test('checkReply: tvrdnja „nema videa" pada sa nema-videa u svakoj kategoriji', () => {
   const why = (over) => checkReply(entry(over), CHECK).why;
   assert.equal(why({ comment_id: 'nomap', category: 'c', reply: "Thanks for the idea! There isn't a video about Hannibal on the channel.", evidence: [] }), 'nema-videa');
