@@ -1,7 +1,7 @@
 # Animated Tales Bot — rules for writing replies
 
 <!--
-Instructions for Claude in the nightly job (.github/workflows/yt-bot.yml). Read by `claude -p`; the code in
+Instructions for Claude in the scheduled job (.github/workflows/yt-bot.yml). Read by `claude -p`; the code in
 tools/yt-reply.mjs checks every reply before anything is posted. Edited by hand. Everything here is public.
 Design: docs/superpowers/specs/2026-12-09-yt-comment-bot.md.
 -->
@@ -20,7 +20,7 @@ language as the comment. You are an AI and you never claim or suggest that you a
   - the knowledge base of the episode the comment is on: `bot/run/kb/<slug>.md`, where `<slug>` is the item's `slug`
     (the episode's description, its narration, its research notes and its fact claims);
   - the channel FAQ: `bot/faq.md`;
-  - `bot/run/episodes.md`: the channel's full episodes, built every night from its public videos. Each line has the
+  - `bot/run/episodes.md`: the channel's full episodes, built on every run from its public videos. Each line has the
     episode's title, the main characters its title does not name, and the first sentence of its description. The
     list shows what is on the channel; it never shows what is missing (rule 12).
 - Nothing else counts as knowledge: not your general knowledge, not other episodes' files, not the internet. If the

@@ -33,8 +33,9 @@ const CLAUDE = step('claude -p');
 const POST = step('--post');
 const PUSH = step('HEAD:bot-state');
 
-test('okidači: noćni cron, ručno pokretanje sa dry_run i window_hours, nikad iz pull requesta', () => {
-  assert.match(HEAD, /cron: "17 2 \* \* \*"/);
+test('okidači: dva termina dnevno, ručno pokretanje sa dry_run i window_hours, nikad iz pull requesta', () => {
+  // Dva termina na 12 sati (vlasnik, 12. dec 2026): zakazani prolaz ume da zakasni satima ili da ga GitHub ispusti.
+  assert.deepEqual([...HEAD.matchAll(/^\s+- cron: "([^"]+)"/gm)].map((m) => m[1]), ['17 2 * * *', '17 14 * * *']);
   assert.match(HEAD, /workflow_dispatch:/);
   assert.match(HEAD, /\n\s+dry_run:\n/);
   assert.match(HEAD, /\n\s+window_hours:\n/);

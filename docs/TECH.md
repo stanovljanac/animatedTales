@@ -33,7 +33,7 @@ baze ni procesa u pozadini (Task Scheduler za Medium je ukinut 23. nov 2026; obj
         medium.mjs ─► Medium (kad je video u YouTube feedu)   (10)
         compile.mjs ─► compile.json → assemble.mjs      (compilation iz delova serije)
         yt-stats.mjs ─► analytics/ (snimak kanala po danu + report.md: šta publika gleda)
-        yt-reply.mjs ─► bot/run/ → claude -p → odgovori na komentare (noću, GitHub Actions, §5.13)
+        yt-reply.mjs ─► bot/run/ → claude -p → odgovori na komentare (2× dnevno, GitHub Actions, §5.13)
 ```
 
 **Tri principa koja se vide u svakom modulu:**
@@ -86,7 +86,7 @@ docs/
 episodes/<slug>/   po jedna epizoda (vidi DB.md)
 analytics/    snimci kanala (snapshots/), map.json, idea-scan/ (uzorci pretrage); van gita: report.md, comments/, yt-analytics.json — yt-stats.mjs, idea-scan.mjs
 bot/          faq.md, rules.md, videos.json (ručni izuzeci; bot za komentare, §5.13); van gita: run/, state.json (stanje na grani bot-state)
-.github/      workflows/yt-bot.yml (noćni posao bota)
+.github/      workflows/yt-bot.yml (zakazani posao bota)
 assets/       banner, logo, audio (nije u gitu: medij)
 .claude/      settings.json (dozvole) + skills/at-script, at-storyboard, at-qa, at-assemble
 ```
@@ -436,7 +436,8 @@ i nisu izmerene na nalogu (7. dec 2026).
 
 ### 5.13 Bot za komentare (`yt-reply.mjs`, `.github/workflows/yt-bot.yml`, 10. dec 2026)
 
-**Šta radi.** Jednom noću (02:17 UTC, GitHub Actions) odgovara na nove komentare glavnog kanala sa naloga „Animated
+**Šta radi.** Dva puta dnevno (02:17 i 14:17 UTC, GitHub Actions; GitHub ume da zakasni satima ili da ispusti termin, pa je drugi
+dodat 12. dec 2026) odgovara na nove komentare glavnog kanala sa naloga „Animated
 Tales Bot", samo kad zna: **a** pitanje o priči iz epizode, **b** opšte pitanje iz FAQ-a, **c** zahtev za temu, **d**
 pohvala. Sve ostalo je tišina. Spec: `docs/superpowers/specs/2026-12-09-yt-comment-bot.md`; ugovor: `schemas.md` §8.
 

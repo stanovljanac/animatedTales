@@ -1,6 +1,6 @@
 // tools/yt-reply.mjs
 //
-// Bot za komentare (9. dec 2026): jednom noću GitHub Actions pročita nove komentare na kanalu, Claude
+// Bot za komentare (9. dec 2026): dva puta dnevno GitHub Actions pročita nove komentare na kanalu, Claude
 // (Claude Code CLI, `bot/rules.md`) napiše utemeljene odgovore, a ovaj alat ih proveri i objavi sa naloga
 // „Animated Tales Bot". Ono što bot ne zna, preskače. Dizajn: docs/superpowers/specs/2026-12-09-yt-comment-bot.md.
 //
@@ -51,8 +51,8 @@ const HOUR = 3600_000;
 // ------------------------------------------------------------------ prozor i filteri (spec 5.1, 5.3)
 
 /**
- * Početak prozora. Od početka poslednjeg uspešnog prolaza, a ne strogo `sada − 24h`: GitHub cron kasni
- * od nekoliko minuta do sat vremena, pa bi fiksnih 24h gubilo komentare između dva prolaza. Ovako se
+ * Početak prozora. Od početka poslednjeg uspešnog prolaza, a ne strogo `sada − 24h`: GitHub cron ume
+ * da zakasni satima (11. dec 2026: 16 h) ili da se ispusti, pa bi fiksnih 24h gubilo komentare između dva prolaza. Ovako se
  * prozori dodiruju bez rupe i bez preklapanja. `windowHours` (ručno, za testove) zamenjuje oba pravila.
  * @param {{lastOk: string|null, now: Date, windowHours?: number|null}} a
  */

@@ -1,6 +1,6 @@
 # .github/workflows/yt-bot.yml
 #
-# Noćni bot za odgovore na komentare (spec docs/superpowers/specs/2026-12-09-yt-comment-bot.md, TECH §5.13).
+# Bot za odgovore na komentare (spec docs/superpowers/specs/2026-12-09-yt-comment-bot.md, TECH §5.13).
 #
 # Granice (plan, Task 9; test tests/yt-bot-workflow.test.mjs):
 # - yt-reply.mjs (čitanje i objava) vidi samo YT_BOT_* tajne; Claude vidi samo CLAUDE_CODE_OAUTH_TOKEN; push stanja
@@ -17,7 +17,10 @@ name: yt-bot
 
 on:
   schedule:
+    # Dva termina (vlasnik, 12. dec 2026): GitHub zakazani posao ume da zakasni satima (11. dec: 16 h) ili da ga ispusti.
+    # Prozor kreće od poslednjeg uspešnog prolaza, a `done` čuva od duplih odgovora, pa je dodatni prolaz bezopasan.
     - cron: "17 2 * * *"
+    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

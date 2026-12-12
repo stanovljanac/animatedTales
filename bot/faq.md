@@ -4,7 +4,7 @@
 Knowledge base for "Animated Tales Bot". The bot may only state what is written here or in the
 knowledge base of the episode the comment is on, and every fact it states must quote one of these
 lines word for word. Which full episodes the channel has is not listed here: the bot builds that list
-every night from the channel's public videos (bot/run/episodes.md). Everything in this file is public: the repository is public and the bot posts
+on every run from the channel's public videos (bot/run/episodes.md). Everything in this file is public: the repository is public and the bot posts
 in public. Never add private details (the creator's name, finances, subscriptions, other accounts,
 unpublished plans), and never promise anything on the creator's behalf.
 Written 2026-12-09 from the channel's own documents; edited by hand.
@@ -119,10 +119,10 @@ There is no announced date. New episodes go up when they are finished.
 Yes. Replies from the Animated Tales Bot account are written by an AI, and every one of them ends with a note that it is an automatically generated answer.
 
 ### How does the bot work?
-Once a night, the bot reads the new comments from the last day. It answers only what it can back up from the channel's own episode research, scripts and this FAQ, and it does not reply to anything else.
+Usually twice a day, the bot reads the comments that are new since its last run. It answers only what it can back up from the channel's own episode research, scripts and this FAQ, and it does not reply to anything else.
 
 ### How was the bot built?
-The creator built the bot with Claude Code. A small script reads new comments and posts replies through the YouTube Data API from a separate bot account, Claude by Anthropic writes the replies, and the whole job runs on a free nightly schedule on GitHub Actions.
+The creator built the bot with Claude Code. A small script reads new comments and posts replies through the YouTube Data API from a separate bot account, Claude by Anthropic writes the replies, and the whole job runs on a free schedule on GitHub Actions.
 
 ### How does the bot avoid making things up?
 Every factual reply has to quote, word for word, the episode research or this FAQ that it is based on. An automatic check throws out any reply whose quote cannot be found there, and any reply that contains a link.
