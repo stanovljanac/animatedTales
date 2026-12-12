@@ -86,6 +86,7 @@ Ključne veze:
 | `youtube.json` | JSON | T (`yt-publish`) | `yt-publish`, L | da | stanje upload-a i dopune (§4.12, `schemas.md` §7.1); `video_id` tu **ne** znači „javno" (to znači `medium.json`) |
 | `.cache/upload.json` | JSON | T (`yt-publish`) | `yt-publish` | ne | sesija resumable upload-a; briše se posle upisa `youtube.json` |
 | `community.md` | MD | A (+T `--posted`) | `community`, `publish` | da | YouTube community post; front matter `image:` + `posted:`; `{{VIDEO_URL}}` |
+| `viewer-notes.md` | MD | A | `yt-reply` (baza znanja) | da | javna beleška za gledaoce na engleskom; bot je citira doslovno (`schemas.md` §8.1b) |
 | `community.jpeg` | slika | T (`community --image`) | L (upload uz post) | ne | kadar iz videa po `image:` |
 | `compile.json` | JSON | A | `compile` | da | samo compilation epizode |
 | `short/shorts.md`, `short/shorts.json` | MD, JSON | A | `short`, `short-edit` | da | starije epizode: `shorts.md` u korenu |
@@ -281,7 +282,7 @@ montaža zato uzima putanju iz `source_file`, a imena medija iz `episode.json`.
 | **Storyboard** | + popunjeni promptovi, `storyboard.md`, `qa-report.md` | BLOCKING = 0 |
 | **Mediji** | + `flow/`, `shots/` | svi klipovi/slike prisutni (nema montaže bez delova) |
 | **Montirano** | + `final.mp4`, `qc-report.md`, `.cache/` | `assemble.mjs` |
-| **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md`, `community.md` | `publish.mjs` prolazi |
+| **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md`, `community.md`, `viewer-notes.md` | `publish.mjs` prolazi |
 | **Otpremljeno** | + `localize/`, `youtube.json` (video privatan ili zakazan) | `localize.mjs --prepare` → Claude agenti → `--import` → `yt-publish --dry-run` → OK vlasnika → `yt-publish` |
 | **Javno** | + `medium.json`, `short/`, `posted:` u `community.md` | video u feedu → Medium; community post objavljuje vlasnik; `status: "done"`; `disk.published` |
 

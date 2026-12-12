@@ -93,10 +93,19 @@ test('Claude radi u zasebnom folderu sa samo bot/ fajlovima, bez mreže, shell-a
   assert.match(t, /--permission-mode dontAsk/);
   assert.match(t, /--max-turns 40/);
   assert.match(t, /--no-session-persistence/);
-  assert.match(t, /> \/dev\/null/, 'Claude-ov tekst ne ide u javni log');
+  assert.match(t, /--no-session-persistence \\\n\s+--output-format json > "\$RUNNER_TEMP\/claude-out\.json"/, 'Claude-ov tekst ide u fajl, ne u javni log');
   assert.match(t, /cp "\$work\/bot\/run\/outbox\.json" bot\/run\/outbox\.json/);
   assert.doesNotMatch(t, /--add-dir|bypassPermissions|dangerously/);
   assert.match(t, /CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"/);
+});
+
+// Bez --model posao bira podrazumevani model naloga. Na istom komentaru Sonnet ćuti, a Opus odgovara (proba 12. dec
+// 2026), pa je model zadat punim imenom, a log ispisuje samo imena modela, nikad tekst.
+test('Claude korak: model je zadat punim imenom i ispisan u logu, bez teksta', () => {
+  assert.match(CLAUDE.text, /--model claude-opus-\d+-\d+ \\/);
+  assert.match(CLAUDE.text, /--output-format json > "\$RUNNER_TEMP\/claude-out\.json"/);
+  assert.match(CLAUDE.text, /modelUsage/);
+  assert.doesNotMatch(CLAUDE.text, /cat "?\$RUNNER_TEMP\/claude-out/);
 });
 
 // Zakucana verzija (10. dec 2026, posle prvog zelenog prolaza u Actions sa 2.1.341): noćni posao sa tuđim

@@ -176,6 +176,8 @@ Kad je video spreman za objavu:
    `protagonists`, nije nijedan od 5 naslova), 50–150 reči, `{{VIDEO_URL}}` u redu pred 2–3 hashtaga
    (`#AnimatedTales`), `image:` = kadar iz videa sa glavnim likom (`final.mp4 @ m:ss`).
    `node tools/community.mjs episodes/<slug> --image` pa **pogledaj** `community.jpeg`.
+   Uz to napiši `episodes/<slug>/viewer-notes.md` po `docs/publish.md`, odeljak VIEWER NOTES (javna beleška koju bot
+   za komentare citira: ko nedostaje, gde se izvori razilaze).
 5. Ponovo `node tools/publish.mjs episodes/<slug>` — mora da javi da chapteri, naslovi, medium.md **i community.md**
    prolaze (isto možeš sa `node tools/medium.mjs episodes/<slug> --check`).
 6. Kad korisnik objavi video na YouTube-u, `node tools/community.mjs episodes/<slug> --print` daje tekst posta sa

@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { BOT_CATEGORIES } from '../tools/contract.mjs';
-import { buildKb, episodeIndex, hasLink } from '../tools/yt-reply.mjs';
+import { buildKb, claimsNoVideo, episodeIndex, hasLink } from '../tools/yt-reply.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -83,6 +83,36 @@ test('faq.md nema ručni spisak epizoda: spisak pravi --fetch iz kanala (11. dec
   assert.ok(!FAQ.includes('### Which full episodes are on the channel?'));
   assert.ok(!FAQ.includes('### Do you have a video about a topic that is not on this list?'));
   assert.ok(!FAQ.includes('## Episodes on the channel'), 'prazan odeljak');
+});
+
+// Beleška za gledaoce je javna i bot je doslovno citira (vlasnik, 12. dec 2026).
+test('viewer-notes.md svake epizode: bez linka, @ i hashtaga, sa pitanjima, i bez tvrdnje da nema videa', () => {
+  const dirs = fs.readdirSync(path.join(ROOT, 'episodes')).filter((d) => fs.existsSync(path.join(ROOT, 'episodes', d, 'viewer-notes.md')));
+  assert.ok(dirs.includes('greek-gods-compilation'));
+  for (const d of dirs) {
+    // HTML komentar (izvori, za agenta) ne ulazi u bazu, pa se ne proverava.
+    const text = read(`episodes/${d}/viewer-notes.md`).replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '');
+    assert.deepEqual(text.split('\n').filter((l) => hasLink(l)), [], `${d}: red sa linkom`);
+    assert.doesNotMatch(text, /@|(?:^|\s)#\p{L}/u, d);
+    assert.match(text, /^## .+\?$/m, `${d}: bar jedno pitanje`);
+    for (const s of text.split(/(?<=[.!?])\s+/)) assert.equal(claimsNoVideo(s, 'a'), false, `${d}: ${s}`);
+  }
+});
+
+test('greek-gods-compilation/viewer-notes.md: ko je u videu i ko nedostaje', () => {
+  const text = read('episodes/greek-gods-compilation/viewer-notes.md');
+  for (const g of ['Zeus', 'Poseidon', 'Hades', 'Hera', 'Demeter', 'Hestia', 'Athena', 'Apollo', 'Artemis', 'Hephaestus', 'Aphrodite', 'Ares', 'Hermes', 'Dionysus']) {
+    assert.match(text, new RegExp(`\\b${g}\\b`), g);
+  }
+});
+
+test('rules.md: zaboravljeno i prijavljena greška su a kad baza odgovara; radni planovi se ne pominju', () => {
+  assert.match(RULES, /A doubt, "you forgot X" or a reported mistake also belongs here when the knowledge base answers it directly/);
+  assert.match(RULES, /a reported mistake that the knowledge base does not answer/);
+  assert.match(RULES, /use one to three quotes, not more/);
+  // Opus je na predlog teme dodavao „there is no promise…", što provera c odgovora odbija, pa bi bot ćutao.
+  assert.match(RULES, /thank them for the idea, and nothing more[\s\S]*never write that there is no promise either/);
+  assert.match(RULES, /Research notes also hold the creator's working plans[^.]*\.\s+Never mention or quote them\./);
 });
 
 test('rules.md imenuje bot/run/episodes.md kao izvor za b i kao file u evidence', () => {

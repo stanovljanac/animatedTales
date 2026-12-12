@@ -109,7 +109,7 @@ node tests/check-fixtures.mjs # izvršni oblik ugovora iz schemas.md
 | `tests/` | testovi i fixture epizode koje definišu ugovor |
 | `docs/community.md` | YouTube community post uz video: linija za pretragu (prva rečenica), tekst, kadar iz videa, link, hashtagovi; vlasnik objavljuje |
 | `docs/medium.md` | Medium članak uz video: format `medium.md`, pravila (drugačiji od skripte, 1–2 linka ka videu), bio profila, šta se dešava posle objave videa |
-| `episodes/<slug>/` | `episode.json`, `script.md`, `timing.json`, `storyboard.json`, `notes.md`, `publish.md`, `medium.md`, `medium.json` (stanje objave), `community.md`, `thumbnails.md` |
+| `episodes/<slug>/` | `episode.json`, `script.md`, `timing.json`, `storyboard.json`, `notes.md`, `publish.md`, `medium.md`, `medium.json` (stanje objave), `community.md`, `viewer-notes.md` (beleška za bota), `thumbnails.md` |
 
 ## Ugovor i provere
 

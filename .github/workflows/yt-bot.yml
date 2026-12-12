@@ -11,7 +11,8 @@
 #   režimu je odbijeno (dokumentacija Claude Code-a, 10. dec 2026). Iz foldera se vraća samo outbox.json; inbox,
 #   spisak epizoda i bazu u repou čuva HMAC pečat iz --fetch.
 # - Ulazi ručnog pokretanja ulaze u skripte samo kroz env, nikad kao izraz u run:.
-# - Javni log: zbirni brojevi iz yt-reply.mjs i ID i naslov neprepoznatog videa; Claude-ov tekst ide u /dev/null.
+# - Javni log: zbirni brojevi iz yt-reply.mjs i ID i naslov neprepoznatog videa i imena
+#   modela; Claude-ov tekst ostaje u $RUNNER_TEMP i ne ispisuje se.
 
 name: yt-bot
 
@@ -93,6 +94,9 @@ jobs:
           npm install -g @anthropic-ai/claude-code@2.1.341
           claude --version
 
+      # Model je zadat (vlasnik, 12. dec 2026): bez --model posao bira podrazumevani model naloga, a na istom komentaru
+      # o 12 bogova Sonnet je u probi ćutao, dok je Opus odgovorio. Log dobija samo imena modela; greška čitanja se
+      # ne ispisuje, jer bi poruka o neispravnom JSON-u nosila deo teksta.
       - name: Odgovori
         id: claude
         if: steps.fetch.outputs.inbox != '0'
@@ -110,12 +114,19 @@ jobs:
           cp -r bot/run/kb "$work/bot/run/kb"
           cd "$work"
           claude -p "Follow bot/rules.md exactly." \
+            --model claude-opus-5-5 \
             --tools "Read,Write" \
             --allowedTools "Edit(bot/run/outbox.json)" \
             --disallowedTools "Bash" "WebFetch" "WebSearch" "Agent" \
             --permission-mode dontAsk \
             --max-turns 40 \
-            --no-session-persistence > /dev/null
+            --no-session-persistence \
+            --output-format json > "$RUNNER_TEMP/claude-out.json"
+          node -e '
+            const o = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+            const names = Object.keys(o.modelUsage ?? {}).filter((m) => /^claude-[a-z0-9.-]+$/.test(m)).sort();
+            console.log("claude: model " + (names.join(", ") || "nepoznat"));
+          ' "$RUNNER_TEMP/claude-out.json" 2> /dev/null || echo "claude: model nepoznat"
           cd "$GITHUB_WORKSPACE"
           if [ -f "$work/bot/run/outbox.json" ]; then
             cp "$work/bot/run/outbox.json" bot/run/outbox.json

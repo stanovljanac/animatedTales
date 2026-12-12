@@ -450,10 +450,13 @@ pohvala. Sve ostalo je tišina. Spec: `docs/superpowers/specs/2026-12-09-yt-comm
    Spisak epizoda pravi iz liste otpremanja kanala (`playlistItems`, samo javni i emitovani dugi videi), sa glavnim
    likovima prepoznate epizode (`episode.json` `protagonists`) koje naslov ne imenuje. Spisak pokazuje šta kanal ima,
    nikad šta nema: bot ne tvrdi da video o temi ne postoji, nego temu koje nema na spisku vodi kao predlog (c).
-   Epizoda sa neispravnim JSON-om se preskače uz red u logu. Izlaz je `bot/run/`: `inbox.json`, `episodes.md`, `kb/<slug>.md` (opis iz `publish.md`, narracija iz
+   Epizoda sa neispravnim JSON-om se preskače uz red u logu. Izlaz je `bot/run/`: `inbox.json`, `episodes.md`, `kb/<slug>.md` (opis iz `publish.md`,
+   beleška za gledaoce iz `viewer-notes.md`, narracija iz
    `script.md` ili `timing.json`, `research.md`, `claims.json`), `meta.json` i HMAC pečat `seal.json`.
 3. `claude -p` radi u zasebnom privremenom folderu u kome su samo `bot/rules.md`, `bot/faq.md`, inbox, spisak
-   epizoda i baza, pa piše `outbox.json`. Kad je inbox prazan, korak se preskače.
+   epizoda i baza, pa piše `outbox.json`. Kad je inbox prazan, korak se preskače. Model je zadat punim imenom
+   (`--model claude-opus-5-5`, 12. dec 2026): na istom komentaru o 12 bogova Sonnet je u lokalnoj probi ćutao, a Opus
+   odgovarao. Nov model ide ručno, kroz suvi prolaz, kao i nova verzija CLI-ja.
 4. `--post`: proverava pečat i ugovor outbox-a, pa svaki odgovor kroz `checkReply`. Uslovi: kategorija a–d, dužina
    (a/b do 400, c/d do 200 znakova), bez linka, `@` i niza nalik tokenu; za a i b citat od 20+ znakova doslovno iz baze
    tog videa (a) ili iz `bot/faq.md` ili `bot/run/episodes.md` (b). Kod dodaje potpis i objavljuje (`comments.insert`), najviše 20 po prolazu.
@@ -476,8 +479,9 @@ episode", „the channel has not covered …"), da odgovor o priči i FAQ ne pad
 - Claude ne vidi YouTube tajne ni ostatak repoa: nema shell, mrežu ni Edit, a piše samo `bot/run/outbox.json`.
 - Inbox, spisak epizoda i bazu Claude ne može neprimećeno da promeni: ključ pečata je refresh token bota.
 - Token bota ide samo na `commentThreads`, `comments`, `channels`, `videos` i `playlistItems` (`YT_ENDPOINTS`).
-- Javni log nosi zbirne brojeve i ID i naslov neprepoznatog videa (javni podaci), nikad autora ni tekst komentara;
-  Claude-ov tekst ide u `/dev/null`.
+- Javni log nosi zbirne brojeve, ID i naslov neprepoznatog videa (javni podaci), imena modela i broj odluka po
+  kategoriji (`odluke: a 1, ćutanje other 2`), nikad autora ni tekst komentara; Claude-ov tekst ostaje u
+  `$RUNNER_TEMP` i ne ispisuje se.
 
 **Trošak.** Po prolazu najviše oko 1.015 jedinica od 10.000 dnevnih, koje dele i `yt-stats` i `yt-publish`:
 - `commentThreads.list`: 1 jedinica po stranici, najviše 5;
@@ -486,7 +490,7 @@ episode", „the channel has not covered …"), da odgovor o priči i FAQ ne pad
 - spisak epizoda: `playlistItems.list` i `videos.list`, oko 3 jedinice;
 - `comments.insert`: 50 jedinica po odgovoru.
 
-Claude se poziva jednom po noći kad ima komentara, iz Pro pretplate.
+Claude se poziva najviše jednom po prolazu, i to kad ima komentara, iz Pro pretplate.
 
 **Ručno:**
 - Lokalno: `node tools/yt-reply.mjs --fetch [--window-hours N]`. Zatim agent u sesiji prati `bot/rules.md` i piše
@@ -501,7 +505,7 @@ Zato se publish završava sa `node tools/yt-reply.mjs --check episodes/<slug>`, 
 `--check` (AGENTS §4). `--check` je lokalan i bez mreže: ispisuje naslove po kojima bot prepoznaje video i svaki Short
 i šta fali u bazi znanja. BLOCKING (izlaz 1): nijedan naslov za prepoznavanje, ili fajlovi koje bot čita nisu
 komitovani i isti kao na `origin/main`. Pre pusha je drugi BLOCKING očekivan; BLOCKING 0 dolazi tek posle pusha.
-ADVISORY: nema `research.md`, nema `short/shorts.md`. Glavne likove za spisak epizoda bot uzima iz `episode.json`
+ADVISORY: nema `research.md`, nema `viewer-notes.md`, nema `short/shorts.md`. Glavne likove za spisak epizoda bot uzima iz `episode.json`
 `protagonists`, koje `publish.mjs` već traži. Spisak epizoda se ne piše pri publishu: bot
 uzima samo ono što je javno, pa ne najavljuje video čija je objava odložena. Kad noćni log javi `neprepoznat video`,
 ID ide u `bot/videos.json` kao izuzetak. Neprepoznat video dobija samo b, c ili d.

@@ -317,11 +317,11 @@ test('timingToNarration: rečenice spojene razmakom', () => {
   assert.equal(timingToNarration({ sentences: [{ text: 'A.' }, { text: 'B.' }] }), 'A. B.');
 });
 
-test('buildKb: fixture sa svim izvorima ima pet odeljaka, redom, i ništa ne fali', () => {
+test('buildKb: fixture sa svim izvorima ima šest odeljaka, redom, i ništa ne fali', () => {
   const { text, missing } = buildKb('kb-episode', { dir: path.join(FIX, 'kb-episode') });
   assert.deepEqual(missing, []);
   assert.ok(text.startsWith('<!-- generisano: yt-reply --fetch; ne menjati -->\n'));
-  const heads = ['# The Oracle and the King (bot fixture)', '## Description', '## Narration', '## Research', '## Claims'];
+  const heads = ['# The Oracle and the King (bot fixture)', '## Description', '## Viewer notes', '## Narration', '## Research', '## Claims'];
   const at = heads.map((h) => text.indexOf(`\n${h}\n`));
   assert.ok(at.every((i) => i > 0), `svi naslovi: ${at}`);
   assert.deepEqual([...at].sort((a, b) => a - b), at, 'redosled odeljaka');
@@ -332,10 +332,17 @@ test('buildKb: fixture sa svim izvorima ima pet odeljaka, redom, i ništa ne fal
   assert.doesNotMatch(text, /\[thoughtful\]|ALT 1|never spoken|Chapters:|#AnimatedTales/);
 });
 
+// Beleška za gledaoce (vlasnik, 12. dec 2026): pitanja su podnaslovi odeljka, bez naslova fajla i HTML komentara.
+test('buildKb: viewer-notes.md ulazi kao odeljak sa pitanjima, bez naslova fajla i komentara', () => {
+  const { text } = buildKb('kb-episode', { dir: path.join(FIX, 'kb-episode') });
+  assert.match(text, /\n## Viewer notes\n\n### Which king is this\?\nCroesus of Lydia, not the Persian king Cyrus\.\n/);
+  assert.doesNotMatch(text, /# Viewer notes\n[\s\S]*\n# Viewer notes\n|beleška za agenta/);
+});
+
 test('buildKb: šta fali piše se u zaglavlje i u missing (fixture bez izvora)', () => {
   const { text, missing } = buildKb('good-episode', { dir: path.join(FIX, 'good-episode') });
-  assert.deepEqual(missing, ['publish.md', 'script.md', 'timing.json', 'research.md', 'claims.json']);
-  assert.match(text, /<!-- nedostaje: publish\.md, script\.md, timing\.json, research\.md, claims\.json -->/);
+  assert.deepEqual(missing, ['publish.md', 'viewer-notes.md', 'script.md', 'timing.json', 'research.md', 'claims.json']);
+  assert.match(text, /<!-- nedostaje: publish\.md, viewer-notes\.md, script\.md, timing\.json, research\.md, claims\.json -->/);
   assert.match(text, /\n# Good Episode \(lint fixture\)\n/);
   assert.doesNotMatch(text, /## Narration|## Research/);
 });
@@ -753,6 +760,20 @@ test('loadBotAuth: prednost ima okruženje (GitHub Secrets), pa lokalni fajlovi'
   assert.deepEqual(local, { client: { client_id: 'file-id', client_secret: 'file-secret' }, token: { refresh_token: 'file-refresh' }, source: 'file' });
   assert.match(loadBotAuth({ env: {}, file: path.join(d, 'nema.json'), clientFile }).error, /--login/);
   assert.match(loadBotAuth({ env: {}, file, clientFile: path.join(d, 'nema.json') }).error, /OAuth klijent/);
+});
+
+// Prolaz 11. dec je ćutao na pitanje o priči, a log je imao samo „preskočeno 1", pa se razlog nije video (12. dec 2026).
+test('runPost i summaryLine: broj odluka po kategoriji, a nepoznata kategorija ne ulazi u javni log', async () => {
+  const inbox = [1, 2, 3, 4].map((n) => inboxItem(`c${n}`));
+  const skip = (id, category) => ({ comment_id: id, decision: 'skip', category, reply: '', evidence: [], reason: 'x' });
+  const outbox = [
+    { comment_id: 'c1', decision: 'reply', category: 'd', reply: 'Thank you so much!', evidence: [], reason: 'praise' },
+    skip('c2', 'other'), skip('c3', 'other'), skip('c4', 'ime gledaoca'),
+  ];
+  const r = await post({ inbox, outbox, dryRun: true });
+  assert.deepEqual(r.decisions, { d: 1, 'ćutanje other': 2, 'ćutanje ?': 1 });
+  assert.match(summaryLine({ ...r, dryRun: true }), / · odluke: d 1, ćutanje other 2, ćutanje \? 1$/);
+  assert.doesNotMatch(summaryLine({ posted: 0, rejected: 0, skipped: 0, failed: 0, reasons: {} }), /odluke/);
 });
 
 test('summaryLine: samo brojevi, nikad autor ni ID komentara (Review Focus 5)', () => {
@@ -1451,6 +1472,7 @@ function fullEpisode(t, over = {}) {
   const dir = path.join(root, 'episodes', 'emu-war');
   fs.writeFileSync(path.join(dir, 'script.md'), 'In 1932 Australia sent soldiers with machine guns to defeat a bird.\n');
   fs.writeFileSync(path.join(dir, 'research.md'), '# Research\n\nNotes.\n');
+  fs.writeFileSync(path.join(dir, 'viewer-notes.md'), '# Viewer notes\n\n## Who won?\nThe birds.\n');
   fs.writeFileSync(path.join(dir, 'claims.json'), JSON.stringify({ claims: [{ category: 'RECORD', text: 'The army went in 1932.' }] }));
   return { root, dir };
 }
@@ -1465,7 +1487,7 @@ test('checkEpisode: kompletna epizoda na main-u → bez blocking', (t) => {
     { name: '2. Short 2 (montaža)', titles: ['Why Did Australian Farmers Ask the Army for Machine Guns in 1932?', 'The Gun Jammed After a Dozen Birds'] },
   ]);
   assert.deepEqual([r.missing, r.blocking, r.advisory], [[], [], []]);
-  const files = ['claims.json', 'episode.json', 'publish.md', 'research.md', 'script.md', 'short/shorts.md'].map((f) => `episodes/emu-war/${f}`);
+  const files = ['claims.json', 'episode.json', 'publish.md', 'research.md', 'script.md', 'short/shorts.md', 'viewer-notes.md'].map((f) => `episodes/emu-war/${f}`);
   assert.deepEqual(git.calls, [['ls-files', '--error-unmatch', '--', ...files], ['diff', '--quiet', 'origin/main', '--', ...files]]);
 });
 
@@ -1486,14 +1508,16 @@ test('checkEpisode: nije na origin/main → blocking (i kad fajl bota nije ni ko
   assert.match(untracked.blocking[0], /komitovan/);
 });
 
-test('checkEpisode: bez shorts.md i research.md → samo advisory', (t) => {
+test('checkEpisode: bez shorts.md, research.md i viewer-notes.md → samo advisory', (t) => {
   const { root, dir } = fullEpisode(t, { shorts: undefined });
   fs.rmSync(path.join(dir, 'research.md'));
+  fs.rmSync(path.join(dir, 'viewer-notes.md'));
   fs.rmSync(path.join(dir, 'short'), { recursive: true });
   const r = checkEpisode(dir, { root, git: fakeGit() });
   assert.deepEqual(r.blocking, []);
-  assert.deepEqual(r.missing, ['research.md']);
-  assert.equal(r.advisory.length, 2);
+  assert.deepEqual(r.missing, ['viewer-notes.md', 'research.md']);
+  assert.equal(r.advisory.length, 3);
+  assert.match(r.advisory.join('\n'), /viewer-notes\.md/);
   assert.match(r.advisory.join('\n'), /research\.md/);
   assert.match(r.advisory.join('\n'), /shorts\.md/);
 });

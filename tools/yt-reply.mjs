@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stripAudioTags } from './audio-tags.mjs';
-import { BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, safeLine, titleKey } from './contract.mjs';
+import { BOT_CATEGORIES, BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, safeLine, titleKey } from './contract.mjs';
 import { CHANNEL, descriptionOf } from './medium.mjs';
 import { forms, nameRe, parseTitles } from './publish.mjs';
 import { PUBLISH_SCOPES } from './yt-publish.mjs';
@@ -306,8 +306,8 @@ const readIf = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8').re
 
 /**
  * Baza znanja jedne epizode, iz komitovanih fajlova, pri svakom prolazu (nikad ručno). Citat odgovora tipa a
- * mora doslovno da stoji ovde, pa baza nosi samo ono što epizoda zaista kaže: naslov, opis videa, narraciju,
- * ceo research i tvrdnje iz `claims.json`. Šta fali piše se u zaglavlje, da se vidi koja epizoda je slaba.
+ * mora doslovno da stoji ovde, pa baza nosi samo ono što epizoda zaista kaže: naslov, opis videa, belešku za
+ * gledaoce (`viewer-notes.md`, 12. dec 2026), narraciju, ceo research i tvrdnje iz `claims.json`. Šta fali piše se u zaglavlje, da se vidi koja epizoda je slaba.
  * @param {string} slug
  * @param {{root?: string, dir?: string}} [o] `dir` zamenjuje `root/episodes/<slug>` (fixture-i)
  * @returns {{text: string, missing: string[]}}
@@ -320,6 +320,14 @@ export function buildKb(slug, { root = ROOT, dir = path.join(root, 'episodes', s
   const desc = descriptionOf(readIf(path.join(dir, 'publish.md')) ?? '');
   if (desc) sections.push(['Description', desc]);
   else missing.push('publish.md');
+
+  // Beleška odgovara na pitanja koja narracija otvara, a ne rešava (ko nedostaje među 12 bogova). Pitanja su njeni
+  // naslovi, pa ih spuštam za nivo ispod „## Viewer notes"; naslov fajla i HTML komentar (izvori) ne trebaju botu.
+  const notes = readIf(path.join(dir, 'viewer-notes.md'));
+  if (notes !== null) {
+    sections.push(['Viewer notes', notes.replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '').replace(/^# .*$/gm, '')
+      .replace(/^## /gm, '### ').replace(/\n{3,}/g, '\n\n').trim()]);
+  } else missing.push('viewer-notes.md');
 
   const script = readIf(path.join(dir, 'script.md'));
   const timing = readIf(path.join(dir, 'timing.json'));
@@ -653,9 +661,10 @@ export function nextState(state, { startedAt, ok, done }) {
  * preskočen, odbijen i neuspeo sa `false`, pa se isti komentar ne procenjuje ponovo; neuspela objava se ne
  * ponavlja, jer je odgovor možda ipak stigao (timeout) i ponovljen bi bio dupli. Posle MAX_REPLIES objava
  * ostatak ostaje neobrađen, a prozor se ne pomera. Log dobija samo zbirne brojeve; u `--dry-run` i
- * predložene odgovore (tekst bota, bez autora i ID-ja), a stanje se ne menja.
+ * predložene odgovore (tekst bota, bez autora i ID-ja), a stanje se ne menja. `decisions` broji šta je Claude
+ * odlučio po kategoriji, da se iz loga vidi zašto je ćutao (12. dec 2026); kategorija van ugovora je „?".
  * @returns {Promise<{state: object, posted: number, rejected: number, skipped: number, failed: number,
- *   reasons: Record<string, number>}>}
+ *   reasons: Record<string, number>, decisions: Record<string, number>}>}
  */
 export async function runPost({ inbox, outbox, kbBySlug, faq, state, token, fetch: f = fetch, dryRun = false,
   startedAt, log = console.log, now = () => new Date() }) {
@@ -663,6 +672,7 @@ export async function runPost({ inbox, outbox, kbBySlug, faq, state, token, fetc
   const seen = new Set((state.done ?? []).map((d) => d.id));
   const done = [];
   const reasons = {};
+  const decisions = {};
   let posted = 0; let rejected = 0; let skipped = 0; let failed = 0; let capped = false;
   const mark = (id, ok) => {
     if (!inboxById.has(id) || seen.has(id)) return;
@@ -671,6 +681,9 @@ export async function runPost({ inbox, outbox, kbBySlug, faq, state, token, fetc
   };
   for (const e of outbox) {
     if (seen.has(e?.comment_id)) { skipped++; continue; }
+    const category = BOT_CATEGORIES.includes(e?.category) ? e.category : '?';
+    const decision = e?.decision === 'reply' ? category : `ćutanje ${category}`;
+    decisions[decision] = (decisions[decision] ?? 0) + 1;
     if (e?.decision !== 'reply') { skipped++; mark(e?.comment_id, false); continue; }
     const r = checkReply(e, { inboxById, kbBySlug, faq });
     if (!r.ok) {
@@ -695,9 +708,9 @@ export async function runPost({ inbox, outbox, kbBySlug, faq, state, token, fetc
       mark(e.comment_id, false);
     }
   }
-  if (dryRun) return { state, posted, rejected, skipped, failed, reasons };
+  if (dryRun) return { state, posted, rejected, skipped, failed, reasons, decisions };
   const ok = failed === 0 && !capped;
-  return { state: nextState(state, { startedAt, ok, done }), posted, rejected, skipped, failed, reasons };
+  return { state: nextState(state, { startedAt, ok, done }), posted, rejected, skipped, failed, reasons, decisions };
 }
 
 // ------------------------------------------------------------------ komande (--fetch, --post) i zbirni log
@@ -785,9 +798,12 @@ export function summaryLine(o) {
       + `odgovoreno ${c.odgovoreno}, obrađen ${c['obrađen']}, zatvoreno ${c.zatvoreno}`
       + (o.unmatched?.length ? ` · neprepoznato ${o.unmatched.length}` : '');
   }
-  const reasons = Object.entries(o.reasons ?? {}).map(([k, v]) => `${k} ${v}`).join(', ');
+  const list = (x) => Object.entries(x ?? {}).map(([k, v]) => `${k} ${v}`).join(', ');
+  const reasons = list(o.reasons);
+  const decisions = list(o.decisions);
   const head = o.dryRun ? `post (suvi hod, ništa nije objavljeno): prošlo proveru ${o.posted}` : `post: objavljeno ${o.posted}`;
-  return `${head} · odbijeno ${o.rejected}${reasons ? ` (${reasons})` : ''} · preskočeno ${o.skipped} · neuspelo ${o.failed ?? 0}`;
+  return `${head} · odbijeno ${o.rejected}${reasons ? ` (${reasons})` : ''} · preskočeno ${o.skipped} · neuspelo ${o.failed ?? 0}`
+    + (decisions ? ` · odluke: ${decisions}` : '');
 }
 
 /**
@@ -919,7 +935,8 @@ export async function postCommand({ token, sealKey = null, fetch: f = fetch, roo
 // ------------------------------------------------------------------ --check na kraju publisha (dizajn 11. dec 2026, 5.3)
 
 /** Fajlovi epizode koje bot čita: indeks prepoznavanja (`episodeEntry`) i baza znanja (`buildKb`). */
-const BOT_FILES = ['claims.json', 'episode.json', 'publish.md', 'research.md', 'script.md', 'short/shorts.md', 'timing.json', 'youtube.json'];
+const BOT_FILES = ['claims.json', 'episode.json', 'publish.md', 'research.md', 'script.md', 'short/shorts.md', 'timing.json', 'viewer-notes.md',
+  'youtube.json'];
 
 /**
  * Šta će bot znati o epizodi, lokalno i bez mreže: naslovi po kojima prepoznaje video i svaki Short, šta fali u
@@ -948,6 +965,7 @@ export function checkEpisode(dir, { root = ROOT, git }) {
     blocking.push('fajlovi koje bot čita nisu isti kao na origin/main: push na main (noćni posao čita samo main)');
   }
   if (missing.includes('research.md')) advisory.push('nema research.md: bot odgovara o priči samo iz opisa i narracije');
+  if (missing.includes('viewer-notes.md')) advisory.push('nema viewer-notes.md: na „ko nedostaje" i „pogrešno je" bot uglavnom ćuti (docs/publish.md, VIEWER NOTES)');
   if (!shorts.length) advisory.push('nema short/shorts.md: Short se prepoznaje samo po opisu ili kao izuzetak u bot/videos.json');
   return { titles, shorts: shorts.map(({ name, titles: t }) => ({ name, titles: t })), missing, blocking, advisory };
 }

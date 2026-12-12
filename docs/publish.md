@@ -552,6 +552,28 @@ unless specifically relevant.
 
 ---
 
+## VIEWER NOTES
+
+Write `episodes/<slug>/viewer-notes.md` in the same session, in English. It is public: the comment bot quotes it word for word when viewers ask who is missing, say something was forgotten, or report a mistake (docs/TECH.md §5.13).
+
+Format: one `# Viewer notes` line, then one `##` heading per question, ending in a question mark, with a short answer under it. Sources go into an HTML comment at the top; the bot does not read it.
+
+Answer 3 to 6 questions the video raises but does not settle:
+
+- who is in the story, when the title promises a number or a group;
+- who or what was left out on purpose, and who viewers will miss;
+- where the ancient sources disagree, and which version the video tells;
+- the popular version that is wrong, and where it comes from.
+
+Rules:
+
+- Only facts from `research.md`, `claims.json` or the narration, with the same caution ("usually", "in the myth").
+- Every sentence must make sense when it is quoted alone: name the person instead of writing "he" or "that story".
+- No links, no at-sign, no hashtags, no names of the people who make the channel, no plans or promises.
+- Never write that the channel has no video about something.
+
+---
+
 ## TONE
 
 The tone should be:
@@ -695,6 +717,7 @@ CHAPTERS:
 
 BOT (at the very end, after the Shorts in `short/shorts.md`):
 
+- Is `viewer-notes.md` written by the VIEWER NOTES rules above?
 - Does `node tools/yt-reply.mjs --check episodes/<slug>` list the video's titles and every Short's titles, with BLOCKING 0
   after the commit and the push to `main`? The comment bot reads only `main` (docs/TECH.md §5.13).
 

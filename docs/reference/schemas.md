@@ -1538,6 +1538,7 @@ proverava `tests/check-fixtures.mjs`. Svi ugovori su **zatvoreni**: nepoznato po
 |---|---|---|---|
 | `bot/videos.json` | agent, ručno (izuzetak: video koji `--fetch` nije prepoznao) | `--fetch` | `main`, komituje se |
 | `bot/faq.md`, `bot/rules.md` | agent, ručno | Claude | `main`, komituje se |
+| `episodes/<slug>/viewer-notes.md` | agent, ručno, uz publish | `--fetch` (baza znanja), `--check` | `main`, komituje se |
 | `bot/run/inbox.json` | `--fetch` | Claude, `--post` | nikad se ne komituje (`.gitignore`) |
 | `bot/run/kb/<slug>.md` | `--fetch` (generisano, ne menja se) | Claude, `--post` | nikad se ne komituje |
 | `bot/run/episodes.md` | `--fetch` (javni dugi videi kanala, od 11. dec 2026) | Claude, `--post` (citat za b) | nikad se ne komituje |
@@ -1580,6 +1581,14 @@ u jednom obliku; bez takvih imena deo u zagradi izostaje, a bez opisa i deo posl
 ima, nikad šta nema (11. dec 2026, posle pregleda grane: prva rečenica opisa je udica i nije imenovala Mansa Musu,
 Fenrira ni Persijance). Kad lista nema nijedan javan dug video, kad ima više stranica od granice (1.000 videa) ili API
 vrati grešku, `--fetch` pada pre brisanja `bot/run/`.
+
+### 8.1b `episodes/<slug>/viewer-notes.md` (od 12. dec 2026)
+
+Javna beleška na engleskom o onome što video otvara, a ne rešava: ko je u priči, ko je izostavljen, gde se izvori
+razilaze. Jedan red `# Viewer notes`, zatim `## <pitanje>?` i kratak odgovor ispod; izvori idu u HTML komentar. U
+bazu znanja ulazi kao `## Viewer notes` odmah posle opisa, sa pitanjima kao `###`, bez naslova fajla i bez komentara.
+Nema linkova, `@`, hashtagova ni imena vlasnika (`tests/bot-files.test.mjs`). Fajl nije obavezan: kad fali,
+`--check` daje ADVISORY. Pravila pisanja: `docs/publish.md`, VIEWER NOTES.
 
 ### 8.2 `bot/run/inbox.json`
 
