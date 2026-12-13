@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "shots": {
+    "01": [
+      { "kind": "date", "top": "NOVEMBER 9", "year": "1989", "cue": "November", "year_cue": "1989", "pos": "upper-left", "underline": true }
+    ],
+    "02": [
+      { "kind": "name", "text": "HARALD JÄGER", "sub": "East German border officer", "cue": "Harald Jäger", "pos": "lower-left" }
+    ],
+    "05": [
+      { "kind": "typed", "text": "NOVEMBER 10, 1989", "at": [0.225, 0.852], "size": 74, "rotate": -3, "cue": "a day too early", "dur": 0.55 }
+    ],
+    "06": [
+      { "kind": "date", "year": "1961", "cue": "wall went up", "pos": "upper-left" }
+    ],
+    "08": [
+      { "kind": "line", "points": [[0.2545, 1.0286], [0.4758, 0.724]], "cue": "exactly where", "dur": 0.6, "width": [20, 15] },
+      { "kind": "line", "points": [[0.6516, 0.4819], [1.0205, -0.026]], "cue": "to put it", "dur": 0.6, "width": [11, 3.5] }
+    ],
+    "10": [
+      { "kind": "line", "points": [[0.117, 0.6045], [1.02, 0.6045]], "cue": "started with a line", "dur": 2.2, "width": 8 }
+    ],
+    "11": [
+      { "kind": "date", "top": "SEPTEMBER", "year": "1944", "cue": "September", "year_cue": "1944", "pos": "upper-left" },
+      { "kind": "place", "text": "LONDON", "cue": "with the war", "pos": "upper-left", "row": 2 }
+    ],
+    "13": [
+      { "kind": "circle", "geo": "13#Berlin", "rx": 0.034, "ry": 0.034, "start": 0.25, "dur": 0.8, "width": 8 },
+      { "kind": "area", "geo": "13#Soviet zone", "color": "red", "opacity": 0.42, "cue": "Soviet zone" },
+      { "kind": "label", "text": "SOVIET ZONE", "at": [0.557, 0.47], "size": 46, "cue": "zone" }
+    ],
+    "14": [
+      { "kind": "list", "at": [0.334, 0.236], "step": [0, 0.0709], "size": 50, "start": 0.25, "every": 0.26, "lines": ["PANKOW", "PRENZLAUER BERG", "MITTE", "WEISSENSEE", "FRIEDRICHSHAIN", "LICHTENBERG", "TREPTOW", "KÖPENICK"] }
+    ],
+    "15": [
+      { "kind": "area", "geo": "15#Pankow", "color": "red", "cue": "Pankow" },
+      { "kind": "label", "geo": "15#Pankow", "text": "PANKOW", "size": 42, "spacing": 3, "cue": "Pankow" },
+      { "kind": "area", "geo": "15#Mitte", "color": "red", "cue": "Mitte" },
+      { "kind": "label", "geo": "15#Mitte", "text": "MITTE", "size": 34, "spacing": 2, "cue": "Mitte" },
+      { "kind": "area", "geo": "15#Treptow", "color": "red", "cue": "Treptow" },
+      { "kind": "label", "geo": "15#Treptow", "text": "TREPTOW", "size": 38, "spacing": 2, "cue": "Treptow" },
+      { "kind": "count", "from": 3, "to": 8, "sub": "SOVIET", "color": "red", "halo": "cream", "scrim": false, "pos": "upper-right", "cue": "five others", "dur": 0.8 },
+      { "kind": "area", "geo": "15#Prenzlauer Berg", "color": "red", "cue": "five" },
+      { "kind": "area", "geo": "15#Weissensee", "color": "red", "cue": "five", "delay": 0.14 },
+      { "kind": "area", "geo": "15#Friedrichshain", "color": "red", "cue": "five", "delay": 0.28 },
+      { "kind": "area", "geo": "15#Lichtenberg", "color": "red", "cue": "five", "delay": 0.42 },
+      { "kind": "area", "geo": "15#Köpenick", "color": "red", "cue": "five", "delay": 0.56 },
+      { "kind": "count", "from": 0, "to": 12, "sub": "WEST", "color": "blue", "halo": "cream", "scrim": false, "pos": "upper-left", "cue": "twelve", "dur": 0.7 },
+      { "kind": "area", "geo": "15#Reinickendorf", "color": "blue", "cue": "twelve" },
+      { "kind": "area", "geo": "15#Wedding", "color": "blue", "cue": "twelve", "delay": 0.05 },
+      { "kind": "area", "geo": "15#Tiergarten", "color": "blue", "cue": "twelve", "delay": 0.1 },
+      { "kind": "area", "geo": "15#Spandau", "color": "blue", "cue": "twelve", "delay": 0.15 },
+      { "kind": "area", "geo": "15#Charlottenburg", "color": "blue", "cue": "twelve", "delay": 0.2 },
+      { "kind": "area", "geo": "15#Wilmersdorf", "color": "blue", "cue": "twelve", "delay": 0.25 },
+      { "kind": "area", "geo": "15#Zehlendorf", "color": "blue", "cue": "twelve", "delay": 0.3 },
+      { "kind": "area", "geo": "15#Steglitz", "color": "blue", "cue": "twelve", "delay": 0.35 },
+      { "kind": "area", "geo": "15#Schöneberg", "color": "blue", "cue": "twelve", "delay": 0.4 },
+      { "kind": "area", "geo": "15#Kreuzberg", "color": "blue", "cue": "twelve", "delay": 0.45 },
+      { "kind": "area", "geo": "15#Tempelhof", "color": "blue", "cue": "twelve", "delay": 0.5 },
+      { "kind": "area", "geo": "15#Neukölln", "color": "blue", "cue": "twelve", "delay": 0.55 }
+    ],
+    "16": [
+      { "kind": "line", "points": [[0.5688, 0.6055], [0.5752, 1.0286]], "cue": "old line", "dur": 1.3, "width": [3, 17] }
+    ],
+    "17": [
+      { "kind": "date", "top": "JUNE", "year": "1948", "cue": "June", "pos": "upper-left", "year_cue": "1948" }
+    ],
+    "19": [
+      { "kind": "count", "from": 0, "to": 30, "cue": "thirty", "pos": "upper-left", "dur": 0.7, "suffix": " SECONDS", "size": 120, "sub": "between planes, at the peak", "dy": 230 }
+    ],
+    "20": [
+      { "kind": "date", "year": "1949", "cue": "1949", "pos": "upper-right" },
+      { "kind": "area", "geo": "20#West Germany", "color": "blue", "opacity": 0.4, "cue": "Federal" },
+      { "kind": "label", "text": "FEDERAL REPUBLIC\nOF GERMANY", "at": [0.4, 0.665], "cue": "Federal", "size": 42, "spacing": 2 },
+      { "kind": "area", "geo": "20#East Germany", "color": "red", "opacity": 0.4, "cue": "Democratic" },
+      { "kind": "label", "text": "GERMAN\nDEMOCRATIC\nREPUBLIC", "at": [0.547, 0.44], "cue": "Democratic", "size": 38, "spacing": 2 }
+    ],
+    "24": [
+      { "kind": "date", "year": "1952", "cue": "1952", "pos": "upper-left" }
+    ],
+    "26": [
+      { "kind": "name", "text": "3.5–4 MILLION", "sub": "people had left by 1961", "cue": "three and a half", "pos": "upper-left", "size": 120 }
+    ],
+    "28": [
+      { "kind": "date", "top": "JUNE 15", "year": "1961", "cue": "June", "pos": "upper-left", "year_cue": "1961" },
+      { "kind": "name", "text": "ANNAMARIE DOHERR", "sub": "West German reporter", "cue": "West German reporter", "pos": "lower-left" }
+    ],
+    "29": [
+      { "kind": "line", "points": [[-0.02, 0.89], [1.02, 0.882]], "cue": "state border", "dur": 1.6, "width": 14 }
+    ],
+    "30": [
+      { "kind": "name", "text": "WALTER ULBRICHT", "sub": "leader of East Germany", "cue": "Ulbricht", "pos": "lower-left" }
+    ],
+    "32": [
+      { "kind": "quote", "text": "No one has the intention\nof building a wall", "pos": "lower-left" }
+    ],
+    "33": [
+      { "kind": "count", "from": 0, "to": 30000, "cue": "thirty thousand", "pos": "upper-right", "dur": 0.8, "suffix": "+", "sub": "people in July alone" }
+    ],
+    "35": [
+      { "kind": "place", "text": "MOSCOW", "cue": "Moscow", "pos": "upper-left" }
+    ],
+    "36": [
+      { "kind": "date", "top": "AUGUST 12", "year": "1961", "cue": "August", "pos": "upper-left" }
+    ],
+    "38": [
+      { "kind": "name", "text": "10 P.M.", "cue": "ten", "pos": "upper-left", "size": 130 }
+    ],
+    "39": [
+      { "kind": "date", "top": "AUGUST 13", "year": "1961", "start": 0.1, "pos": "upper-left", "underline": true },
+      { "kind": "name", "text": "1:05 A.M.", "cue": "one", "pos": "lower-left", "size": 110 }
+    ],
+    "43": [
+      { "kind": "count", "from": 81, "to": 12, "sub": "OPEN CROSSINGS", "color": "ink", "halo": "cream", "scrim": false, "pos": "upper-left", "cue": "eighty-one", "to_cue": "twelve", "dur": 0.7 },
+      { "kind": "lights", "geo": "43#sector-border", "n": 81, "only": [12, 18, 20, 25, 29, 39, 42, 48, 49, 54, 60, 73], "size": 8, "start": 0 },
+      { "kind": "lights", "geo": "43#sector-border", "n": 81, "except": [12, 18, 20, 25, 29, 39, 42, 48, 49, 54, 60, 73], "size": 8, "start": 0, "off_cue": "twelve", "off_dur": 0.7 }
+    ],
+    "44": [
+      { "kind": "line", "points": [[-0.02, 1.06], [0.585, 0.493]], "cue": "followed", "dur": 1.4, "width": [14, 2.5] }
+    ],
+    "46": [
+      { "kind": "quote", "text": "precisely\nwithin one centimetre", "pos": "lower-left" }
+    ],
+    "48": [
+      { "kind": "name", "text": "2:30 A.M.", "cue": "half past two", "pos": "upper-left", "size": 130 },
+      { "kind": "name", "text": "ALLAN LIGHTNER", "sub": "senior American official in Berlin", "cue": "senior", "pos": "lower-left" }
+    ],
+    "50": [
+      { "kind": "place", "text": "WASHINGTON", "cue": "Washington", "pos": "upper-right" }
+    ],
+    "51": [
+      { "kind": "typed", "text": "BORDER CLOSURE", "at": [0.247, 0.207], "size": 27, "rotate": 0.5, "cue": "Border", "dur": 0.5 },
+      { "kind": "circle", "at": [0.306, 0.196], "rx": 0.082, "ry": 0.03, "cue": "Closure", "delay": 0.25, "dur": 0.6, "width": 7 }
+    ],
+    "52": [
+      { "kind": "name", "text": "JOHN F. KENNEDY", "sub": "President of the United States", "cue": "President", "pos": "lower-left" }
+    ],
+    "54": [
+      { "kind": "quote", "text": "a wall is a hell of a lot better than a war", "pos": "upper-left", "size": 80 }
+    ],
+    "55": [
+      { "kind": "place", "text": "BERNAUER STRASSE", "cue": "Bernauer", "pos": "upper-left" }
+    ],
+    "56": [
+      { "kind": "line", "points": [[0.465, -0.03], [0.465, 0.385]], "cue": "houses", "dur": 0.5, "width": 12 },
+      { "kind": "line", "points": [[0.465, 0.665], [0.465, 1.03]], "cue": "houses", "delay": 0.5, "dur": 0.5, "width": 12 },
+      { "kind": "label", "text": "EAST", "at": [0.82, 0.46], "cue": "East", "size": 130, "color": "cream", "halo": "black" },
+      { "kind": "label", "text": "WEST", "at": [0.19, 0.64], "cue": "West", "size": 130 }
+    ],
+    "59": [
+      { "kind": "date", "top": "AUGUST 22", "year": "1961", "cue": "August", "pos": "upper-left" },
+      { "kind": "name", "text": "IDA SIEKMANN", "cue": "Ida", "pos": "lower-right" }
+    ],
+    "61": [
+      { "kind": "quote", "text": "THE THIRD DAY", "pos": "upper-left", "marks": false, "size": 120 }
+    ],
+    "62": [
+      { "kind": "name", "text": "CONRAD SCHUMANN", "sub": "19, East German policeman", "cue": "Conrad", "pos": "upper-left" }
+    ],
+    "63": [
+      { "kind": "count", "from": 0, "to": 85, "cue": "eighty-five", "pos": "upper-left", "dur": 0.8, "sub": "border policemen in six weeks" }
+    ],
+    "64": [
+      { "kind": "date", "top": "OCTOBER", "year": "1961", "cue": "October", "pos": "upper-left" }
+    ],
+    "65": [
+      { "kind": "name", "text": "ALLAN LIGHTNER", "sub": "on his way to the opera", "cue": "Allan", "pos": "lower-left" }
+    ],
+    "67": [
+      { "kind": "place", "text": "CHECKPOINT CHARLIE", "cue": "face to face", "pos": "upper-left", "underline": true }
+    ],
+    "68": [
+      { "kind": "count", "from": 0, "to": 16, "cue": "sixteen", "pos": "upper-left", "dur": 0.6, "suffix": " HOURS" }
+    ],
+    "72": [
+      { "kind": "date", "top": "AUGUST", "year": "1962", "cue": "August", "pos": "upper-left", "year_cue": "1962" },
+      { "kind": "name", "text": "PETER FECHTER", "sub": "18, bricklayer", "cue": "eighteen-year-old", "pos": "lower-left" }
+    ],
+    "74": [
+      { "kind": "count", "from": 0, "to": 50, "cue": "fifty", "pos": "upper-left", "dur": 0.8, "suffix": " MINUTES" }
+    ],
+    "75": [
+      { "kind": "count", "from": 0, "to": 140, "cue": "one hundred", "pos": "upper-left", "dur": 0.8, "suffix": "+", "sub": "people died at the Berlin Wall" }
+    ],
+    "79": [
+      { "kind": "line", "geo": "79#wall", "start": 0.1, "dur": 3.2, "width": 9 },
+      { "kind": "count", "from": 0, "to": 155, "sub": "KILOMETERS", "color": "red", "halo": "cream", "scrim": false, "pos": "upper-left", "cue": "one hundred", "dur": 1 }
+    ],
+    "80": [
+      { "kind": "label", "text": "OUTER WALL", "at": [0.135, 0.7], "cue": "two walls", "size": 58, "rotate": -21, "color": "cream", "halo": "black" },
+      { "kind": "label", "text": "INNER WALL", "at": [0.815, 0.715], "cue": "two walls", "delay": 0.35, "size": 52, "rotate": 31, "color": "cream", "halo": "black" }
+    ],
+    "81": [
+      { "kind": "count", "from": 0, "to": 250, "cue": "two hundred fifty", "pos": "upper-left", "dur": 0.8, "suffix": " METERS", "sub": "from one watchtower to the next" }
+    ],
+    "84": [
+      { "kind": "quote", "text": "THE DEATH STRIP", "pos": "upper-left", "marks": false, "size": 130 }
+    ],
+    "85": [
+      { "kind": "quote", "text": "anti-fascist\nprotective\nrampart", "pos": "upper-left", "color": "ink", "halo": "cream", "scrim": false }
+    ],
+    "88": [
+      { "kind": "name", "text": "MICHAEL SENDSITZKY", "sub": "steered a barge of coal and sand", "cue": "Michael", "pos": "lower-left" }
+    ],
+    "90": [
+      { "kind": "label", "text": "IT’S QUICKER", "at": [0.318, 0.327], "cue": "It's quicker", "size": 96, "rotate": 2 },
+      { "kind": "label", "text": "TO GET TO", "at": [0.318, 0.447], "cue": "to get to", "size": 96, "rotate": 2 },
+      { "kind": "label", "text": "THE MOON", "at": [0.317, 0.565], "cue": "the moon", "size": 96, "rotate": 2 }
+    ],
+    "92": [
+      { "kind": "line", "points": [[0.258, 0.668], [0.855, 0.668]], "cue": "dug", "dur": 1.6, "width": 9 },
+      { "kind": "count", "from": 0, "to": 1500, "cue": "almost", "pos": "lower-left", "dur": 0.8, "prefix": "ALMOST ", "suffix": " FEET", "size": 130 }
+    ],
+    "93": [
+      { "kind": "count", "from": 0, "to": 11, "cue": "eleven", "pos": "upper-left", "dur": 0.6, "suffix": " MONTHS" }
+    ],
+    "97": [
+      { "kind": "date", "top": "CHRISTMAS", "year": "1963", "cue": "Christmas", "pos": "upper-left", "year_cue": "1963" }
+    ],
+    "98": [
+      { "kind": "count", "from": 0, "to": 730000, "cue": "seven hundred", "pos": "upper-left", "dur": 1, "sub": "people waited in line" }
+    ],
+    "99": [
+      { "kind": "date", "year": "1972", "cue": "1972", "pos": "upper-left" }
+    ],
+    "100": [
+      { "kind": "date", "year": "1973", "cue": "1973", "pos": "upper-left" },
+      { "kind": "label", "text": "133", "at": [0.765, 0.335], "cue": "one hundred thirty-three", "size": 96, "color": "cream", "halo": "black" },
+      { "kind": "label", "text": "134", "at": [0.575, 0.4], "cue": "one hundred thirty-four", "size": 96, "color": "cream", "halo": "black" }
+    ],
+    "102": [
+      { "kind": "date", "year": "1956–1964", "cue": "1956", "pos": "upper-left" }
+    ],
+    "103": [
+      { "kind": "quote", "text": "Ode to Joy", "pos": "upper-left", "size": 120 }
+    ],
+    "104": [
+      { "kind": "date", "year": "1968", "cue": "1968", "pos": "upper-left" }
+    ],
+    "105": [
+      { "kind": "date", "year": "1972", "cue": "1972", "pos": "upper-left" }
+    ],
+    "106": [
+      { "kind": "date", "year": "1974", "cue": "1974", "pos": "upper-left" },
+      { "kind": "place", "text": "HAMBURG", "cue": "Hamburg", "pos": "upper-left", "row": 2 }
+    ],
+    "107": [
+      { "kind": "name", "text": "JÜRGEN SPARWASSER", "sub": "77th minute", "cue": "Jürgen", "pos": "upper-left" },
+      { "kind": "date", "year": "1–0", "cue": "one", "pos": "lower-left" }
+    ],
+    "109": [
+      { "kind": "date", "year": "1988", "cue": "1988", "pos": "upper-right" }
+    ],
+    "110": [
+      { "kind": "date", "year": "1987", "cue": "1987", "pos": "upper-left" },
+      { "kind": "label", "text": "RONALD REAGAN", "at": [0.618, 0.565], "cue": "Ronald", "size": 54, "color": "cream", "halo": "black" },
+      { "kind": "quote", "text": "Mr. Gorbachev,\ntear down this wall", "pos": "lower-right" }
+    ],
+    "111": [
+      { "kind": "date", "top": "JANUARY", "year": "1989", "cue": "January", "pos": "upper-left", "year_cue": "1989" },
+      { "kind": "name", "text": "ERICH HONECKER", "sub": "leader of East Germany", "cue": "Erich", "pos": "lower-left" }
+    ],
+    "112": [
+      { "kind": "count", "from": 50, "to": 100, "suffix": " YEARS", "cue": "fifty", "to_cue": "hundred", "pos": "upper-left", "dur": 0.45 }
+    ],
+    "113": [
+      { "kind": "name", "text": "CHRIS GUEFFROY", "sub": "20, a waiter", "cue": "twenty-year-old", "pos": "upper-left" }
+    ],
+    "116": [
+      { "kind": "date", "top": "SEPTEMBER", "year": "1989", "cue": "September", "pos": "upper-left", "year_cue": "1989" }
+    ],
+    "117": [
+      { "kind": "date", "top": "OCTOBER 9", "year": "1989", "cue": "October", "pos": "upper-left" },
+      { "kind": "place", "text": "LEIPZIG", "cue": "Leipzig", "pos": "upper-left", "row": 2 }
+    ],
+    "118": [
+      { "kind": "count", "from": 0, "to": 70000, "sub": "people", "start": 0.1, "pos": "upper-left", "dur": 0.9 },
+      { "kind": "quote", "text": "No violence", "pos": "lower-left", "size": 110 }
+    ],
+    "119": [
+      { "kind": "count", "from": 0, "to": 8000, "cue": "Eight", "pos": "upper-left", "dur": 0.8, "sub": "men from the security forces" }
+    ],
+    "121": [
+      { "kind": "date", "top": "OCTOBER 18", "year": "1989", "cue": "Nine", "pos": "upper-left" }
+    ],
+    "124": [
+      { "kind": "label", "text": "NOVEMBER", "at": [0.545, 0.385], "cue": "November", "size": 46, "spacing": 3, "rotate": 1 },
+      { "kind": "label", "text": "10", "at": [0.515, 0.56], "cue": "10", "size": 150, "spacing": 0 },
+      { "kind": "circle", "at": [0.515, 0.558], "rx": 0.05, "ry": 0.05, "cue": "10", "delay": 0.5, "dur": 0.7, "width": 8 }
+    ],
+    "125": [
+      { "kind": "date", "top": "NOVEMBER 9", "year": "1989", "cue": "evening", "pos": "upper-left" }
+    ],
+    "126": [
+      { "kind": "name", "text": "GÜNTER SCHABOWSKI", "sub": "party spokesman", "cue": "Günter", "pos": "lower-left" }
+    ],
+    "127": [
+      { "kind": "line", "points": [[0.262, 0.751], [0.7, 0.753]], "cue": "got lost", "dur": 0.9, "width": 7 }
+    ],
+    "129": [
+      { "kind": "quote", "text": "immediately,\nwithout delay", "pos": "upper-left", "size": 100 }
+    ],
+    "130": [
+      { "kind": "name", "text": "8 P.M.", "cue": "eight", "pos": "upper-left", "size": 130 },
+      { "kind": "quote", "text": "EAST GERMANY OPENS ITS BORDER", "pos": "lower-left", "marks": false }
+    ],
+    "131": [
+      { "kind": "place", "text": "BORNHOLMER STRASSE", "cue": "Bornholmer", "pos": "upper-left", "underline": true },
+      { "kind": "name", "text": "HARALD JÄGER", "cue": "Harald", "pos": "lower-left" }
+    ],
+    "132": [
+      { "kind": "quote", "text": "this nonsense", "pos": "upper-left", "size": 110 }
+    ],
+    "133": [
+      { "kind": "quote", "text": "Open the gate", "pos": "upper-left", "size": 110 }
+    ],
+    "134": [
+      { "kind": "label", "text": "INVALID", "at": [0.452, 0.7], "cue": "invalid", "size": 92, "color": "red", "halo": "cream", "rotate": -7 }
+    ],
+    "136": [
+      { "kind": "name", "text": "11:30 P.M.", "cue": "half", "pos": "lower-left", "size": 130 }
+    ],
+    "137": [
+      { "kind": "count", "from": 0, "to": 20000, "cue": "twenty thousand", "pos": "lower-left", "dur": 0.8, "sub": "people in one hour" }
+    ],
+    "139": [
+      { "kind": "lights", "geo": "139#sector-border", "n": 81, "only": [20], "size": 10, "start": 0.1 },
+      { "kind": "lights", "geo": "139#sector-border", "n": 81, "only": [29, 32, 39, 42, 48, 60], "size": 10, "cue": "other", "every": 0.2 }
+    ],
+    "140": [
+      { "kind": "name", "text": "MICHAEL SENDSITZKY", "sub": "from the barge on the Spree", "cue": "Michael", "pos": "lower-left" }
+    ],
+    "143": [
+      { "kind": "date", "top": "OCTOBER 3", "year": "1990", "cue": "October", "pos": "upper-left", "year_cue": "1990", "underline": true }
+    ],
+    "145": [
+      { "kind": "date", "year": "2014", "cue": "Twenty-five", "pos": "upper-left" }
+    ],
+    "146": [
+      { "kind": "quote", "text": "I didn’t open\nthe wall", "pos": "upper-left" }
+    ],
+    "147": [
+      { "kind": "count", "from": 0, "to": 28, "cue": "twenty-eight", "pos": "upper-left", "dur": 0.8, "suffix": " YEARS" }
+    ],
+    "148": [
+      { "kind": "date", "year": "2018", "cue": "2018", "pos": "upper-left" }
+    ],
+    "149": [
+      { "kind": "line", "points": [[-0.02, 0.505], [0.43, 0.505]], "cue": "a line", "dur": 1.2, "width": 8 },
+      { "kind": "line", "points": [[0.43, 0.505], [0.645, 0.505]], "cue": "ended", "dur": 0.9, "width": 8 }
+    ],
+    "150": [
+      { "kind": "line", "points": [[0.4975, 0.25], [0.4965, 1.03]], "cue": "marks", "dur": 1.6, "width": [3, 16] }
+    ]
+  }
+}

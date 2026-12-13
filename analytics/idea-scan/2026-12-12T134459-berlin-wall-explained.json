@@ -1,0 +1,453 @@
+{
+  "fetched_at": "2026-12-12T12:44:59.676Z",
+  "query": "berlin wall explained",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "berlin wall explained"
+  },
+  "idea": null,
+  "idea_title": null,
+  "videos": [
+    {
+      "rank": 1,
+      "id": "A9fQPzZ1-hg",
+      "title": "The rise and fall of the Berlin Wall - Konrad H. Jarausch",
+      "channel_id": "UCsooa4yRKGN_zEE8iknghZA",
+      "channel_title": "TED-Ed",
+      "published_at": "2017-08-16T15:02:16Z",
+      "views": 10126209,
+      "likes": 177716,
+      "comments": 6920,
+      "duration_s": 386
+    },
+    {
+      "rank": 2,
+      "id": "X3Xe4AdJaFQ",
+      "title": "History Brief: The Berlin Wall Explained",
+      "channel_id": "UChyG2JVCWQACzzTbzS3Z3jg",
+      "channel_title": "Reading Through History",
+      "published_at": "2017-05-20T11:41:05Z",
+      "views": 369761,
+      "likes": 1981,
+      "comments": 152,
+      "duration_s": 276
+    },
+    {
+      "rank": 3,
+      "id": "fLFJzOM7zt4",
+      "title": "The Berlin Wall: How Communism Turned East Germany into a Prison State",
+      "channel_id": "UC_T3Zsw2257Ke-g3F20ZCRA",
+      "channel_title": "The Fat Electrician",
+      "published_at": "2023-12-30T20:01:44Z",
+      "views": 3779605,
+      "likes": 121858,
+      "comments": 8388,
+      "duration_s": 1242
+    },
+    {
+      "rank": 4,
+      "id": "KoJ0Pih0Ssc",
+      "title": "How the Berlin Wall Worked",
+      "channel_id": "UCtYKe7-XbaDjpUwcU5x0bLg",
+      "channel_title": "neo",
+      "published_at": "2024-04-09T17:49:00Z",
+      "views": 9416602,
+      "likes": 127429,
+      "comments": 3602,
+      "duration_s": 732
+    },
+    {
+      "rank": 5,
+      "id": "dYqtgpBg1ag",
+      "title": "The Fall of Berlin Wall | Akhand Germany Unification | Ground Report by Dhruv Rathee",
+      "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+      "channel_title": "Dhruv Rathee",
+      "published_at": "2021-06-25T10:08:59Z",
+      "views": 4782394,
+      "likes": 157677,
+      "comments": 5705,
+      "duration_s": 981
+    },
+    {
+      "rank": 6,
+      "id": "IXzODWlTWgk",
+      "title": "The Berlin Wall (1961-1989)",
+      "channel_id": "UC510QYlOlKNyhy_zdQxnGYw",
+      "channel_title": "Simple History",
+      "published_at": "2018-05-25T10:39:37Z",
+      "views": 1790610,
+      "likes": 34568,
+      "comments": 2501,
+      "duration_s": 423
+    },
+    {
+      "rank": 7,
+      "id": "rMeAHKx2I58",
+      "title": "The Berlin Wall explained (explainity® explainer video)",
+      "channel_id": "UCOo8aKrwtWmlLUEpatJ2nyg",
+      "channel_title": "explainitychannel",
+      "published_at": "2019-11-05T13:29:14Z",
+      "views": 36907,
+      "likes": 273,
+      "comments": 11,
+      "duration_s": 241
+    },
+    {
+      "rank": 8,
+      "id": "khXGMcX59YE",
+      "title": "The Berlin Wall - How it worked | DW Documentary",
+      "channel_id": "UCW39zufHfsuGgpLviKh297Q",
+      "channel_title": "DW Documentary",
+      "published_at": "2018-02-05T16:23:22Z",
+      "views": 779441,
+      "likes": 8011,
+      "comments": 551,
+      "duration_s": 623
+    },
+    {
+      "rank": 9,
+      "id": "hDdxUut4Xhc",
+      "title": "The Berlin Wall: History Explained on Maps 🌍",
+      "channel_id": "UC7JrMLRDJLUh5BPBYykMcrQ",
+      "channel_title": "History on Maps",
+      "published_at": "2022-10-11T13:37:25Z",
+      "views": 58186,
+      "likes": 840,
+      "comments": 33,
+      "duration_s": 558
+    },
+    {
+      "rank": 10,
+      "id": "8thC4hOn_C8",
+      "title": "The Berlin Wall: A Short History of its Rise and Fall",
+      "channel_id": "UCME81PohuzT1JMCsEtvsD2w",
+      "channel_title": "Onlooker UK",
+      "published_at": "2019-11-09T00:15:01Z",
+      "views": 74977,
+      "likes": 300,
+      "comments": 25,
+      "duration_s": 109
+    },
+    {
+      "rank": 11,
+      "id": "219VUYmqnPc",
+      "title": "The Rise and Fall of the Berlin Wall |  Reunification of German",
+      "channel_id": "UCwbI9_kO6r8zTA5O_nksLaQ",
+      "channel_title": "Mighty Monk",
+      "published_at": "2024-06-05T15:51:05Z",
+      "views": 733725,
+      "likes": 8202,
+      "comments": 119,
+      "duration_s": 1463
+    },
+    {
+      "rank": 12,
+      "id": "SE50aUjfvCo",
+      "title": "The Berlin Wall explained",
+      "channel_id": "UCLwu9pfVJcT-eWEPXyvFvsg",
+      "channel_title": "East Germany Investigated",
+      "published_at": "2021-12-19T14:39:31Z",
+      "views": 23210,
+      "likes": 1429,
+      "comments": 57,
+      "duration_s": 489
+    },
+    {
+      "rank": 13,
+      "id": "haxkWC6MgcQ",
+      "title": "The Stasi and the Berlin Wall | DW Documentary",
+      "channel_id": "UCW39zufHfsuGgpLviKh297Q",
+      "channel_title": "DW Documentary",
+      "published_at": "2021-08-11T16:00:17Z",
+      "views": 2512319,
+      "likes": 22356,
+      "comments": 3035,
+      "duration_s": 2546
+    },
+    {
+      "rank": 14,
+      "id": "7nAZH1fowQM",
+      "title": "The Fatal Mistake That Brought Down the Berlin Wall",
+      "channel_id": "UCfdNM3NAhaBOXCafH7krzrA",
+      "channel_title": "The Infographics Show",
+      "published_at": "2022-11-10T14:15:00Z",
+      "views": 318575,
+      "likes": 6392,
+      "comments": 368,
+      "duration_s": 699
+    },
+    {
+      "rank": 15,
+      "id": "oUpGwP0VBSo",
+      "title": "Why Was The Berlin Wall Built? | History Documentary | Reel Truth History",
+      "channel_id": "UCb7xZQi7F3RW7BNtR57cNnA",
+      "channel_title": "Banijay History",
+      "published_at": "2019-10-22T17:00:13Z",
+      "views": 246075,
+      "likes": 1362,
+      "comments": 85,
+      "duration_s": 602
+    },
+    {
+      "rank": 16,
+      "id": "hsGmM4C43Ug",
+      "title": "The birth of the Berlin Wall",
+      "channel_id": "UCXD5-f9urX1Foas68AL_HHQ",
+      "channel_title": "DW History",
+      "published_at": "2026-08-10T15:30:16Z",
+      "views": 30825,
+      "likes": 1303,
+      "comments": 30,
+      "duration_s": 171
+    },
+    {
+      "rank": 17,
+      "id": "_iTCkHBXgo4",
+      "title": "The Berlin Wall For Kids | Bedtime History",
+      "channel_id": "UCWc1b23P3lPQ6Qo-oeazWng",
+      "channel_title": "Bedtime History",
+      "published_at": "2020-05-20T16:06:16Z",
+      "views": 67160,
+      "likes": 285,
+      "comments": null,
+      "duration_s": 448
+    },
+    {
+      "rank": 18,
+      "id": "Mn4VDwaV-oo",
+      "title": "The mistake that toppled the Berlin Wall",
+      "channel_id": "UCLXo7UDZvByw2ixzpQCufnA",
+      "channel_title": "Vox",
+      "published_at": "2019-11-08T13:00:05Z",
+      "views": 6679230,
+      "likes": 120713,
+      "comments": 3641,
+      "duration_s": 491
+    },
+    {
+      "rank": 19,
+      "id": "D0yJ_h9oRzQ",
+      "title": "How the Berlin Wall Started - Berlin Crisis 1961 - Cold War DOCUMENTARY",
+      "channel_id": "UCCGvq-qmjFmmMD4e-PLQqGg",
+      "channel_title": "The Cold War",
+      "published_at": "2023-02-11T14:00:16Z",
+      "views": 112633,
+      "likes": 3561,
+      "comments": 186,
+      "duration_s": 1246
+    },
+    {
+      "rank": 20,
+      "id": "Ihl8cCUQiWg",
+      "title": "How They Built The Berlin Wall In One Night",
+      "channel_id": "UCfuBtB3zJtdz_Z8YI23PHAQ",
+      "channel_title": "Engineering The Impossible",
+      "published_at": "2026-08-01T10:00:27Z",
+      "views": 524176,
+      "likes": 2760,
+      "comments": 199,
+      "duration_s": 909
+    },
+    {
+      "rank": 21,
+      "id": "YblN46QV7Kc",
+      "title": "Why Was the Berlin Wall Built? Why Did it Fall?",
+      "channel_id": "UCDGZ8nKi3vORaEYT_j3ilUw",
+      "channel_title": "What In The Geo",
+      "published_at": "2024-09-02T23:06:52Z",
+      "views": 184912,
+      "likes": 3295,
+      "comments": 63,
+      "duration_s": 55
+    },
+    {
+      "rank": 22,
+      "id": "y8QXIjIXZ1E",
+      "title": "How German Citizens Ended the Cold War: The Fall of the Berlin Wall | Vice",
+      "channel_id": "UCx88hWQrq8fWZnpsiZZBqnA",
+      "channel_title": "Our History",
+      "published_at": "2025-12-18T17:01:45Z",
+      "views": 228039,
+      "likes": 1493,
+      "comments": 149,
+      "duration_s": 2619
+    },
+    {
+      "rank": 23,
+      "id": "aRaNo1C66_8",
+      "title": "The Berlin Wall: Top 6 Remarkable Escapes Across The Wall",
+      "channel_id": "UCsz5ru8GwwrPQpqzEGwSBBg",
+      "channel_title": "Curiosity Loop",
+      "published_at": "2019-11-05T12:20:55Z",
+      "views": 72530,
+      "likes": 771,
+      "comments": 30,
+      "duration_s": 439
+    },
+    {
+      "rank": 24,
+      "id": "M9_BCiejRqI",
+      "title": "The rise and fall of the Berlin Wall",
+      "channel_id": "UCupvZG-5ko_eiXAupbDfxWw",
+      "channel_title": "CNN",
+      "published_at": "2014-11-07T07:18:47Z",
+      "views": 77946,
+      "likes": 216,
+      "comments": 21,
+      "duration_s": 159
+    },
+    {
+      "rank": 25,
+      "id": "sl6QXtS5zfQ",
+      "title": "The Berlin Wall - One Minute History",
+      "channel_id": "UCQNIJBgSm5lg0mGTGn19EIQ",
+      "channel_title": "One Minute History",
+      "published_at": "2022-05-31T21:05:49Z",
+      "views": 14942,
+      "likes": 91,
+      "comments": 2,
+      "duration_s": 60
+    }
+  ],
+  "channels": {
+    "UCsz5ru8GwwrPQpqzEGwSBBg": {
+      "title": "Curiosity Loop",
+      "subscribers": 228000
+    },
+    "UCsooa4yRKGN_zEE8iknghZA": {
+      "title": "TED-Ed",
+      "subscribers": 23000000
+    },
+    "UChyG2JVCWQACzzTbzS3Z3jg": {
+      "title": "Reading Through History",
+      "subscribers": 107000
+    },
+    "UCupvZG-5ko_eiXAupbDfxWw": {
+      "title": "CNN",
+      "subscribers": 20200000
+    },
+    "UCOo8aKrwtWmlLUEpatJ2nyg": {
+      "title": "explainitychannel",
+      "subscribers": 68500
+    },
+    "UC510QYlOlKNyhy_zdQxnGYw": {
+      "title": "Simple History",
+      "subscribers": 5120000
+    },
+    "UCwbI9_kO6r8zTA5O_nksLaQ": {
+      "title": "Mighty Monk",
+      "subscribers": 1590000
+    },
+    "UCCGvq-qmjFmmMD4e-PLQqGg": {
+      "title": "The Cold War",
+      "subscribers": 457000
+    },
+    "UCfuBtB3zJtdz_Z8YI23PHAQ": {
+      "title": "Engineering The Impossible",
+      "subscribers": 200000
+    },
+    "UCQNIJBgSm5lg0mGTGn19EIQ": {
+      "title": "One Minute History",
+      "subscribers": 12900
+    },
+    "UCx88hWQrq8fWZnpsiZZBqnA": {
+      "title": "Our History",
+      "subscribers": 1020000
+    },
+    "UC7JrMLRDJLUh5BPBYykMcrQ": {
+      "title": "History on Maps",
+      "subscribers": 427000
+    },
+    "UCWc1b23P3lPQ6Qo-oeazWng": {
+      "title": "Bedtime History",
+      "subscribers": 102000
+    },
+    "UCb7xZQi7F3RW7BNtR57cNnA": {
+      "title": "Banijay History",
+      "subscribers": 1050000
+    },
+    "UCW39zufHfsuGgpLviKh297Q": {
+      "title": "DW Documentary",
+      "subscribers": 6550000
+    },
+    "UCME81PohuzT1JMCsEtvsD2w": {
+      "title": "Onlooker UK",
+      "subscribers": 2120000
+    },
+    "UCLwu9pfVJcT-eWEPXyvFvsg": {
+      "title": "East Germany Investigated",
+      "subscribers": 73400
+    },
+    "UCDGZ8nKi3vORaEYT_j3ilUw": {
+      "title": "What In The Geo",
+      "subscribers": 406
+    },
+    "UCfdNM3NAhaBOXCafH7krzrA": {
+      "title": "The Infographics Show",
+      "subscribers": 15500000
+    },
+    "UC_T3Zsw2257Ke-g3F20ZCRA": {
+      "title": "The Fat Electrician",
+      "subscribers": 2400000
+    },
+    "UCLXo7UDZvByw2ixzpQCufnA": {
+      "title": "Vox",
+      "subscribers": 12700000
+    },
+    "UCXD5-f9urX1Foas68AL_HHQ": {
+      "title": "DW History",
+      "subscribers": 408000
+    },
+    "UC-CSyyi47VX1lD9zyeABW3w": {
+      "title": "Dhruv Rathee",
+      "subscribers": 33400000
+    },
+    "UCtYKe7-XbaDjpUwcU5x0bLg": {
+      "title": "neo",
+      "subscribers": 3050000
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 16,
+    "medianTop10": 1285025.5,
+    "newestTop10Days": 977,
+    "bigChannels": {
+      "big": 13,
+      "known": 24,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 2,
+        "title": "History Brief: The Berlin Wall Explained",
+        "score": 3
+      },
+      {
+        "rank": 7,
+        "title": "The Berlin Wall explained (explainity® explainer video)",
+        "score": 3
+      },
+      {
+        "rank": 9,
+        "title": "The Berlin Wall: History Explained on Maps 🌍",
+        "score": 3
+      },
+      {
+        "rank": 12,
+        "title": "The Berlin Wall explained",
+        "score": 3
+      },
+      {
+        "rank": 1,
+        "title": "The rise and fall of the Berlin Wall - Konrad H. Jarausch",
+        "score": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,855 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "land": {
+      "file": "ne_10m_land.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+      "license": "Natural Earth, javno vlasništvo"
+    },
+    "countries": {
+      "file": "ne_50m_admin_0_countries.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+      "license": "Natural Earth, javno vlasništvo"
+    },
+    "states": {
+      "file": "ne_10m_admin_1_states_provinces.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+      "license": "Natural Earth, javno vlasništvo"
+    },
+    "rivers": {
+      "file": "ne_10m_rivers_lake_centerlines.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson",
+      "license": "Natural Earth, javno vlasništvo"
+    },
+    "ortsteile": {
+      "file": "ortsteile.geojson",
+      "url": "https://gdi.berlin.de/services/wfs/alkis_ortsteile?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis_ortsteile:ortsteile&outputFormat=application/json&srsName=EPSG:4326",
+      "license": "Datenlizenz Deutschland Zero 2.0"
+    },
+    "gewaesser": {
+      "file": "gewaesser.geojson",
+      "url": "https://gdi.berlin.de/services/wfs/gewaesserkarte?service=WFS&version=2.0.0&request=GetFeature&typeNames=gewaesserkarte:e_gew_gewaesser_fl&outputFormat=application/json&srsName=EPSG:4326",
+      "license": "Datenlizenz Deutschland Zero 2.0"
+    },
+    "border": {
+      "file": "politischegrenze.geojson",
+      "url": "https://gdi.berlin.de/services/wfs/berlinermauer?service=WFS&version=2.0.0&request=GetFeature&typeNames=berlinermauer:c_politischegrenze&outputFormat=application/json&srsName=EPSG:4326",
+      "license": "Datenlizenz Deutschland Zero 2.0"
+    },
+    "wall": {
+      "file": "grenzmauer.geojson",
+      "url": "https://gdi.berlin.de/services/wfs/berlinermauer?service=WFS&version=2.0.0&request=GetFeature&typeNames=berlinermauer:a_grenzmauer&outputFormat=application/json&srsName=EPSG:4326",
+      "license": "Datenlizenz Deutschland Zero 2.0"
+    }
+  },
+  "maps": {
+    "13": {
+      "view": {
+        "lon": 11.3,
+        "lat": 51.25,
+        "km": 1020
+      },
+      "layers": [
+        {
+          "type": "sea",
+          "source": "land"
+        },
+        {
+          "type": "outline",
+          "source": "countries"
+        },
+        {
+          "type": "groups",
+          "source": "states",
+          "key": "name",
+          "where": {
+            "admin": "Germany"
+          },
+          "inner_width": 3,
+          "inner_opacity": 0.95,
+          "border_id": "zone-border",
+          "border_width": 3.4,
+          "groups": {
+            "Soviet zone": [
+              "Brandenburg",
+              "Mecklenburg-Vorpommern",
+              "Sachsen",
+              "Sachsen-Anhalt",
+              "Thüringen"
+            ],
+            "Western zones": [
+              "Schleswig-Holstein",
+              "Hamburg",
+              "Bremen",
+              "Niedersachsen",
+              "Nordrhein-Westfalen",
+              "Hessen",
+              "Rheinland-Pfalz",
+              "Saarland",
+              "Baden-Württemberg",
+              "Bayern"
+            ],
+            "Berlin": [
+              "Berlin"
+            ]
+          },
+          "sides": {
+            "east": [
+              "Soviet zone",
+              "Berlin"
+            ],
+            "west": [
+              "Western zones"
+            ]
+          }
+        },
+        {
+          "type": "rivers",
+          "source": "rivers",
+          "where": {
+            "name": [
+              "Rhein",
+              "Rhine",
+              "Elbe",
+              "Oder",
+              "Danube",
+              "Donau",
+              "Weser",
+              "Main"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "NORTH SEA",
+          "at": [
+            4,
+            54.45
+          ],
+          "size": 36
+        }
+      ],
+      "points": {
+        "Berlin": [
+          13.405,
+          52.52
+        ]
+      }
+    },
+    "15": {
+      "view": {
+        "lon": 13.425,
+        "lat": 52.505,
+        "km": 41.5
+      },
+      "folds": [
+        0.25,
+        0.75
+      ],
+      "layers": [
+        {
+          "type": "groups",
+          "source": "ortsteile",
+          "key": "nam",
+          "groups": {
+            "Reinickendorf": [
+              "Reinickendorf",
+              "Tegel",
+              "Konradshöhe",
+              "Heiligensee",
+              "Frohnau",
+              "Hermsdorf",
+              "Waidmannslust",
+              "Lübars",
+              "Wittenau",
+              "Märkisches Viertel",
+              "Borsigwalde"
+            ],
+            "Wedding": [
+              "Wedding",
+              "Gesundbrunnen"
+            ],
+            "Tiergarten": [
+              "Tiergarten",
+              "Hansaviertel",
+              "Moabit"
+            ],
+            "Charlottenburg": [
+              "Charlottenburg",
+              "Charlottenburg-Nord",
+              "Westend"
+            ],
+            "Spandau": [
+              "Spandau",
+              "Haselhorst",
+              "Siemensstadt",
+              "Staaken",
+              "Gatow",
+              "Kladow",
+              "Hakenfelde",
+              "Falkenhagener Feld",
+              "Wilhelmstadt"
+            ],
+            "Wilmersdorf": [
+              "Wilmersdorf",
+              "Halensee",
+              "Schmargendorf",
+              "Grunewald"
+            ],
+            "Zehlendorf": [
+              "Zehlendorf",
+              "Dahlem",
+              "Nikolassee",
+              "Schlachtensee",
+              "Wannsee"
+            ],
+            "Steglitz": [
+              "Steglitz",
+              "Lichterfelde",
+              "Lankwitz"
+            ],
+            "Schöneberg": [
+              "Schöneberg",
+              "Friedenau"
+            ],
+            "Kreuzberg": [
+              "Kreuzberg"
+            ],
+            "Tempelhof": [
+              "Tempelhof",
+              "Mariendorf",
+              "Marienfelde",
+              "Lichtenrade"
+            ],
+            "Neukölln": [
+              "Neukölln",
+              "Britz",
+              "Buckow",
+              "Rudow",
+              "Gropiusstadt"
+            ],
+            "Pankow": [
+              "Pankow",
+              "Niederschönhausen",
+              "Wilhelmsruh",
+              "Rosenthal",
+              "Blankenfelde",
+              "Buch",
+              "Französisch Buchholz",
+              "Heinersdorf",
+              "Blankenburg",
+              "Karow"
+            ],
+            "Prenzlauer Berg": [
+              "Prenzlauer Berg"
+            ],
+            "Mitte": [
+              "Mitte"
+            ],
+            "Weissensee": [
+              "Weißensee",
+              "Stadtrandsiedlung Malchow",
+              "Alt-Hohenschönhausen",
+              "Neu-Hohenschönhausen",
+              "Malchow",
+              "Wartenberg",
+              "Falkenberg"
+            ],
+            "Friedrichshain": [
+              "Friedrichshain"
+            ],
+            "Lichtenberg": [
+              "Lichtenberg",
+              "Fennpfuhl",
+              "Rummelsburg",
+              "Friedrichsfelde",
+              "Karlshorst",
+              "Biesdorf",
+              "Marzahn",
+              "Hellersdorf",
+              "Kaulsdorf",
+              "Mahlsdorf"
+            ],
+            "Treptow": [
+              "Alt-Treptow",
+              "Plänterwald",
+              "Baumschulenweg",
+              "Niederschöneweide",
+              "Johannisthal",
+              "Adlershof",
+              "Altglienicke",
+              "Bohnsdorf"
+            ],
+            "Köpenick": [
+              "Köpenick",
+              "Oberschöneweide",
+              "Friedrichshagen",
+              "Rahnsdorf",
+              "Grünau",
+              "Müggelheim",
+              "Schmöckwitz"
+            ]
+          },
+          "border_id": "sector-border",
+          "border_width": 2.2,
+          "inner_width": 1.9,
+          "sides": {
+            "east": [
+              "Pankow",
+              "Prenzlauer Berg",
+              "Mitte",
+              "Weissensee",
+              "Friedrichshain",
+              "Lichtenberg",
+              "Treptow",
+              "Köpenick"
+            ],
+            "west": [
+              "Reinickendorf",
+              "Wedding",
+              "Tiergarten",
+              "Charlottenburg",
+              "Spandau",
+              "Wilmersdorf",
+              "Zehlendorf",
+              "Steglitz",
+              "Schöneberg",
+              "Kreuzberg",
+              "Tempelhof",
+              "Neukölln"
+            ]
+          }
+        },
+        {
+          "type": "water",
+          "source": "gewaesser",
+          "min_px": 20
+        }
+      ]
+    },
+    "20": {
+      "view": {
+        "lon": 11.3,
+        "lat": 51.25,
+        "km": 1020
+      },
+      "layers": [
+        {
+          "type": "sea",
+          "source": "land"
+        },
+        {
+          "type": "outline",
+          "source": "countries"
+        },
+        {
+          "type": "groups",
+          "source": "states",
+          "key": "name",
+          "where": {
+            "admin": "Germany"
+          },
+          "inner_width": 3,
+          "inner_opacity": 0.95,
+          "border_id": "state-border",
+          "border_width": 3.4,
+          "groups": {
+            "East Germany": [
+              "Brandenburg",
+              "Mecklenburg-Vorpommern",
+              "Sachsen",
+              "Sachsen-Anhalt",
+              "Thüringen"
+            ],
+            "West Germany": [
+              "Schleswig-Holstein",
+              "Hamburg",
+              "Bremen",
+              "Niedersachsen",
+              "Nordrhein-Westfalen",
+              "Hessen",
+              "Rheinland-Pfalz",
+              "Baden-Württemberg",
+              "Bayern"
+            ],
+            "Saar": [
+              "Saarland"
+            ],
+            "Berlin": [
+              "Berlin"
+            ]
+          },
+          "sides": {
+            "east": [
+              "East Germany",
+              "Berlin"
+            ],
+            "west": [
+              "West Germany",
+              "Saar"
+            ]
+          }
+        },
+        {
+          "type": "rivers",
+          "source": "rivers",
+          "where": {
+            "name": [
+              "Rhein",
+              "Rhine",
+              "Elbe",
+              "Oder",
+              "Danube",
+              "Donau",
+              "Weser",
+              "Main"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "NORTH SEA",
+          "at": [
+            4,
+            54.45
+          ],
+          "size": 36
+        }
+      ],
+      "points": {
+        "Berlin": [
+          13.405,
+          52.52
+        ]
+      }
+    },
+    "43": {
+      "view": {
+        "lon": 13.43,
+        "lat": 52.535,
+        "km": 33
+      },
+      "folds": [
+        0.25,
+        0.75
+      ],
+      "layers": [
+        {
+          "type": "groups",
+          "source": "ortsteile",
+          "key": "nam",
+          "groups": {
+            "East Berlin": [
+              "Pankow",
+              "Niederschönhausen",
+              "Wilhelmsruh",
+              "Rosenthal",
+              "Blankenfelde",
+              "Buch",
+              "Französisch Buchholz",
+              "Heinersdorf",
+              "Blankenburg",
+              "Karow",
+              "Prenzlauer Berg",
+              "Mitte",
+              "Weißensee",
+              "Stadtrandsiedlung Malchow",
+              "Alt-Hohenschönhausen",
+              "Neu-Hohenschönhausen",
+              "Malchow",
+              "Wartenberg",
+              "Falkenberg",
+              "Friedrichshain",
+              "Lichtenberg",
+              "Fennpfuhl",
+              "Rummelsburg",
+              "Friedrichsfelde",
+              "Karlshorst",
+              "Biesdorf",
+              "Marzahn",
+              "Hellersdorf",
+              "Kaulsdorf",
+              "Mahlsdorf",
+              "Alt-Treptow",
+              "Plänterwald",
+              "Baumschulenweg",
+              "Niederschöneweide",
+              "Johannisthal",
+              "Adlershof",
+              "Altglienicke",
+              "Bohnsdorf",
+              "Köpenick",
+              "Oberschöneweide",
+              "Friedrichshagen",
+              "Rahnsdorf",
+              "Grünau",
+              "Müggelheim",
+              "Schmöckwitz"
+            ],
+            "West Berlin": [
+              "Reinickendorf",
+              "Tegel",
+              "Konradshöhe",
+              "Heiligensee",
+              "Frohnau",
+              "Hermsdorf",
+              "Waidmannslust",
+              "Lübars",
+              "Wittenau",
+              "Märkisches Viertel",
+              "Borsigwalde",
+              "Wedding",
+              "Gesundbrunnen",
+              "Tiergarten",
+              "Hansaviertel",
+              "Moabit",
+              "Charlottenburg",
+              "Charlottenburg-Nord",
+              "Westend",
+              "Spandau",
+              "Haselhorst",
+              "Siemensstadt",
+              "Staaken",
+              "Gatow",
+              "Kladow",
+              "Hakenfelde",
+              "Falkenhagener Feld",
+              "Wilhelmstadt",
+              "Wilmersdorf",
+              "Halensee",
+              "Schmargendorf",
+              "Grunewald",
+              "Zehlendorf",
+              "Dahlem",
+              "Nikolassee",
+              "Schlachtensee",
+              "Wannsee",
+              "Steglitz",
+              "Lichterfelde",
+              "Lankwitz",
+              "Schöneberg",
+              "Friedenau",
+              "Kreuzberg",
+              "Tempelhof",
+              "Mariendorf",
+              "Marienfelde",
+              "Lichtenrade",
+              "Neukölln",
+              "Britz",
+              "Buckow",
+              "Rudow",
+              "Gropiusstadt"
+            ]
+          },
+          "sides": {
+            "east": [
+              "East Berlin"
+            ],
+            "west": [
+              "West Berlin"
+            ]
+          },
+          "border_id": "sector-border",
+          "border_width": 6
+        },
+        {
+          "type": "water",
+          "source": "gewaesser",
+          "min_px": 20
+        }
+      ],
+      "points": {
+        "Bornholmer Strasse": [
+          13.3975,
+          52.5547
+        ]
+      }
+    },
+    "79": {
+      "view": {
+        "lon": 13.34,
+        "lat": 52.51,
+        "km": 42
+      },
+      "folds": [
+        0.25,
+        0.75
+      ],
+      "layers": [
+        {
+          "type": "groups",
+          "source": "ortsteile",
+          "key": "nam",
+          "groups": {
+            "East Berlin": [
+              "Pankow",
+              "Niederschönhausen",
+              "Wilhelmsruh",
+              "Rosenthal",
+              "Blankenfelde",
+              "Buch",
+              "Französisch Buchholz",
+              "Heinersdorf",
+              "Blankenburg",
+              "Karow",
+              "Prenzlauer Berg",
+              "Mitte",
+              "Weißensee",
+              "Stadtrandsiedlung Malchow",
+              "Alt-Hohenschönhausen",
+              "Neu-Hohenschönhausen",
+              "Malchow",
+              "Wartenberg",
+              "Falkenberg",
+              "Friedrichshain",
+              "Lichtenberg",
+              "Fennpfuhl",
+              "Rummelsburg",
+              "Friedrichsfelde",
+              "Karlshorst",
+              "Biesdorf",
+              "Marzahn",
+              "Hellersdorf",
+              "Kaulsdorf",
+              "Mahlsdorf",
+              "Alt-Treptow",
+              "Plänterwald",
+              "Baumschulenweg",
+              "Niederschöneweide",
+              "Johannisthal",
+              "Adlershof",
+              "Altglienicke",
+              "Bohnsdorf",
+              "Köpenick",
+              "Oberschöneweide",
+              "Friedrichshagen",
+              "Rahnsdorf",
+              "Grünau",
+              "Müggelheim",
+              "Schmöckwitz"
+            ],
+            "West Berlin": [
+              "Reinickendorf",
+              "Tegel",
+              "Konradshöhe",
+              "Heiligensee",
+              "Frohnau",
+              "Hermsdorf",
+              "Waidmannslust",
+              "Lübars",
+              "Wittenau",
+              "Märkisches Viertel",
+              "Borsigwalde",
+              "Wedding",
+              "Gesundbrunnen",
+              "Tiergarten",
+              "Hansaviertel",
+              "Moabit",
+              "Charlottenburg",
+              "Charlottenburg-Nord",
+              "Westend",
+              "Spandau",
+              "Haselhorst",
+              "Siemensstadt",
+              "Staaken",
+              "Gatow",
+              "Kladow",
+              "Hakenfelde",
+              "Falkenhagener Feld",
+              "Wilhelmstadt",
+              "Wilmersdorf",
+              "Halensee",
+              "Schmargendorf",
+              "Grunewald",
+              "Zehlendorf",
+              "Dahlem",
+              "Nikolassee",
+              "Schlachtensee",
+              "Wannsee",
+              "Steglitz",
+              "Lichterfelde",
+              "Lankwitz",
+              "Schöneberg",
+              "Friedenau",
+              "Kreuzberg",
+              "Tempelhof",
+              "Mariendorf",
+              "Marienfelde",
+              "Lichtenrade",
+              "Neukölln",
+              "Britz",
+              "Buckow",
+              "Rudow",
+              "Gropiusstadt"
+            ]
+          },
+          "sides": {
+            "east": [
+              "East Berlin"
+            ],
+            "west": [
+              "West Berlin"
+            ]
+          },
+          "border_id": "sector-border",
+          "border_width": 2,
+          "outer_width": 2
+        },
+        {
+          "type": "water",
+          "source": "gewaesser",
+          "min_px": 20
+        },
+        {
+          "type": "lines",
+          "source": "wall",
+          "id": "wall",
+          "join_px": 25,
+          "draw": false
+        }
+      ]
+    },
+    "139": {
+      "view": {
+        "lon": 13.43,
+        "lat": 52.535,
+        "km": 33
+      },
+      "folds": [
+        0.25,
+        0.75
+      ],
+      "layers": [
+        {
+          "type": "groups",
+          "source": "ortsteile",
+          "key": "nam",
+          "groups": {
+            "East Berlin": [
+              "Pankow",
+              "Niederschönhausen",
+              "Wilhelmsruh",
+              "Rosenthal",
+              "Blankenfelde",
+              "Buch",
+              "Französisch Buchholz",
+              "Heinersdorf",
+              "Blankenburg",
+              "Karow",
+              "Prenzlauer Berg",
+              "Mitte",
+              "Weißensee",
+              "Stadtrandsiedlung Malchow",
+              "Alt-Hohenschönhausen",
+              "Neu-Hohenschönhausen",
+              "Malchow",
+              "Wartenberg",
+              "Falkenberg",
+              "Friedrichshain",
+              "Lichtenberg",
+              "Fennpfuhl",
+              "Rummelsburg",
+              "Friedrichsfelde",
+              "Karlshorst",
+              "Biesdorf",
+              "Marzahn",
+              "Hellersdorf",
+              "Kaulsdorf",
+              "Mahlsdorf",
+              "Alt-Treptow",
+              "Plänterwald",
+              "Baumschulenweg",
+              "Niederschöneweide",
+              "Johannisthal",
+              "Adlershof",
+              "Altglienicke",
+              "Bohnsdorf",
+              "Köpenick",
+              "Oberschöneweide",
+              "Friedrichshagen",
+              "Rahnsdorf",
+              "Grünau",
+              "Müggelheim",
+              "Schmöckwitz"
+            ],
+            "West Berlin": [
+              "Reinickendorf",
+              "Tegel",
+              "Konradshöhe",
+              "Heiligensee",
+              "Frohnau",
+              "Hermsdorf",
+              "Waidmannslust",
+              "Lübars",
+              "Wittenau",
+              "Märkisches Viertel",
+              "Borsigwalde",
+              "Wedding",
+              "Gesundbrunnen",
+              "Tiergarten",
+              "Hansaviertel",
+              "Moabit",
+              "Charlottenburg",
+              "Charlottenburg-Nord",
+              "Westend",
+              "Spandau",
+              "Haselhorst",
+              "Siemensstadt",
+              "Staaken",
+              "Gatow",
+              "Kladow",
+              "Hakenfelde",
+              "Falkenhagener Feld",
+              "Wilhelmstadt",
+              "Wilmersdorf",
+              "Halensee",
+              "Schmargendorf",
+              "Grunewald",
+              "Zehlendorf",
+              "Dahlem",
+              "Nikolassee",
+              "Schlachtensee",
+              "Wannsee",
+              "Steglitz",
+              "Lichterfelde",
+              "Lankwitz",
+              "Schöneberg",
+              "Friedenau",
+              "Kreuzberg",
+              "Tempelhof",
+              "Mariendorf",
+              "Marienfelde",
+              "Lichtenrade",
+              "Neukölln",
+              "Britz",
+              "Buckow",
+              "Rudow",
+              "Gropiusstadt"
+            ]
+          },
+          "sides": {
+            "east": [
+              "East Berlin"
+            ],
+            "west": [
+              "West Berlin"
+            ]
+          },
+          "border_id": "sector-border",
+          "border_width": 6
+        },
+        {
+          "type": "water",
+          "source": "gewaesser",
+          "min_px": 20
+        }
+      ],
+      "points": {
+        "Bornholmer Strasse": [
+          13.3975,
+          52.5547
+        ]
+      }
+    }
+  }
+}

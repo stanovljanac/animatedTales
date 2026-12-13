@@ -1,0 +1,453 @@
+{
+  "fetched_at": "2026-12-12T12:45:01.676Z",
+  "query": "east germany vs west germany",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "east germany vs west germany"
+  },
+  "idea": null,
+  "idea_title": null,
+  "videos": [
+    {
+      "rank": 1,
+      "id": "xw7fMzFRqDM",
+      "title": "When East Germany Met West Germany And Both Won | 1974 World Cup",
+      "channel_id": "UCpcTrCXblq78GZrTUTLWeBw",
+      "channel_title": "FIFA",
+      "published_at": "2018-05-17T13:00:06Z",
+      "views": 211932,
+      "likes": 3491,
+      "comments": 268,
+      "duration_s": 203
+    },
+    {
+      "rank": 2,
+      "id": "c-sOqHD6Pw4",
+      "title": "Why the Iron Curtain Still Keeps Germany Divided",
+      "channel_id": "UCP5tjEmvPItGyLhmjdwP7Ww",
+      "channel_title": "RealLifeLore",
+      "published_at": "2025-03-15T15:31:33Z",
+      "views": 3109597,
+      "likes": 31309,
+      "comments": 3814,
+      "duration_s": 2406
+    },
+    {
+      "rank": 3,
+      "id": "CLexkHqMZ7I",
+      "title": "How did West and East Germany reunite?",
+      "channel_id": "UCOT0mRXdNINoGVovGjt6_-g",
+      "channel_title": "Mapper Maniac",
+      "published_at": "2026-03-17T12:00:20Z",
+      "views": 641092,
+      "likes": 12414,
+      "comments": 267,
+      "duration_s": 60
+    },
+    {
+      "rank": 4,
+      "id": "rKScLBfQrps",
+      "title": "East Germany 1-0 West Germany (1974)",
+      "channel_id": "UCNo030r-GMG5wv5svyIaHTw",
+      "channel_title": "World Football Cup",
+      "published_at": "2014-03-29T17:49:06Z",
+      "views": 232128,
+      "likes": 1821,
+      "comments": 417,
+      "duration_s": 714
+    },
+    {
+      "rank": 5,
+      "id": "dYqtgpBg1ag",
+      "title": "The Fall of Berlin Wall | Akhand Germany Unification | Ground Report by Dhruv Rathee",
+      "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+      "channel_title": "Dhruv Rathee",
+      "published_at": "2021-06-25T10:08:59Z",
+      "views": 4782394,
+      "likes": 157677,
+      "comments": 5705,
+      "duration_s": 981
+    },
+    {
+      "rank": 6,
+      "id": "hsbKzm_xPXc",
+      "title": "East vs. West German Panzer Units | Hyperwar 1989",
+      "channel_id": "UCn6_Kza6erL9GCAhOpQLfBg",
+      "channel_title": "Battle Order",
+      "published_at": "2023-12-27T11:59:11Z",
+      "views": 344702,
+      "likes": 9806,
+      "comments": 281,
+      "duration_s": 638
+    },
+    {
+      "rank": 7,
+      "id": "_XjXsvz0yMI",
+      "title": "Life in East Germany | Animated History",
+      "channel_id": "UCeUJFQ0D9qs6aVNyUt9fkeQ",
+      "channel_title": "The Armchair Historian",
+      "published_at": "2020-10-23T14:47:22Z",
+      "views": 2323978,
+      "likes": 73996,
+      "comments": 6770,
+      "duration_s": 771
+    },
+    {
+      "rank": 8,
+      "id": "Vw2zJYpKu_8",
+      "title": "Why West Germany is Rich and East Germany is ‘Poor’",
+      "channel_id": "UCY5M7TJEok0VoPHsxOwtBFQ",
+      "channel_title": "Macro Moments",
+      "published_at": "2025-01-10T09:09:22Z",
+      "views": 4664,
+      "likes": 52,
+      "comments": 10,
+      "duration_s": 572
+    },
+    {
+      "rank": 9,
+      "id": "sNcKt5J-YuI",
+      "title": "Who decided how Germany would be divided after WW2? (Short Animated Documentary)",
+      "channel_id": "UC22BdTgxefuvUivrjesETjg",
+      "channel_title": "History Matters",
+      "published_at": "2022-08-13T17:15:01Z",
+      "views": 1706291,
+      "likes": 50408,
+      "comments": 2234,
+      "duration_s": 212
+    },
+    {
+      "rank": 10,
+      "id": "lACOwqLjo1g",
+      "title": "How Germany Is Still Divided Today",
+      "channel_id": "UCnD4jogYqIgUWY1ZYPU-Dew",
+      "channel_title": "General Knowledge",
+      "published_at": "2022-07-15T17:00:34Z",
+      "views": 1543256,
+      "likes": 28897,
+      "comments": 2741,
+      "duration_s": 612
+    },
+    {
+      "rank": 11,
+      "id": "5SqQ6TSDeiU",
+      "title": "East Germany vs. West Germany | Easy German 422",
+      "channel_id": "UCbxb2fqe9oNgglAoYqsYOtQ",
+      "channel_title": "Easy German",
+      "published_at": "2021-10-17T17:00:04Z",
+      "views": 406357,
+      "likes": 10369,
+      "comments": 667,
+      "duration_s": 832
+    },
+    {
+      "rank": 12,
+      "id": "Yr1Hj3YuVfw",
+      "title": "When Germany Played Against Germany In The World Cup",
+      "channel_id": "UCxFXLJd86JC7KstPffy9BCQ",
+      "channel_title": "Fiago",
+      "published_at": "2023-04-02T18:14:08Z",
+      "views": 1759601,
+      "likes": 124282,
+      "comments": 693,
+      "duration_s": 61
+    },
+    {
+      "rank": 13,
+      "id": "uzrEHjKmSTM",
+      "title": "1989 East VS West Germany - Soldier Gear Compared",
+      "channel_id": "UCOEgyETg3BbroC98G6gTI_Q",
+      "channel_title": "Statewide USA",
+      "published_at": "2026-12-11T21:10:31Z",
+      "views": 15853,
+      "likes": 114,
+      "comments": 14,
+      "duration_s": 884
+    },
+    {
+      "rank": 14,
+      "id": "A9fQPzZ1-hg",
+      "title": "The rise and fall of the Berlin Wall - Konrad H. Jarausch",
+      "channel_id": "UCsooa4yRKGN_zEE8iknghZA",
+      "channel_title": "TED-Ed",
+      "published_at": "2017-08-16T15:02:16Z",
+      "views": 10126209,
+      "likes": 177716,
+      "comments": 6920,
+      "duration_s": 386
+    },
+    {
+      "rank": 15,
+      "id": "haxkWC6MgcQ",
+      "title": "The Stasi and the Berlin Wall | DW Documentary",
+      "channel_id": "UCW39zufHfsuGgpLviKh297Q",
+      "channel_title": "DW Documentary",
+      "published_at": "2021-08-11T16:00:17Z",
+      "views": 2512319,
+      "likes": 22356,
+      "comments": 3035,
+      "duration_s": 2546
+    },
+    {
+      "rank": 16,
+      "id": "E5aGyiTCxDA",
+      "title": "The Logistics of German Reunification",
+      "channel_id": "UC9RM-iSvTu1uPJb8X5yp3EQ",
+      "channel_title": "Wendover Productions",
+      "published_at": "2024-06-04T14:57:12Z",
+      "views": 2120085,
+      "likes": 44160,
+      "comments": 1779,
+      "duration_s": 1275
+    },
+    {
+      "rank": 17,
+      "id": "fLFJzOM7zt4",
+      "title": "The Berlin Wall: How Communism Turned East Germany into a Prison State",
+      "channel_id": "UC_T3Zsw2257Ke-g3F20ZCRA",
+      "channel_title": "The Fat Electrician",
+      "published_at": "2023-12-30T20:01:44Z",
+      "views": 3779561,
+      "likes": 121858,
+      "comments": 8388,
+      "duration_s": 1242
+    },
+    {
+      "rank": 18,
+      "id": "219VUYmqnPc",
+      "title": "The Rise and Fall of the Berlin Wall |  Reunification of German",
+      "channel_id": "UCwbI9_kO6r8zTA5O_nksLaQ",
+      "channel_title": "Mighty Monk",
+      "published_at": "2024-06-05T15:51:05Z",
+      "views": 733725,
+      "likes": 8202,
+      "comments": 119,
+      "duration_s": 1463
+    },
+    {
+      "rank": 19,
+      "id": "jy4UB2Ko3aM",
+      "title": "Why Germany is Still Divided...",
+      "channel_id": "UCTTfeKDGCqxot-KfjHptP_Q",
+      "channel_title": "Global Things",
+      "published_at": "2024-07-13T04:19:10Z",
+      "views": 852391,
+      "likes": 10980,
+      "comments": 699,
+      "duration_s": 811
+    },
+    {
+      "rank": 20,
+      "id": "owFS5dVbrpw",
+      "title": "Is there still a divide between EAST & WEST GERMANY? #askagerman Series Pt. 4 | Feli from Germany",
+      "channel_id": "UCbxCR9QT9YTuUa4ONm7zAaA",
+      "channel_title": "Feli from Germany",
+      "published_at": "2021-12-08T14:00:16Z",
+      "views": 239389,
+      "likes": 11330,
+      "comments": 1911,
+      "duration_s": 830
+    },
+    {
+      "rank": 21,
+      "id": "Q_E9sNBN-C8",
+      "title": "East Germany vs West Germany | West Germany vs East Germany | Germany | Comparison | Data Duck",
+      "channel_id": "UCXM7k9e_wxy7ZDuXSwmqedw",
+      "channel_title": "Data Duck",
+      "published_at": "2022-08-29T10:26:06Z",
+      "views": 66892,
+      "likes": 1349,
+      "comments": 156,
+      "duration_s": 148
+    },
+    {
+      "rank": 22,
+      "id": "y8QXIjIXZ1E",
+      "title": "How German Citizens Ended the Cold War: The Fall of the Berlin Wall | Vice",
+      "channel_id": "UCx88hWQrq8fWZnpsiZZBqnA",
+      "channel_title": "Our History",
+      "published_at": "2025-12-18T17:01:45Z",
+      "views": 228039,
+      "likes": 1493,
+      "comments": 149,
+      "duration_s": 2619
+    },
+    {
+      "rank": 23,
+      "id": "0jlXdXl4Fdk",
+      "title": "1974 World Cup: East and West German national anthems",
+      "channel_id": "UCX8TY-zgGCBLjixCkJjdk8Q",
+      "channel_title": "The Duke's Archive",
+      "published_at": "2022-03-29T12:00:01Z",
+      "views": 116191,
+      "likes": 1638,
+      "comments": 217,
+      "duration_s": 115
+    },
+    {
+      "rank": 24,
+      "id": "bYZtwP9wf-I",
+      "title": "WEST GERMANY vs EAST GERMANY - WorldBox | Remake",
+      "channel_id": "UCreI6SFl40Ejse6sfhVsJnQ",
+      "channel_title": "Worldbox Shorts",
+      "published_at": "2026-06-23T21:02:45Z",
+      "views": 1051167,
+      "likes": 12003,
+      "comments": 631,
+      "duration_s": 22
+    },
+    {
+      "rank": 25,
+      "id": "NWj7vW21TIo",
+      "title": "Why was Germany Divided After WW2? | Animated History",
+      "channel_id": "UCeUJFQ0D9qs6aVNyUt9fkeQ",
+      "channel_title": "The Armchair Historian",
+      "published_at": "2023-04-08T14:09:22Z",
+      "views": 388782,
+      "likes": 15433,
+      "comments": 873,
+      "duration_s": 625
+    }
+  ],
+  "channels": {
+    "UCx88hWQrq8fWZnpsiZZBqnA": {
+      "title": "Our History",
+      "subscribers": 1020000
+    },
+    "UCW39zufHfsuGgpLviKh297Q": {
+      "title": "DW Documentary",
+      "subscribers": 6550000
+    },
+    "UCY5M7TJEok0VoPHsxOwtBFQ": {
+      "title": "Macro Moments",
+      "subscribers": 551
+    },
+    "UCNo030r-GMG5wv5svyIaHTw": {
+      "title": "World Football Cup",
+      "subscribers": 2030
+    },
+    "UCnD4jogYqIgUWY1ZYPU-Dew": {
+      "title": "General Knowledge",
+      "subscribers": 946000
+    },
+    "UCn6_Kza6erL9GCAhOpQLfBg": {
+      "title": "Battle Order",
+      "subscribers": 540000
+    },
+    "UCXM7k9e_wxy7ZDuXSwmqedw": {
+      "title": "Data Duck",
+      "subscribers": 137000
+    },
+    "UCOT0mRXdNINoGVovGjt6_-g": {
+      "title": "Mapper Maniac",
+      "subscribers": 389000
+    },
+    "UC-CSyyi47VX1lD9zyeABW3w": {
+      "title": "Dhruv Rathee",
+      "subscribers": 33400000
+    },
+    "UC9RM-iSvTu1uPJb8X5yp3EQ": {
+      "title": "Wendover Productions",
+      "subscribers": 4920000
+    },
+    "UCpcTrCXblq78GZrTUTLWeBw": {
+      "title": "FIFA",
+      "subscribers": 36200000
+    },
+    "UCeUJFQ0D9qs6aVNyUt9fkeQ": {
+      "title": "The Armchair Historian",
+      "subscribers": 2540000
+    },
+    "UCOEgyETg3BbroC98G6gTI_Q": {
+      "title": "Statewide USA",
+      "subscribers": 44600
+    },
+    "UC22BdTgxefuvUivrjesETjg": {
+      "title": "History Matters",
+      "subscribers": 1920000
+    },
+    "UCreI6SFl40Ejse6sfhVsJnQ": {
+      "title": "Worldbox Shorts",
+      "subscribers": 19600
+    },
+    "UCbxCR9QT9YTuUa4ONm7zAaA": {
+      "title": "Feli from Germany",
+      "subscribers": 745000
+    },
+    "UC_T3Zsw2257Ke-g3F20ZCRA": {
+      "title": "The Fat Electrician",
+      "subscribers": 2400000
+    },
+    "UCsooa4yRKGN_zEE8iknghZA": {
+      "title": "TED-Ed",
+      "subscribers": 23000000
+    },
+    "UCX8TY-zgGCBLjixCkJjdk8Q": {
+      "title": "The Duke's Archive",
+      "subscribers": 3780
+    },
+    "UCbxb2fqe9oNgglAoYqsYOtQ": {
+      "title": "Easy German",
+      "subscribers": 3420000
+    },
+    "UCP5tjEmvPItGyLhmjdwP7Ww": {
+      "title": "RealLifeLore",
+      "subscribers": 7930000
+    },
+    "UCTTfeKDGCqxot-KfjHptP_Q": {
+      "title": "Global Things",
+      "subscribers": 412000
+    },
+    "UCxFXLJd86JC7KstPffy9BCQ": {
+      "title": "Fiago",
+      "subscribers": 895000
+    },
+    "UCwbI9_kO6r8zTA5O_nksLaQ": {
+      "title": "Mighty Monk",
+      "subscribers": 1590000
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 22,
+    "medianTop10": 1092174,
+    "newestTop10Days": 270,
+    "bigChannels": {
+      "big": 12,
+      "known": 24,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 11,
+        "title": "East Germany vs. West Germany | Easy German 422",
+        "score": 4
+      },
+      {
+        "rank": 13,
+        "title": "1989 East VS West Germany - Soldier Gear Compared",
+        "score": 4
+      },
+      {
+        "rank": 21,
+        "title": "East Germany vs West Germany | West Germany vs East Germany | Germany | Comparison | Data Duck",
+        "score": 4
+      },
+      {
+        "rank": 24,
+        "title": "WEST GERMANY vs EAST GERMANY - WorldBox | Remake",
+        "score": 4
+      },
+      {
+        "rank": 1,
+        "title": "When East Germany Met West Germany And Both Won | 1974 World Cup",
+        "score": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,2154 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "A dark day for Germany (construction of the Berlin Wall) | Federal Government",
+      "url": "https://www.bundesregierung.de/breg-en/service/archive/construction-berlin-wall-1777024",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S1.txt"
+    },
+    {
+      "id": "S2",
+      "title": "Victims at the Wall | Chronicle of the Wall",
+      "url": "https://www.chronik-der-mauer.de/en/victims/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S2.txt"
+    },
+    {
+      "id": "S3",
+      "title": "Berlin Wall - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S3.txt"
+    },
+    {
+      "id": "S4",
+      "title": "Operation Gold - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Gold",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S4.txt"
+    },
+    {
+      "id": "S5",
+      "title": "United Team of Germany at the Olympics - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/United_Team_of_Germany_at_the_Olympics",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S5.txt"
+    },
+    {
+      "id": "S6",
+      "title": "The Man Who Disobeyed His Boss And Opened The Berlin Wall : Parallels : NPR",
+      "url": "https://www.npr.org/sections/parallels/2014/11/06/361785478/the-man-who-disobeyed-his-boss-and-opened-the-berlin-wall",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S6.txt"
+    },
+    {
+      "id": "S7",
+      "title": "Historical Documents - Office of the Historian",
+      "url": "https://history.state.gov/historicaldocuments/frus1945Malta/d108",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S7.txt"
+    },
+    {
+      "id": "S8",
+      "title": "Chronicle of the Berlin Wall, 13 August 1961 | Chronicle of the Wall",
+      "url": "https://www.chronik-der-mauer.de/en/chronicle/182142/13-august-1961",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S8.txt"
+    },
+    {
+      "id": "S9",
+      "title": "Günter Schabowski - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S9.txt"
+    },
+    {
+      "id": "S10",
+      "title": "London Protocol (1944) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/London_Protocol_(1944)",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S10.txt"
+    },
+    {
+      "id": "S11",
+      "title": "Walter Ulbricht’s Speech on the Berlin Question (June 15, 1961) | German History in Documents and Images",
+      "url": "https://germanhistorydocs.org/en/two-germanies-1961-1989/walter-ulbrichts-speech-on-the-berlin-question-june-15-1961",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S11.txt"
+    },
+    {
+      "id": "S12",
+      "title": "Schabowski press conference, 9 November 1989 (National Security Archive)",
+      "url": "https://www2.gwu.edu/~nsarchiv/NSAEBB/NSAEBB490/docs/1989-11-09%20Schabowski%20press%20conference.pdf",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S12.txt"
+    },
+    {
+      "id": "S13",
+      "title": "Harald Jäger - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harald_J%C3%A4ger",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S13.txt"
+    },
+    {
+      "id": "S15",
+      "title": "The Berlin Tunnel - CIA",
+      "url": "https://www.cia.gov/legacy/museum/exhibit/the-berlin-tunnel",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S15.txt"
+    },
+    {
+      "id": "S16",
+      "title": "Berlin Tunnel: America's Ear Behind the Iron Curtain - CIA",
+      "url": "https://www.cia.gov/stories/story/berlin-tunnel-americas-ear-behind-the-iron-curtain",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S16.txt"
+    },
+    {
+      "id": "S17",
+      "title": "The Berlin Wall | Berlin Wall Foundation",
+      "url": "https://www.stiftung-berliner-mauer.de/en/topics/berlin-wall",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S17.txt"
+    },
+    {
+      "id": "S18",
+      "title": "East Germany v West Germany (1974 FIFA World Cup) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/East_Germany_v_West_Germany_(1974_FIFA_World_Cup)",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S18.txt"
+    },
+    {
+      "id": "S19",
+      "title": "Internationale Pressekonferenz Walter Ulbricht, Ost-Berlin, 15. Juni 1961 (transcript, German)",
+      "url": "https://www.chronik-der-mauer.de/system/files/dokument_pdf/56682_cdm-610615-pressekonferenz-ulbricht.pdf",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S19.txt"
+    },
+    {
+      "id": "S21",
+      "title": "Opening and fall of the Berlin Wall – Berlin.de",
+      "url": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S21.txt"
+    },
+    {
+      "id": "S22",
+      "title": "On 9 November 1989 Günter Schabowski announced… (photo archive) | Federal Government",
+      "url": "https://www.bundesregierung.de/breg-en/service/archive/media-center/on-9-november-1989-guenter-schabowski-announced-to-the-press-that-the-politburo-had-agreed-on-a-new-liberalised-travel-regime-when-asked-when-the-new-regulations-were-to-come-into-effect-he-answered-immediately-without-delay--255658",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S22.txt"
+    },
+    {
+      "id": "S23",
+      "title": "Bornholmer Straße border crossing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bornholmer_Stra%C3%9Fe_border_crossing",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S23.txt"
+    },
+    {
+      "id": "S24",
+      "title": "Guenter Schabowski's Press Conference in the GDR International Press Center | Making the History of 1989",
+      "url": "https://1989.rrchnm.org/items/show/449.html",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S24.txt"
+    },
+    {
+      "id": "S25",
+      "title": "Historical Documents - Office of the Historian",
+      "url": "https://history.state.gov/historicaldocuments/frus1961-63v14/d196",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S25.txt"
+    },
+    {
+      "id": "S26",
+      "title": "RAYMOND GARTHOFF",
+      "url": "https://nsarchive2.gwu.edu/coldwar/interviews/episode-9/garthoff5.html",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S26.txt"
+    },
+    {
+      "id": "S27",
+      "title": "Siekmann, Ida | Chronicle of the Wall",
+      "url": "https://www.chronik-der-mauer.de/en/victims/180479/siekmann-ida",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S27.txt"
+    },
+    {
+      "id": "S28",
+      "title": "Bernauer Strasse | Berlin Wall Foundation",
+      "url": "https://stiftung-berliner-mauer.de/en/node/53",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S28.txt"
+    },
+    {
+      "id": "S29",
+      "title": "Hotspot of the Cold War | Berlin Wall Foundation",
+      "url": "https://www.stiftung-berliner-mauer.de/en/node/223",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S29.txt"
+    },
+    {
+      "id": "S30",
+      "title": "THE LEAP – 1961 - Deutsches Historisches Museum",
+      "url": "https://www.dhm.de/en/exhibitions/archive/2021/the-leap-1961/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S30.txt"
+    },
+    {
+      "id": "S31",
+      "title": "Konrad Schumann - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Konrad_Schumann",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S31.txt"
+    },
+    {
+      "id": "S32",
+      "title": "The 1961 Berlin Crisis | National Archives",
+      "url": "https://www.archives.gov/publications/prologue/2011/fall/berlin",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S32.txt"
+    },
+    {
+      "id": "S33",
+      "title": "Numbers, data, facts – Mauermuseum – Museum Haus am Checkpoint Charlie",
+      "url": "https://www.mauermuseum.de/en/about-us/press/facts-and-figures/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S33.txt"
+    },
+    {
+      "id": "S34",
+      "title": "Berlin Blockade - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Berlin_Blockade",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S34.txt"
+    },
+    {
+      "id": "S35",
+      "title": "Emigration from the Eastern Bloc - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Emigration_from_the_Eastern_Bloc",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S35.txt"
+    },
+    {
+      "id": "S36",
+      "title": "Border Stations and Ghost Stations in Divided Berlin | Berlin Wall Foundation",
+      "url": "https://stiftung-berliner-mauer.de/en/node/345",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S36.txt"
+    },
+    {
+      "id": "S37",
+      "title": "NARA essay PP-10 (A City Divided)",
+      "url": "https://www.archives.gov/files/research/foreign-policy/cold-war/berlin-wall-1962-1987/dvd/pdfs/essays/PP-10.pdf",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S37.txt"
+    },
+    {
+      "id": "S38",
+      "title": "Fechter, Peter | Chronicle of the Wall",
+      "url": "https://www.chronik-der-mauer.de/en/victims/180502/fechter-peter",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S38.txt"
+    },
+    {
+      "id": "S39",
+      "title": "Monday demonstrations in East Germany - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monday_demonstrations_in_East_Germany",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S39.txt"
+    },
+    {
+      "id": "S40",
+      "title": "German reunification - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/German_reunification",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S40.txt"
+    },
+    {
+      "id": "S41",
+      "title": "Ungarn öffnet seine Grenze | Bundesregierung",
+      "url": "https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/ungarn-oeffnet-seine-grenze-337804",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S41.txt"
+    },
+    {
+      "id": "S42",
+      "title": "Four Power Agreement on Berlin - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Four_Power_Agreement_on_Berlin",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S42.txt"
+    },
+    {
+      "id": "S43",
+      "title": "Tunnel 57 - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tunnel_57",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S43.txt"
+    },
+    {
+      "id": "S44",
+      "title": "Glienicke Bridge - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glienicke_Bridge",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S44.txt"
+    },
+    {
+      "id": "S45",
+      "title": "Berlin border crossings - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Berlin_border_crossings",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S45.txt"
+    },
+    {
+      "id": "S46",
+      "title": "Ghost station - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ghost_station",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S46.txt"
+    },
+    {
+      "id": "S47",
+      "title": "Jürgen Sparwasser - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/J%C3%BCrgen_Sparwasser",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S47.txt"
+    },
+    {
+      "id": "S48",
+      "title": "Chronicle, 17 December 1963 (first border-pass agreement) | Chronicle of the Wall",
+      "url": "https://www.chronik-der-mauer.de/en/chronicle/176976/17-december?openNavi=1",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S48.txt"
+    },
+    {
+      "id": "S49",
+      "title": "Injustice in concrete form: the Berlin Wall is gone for as long as it stood | The Irish Times",
+      "url": "https://www.irishtimes.com/news/world/europe/injustice-in-concrete-form-the-berlin-wall-is-gone-for-as-long-as-it-stood-1.3379710",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S49.txt"
+    },
+    {
+      "id": "S51",
+      "title": "Sperrung der Grenze in Berlin am 13. August 1961 | DDR kompakt | bpb.de",
+      "url": "https://www.bpb.de/themen/deutsche-teilung/ddr-kompakt/521543/sperrung-der-grenze-in-berlin-am-13-august-1961/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S51.txt"
+    },
+    {
+      "id": "S52",
+      "title": "Thomas Flemming, The Berlin Wall (be.bra), reading sample",
+      "url": "https://www.bebraverlag.de/images/verlag/medien/9783814802725_leseprobe_01.pdf",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S52.txt"
+    },
+    {
+      "id": "S53",
+      "title": "The GDR and the Federal Republic Join the United Nations (September 18, 1973) | German History in Documents and Images",
+      "url": "https://germanhistorydocs.org/en/two-germanies-1961-1989/the-gdr-and-the-federal-republic-join-the-united-nations-september-18-1973",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S53.txt"
+    },
+    {
+      "id": "S54",
+      "title": "Entrance of the All-German Team during the Opening Ceremonies of the Olympic Games in Melbourne (November 22, 1956) | German History in Documents and Images",
+      "url": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/entrance-of-the-all-german-team-during-the-opening-ceremonies-of-the-olympic-games-in-melbourne-november-22-1956",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S54.txt"
+    },
+    {
+      "id": "S55",
+      "title": "Revolution 89",
+      "url": "https://revolution89.de/en/revolution/we-are-the-people/9-october-in-leipzig",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S55.txt"
+    },
+    {
+      "id": "S56",
+      "title": "The Peaceful Revolution - the Monday Demonstrations: Leipzig 1989 - City of Leipzig",
+      "url": "https://english.leipzig.de/services-and-administration/autumn-89/the-9th-october-1989",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S56.txt"
+    },
+    {
+      "id": "S57",
+      "title": "The inhuman structure",
+      "url": "https://www.bundesregierung.de/breg-en/service/archive/archive/the-inhuman-structure-346284",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S57.txt"
+    },
+    {
+      "id": "S58",
+      "title": "How the Berlin Wall Divided a City Overnight | HISTORY",
+      "url": "https://www.history.com/articles/berlin-wall-construction",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S58.txt"
+    },
+    {
+      "id": "S59",
+      "title": "Chronicle of the Berlin Wall 1962 | Chronicle of the Wall",
+      "url": "https://www.chronik-der-mauer.de/en/chronicle/176997/17-august?openNavi=1",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S59.txt"
+    },
+    {
+      "id": "S61",
+      "title": "Mauerbau – Abgeordnetenhaus Berlin",
+      "url": "https://parlament-berlin.de/das-haus/berlin-und-die-mauer/mauerschatten/mauerbau",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S61.txt"
+    },
+    {
+      "id": "S62",
+      "title": "US Mission Berlin cable, 3 January 1964 (Christmas passes)",
+      "url": "https://www.archives.gov/files/research/foreign-policy/cold-war/berlin-wall-1962-1987/dvd/pdfs/berlin_1/Christmas.pdf",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S62.txt"
+    },
+    {
+      "id": "S63",
+      "title": "September 11, 1989: When Hungary Tore A Hole In The Iron Curtain",
+      "url": "https://www.rferl.org/a/hungary-1989-east-germany/30156892.html",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S63.txt"
+    },
+    {
+      "id": "S64",
+      "title": "Urban, Rudolf | Chronicle of the Wall",
+      "url": "https://www.chronik-der-mauer.de/en/victims/180482/litfin-guenter",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S64.txt"
+    },
+    {
+      "id": "S65",
+      "title": "Chris Gueffroy - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chris_Gueffroy",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S65.txt"
+    },
+    {
+      "id": "S66",
+      "title": "East German uprising of 1953 - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/East_German_uprising_of_1953",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S66.txt"
+    },
+    {
+      "id": "S68",
+      "title": "Remarks on East-West Relations at the Brandenburg Gate in West Berlin | Ronald Reagan",
+      "url": "https://www.reaganlibrary.gov/archives/speech/remarks-east-west-relations-brandenburg-gate-west-berlin",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S68.txt"
+    },
+    {
+      "id": "S71",
+      "title": "Looking Back on a Divided City—From the FSJ Archive | American Foreign Service Association",
+      "url": "https://afsa.org/looking-back-divided-city-fsj-archive",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S71.txt"
+    },
+    {
+      "id": "S72",
+      "title": "East Germany edge battle of brothers",
+      "url": "https://inside.fifa.com/en/news/east-edge-battle-brothers-1206103",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S72.txt"
+    },
+    {
+      "id": "S73",
+      "title": "Standoff in Berlin, October 1961 | Article | The United States Army",
+      "url": "https://www.army.mil/article/46993/standoff_in_berlin_october_1961",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S73.txt"
+    },
+    {
+      "id": "S74",
+      "title": "1961: Bau der Berliner Mauer | Hintergrund aktuell | bpb.de",
+      "url": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/337560/vor-60-jahren-bau-der-berliner-mauer/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S74.txt"
+    },
+    {
+      "id": "S76",
+      "title": "Flemming/Koch, Die Berliner Mauer, Leseprobe (bpb)",
+      "url": "https://www.bpb.de/system/files/dokument_pdf/Berliner_Mauer_Leseprobe.pdf",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S76.txt"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Harald Jäger, in charge of passport control at Bornholmer Strasse, heard Schabowski on TV over dinner and almost choked",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "Jaeger recalls almost choking on his dinner when he heard Schabowski on his workplace cafeteria's TV set"
+        },
+        {
+          "source": "S6",
+          "quote": "who was an East German lieutenant colonel in charge of passport control at Bornholmer Street"
+        },
+        {
+          "source": "S13",
+          "quote": "he almost choked on his sandwich"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the evening of November 9, 1989, an East German border officer named Harald Jäger was eating dinner when a man on television opened the Berlin Wall",
+        "Jäger, who ran passport control at one of the crossings, almost choked on his food"
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The border guards had been given no instructions",
+      "support": [
+        {
+          "source": "S21",
+          "quote": "The border guards had been given no instructions and had no idea what to do."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Nobody had told the border guards"
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Schabowski announced the regulation prematurely, by mistake; it was embargoed until the next day",
+      "support": [
+        {
+          "source": "S21",
+          "quote": "Schabowski ended up announcing the new regulation prematurely. Due to mistakes in communication"
+        },
+        {
+          "source": "S9",
+          "quote": "The text was supposed to be embargoed until the next morning."
+        },
+        {
+          "source": "S3",
+          "quote": "were to take effect the following day, so as to allow time to inform the border guards"
+        },
+        {
+          "source": "S3",
+          "quote": "But this starting time delay was not communicated to Schabowski."
+        },
+        {
+          "source": "S12",
+          "quote": "transition regulation will be issued on"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "had read from a sheet of paper, a day too early",
+        "The announcement was meant for November 10, which left time to inform the border guards",
+        "The date got lost on the way",
+        "another sheet of paper, read a day too early"
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Jäger cheered when the wall went up in 1961",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "When it went up on the 13th of August, 1961, I cheered"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Twenty-eight years before that, when the wall went up, Jäger had cheered"
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "On 12 September 1944 the US, UK and USSR agreed in London how to divide Germany and Greater Berlin",
+      "support": [
+        {
+          "source": "S10",
+          "quote": "In the London Protocol signed on 12 September 1944, the Allies of World War II (then without France) agreed on dividing Germany into three occupation zones after the war."
+        },
+        {
+          "source": "S7",
+          "quote": "has been prepared and unanimously adopted by the European Advisory Commission at a meeting held on 12th September, 1944"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In September 1944, with the war still going on, American, British and Soviet diplomats agreed in London on how to divide Germany once it was beaten"
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Berlin lay inside the Soviet zone and was divided separately",
+      "support": [
+        {
+          "source": "S7",
+          "quote": "will be occupied by armed forces of the U. S. S. R., with the exception of the Berlin area, for which a special system of occupation is provided below."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Berlin lay inside the Soviet zone, so the city would be divided too"
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Berlin was divided by its existing city districts: eight to the USSR, twelve to the Western powers; the sector border was an old district boundary",
+      "support": [
+        {
+          "source": "S7",
+          "quote": "(districts of Pankow, Prenzlauerberg, Mitte, Weissensee, Friedrichshain, Lichtenberg, Treptow, Köpenick) will be occupied by the forces of the U. S. S. R."
+        },
+        {
+          "source": "S7",
+          "quote": "(districts of Zehlendorf, Steglitz, Schöneberg, Kreuzberg, Tempelhof, Neukölln)"
+        },
+        {
+          "source": "S7",
+          "quote": "are those which existed after the coming into effect of the decree published on 27th March, 1938"
+        },
+        {
+          "source": "S17",
+          "quote": "When subdividing Berlin, the Allied powers used former administrative boundaries as a point of reference."
+        },
+        {
+          "source": "S27",
+          "quote": "Since 1945 this border dividing two city districts had also served as the boundary line between the Soviet and French sectors"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Pankow, Mitte, Treptow and five others went to the Soviets, the other twelve to the West",
+        "for that they drew nothing new",
+        "The border between East and West Berlin was an old line between city districts",
+        "the barbed wire followed the old line between the districts"
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The Soviet Union blocked rail, road and canal access to the western sectors, 24 June 1948 – 12 May 1949",
+      "support": [
+        {
+          "source": "S34",
+          "quote": "The Berlin Blockade (24 June 1948 – 12 May 1949)"
+        },
+        {
+          "source": "S58",
+          "quote": "In 1948, Stalin ordered the Berlin Blockade, which cut off all overland supply routes to West Berlin."
+        },
+        {
+          "source": "S34",
+          "quote": "the Soviet Union blocked the Western Allies' railway, road, and canal access to the sectors of Berlin under Western control"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In June 1948, the Soviet Union blocked the roads, railways and canals into the western part of Berlin. For almost a year, the West kept it supplied with airplanes"
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "At the height of the airlift one plane reached West Berlin every thirty seconds",
+      "support": [
+        {
+          "source": "S34",
+          "quote": "At the height of the airlift, one plane reached West Berlin every thirty seconds."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "at the busiest time one every thirty seconds"
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "In 1949 the western zones became the FRG (23 May) and the Soviet zone the GDR (October)",
+      "support": [
+        {
+          "source": "S40",
+          "quote": "The American-occupied, British-occupied, and French-occupied zones combined to form the FRG, i.e., West Germany, on 23 May 1949. The Soviet-occupied zone formed the GDR, i.e., East Germany, in October 1949."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1949, the western zones became the Federal Republic of Germany, and the Soviet zone became the German Democratic Republic",
+        "One nation now had two governments and two names"
+      ]
+    },
+    {
+      "id": "C11",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "People left the East because of hunger, poverty and repression; they tended to be young and well educated",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "fleeing hunger, poverty and repression in the Soviet Zone for a better life in the West"
+        },
+        {
+          "source": "S35",
+          "quote": "The emigrants tended to be young and well educated"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "People kept leaving the East, away from poverty and repression",
+        "many of them were young and well educated"
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The GDR closed its border with West Germany in 1952, but the sector border in Berlin stayed open; the subway still crossed it",
+      "support": [
+        {
+          "source": "S17",
+          "quote": "The SED had already closed off East Germany’s border with West Germany in 1952"
+        },
+        {
+          "source": "S17",
+          "quote": "But the sector borders in Berlin remained open"
+        },
+        {
+          "source": "S35",
+          "quote": "even subway train access to West Berlin"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1952, East Germany closed its border with West Germany. But inside Berlin, the line was still open. You could take the subway across"
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "By 1961 between 3.5 and 4 million people had left East Germany, a sixth of the population or more",
+      "support": [
+        {
+          "source": "S17",
+          "quote": "By August 1961, the GDR had lost a sixth of its population – at least four million people."
+        },
+        {
+          "source": "S35",
+          "quote": "The 3.5 million East Germans that had left by 1961 totaled approximately 20% of the entire East German population."
+        }
+      ],
+      "variants": [
+        {
+          "value": "at least four million",
+          "source": "S17"
+        },
+        {
+          "value": "3.5 million",
+          "source": "S35"
+        }
+      ],
+      "script_says": [
+        "By 1961, three and a half to four million people had left, depending on who is counting"
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "15 June 1961: Annamarie Doherr asked Ulbricht about a state border at the Brandenburg Gate; he himself brought up a wall and denied it",
+      "support": [
+        {
+          "source": "S19",
+          "quote": "daß die Staatsgrenze am Brandenburger Tor errichtet wird?"
+        },
+        {
+          "source": "S19",
+          "quote": "die wünschen, daß wir die \nBauarbeiter der Hauptstadt der DDR dazu mobilisieren, eine Mauer aufzurichten"
+        },
+        {
+          "source": "S19",
+          "quote": "beschäftigen sich \nhauptsächlich mit Wohnungsbau"
+        },
+        {
+          "source": "S19",
+          "quote": "Niemand hat die \nAbsicht, eine Mauer zu errichten."
+        },
+        {
+          "source": "S52",
+          "quote": "“No one has the intention of building a Wall.”"
+        },
+        {
+          "source": "S11",
+          "quote": "Nobody intends to put up a wall!"
+        },
+        {
+          "source": "S74",
+          "quote": "Niemand hat die Absicht, eine Mauer zu errichten."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On June 15, 1961, a West German reporter, Annamarie Doherr, asked the East German leader, Walter Ulbricht, whether a state border was going to be set up at the Brandenburg Gate",
+        "Ulbricht answered that some people in West Germany seemed to want him to have a wall built",
+        "his builders, he said, were busy building homes",
+        "No one has the intention of building a wall",
+        "She had not mentioned a wall"
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "More than 30,000 people left in July 1961",
+      "support": [
+        {
+          "source": "S51",
+          "quote": "allein im Juli 1961 verließen mehr als 30.000 Menschen das Land"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In July alone, more than thirty thousand people left"
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Ulbricht had pressed the USSR for years; Moscow approved in summer 1961",
+      "support": [
+        {
+          "source": "S51",
+          "quote": "Jahrelang hatte Ulbricht die Sowjetunion gedrängt, der Schließung der Grenze in Berlin zuzustimmen. Am 1. August 1961 bekam er grünes Licht."
+        },
+        {
+          "source": "S61",
+          "quote": "Grünes Licht für den Mauerbau kam schließlich im Juli 1961."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Ulbricht had been pressing Moscow for years to let him close the border. That summer, Moscow said yes"
+      ]
+    },
+    {
+      "id": "C17",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "12 August: Ulbricht signed the orders; leaders of the block parties, his dinner guests, were told at about 10 p.m.",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "On 12th August 1961 at about 4 p.m. Ulbricht signed the"
+        },
+        {
+          "source": "S52",
+          "quote": "were invited by Ulbricht to come for a meal at his summer"
+        },
+        {
+          "source": "S52",
+          "quote": "until about 10 p.m. that the amazed guests were informed"
+        },
+        {
+          "source": "S52",
+          "quote": "that the sector borders with West Berlin were about to be"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On Saturday, August 12, he signed the orders. That evening, leaders of East Germany's smaller parties came to dinner at his summer house. Only at about ten o'clock did he tell them"
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "1.05 a.m., 13 August: lights out at the Brandenburg Gate, paving stones ripped up, barbed wire; trains stopped",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "denly went out at the Brandenburg Gate."
+        },
+        {
+          "source": "S52",
+          "quote": "glare of the headlights of military vehicles they ripped up the"
+        },
+        {
+          "source": "S52",
+          "quote": "paving stones and erected barbed wire barriers"
+        },
+        {
+          "source": "S52",
+          "quote": "passengers had to get out and their fares were refunded"
+        },
+        {
+          "source": "S52",
+          "quote": "trains running between the two parts of Berlin, as well as into \nthe surrounding area, were stopped"
+        },
+        {
+          "source": "S71",
+          "quote": "Guards began stringing barbed wire. Others placed obstacles in the roads."
+        },
+        {
+          "source": "S1",
+          "quote": "Construction workers erected barbed wire along the borders"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "At five past one in the morning, the lights went out at the Brandenburg Gate",
+        "Border guards ripped up the paving stones in the headlights of army trucks and put up barbed wire",
+        "The trains between the two halves of the city were stopped",
+        "the passengers were told to get out, and their fares were refunded"
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Only 12 of 81 street crossings stayed passable",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "Only 12 of the 81 street crossing points remained pass"
+        },
+        {
+          "source": "S71",
+          "quote": "he reduced the number of crossing points from 12 to seven"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Of eighty-one street crossings, only twelve stayed open"
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "A West Berlin police officer: they expected an invasion, but the men stayed within one centimetre inside the sector boundary",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "at first we thought they were going to over"
+        },
+        {
+          "source": "S52",
+          "quote": "cisely within one centimetre inside the sector boundary"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "West Berlin policemen, some of them expecting an invasion, watched the men with the wire stay \"precisely within one centimetre inside the sector boundary,\" as one of them put it"
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Allan Lightner was told at 2.30 a.m., was to be woken if there were developments, and went back to sleep",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "ing of the sector border – and went back to sleep."
+        },
+        {
+          "source": "S52",
+          "quote": "a.m. Allan Lightner, the Senior Representative of the US gov"
+        },
+        {
+          "source": "S52",
+          "quote": "be woken as soon as there were any further developments"
+        },
+        {
+          "source": "S76",
+          "quote": "grenze – und legt sich wieder schlafen"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "At half past two, a senior American official in Berlin, Allan Lightner, got the news, asked to be woken if anything changed, and went back to sleep",
+        "Allan Lightner, the man who had gone back to sleep"
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "In Washington the file “Border Closure” was empty",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "corresponding title, “Border Closure”. It was empty."
+        },
+        {
+          "source": "S52",
+          "quote": "After a lengthy search he at last found a file with the"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In Washington, by one account, another official searched for the plan for exactly this situation, and after a long time he found a folder marked \"Border Closure.\" It was empty"
+      ]
+    },
+    {
+      "id": "C23",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Kennedy was told on his yacht, was privately relieved, and said a wall was better than a war",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "advised of the situation on board his yacht."
+        },
+        {
+          "source": "S52",
+          "quote": "Within his circle of close advisers Kennedy made no secret"
+        },
+        {
+          "source": "S52",
+          "quote": "had a wall built if he really wanted to take West Berlin"
+        },
+        {
+          "source": "S3",
+          "quote": "It's not a very nice solution, but a wall is a hell of a lot better than a war."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "President Kennedy heard about it on his yacht, and in private he was relieved. If the Soviets wanted to take West Berlin, they would not need a wall",
+        "It's not a very nice solution",
+        "but a wall is a hell of a lot better than a war",
+        "he told an aide"
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Bernauer Strasse: houses in the East, sidewalk in the West; doors nailed or walled shut by 18 August; residents left through windows",
+      "support": [
+        {
+          "source": "S27",
+          "quote": "But the street, including the sidewalk in front of the building entrance, belonged to the administrative district of Wedding, part of West Berlin."
+        },
+        {
+          "source": "S27",
+          "quote": "all the front doors that exited onto the West Berlin sidewalk had been nailed or walled shut"
+        },
+        {
+          "source": "S27",
+          "quote": "many of them jumped from their windows or climbed down a rope to escape to the West. The West Berlin fire department stood on the sidewalk and tried to catch them in their rescue nets"
+        },
+        {
+          "source": "S28",
+          "quote": "Some slid down a rope from their apartment window or jumped into the rescue nets of the West Berlin fire brigade."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On Bernauer Strasse, it looked different. The houses stood in the East, but the sidewalk in front of them belonged to the West. Within days, the doors were nailed or walled shut",
+        "West Berlin firemen tried to catch them in nets"
+      ]
+    },
+    {
+      "id": "C25",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "22 August 1961: Ida Siekmann jumped from her third-floor window and died on the way to hospital, a day before her 59th birthday",
+      "support": [
+        {
+          "source": "S27",
+          "quote": "The West Berlin firemen had no chance to catch her in their rescue net."
+        },
+        {
+          "source": "S27",
+          "quote": "died on the way to the nearby Lazarus Hospital – one day before her 59th birthday"
+        },
+        {
+          "source": "S27",
+          "quote": "jumped out the window of her third floor apartment"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the morning of August 22, Ida Siekmann jumped from her third-floor window, and the firemen had no chance to catch her. She died on the way to the hospital, one day before her fifty-ninth birthday"
+      ]
+    },
+    {
+      "id": "C26",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "15 August 1961: Conrad Schumann, 19, jumped the wire at the corner of Ruppiner and Bernauer Strasse; Peter Leibing photographed it",
+      "support": [
+        {
+          "source": "S30",
+          "quote": "East German state police officer Conrad Schumann leapt over the barbed wire fence at the corner of Ruppiner-/Bernauer Straße into the Western section of Berlin"
+        },
+        {
+          "source": "S31",
+          "quote": "19-year-old Schumann was sent to the corner of Ruppiner Straße and Bernauer Straße to guard what would become the Berlin Wall on its third day of construction"
+        },
+        {
+          "source": "S31",
+          "quote": "Schumann waited until the East German police were facing away"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the third day, at a corner of that same street, a nineteen-year-old East German policeman, Conrad Schumann, waited until the others were looking away, and jumped over the wire. A photographer caught him in the air"
+      ]
+    },
+    {
+      "id": "C27",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "85 GDR border policemen fled in the first six weeks",
+      "support": [
+        {
+          "source": "S52",
+          "quote": "In the first six weeks after the closing of the border, 85 \nGDR Border Police fled from East to West Berlin."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In the first six weeks, eighty-five border policemen fled to the West"
+      ]
+    },
+    {
+      "id": "C28",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "22–28 October 1961: Lightner stopped on the way to the opera; US and Soviet tanks face to face at Checkpoint Charlie for 16 hours",
+      "support": [
+        {
+          "source": "S29",
+          "quote": "He and his wife were on their way to the opera in East Berlin. The GDR border police asked him to identify himself. Lightner refused, insisting on the right of the Western Allies to travel unchecked into East Berlin."
+        },
+        {
+          "source": "S29",
+          "quote": "Shortly after 6 p.m., the two Cold War enemies faced each other in a menacing standoff in the middle of Berlin."
+        },
+        {
+          "source": "S29",
+          "quote": "The next morning, after 16 hours, the Soviet Union withdrew its tanks and the U.S. tanks followed shortly thereafter."
+        },
+        {
+          "source": "S25",
+          "quote": "at 10:30 a.m. (Berlin time), October 28, the Soviet tanks began withdrawing from the checkpoint"
+        },
+        {
+          "source": "S73",
+          "quote": "faced each other for more than 24 hours with their main guns trained on each other"
+        }
+      ],
+      "variants": [
+        {
+          "value": "16 hours",
+          "source": "S29"
+        },
+        {
+          "value": "more than 24 hours",
+          "source": "S73"
+        }
+      ],
+      "script_says": [
+        "In October, the tanks came",
+        "was on his way to the opera in East Berlin when border guards asked him to identify himself. He refused. Americans, he insisted, could move through Berlin unchecked. Five days later, American and Soviet tanks stood face to face at Checkpoint Charlie. They stayed through the night, sixteen hours by one count"
+      ]
+    },
+    {
+      "id": "C29",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "American participants later said that Kennedy asked Khrushchev through a private channel to pull the tanks back first; FRUS found no document for or against it; the Soviet tanks withdrew first",
+      "support": [
+        {
+          "source": "S26",
+          "quote": "President Kennedy had asked Khrushchev to take the first move in pulling the tanks back"
+        },
+        {
+          "source": "S26",
+          "quote": "if Khrushchev would make the first step in pulling the Soviet tanks back, then the American tanks would also be withdrawn. And indeed that's what occurred."
+        },
+        {
+          "source": "S29",
+          "quote": "In secret negotiations, the two superpowers had agreed to end the sabre rattling"
+        },
+        {
+          "source": "S25",
+          "quote": "Attorney General Kennedy stated that the President asked him to get in touch with Bolshakov for the purpose of using this channel to remove the Soviet tanks"
+        },
+        {
+          "source": "S73",
+          "quote": "On the morning of the 28th Soviet tanks withdrew. Shortly afterwards, the U.S. armor pulled back."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "As the Americans later told it, Kennedy had sent the Soviet leader, Khrushchev, a private message: if your tanks pull back first, ours will follow. The Soviet tanks left first",
+        "The two powers could live with the wall"
+      ]
+    },
+    {
+      "id": "C30",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "17 August 1962: Peter Fechter, 18, shot near Checkpoint Charlie, screamed for help for 50 minutes",
+      "support": [
+        {
+          "source": "S38",
+          "quote": "But his friend Peter Fechter, also eighteen, was hit and remained on the ground right in front of the border wall."
+        },
+        {
+          "source": "S38",
+          "quote": "began an apprenticeship as a bricklayer"
+        },
+        {
+          "source": "S38",
+          "quote": "threw bandages to him over the Wall"
+        },
+        {
+          "source": "S38",
+          "quote": "50 long minutes passed before Peter Fechter’s screams eventually ceased"
+        },
+        {
+          "source": "S59",
+          "quote": "The 18-year-old construction worker Peter Fechter is shot at while trying to escape at the Wall."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In August 1962, near that same crossing, East German guards shot an eighteen-year-old bricklayer named Peter Fechter",
+        "He lay at the foot of the wall and screamed for help. West Berlin policemen threw him bandages. No one came to get him. After fifty minutes, the screaming stopped"
+      ]
+    },
+    {
+      "id": "C31",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "At least 140 people were killed at the Berlin Wall",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "Between 1961 and 1989, at least 140 people were killed at the Berlin Wall or died under circumstances directly connected with the GDR border regime."
+        },
+        {
+          "source": "S1",
+          "quote": "At least 140* people died at the Berlin Wall."
+        }
+      ],
+      "variants": [
+        {
+          "value": "136",
+          "source": "S6"
+        },
+        {
+          "value": "at least 140",
+          "source": "S2"
+        }
+      ],
+      "script_says": [
+        "At least one hundred forty people died at the Berlin Wall"
+      ]
+    },
+    {
+      "id": "C32",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Material intended for housing was diverted to build the wall",
+      "support": [
+        {
+          "source": "S61",
+          "quote": "Ursprünglich für den Wohnungsbau vorgesehene Materialien wurden für den Mauerbau abgezweigt."
+        },
+        {
+          "source": "S61",
+          "quote": "Sie bestand erst einmal nur aus Stacheldraht und später aus Betonsteinen."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "the barbed wire had turned into a real wall, some of it built from material meant for new homes"
+      ]
+    },
+    {
+      "id": "C33",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The wall surrounded West Berlin, 155 km long",
+      "support": [
+        {
+          "source": "S17",
+          "quote": "The 155-kilometer-long Berlin Wall, which cut through the middle of the city center, surrounded West Berlin from August 13, 1961 to November 9, 1989."
+        },
+        {
+          "source": "S33",
+          "quote": "km total length of the \"ring around Berlin (West)\""
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "It ran around West Berlin, one hundred fifty-five kilometers of it"
+      ]
+    },
+    {
+      "id": "C34",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Two walls, a lit strip, dogs, towers every 250 m, white inner sides, orders to shoot",
+      "support": [
+        {
+          "source": "S17",
+          "quote": "In the 1970s, a second “inner wall” was added"
+        },
+        {
+          "source": "S17",
+          "quote": "At night the border strip was lit brightly by a line of lamps"
+        },
+        {
+          "source": "S17",
+          "quote": "Dog runs were also installed in some areas"
+        },
+        {
+          "source": "S17",
+          "quote": "Shadows were more visible against both walls, which were painted white on the sides facing inward. The watchtowers stood approximately 250 meters apart"
+        },
+        {
+          "source": "S17",
+          "quote": "ordered to use their weapons if they were otherwise unable to stop the escape"
+        },
+        {
+          "source": "S17",
+          "quote": "In the West, the border strip was referred to as the “death strip”"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In time it became two walls, with a strip between them that was lit all night",
+        "a watchtower about every two hundred fifty meters",
+        "The inner sides were painted white",
+        "The guards had orders to shoot if they could not stop an escape any other way",
+        "The West called it the death strip"
+      ]
+    },
+    {
+      "id": "C35",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "The GDR called the wall an anti-fascist protective rampart",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "The East German government claimed that the Wall was an \"anti-fascist protective rampart\""
+        },
+        {
+          "source": "S6",
+          "quote": "rampart against fascism"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "East Germany called the wall an \"anti-fascist protective rampart"
+      ]
+    },
+    {
+      "id": "C36",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Graffiti appeared only on the western side",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "Previously, graffiti appeared only on the western side."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the western side, people covered it with graffiti"
+      ]
+    },
+    {
+      "id": "C37",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Three western U-Bahn/S-Bahn lines ran under East Berlin through closed, guarded stations without stopping",
+      "support": [
+        {
+          "source": "S36",
+          "quote": "the three U-Bahn and S-Bahn lines that crossed through East Berlin on their way from one end of West Berlin to another"
+        },
+        {
+          "source": "S36",
+          "quote": "the trains passed through the closed-down and guarded stations along these U-Bahn and S-Bahn lines in East Berlin, slowing down, without ever coming to a complete halt"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Three western train lines still ran under East Berlin, through closed and guarded stations, slowing down and never stopping"
+      ]
+    },
+    {
+      "id": "C38",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Michael Sendsitzky steered a barge on the Spree along the wall, followed by guards; a sign read “It’s quicker to get to the moon”",
+      "support": [
+        {
+          "source": "S49",
+          "quote": "Michael Sendsitzky remembers a sign on the bank of Berlin’s Spree river, taunting him every day as he steered his barge, filled with coal and sand, up and down."
+        },
+        {
+          "source": "S49",
+          "quote": "To ensure he wasn’t tempted to flee, his barge was often followed by border guards in sentry boats, machine guns ready."
+        },
+        {
+          "source": "S49",
+          "quote": "the sign read: “It’s quicker to get to the moon.”"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "on the river Spree, an East German named Michael Sendsitzky steered a barge of coal and sand along the wall, often followed by guards with machine guns, in case he was tempted to flee. Every day he passed a sign on the riverbank",
+        "It's quicker to get to the moon"
+      ]
+    },
+    {
+      "id": "C39",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "The CIA and MI6 dug a 1,476-foot tunnel and tapped Soviet lines from 11 May 1955 to April 1956; the KGB knew from the planning stage through George Blake",
+      "support": [
+        {
+          "source": "S16",
+          "quote": "The finished tunnel was 1,476 feet long"
+        },
+        {
+          "source": "S16",
+          "quote": "collection began on May 11th, 1955"
+        },
+        {
+          "source": "S16",
+          "quote": "George Blake, a KGB mole inside MI-6, had told the Soviets about the secret operation during its planning stages. But to protect Blake, the KGB allowed the operation to continue until April 21, 1956"
+        },
+        {
+          "source": "S15",
+          "quote": "to protect Blake, the KGB allowed the operation to continue until April 1956"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Where two worlds touched, they also listened to each other. Years before the wall, American and British intelligence dug a tunnel almost fifteen hundred feet long, to tap Soviet phone lines. They listened for eleven months",
+        "The KGB had known about it since it was a plan. It had a man inside British intelligence, and it let the tapping go on to protect him"
+      ]
+    },
+    {
+      "id": "C40",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Christmas 1963: 730,000 West Berliners used border passes to visit relatives in the East, the first time since the wall",
+      "support": [
+        {
+          "source": "S48",
+          "quote": "makes it possible for West Berliners to visit their East Berlin relatives at Christmas and New Year 1963/64 for the first time since 13 August"
+        },
+        {
+          "source": "S48",
+          "quote": "Seven hundred and thirty thousand people put up with long waits to apply and use the agreement"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "At Christmas 1963, West Berliners could visit relatives in the East for the first time since the wall went up, and seven hundred thirty thousand people waited in line to do it"
+      ]
+    },
+    {
+      "id": "C41",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "The Basic Treaty of 21 December 1972 recognized both German states",
+      "support": [
+        {
+          "source": "S42",
+          "quote": "which was signed on 21 December 1972 and came into force in June 1973, recognized both German states"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1972, the two Germanys signed a treaty that recognized them both"
+      ]
+    },
+    {
+      "id": "C42",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "18 September 1973: both joined the UN, GDR as 133rd and FRG as 134th member",
+      "support": [
+        {
+          "source": "S53",
+          "quote": "on September 18, 1973, the GDR was admitted as the 133rd U.N. member and the Federal Republic as the 134th"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1973, they joined the United Nations on the same day, as members one hundred thirty-three and one hundred thirty-four"
+      ]
+    },
+    {
+      "id": "C43",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "One united German team at the Olympics of 1956, 1960 and 1964, with “Ode to Joy” instead of an anthem; two teams in 1968 with the same flag and anthem; separate flags and anthems from 1972",
+      "support": [
+        {
+          "source": "S5",
+          "quote": "was a combined team of athletes from West Germany and East Germany that competed in the 1956, 1960 and 1964 Winter and Summer Olympic Games"
+        },
+        {
+          "source": "S5",
+          "quote": "(\"Ode to Joy\") was played for winning German athletes as a compromise"
+        },
+        {
+          "source": "S5",
+          "quote": "East and West German athletes competed as separate teams while still using the compromise Olympic flag and Beethoven anthem"
+        },
+        {
+          "source": "S5",
+          "quote": "The separation was completed at the 1972 Winter Olympics with the use of separate flags and anthems."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In sport, it had taken longer to become two. From 1956 to 1964, they sent one team to the Olympic Games. They already had two anthems, so when a German won, the band played Beethoven's \"Ode to Joy.\" In 1968, they were two teams, still with the same flag and the same Beethoven. From 1972, each had its own flag and its own anthem"
+      ]
+    },
+    {
+      "id": "C44",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "22 June 1974, Hamburg: East Germany beat West Germany 1–0, Sparwasser in the 77th minute; the only senior meeting; West Germany won the tournament",
+      "support": [
+        {
+          "source": "S18",
+          "quote": "On 22 June 1974, East Germany played West Germany in Hamburg as part of the first group stage of the 1974 FIFA World Cup. East Germany won the match 1–0"
+        },
+        {
+          "source": "S18",
+          "quote": "The match is also the only time East and West Germany ever played each other in top-level senior international competition."
+        },
+        {
+          "source": "S18",
+          "quote": "In the 77th minute, East German Jürgen Sparwasser received a long diagonal pass"
+        },
+        {
+          "source": "S18",
+          "quote": "West Germany went on to win the entire tournament"
+        },
+        {
+          "source": "S72",
+          "quote": "to seal a sensational 1-0 victory for the FIFA World Cup newcomers"
+        },
+        {
+          "source": "S18",
+          "quote": "Sparwasser became a national hero in East Germany"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "at the 1974 World Cup, East and West met in Hamburg, the only time their senior national teams ever played each other. In the seventy-seventh minute, Jürgen Sparwasser scored for the East, and it ended one to nothing. West Germany won the whole tournament, but in the East, Sparwasser was a national hero"
+      ]
+    },
+    {
+      "id": "C45",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "In 1988 Sparwasser defected during a veterans’ tournament in West Germany",
+      "support": [
+        {
+          "source": "S47",
+          "quote": "In 1988, Sparwasser defected to West Germany while participating in a veterans' tournament there."
+        },
+        {
+          "source": "S18",
+          "quote": "In 1988, Sparwasser defected to West Germany."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1988, he traveled to a veterans' tournament in West Germany, and stayed there"
+      ]
+    },
+    {
+      "id": "C46",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "12 June 1987, Reagan at the Brandenburg Gate",
+      "support": [
+        {
+          "source": "S68",
+          "quote": "Mr. Gorbachev, tear down this wall!"
+        },
+        {
+          "source": "S3",
+          "quote": "In a speech at the Brandenburg Gate commemorating the 750th anniversary of Berlin"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1987, Ronald Reagan stood at the Brandenburg Gate and said, \"Mr. Gorbachev, tear down this wall!"
+      ]
+    },
+    {
+      "id": "C47",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Honecker led the operation in 1961; in January 1989 he said the wall would stand in 50 and even 100 years",
+      "support": [
+        {
+          "source": "S57",
+          "quote": "As late as January 1989, SED leader Erich Honecker claimed that the wall would still be standing in 50 and even in 100 years"
+        },
+        {
+          "source": "S52",
+          "quote": "West, Erich Honecker."
+        },
+        {
+          "source": "S51",
+          "quote": "Die Vorbereitungen für die Sperrmaßnahmen leitete der für Sicherheitsfragen zuständigen Sekretär"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In January 1989, Erich Honecker, the man who had run the operation on that first night and who now ruled East Germany, said the wall would still be standing in fifty years, and even in a hundred"
+      ]
+    },
+    {
+      "id": "C48",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "5 February 1989: Chris Gueffroy, 20, a waiter, was the last person shot dead at the wall",
+      "support": [
+        {
+          "source": "S65",
+          "quote": "was the last person to be shot and the second-last to be murdered in an escape attempt while trying to escape from East Berlin to West Berlin"
+        },
+        {
+          "source": "S65",
+          "quote": "As a waiter, his income was better than average"
+        },
+        {
+          "source": "S1",
+          "quote": "The last fatal shots at the Berlin Wall were fired on 5 February 1989"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "A few weeks later, a twenty-year-old waiter named Chris Gueffroy was shot while trying to cross it. He was the last person shot dead at the wall"
+      ]
+    },
+    {
+      "id": "C49",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Night of 10/11 September 1989: Hungary opened its border to Austria for East Germans; tens of thousands left",
+      "support": [
+        {
+          "source": "S63",
+          "quote": "Hungary lifted restrictions on travel to Austria, enabling tens of thousands of East Germans to flee to the West"
+        },
+        {
+          "source": "S41",
+          "quote": "In der Nacht vom 10. auf den 11. September öffnet Ungarn seine Grenze: Zehntausende Menschen aus der DDR überqueren sie in den folgenden Tagen in Richtung Westen."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In September 1989, Hungary let East Germans cross its border to Austria, and tens of thousands went to the West that way"
+      ]
+    },
+    {
+      "id": "C50",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "9 October 1989, Leipzig: some 70,000 marched past the Stasi; 8,000 security forces withdrew without orders from Berlin",
+      "support": [
+        {
+          "source": "S55",
+          "quote": "To chants of \"No violence!\" some seventy thousand people marched peacefully through the city, past the station and the local Stasi administration office."
+        },
+        {
+          "source": "S55",
+          "quote": "without orders from Berlin to intervene, the eight thousand security forces eventually withdrew"
+        },
+        {
+          "source": "S39",
+          "quote": "which gathered 70,000 people"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On October 9, in Leipzig, some seventy thousand people walked past the offices of the secret police, chanting \"No violence!\" Eight thousand men from the security forces were waiting. No order came from Berlin, and they withdrew"
+      ]
+    },
+    {
+      "id": "C51",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Honecker resigned on 18 October 1989",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "Erich Honecker, resigned on 18 October 1989 and was replaced by Egon Krenz that day"
+        },
+        {
+          "source": "S39",
+          "quote": "was forced to resign"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Nine days later, Honecker resigned"
+      ]
+    },
+    {
+      "id": "C52",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The new rule: applications for travel without preconditions, permission on short notice",
+      "support": [
+        {
+          "source": "S21",
+          "quote": "Permission would be granted on short notice"
+        },
+        {
+          "source": "S9",
+          "quote": "The text stipulated that East German citizens could apply for permission to travel abroad without having to meet the previous requirements for those trips"
+        },
+        {
+          "source": "S3",
+          "quote": "To ease the difficulties, the politburo led by Krenz decided on 9 November to allow refugees to exit directly"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The new leaders had to let some pressure out. They wrote a new rule: East Germans could apply to travel, and permission would come quickly"
+      ]
+    },
+    {
+      "id": "C53",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Shortly before the press conference the text was handed to Schabowski, who had not been present when it was discussed",
+      "support": [
+        {
+          "source": "S9",
+          "quote": "shortly before that day's press conference, Krenz handed Schabowski a text"
+        },
+        {
+          "source": "S9",
+          "quote": "Schabowski had not been on hand when Krenz read the text earlier in the day"
+        },
+        {
+          "source": "S3",
+          "quote": "Shortly before a press conference on 9 November, he was handed a note announcing the changes"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "on the evening of the ninth, shortly before a press conference, the paper was handed to a party spokesman, Günter Schabowski, who had not been there when it was discussed"
+      ]
+    },
+    {
+      "id": "C54",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Asked when it takes effect, Schabowski looked through his papers: immediately, without delay",
+      "support": [
+        {
+          "source": "S24",
+          "quote": "Question: When does it come into effect?"
+        },
+        {
+          "source": "S24",
+          "quote": "That comes into effect, according to my information, immediately, without delay"
+        },
+        {
+          "source": "S24",
+          "quote": "(Looks through his papers...)"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "A reporter asked when it would come into effect. Schabowski looked through his papers",
+        "That comes into effect, according to my information, immediately, without delay"
+      ]
+    },
+    {
+      "id": "C55",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "At 8 p.m. the West German ARD news led with “GDR opens border”",
+      "support": [
+        {
+          "source": "S21",
+          "quote": "as its lead story at 8:00 p.m., under the heading “GDR opens border,”"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "At eight o'clock, West German television led the news with it: East Germany opens its border"
+      ]
+    },
+    {
+      "id": "C56",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Jäger called Colonel Ziegenhorn, who called it nonsense and told him to send the people away; the crowd grew from 10–20 to 10,000",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "You are calling me because of this nonsense?"
+        },
+        {
+          "source": "S6",
+          "quote": "adding that Ziegenhorn told him to send the people away"
+        },
+        {
+          "source": "S6",
+          "quote": "He says between 10 and 20 people showed up at Bornholmer Street right after Schabowski's news conference."
+        },
+        {
+          "source": "S6",
+          "quote": "The crowd soon swelled to 10,000, with many of them shouting: \"Open the gate!\""
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "At the Bornholmer Strasse crossing, Harald Jäger called his boss. \"You are calling me because of this nonsense?\" the colonel said, and told him to send the people away. At first there were ten or twenty. Soon there were thousands, shouting \"Open the gate!"
+      ]
+    },
+    {
+      "id": "C57",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "To ease the tension he was ordered to let some of the rowdier people through, with passports stamped invalid; it fired up the crowd",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "To ease the tension, he was ordered to let some of the rowdier"
+        },
+        {
+          "source": "S21",
+          "quote": "had their passports stamped invalid, expatriating the passport holders without their knowledge"
+        },
+        {
+          "source": "S13",
+          "quote": "but without telling them that they could never return"
+        },
+        {
+          "source": "S6",
+          "quote": "Their departure only fired the crowd up more"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "To ease the tension, Jäger was ordered to let some of the rowdier ones through, with their passports stamped invalid, so that they could not come back. It only fired up the rest"
+      ]
+    },
+    {
+      "id": "C58",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "At 11.30 p.m., against orders, Jäger had the barrier raised; about 20,000 crossed in the next hour; the other crossings followed",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "Despite orders from his higher ups not to let more people through, at 11:30 p.m.: \"I ordered my guards to set aside all the controls, raise the barrier and allow all East Berliners to travel through,\" he says."
+        },
+        {
+          "source": "S21",
+          "quote": "In the hour that followed, around 20,000 people were able to cross the Bösebrücke bridge without being checked. Later that evening, the rest of the crossing points inside the city were opened."
+        },
+        {
+          "source": "S13",
+          "quote": "he ordered the border open at 23:30"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "At half past eleven, against his orders, he told his men to raise the barrier. In the next hour, about twenty thousand people crossed the bridge",
+        "Later that night, the other crossings in the city opened too"
+      ]
+    },
+    {
+      "id": "C59",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "People hugged and kissed the guards; a couple of brides gave them their bouquets",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "People crossing hugged and kissed the border guards and handed them bottles of sparkling wine, Jaeger recalls."
+        },
+        {
+          "source": "S6",
+          "quote": "a couple of brides even handed the guards their wedding bouquets"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "They hugged and kissed the guards. A couple of brides gave them their wedding bouquets"
+      ]
+    },
+    {
+      "id": "C60",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "In November 1989 Sendsitzky crossed the Oberbaum Bridge and forgot the sign",
+      "support": [
+        {
+          "source": "S49",
+          "quote": "It was on this bridge, in November 1989, where Michael Sendsitzky squeezed through the narrow border crossing to the west. In the excitement of his first trip to West Berlin – the lights of the Kurfürstendamm boulevard, his first packet of real coffee – Sendsitzky forgot all about the sign he once passed every day."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "That same month, Michael Sendsitzky squeezed through the crossing on the Oberbaum Bridge. He saw the lights of the West, got his first packet of real coffee, and forgot all about the sign by the river"
+      ]
+    },
+    {
+      "id": "C61",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Reunification on 3 October 1990; one German team at the Olympics again from 1992",
+      "support": [
+        {
+          "source": "S40",
+          "quote": "East German Länder join West Germany on 3 October 1990 under the Unification Treaty"
+        },
+        {
+          "source": "S3",
+          "quote": "which formally took place on 3 October 1990"
+        },
+        {
+          "source": "S5",
+          "quote": "1992–present Germany"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On October 3, 1990, less than a year later, Germany was one country again, with one name. At the next Olympic Games, it was one team"
+      ]
+    },
+    {
+      "id": "C62",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Jäger in 2014: “I didn’t open the wall. The people who stood here, they did it.”",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "I didn't open the wall. The people who stood here, they did it"
+        },
+        {
+          "source": "S6",
+          "quote": "25 years ago this weekend"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Twenty-five years after that night, a reporter talked to Harald Jäger. \"I didn't open the wall",
+        "The people who stood here, they did it"
+      ]
+    },
+    {
+      "id": "C63",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "On 5 February 2018 the wall had been gone as long as it stood: 28 years, two months and 26 days",
+      "support": [
+        {
+          "source": "S49",
+          "quote": "the day when the Berlin Wall has been gone as long as it stood: 28 years, two months and 26 days"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The wall stood for a little over twenty-eight years. In February 2018, it had been gone for just as long"
+      ]
+    },
+    {
+      "id": "C64",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "The course of the wall in the centre is marked by a double row of cobblestones",
+      "support": [
+        {
+          "source": "S21",
+          "quote": "marked by a double row of cobblestones set into the ground"
+        },
+        {
+          "source": "S3",
+          "quote": "the city government has marked the location of the former Wall by a row of cobblestones in the street"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In the middle of Berlin, a double row of cobblestones marks where it stood"
+      ]
+    },
+    {
+      "id": "C65",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "More than 40,000 East Germans fled over the wall or the inner-German border",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "More than 40,000 citizens of the German Democratic Republic managed to flee over the wall or across the border between the two German states."
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    },
+    {
+      "id": "C66",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Glienicke Bridge, 10 February 1962: Rudolf Abel exchanged for Gary Powers",
+      "support": [
+        {
+          "source": "S44",
+          "quote": "The Americans released Rudolf Abel, convicted of spying for the Soviet Union in 1957, in exchange for Gary Powers, the pilot of a U-2 spy plane shot down in 1960."
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    },
+    {
+      "id": "C67",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "A second officer claims to have opened the Waltersdorf crossing earlier, so the script does not call Jäger “the first”",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "The claim that he was the first to open the Wall was questioned in 2009, when Heinz Schäfer, a former Stasi colonel, claimed that he had opened his crossing at Waltersdorf"
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    }
+  ],
+  "terms": {
+    "Berlin": "C07",
+    "East Berlin": "C07",
+    "West Berlin": "C33",
+    "West Berliners": "C40",
+    "East": "C07",
+    "West": "C07",
+    "East Germany": "C10",
+    "West Germany": "C10",
+    "East German": "C10",
+    "West German": "C10",
+    "East Germans": "C10",
+    "Germany": "C10",
+    "Soviet": "C05",
+    "Soviets": "C07",
+    "American": "C05",
+    "British": "C05",
+    "Moscow": "C16",
+    "Harald Jäger": "C01",
+    "Jäger": "C01",
+    "Ulbricht": "C14"
+  }
+}

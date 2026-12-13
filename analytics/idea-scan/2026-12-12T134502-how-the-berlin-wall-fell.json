@@ -1,0 +1,449 @@
+{
+  "fetched_at": "2026-12-12T12:45:02.255Z",
+  "query": "how the berlin wall fell",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "how the berlin wall fell"
+  },
+  "idea": null,
+  "idea_title": null,
+  "videos": [
+    {
+      "rank": 1,
+      "id": "-Xx6DQvX-i4",
+      "title": "Historic scenes from the fall of the Berlin Wall | Reuters Archive",
+      "channel_id": "UChqUTb7kYRX8-EiaN3XFrSQ",
+      "channel_title": "Reuters",
+      "published_at": "2026-11-09T14:29:05Z",
+      "views": 12008,
+      "likes": 92,
+      "comments": 1,
+      "duration_s": 100
+    },
+    {
+      "rank": 2,
+      "id": "jnCPdLlUgvo",
+      "title": "Nov. 9, 1989: The Berlin Wall Falls",
+      "channel_id": "UCBi2mrWuNuyYy4gbM6fU18Q",
+      "channel_title": "ABC News",
+      "published_at": "2009-11-05T05:17:14Z",
+      "views": 927617,
+      "likes": 4332,
+      "comments": 381,
+      "duration_s": 200
+    },
+    {
+      "rank": 3,
+      "id": "ube21r7l2oM",
+      "title": "How CNN covered fall of Berlin Wall",
+      "channel_id": "UCupvZG-5ko_eiXAupbDfxWw",
+      "channel_title": "CNN",
+      "published_at": "2016-04-27T19:07:58Z",
+      "views": 336651,
+      "likes": 2515,
+      "comments": 218,
+      "duration_s": 155
+    },
+    {
+      "rank": 4,
+      "id": "7nAZH1fowQM",
+      "title": "The Fatal Mistake That Brought Down the Berlin Wall",
+      "channel_id": "UCfdNM3NAhaBOXCafH7krzrA",
+      "channel_title": "The Infographics Show",
+      "published_at": "2022-11-10T14:15:00Z",
+      "views": 318575,
+      "likes": 6392,
+      "comments": 368,
+      "duration_s": 699
+    },
+    {
+      "rank": 5,
+      "id": "JcZ_bOujPX0",
+      "title": "The Fall of the Berlin Wall🔥",
+      "channel_id": "UCcYZOnkt2kIUNnlza_roZXw",
+      "channel_title": "History in 60 Second",
+      "published_at": "2025-08-12T21:14:26Z",
+      "views": 70074,
+      "likes": 847,
+      "comments": 6,
+      "duration_s": 21
+    },
+    {
+      "rank": 6,
+      "id": "8MfzEcc9jyQ",
+      "title": "Why the Berlin Wall Was Built — And How It Fell in 1989",
+      "channel_id": "UCOYa0WeuNoiF1fC_thYgIWA",
+      "channel_title": "StoryScope",
+      "published_at": "2025-05-04T15:04:53Z",
+      "views": 32344,
+      "likes": 395,
+      "comments": 11,
+      "duration_s": 67
+    },
+    {
+      "rank": 7,
+      "id": "y8QXIjIXZ1E",
+      "title": "How German Citizens Ended the Cold War: The Fall of the Berlin Wall | Vice",
+      "channel_id": "UCx88hWQrq8fWZnpsiZZBqnA",
+      "channel_title": "Our History",
+      "published_at": "2025-12-18T17:01:45Z",
+      "views": 228039,
+      "likes": 1493,
+      "comments": 149,
+      "duration_s": 2619
+    },
+    {
+      "rank": 8,
+      "id": "A9fQPzZ1-hg",
+      "title": "The rise and fall of the Berlin Wall - Konrad H. Jarausch",
+      "channel_id": "UCsooa4yRKGN_zEE8iknghZA",
+      "channel_title": "TED-Ed",
+      "published_at": "2017-08-16T15:02:16Z",
+      "views": 10126209,
+      "likes": 177716,
+      "comments": 6920,
+      "duration_s": 386
+    },
+    {
+      "rank": 9,
+      "id": "jHtUMHeZGg8",
+      "title": "Behind the Berlin Wall | Declassified: Rise and Fall of the Wall | Special",
+      "channel_id": "UC9MAhZQQd9egwWCxrwSIsJQ",
+      "channel_title": "HISTORY",
+      "published_at": "2026-11-01T23:00:07Z",
+      "views": 34261,
+      "likes": 209,
+      "comments": 3,
+      "duration_s": 2710
+    },
+    {
+      "rank": 10,
+      "id": "xWmu5mMf1j0",
+      "title": "The Berlin Wall Fell… But the Russians Stayed (Until 1994)",
+      "channel_id": "UCYLJ8hULBTjTTmJZGL-dq-A",
+      "channel_title": "History Hustle",
+      "published_at": "2026-10-22T13:00:38Z",
+      "views": 155409,
+      "likes": 4279,
+      "comments": 389,
+      "duration_s": 72
+    },
+    {
+      "rank": 11,
+      "id": "Mn4VDwaV-oo",
+      "title": "The mistake that toppled the Berlin Wall",
+      "channel_id": "UCLXo7UDZvByw2ixzpQCufnA",
+      "channel_title": "Vox",
+      "published_at": "2019-11-08T13:00:05Z",
+      "views": 6679230,
+      "likes": 120713,
+      "comments": 3641,
+      "duration_s": 491
+    },
+    {
+      "rank": 12,
+      "id": "8QhK-kbN0oU",
+      "title": "The Fall of the Berlin Wall Changed History Forever! 🇩🇪",
+      "channel_id": "UCPRn9vpnE73aCu2ARpG3-mQ",
+      "channel_title": "The Daily Yapper",
+      "published_at": "2026-12-11T19:08:14Z",
+      "views": 420,
+      "likes": 17,
+      "comments": 0,
+      "duration_s": 49
+    },
+    {
+      "rank": 13,
+      "id": "RIUd5Cc3S6I",
+      "title": "The fall of the Berlin Wall",
+      "channel_id": "UCHpw8xwDNhU9gdohEcJu4aA",
+      "channel_title": "The Guardian",
+      "published_at": "2009-11-12T16:44:48Z",
+      "views": 386558,
+      "likes": 3297,
+      "comments": 151,
+      "duration_s": 356
+    },
+    {
+      "rank": 14,
+      "id": "KgdiYvcOi_w",
+      "title": "The Berlin Wall - A Street Party With Sledgehammers - Extra History",
+      "channel_id": "UCCODtTcd5M1JavPCOr_Uydg",
+      "channel_title": "Extra History",
+      "published_at": "2019-11-09T16:29:52Z",
+      "views": 1507358,
+      "likes": 37961,
+      "comments": 1852,
+      "duration_s": 660
+    },
+    {
+      "rank": 15,
+      "id": "EKkX-vijqX4",
+      "title": "The Wall That Divided Berlin for 28 Years! #factnoria #facts #geopolitics",
+      "channel_id": "UC59rnNCIxh4os2f2lu2DeOw",
+      "channel_title": "FACTNORIA",
+      "published_at": "2026-12-12T03:59:34Z",
+      "views": 1346,
+      "likes": 23,
+      "comments": 0,
+      "duration_s": 53
+    },
+    {
+      "rank": 16,
+      "id": "YblN46QV7Kc",
+      "title": "Why Was the Berlin Wall Built? Why Did it Fall?",
+      "channel_id": "UCDGZ8nKi3vORaEYT_j3ilUw",
+      "channel_title": "What In The Geo",
+      "published_at": "2024-09-02T23:06:52Z",
+      "views": 184912,
+      "likes": 3295,
+      "comments": 63,
+      "duration_s": 55
+    },
+    {
+      "rank": 17,
+      "id": "snsdDb7KDkg",
+      "title": "Nov. 10, 1989: Celebration at the Berlin Wall",
+      "channel_id": "UCBi2mrWuNuyYy4gbM6fU18Q",
+      "channel_title": "ABC News",
+      "published_at": "2009-11-05T05:16:25Z",
+      "views": 1699346,
+      "likes": 14899,
+      "comments": 1260,
+      "duration_s": 235
+    },
+    {
+      "rank": 18,
+      "id": "2xjqlwHvrYs",
+      "title": "The Fall of the Berlin Wall | Rare and Unseen Footage from 1989",
+      "channel_id": "UCKmqYReXoCMbVgxaT5XuM4w",
+      "channel_title": "Frontline by ITN",
+      "published_at": "2023-11-09T17:01:28Z",
+      "views": 630084,
+      "likes": 9424,
+      "comments": 1053,
+      "duration_s": 3493
+    },
+    {
+      "rank": 19,
+      "id": "qtsfHc5eZhI",
+      "title": "What happened the day the Berlin Wall fell?  | DW News",
+      "channel_id": "UCknLrEdhRCp1aegoMqRaCZg",
+      "channel_title": "DW News",
+      "published_at": "2019-11-09T08:59:30Z",
+      "views": 322736,
+      "likes": 3832,
+      "comments": 336,
+      "duration_s": 781
+    },
+    {
+      "rank": 20,
+      "id": "X3Xe4AdJaFQ",
+      "title": "History Brief: The Berlin Wall Explained",
+      "channel_id": "UChyG2JVCWQACzzTbzS3Z3jg",
+      "channel_title": "Reading Through History",
+      "published_at": "2017-05-20T11:41:05Z",
+      "views": 369745,
+      "likes": 1981,
+      "comments": 152,
+      "duration_s": 276
+    },
+    {
+      "rank": 21,
+      "id": "uu3FDh7KJxU",
+      "title": "History Documentary The German history Rise and Fall of the Berlin Wall History Channel 20",
+      "channel_id": "UC4CElakhMM6vStpKdtZbYjw",
+      "channel_title": "resourceforschools",
+      "published_at": "2017-04-28T12:25:07Z",
+      "views": 212728,
+      "likes": 2157,
+      "comments": 213,
+      "duration_s": 5439
+    },
+    {
+      "rank": 22,
+      "id": "-ibPFNcC3CA",
+      "title": "Berlin Wall: The Rise and Collapse of a Cold War Symbol | Retro Report",
+      "channel_id": "UCBh_GM0xQZQRKSU0ZiVbqdg",
+      "channel_title": "RETRO REPORT",
+      "published_at": "2026-04-02T20:07:04Z",
+      "views": 11800,
+      "likes": 125,
+      "comments": 5,
+      "duration_s": 775
+    },
+    {
+      "rank": 23,
+      "id": "DTBnOoBEJP0",
+      "title": "The Berlin Wall: A stroke of fate that changed history | Focus on Europe",
+      "channel_id": "UCknLrEdhRCp1aegoMqRaCZg",
+      "channel_title": "DW News",
+      "published_at": "2014-11-21T17:08:05Z",
+      "views": 360618,
+      "likes": 2676,
+      "comments": 162,
+      "duration_s": 313
+    },
+    {
+      "rank": 24,
+      "id": "YuVs6En_D28",
+      "title": "Why did the Berlin Wall fall?",
+      "channel_id": "UC3uAjWoLZ4bSi6qI9SjALxA",
+      "channel_title": "Imperial War Museums",
+      "published_at": "2019-11-29T15:36:13Z",
+      "views": 20056,
+      "likes": 174,
+      "comments": 13,
+      "duration_s": 261
+    },
+    {
+      "rank": 25,
+      "id": "KoJ0Pih0Ssc",
+      "title": "How the Berlin Wall Worked",
+      "channel_id": "UCtYKe7-XbaDjpUwcU5x0bLg",
+      "channel_title": "neo",
+      "published_at": "2024-04-09T17:49:00Z",
+      "views": 9416602,
+      "likes": 127429,
+      "comments": 3602,
+      "duration_s": 732
+    }
+  ],
+  "channels": {
+    "UCtYKe7-XbaDjpUwcU5x0bLg": {
+      "title": "neo",
+      "subscribers": 3050000
+    },
+    "UCPRn9vpnE73aCu2ARpG3-mQ": {
+      "title": "The Daily Yapper",
+      "subscribers": 11
+    },
+    "UCsooa4yRKGN_zEE8iknghZA": {
+      "title": "TED-Ed",
+      "subscribers": 23000000
+    },
+    "UCHpw8xwDNhU9gdohEcJu4aA": {
+      "title": "The Guardian",
+      "subscribers": 2710000
+    },
+    "UCupvZG-5ko_eiXAupbDfxWw": {
+      "title": "CNN",
+      "subscribers": 20200000
+    },
+    "UChyG2JVCWQACzzTbzS3Z3jg": {
+      "title": "Reading Through History",
+      "subscribers": 107000
+    },
+    "UCBi2mrWuNuyYy4gbM6fU18Q": {
+      "title": "ABC News",
+      "subscribers": 20000000
+    },
+    "UCOYa0WeuNoiF1fC_thYgIWA": {
+      "title": "StoryScope",
+      "subscribers": 318
+    },
+    "UCKmqYReXoCMbVgxaT5XuM4w": {
+      "title": "Frontline by ITN",
+      "subscribers": 751000
+    },
+    "UC4CElakhMM6vStpKdtZbYjw": {
+      "title": "resourceforschools",
+      "subscribers": 1940
+    },
+    "UCBh_GM0xQZQRKSU0ZiVbqdg": {
+      "title": "RETRO REPORT",
+      "subscribers": 92100
+    },
+    "UCDGZ8nKi3vORaEYT_j3ilUw": {
+      "title": "What In The Geo",
+      "subscribers": 406
+    },
+    "UCCODtTcd5M1JavPCOr_Uydg": {
+      "title": "Extra History",
+      "subscribers": 4640000
+    },
+    "UC9MAhZQQd9egwWCxrwSIsJQ": {
+      "title": "HISTORY",
+      "subscribers": 15600000
+    },
+    "UC3uAjWoLZ4bSi6qI9SjALxA": {
+      "title": "Imperial War Museums",
+      "subscribers": 889000
+    },
+    "UCYLJ8hULBTjTTmJZGL-dq-A": {
+      "title": "History Hustle",
+      "subscribers": 320000
+    },
+    "UCknLrEdhRCp1aegoMqRaCZg": {
+      "title": "DW News",
+      "subscribers": 6520000
+    },
+    "UCcYZOnkt2kIUNnlza_roZXw": {
+      "title": "History in 60 Second",
+      "subscribers": 307
+    },
+    "UCx88hWQrq8fWZnpsiZZBqnA": {
+      "title": "Our History",
+      "subscribers": 1020000
+    },
+    "UCfdNM3NAhaBOXCafH7krzrA": {
+      "title": "The Infographics Show",
+      "subscribers": 15500000
+    },
+    "UCLXo7UDZvByw2ixzpQCufnA": {
+      "title": "Vox",
+      "subscribers": 12700000
+    },
+    "UChqUTb7kYRX8-EiaN3XFrSQ": {
+      "title": "Reuters",
+      "subscribers": 4400000
+    },
+    "UC59rnNCIxh4os2f2lu2DeOw": {
+      "title": "FACTNORIA",
+      "subscribers": 13
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 17,
+    "medianTop10": 191724,
+    "newestTop10Days": 33,
+    "bigChannels": {
+      "big": 12,
+      "known": 23,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 6,
+        "title": "Why the Berlin Wall Was Built — And How It Fell in 1989",
+        "score": 3
+      },
+      {
+        "rank": 10,
+        "title": "The Berlin Wall Fell… But the Russians Stayed (Until 1994)",
+        "score": 3
+      },
+      {
+        "rank": 19,
+        "title": "What happened the day the Berlin Wall fell?  | DW News",
+        "score": 3
+      },
+      {
+        "rank": 1,
+        "title": "Historic scenes from the fall of the Berlin Wall | Reuters Archive",
+        "score": 2
+      },
+      {
+        "rank": 2,
+        "title": "Nov. 9, 1989: The Berlin Wall Falls",
+        "score": 2
+      }
+    ]
+  }
+}

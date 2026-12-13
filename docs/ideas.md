@@ -64,6 +64,8 @@ postojeće (Severna Amerika za ravnice); odlučuje se pri objavi, kao i za `#33`
 
 **Dopuna 2026-11-28:** vlasnik je tražio azijske i nordijske ideje. Dodate su (bodovane, `scored`) četiri nordijske — `#41` Thor u venčanom velu, `#42` Baldr, `#43` Lokijeva opklada i Thorov čekić, `#44` Utgarda-Loki — i pet azijskih — `#45` Qin Shi Huang (Kina, Drevni svet), `#46` Kralj majmuna (Kina, roman), `#47` Ganeša (Indija), `#48` Amaterasu (Japan), `#49` Mulan (Kina, legenda). Izbor prati prvi snimak kanala: pretraga dolazi na poznata imena; komentari nisu signal (mnogi su vlasnikovi).
 
+**Dopuna 2026-12-12:** vlasnik je uveo podkategoriju u probi, istorijske dokumentarce samo od slika (10 do 15 minuta, AGENTS §3/10). Prva je `#50 berlin-wall` (Berlin, 1944–1990, Moderno doba; faza 01→04, `done`, naraciju snima vlasnik). Sledeće dve koje su pomenute, Pompeja i Francuska revolucija, još nisu bodovane.
+
 **Stanje 2026-12-05 — cilj je zatvoren.** Sve četiri epizode iz tabele su javne: `hero-twins` 15. nov, `el-dorado`
 26. nov, `mansa-musa` 29. nov, `emu-war` 4. dec. Obe prazne epohe su popunjene (Srednji vek: Mansa Musa 1324; Moderno
 doba: El Dorado c. 1537 i Emu War 1932). Karta sajta ima 14 pinova u 8 regija: Americas 2 (sajt spaja Severnu i Južnu:
@@ -154,6 +156,7 @@ Legenda kolona: **M1** snaga hooka (×3) · **M2** naslov + tambnejl (×3) · **
 | 36 | Two Brothers Beat the Maya Lords of Death at Their Own Game | 4 | 4 | 4 | 5 | 4 | 5 | 4 | 3 | 3 | 3 | **80.5** | radi odmah | `done` |
 | 22 | The Man Who Stole Fire From the Gods | 4 | 4 | 5 | 3 | 5 | 4 | 1 | 5 | 4 | 5 | **80.0** | radi odmah | `scored` |
 | 34 | El Dorado Was Never a City. It Was a Man on a Raft | 4 | 5 | 4 | 4 | 3 | 5 | 3 | 4 | 3 | 3 | **79.5** | oštriji ugao | `done` |
+| 50 | The Berlin Wall Went Up in One Night and Came Down by Mistake | 4 | 4 | 4 | 4 | 4 | 5 | 2 | 4 | 5 | 3 | **78.9** | oštriji ugao | `done` |
 | 40 | How Hunters With No Horse and No Gun Herded Bison Off a Cliff | 4 | 4 | 4 | 4 | 3 | 5 | 4 | 4 | 4 | 3 | **78.9** | oštriji ugao | `done` |
 | 1 | The Emperor Who Fought a War Against the Ocean | 5 | 5 | 4 | 3 | 3 | 5 | 3 | 4 | 3 | 1 | **78.4** | oštriji ugao | `scored` |
 | 19 | The Disease That Changed Medieval Europe | 4 | 4 | 4 | 4 | 5 | 4 | 2 | 4 | 5 | 2 | **77.9** | oštriji ugao | `scored` |
@@ -858,6 +861,22 @@ Hook: “In the oldest Mulan story there is no dragon, no love story and no mome
 Zašto ovaj skor: Ime koje svi znaju (M8 = 5) i razlika prema Diznijevoj verziji kao hook; pesma ima tačno okidač, odluku i povratak; spuštaju je tanak izvor (pesma od šezdesetak stihova, pa luk staje samo uz priču o tome kako je legenda rasla) i rat koji pesma sažima u dva stiha.
 
 Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Legenda, ne istorijska osoba — tako se i kaže. Kategorija 3 (legenda).
+
+#### #50 — The Berlin Wall Went Up in One Night and Came Down by Mistake
+
+`status: done` · **78.9** · oštriji ugao · izvorna oznaka: dodata 2026-12-12, van originalnih 30 · `episodes/berlin-wall`
+
+Ocene M1–M10: 4 / 4 / 4 / 4 / 4 / 5 / 2 / 4 / 5 / 3 — sirovo 75 / 95.
+
+Story: In 1944 three allies divide Berlin on paper along the borders of its city districts. In August 1961 East Germany, losing people through the one open gap in its border, puts barbed wire on exactly that line in a single night, and Washington is more relieved than outraged. Behind the wall grow two states with two seats at the UN and two football teams. On 9 November 1989 a spokesman reads a new travel rule on live television a day too early, and at Bornholmer Strasse the officer who raises the barrier is a man who had cheered when the wall went up.
+
+Hook: “On the evening of November 9, 1989, an East German border officer named Harald Jäger was eating dinner when a man on television opened the Berlin Wall.”
+
+Zašto ovaj skor: Tema koju svi znaju po imenu, sa čvrstim izvorima (M9 = 5) i najširim rasponom kadrova (mapa, presek zida, papir, lica otpozadi); spuštaju je zasićenost (M7 = 2), obrt koji je delom već u naslovu i gomila u završnoj sceni.
+
+M7 po pretrazi 2026-12-12 (`analytics/idea-scan/2026-12-12T134459-berlin-wall-documentary.json`, `…-berlin-wall-explained.json`, `…-how-the-berlin-wall-fell.json`, top 25 po relevantnosti): 18/25, 16/25 i 17/25 videa > 100k pregleda · medijana top 10 1,65 M, 1,29 M i 192k. Pretraga je velika, ali su na vrhu veliki kanali.
+
+Dodata 2026-12-12 na zahtev vlasnika, prva iz podkategorije „istorijski dokumentarci samo od slika“. M3 je ocenjen prema plafonu te podkategorije (10 do 15 minuta), ne prema 8. Stvarne osobe iz XX veka se ne crtaju kao prepoznatljiva lica.
 
 ---
 

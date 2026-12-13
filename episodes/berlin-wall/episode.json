@@ -1,0 +1,75 @@
+{
+  "slug": "berlin-wall",
+  "title": "The Berlin Wall Went Up in One Night and Came Down by Mistake",
+  "status": "in-progress",
+  "format": "documentary",
+  "protagonists": [["Berlin Wall"]],
+  "voice": null,
+  "narration_file": "narration.mp3",
+  "final_file": "final.mp4",
+  "endcard_file": "shots/shot152.jpeg",
+  "intro_file": null,
+  "intro_volume": 0.2,
+  "characters": [
+    {
+      "id": "harald-jager",
+      "name": "Harald Jäger",
+      "locked_description": "an East German border officer of forty-six, stocky and broad-shouldered, short dark brown hair going grey above the ears and cut close at the neck, a stone-grey wool uniform jacket with a dark green collar and braided silver shoulder boards"
+    },
+    {
+      "id": "young-guards",
+      "name": "Three young border guards",
+      "locked_description": "three East German border guards of about twenty in long stone-grey wool greatcoats with dark green collars, grey winter caps with the fur ear flaps tied up on top, black leather belts and black boots"
+    },
+    {
+      "id": "michael-sendsitzky",
+      "name": "Michael Sendsitzky",
+      "locked_description": "a lean East German bargeman with thick straight ash-blond hair over his collar, a dark navy wool pea jacket with the collar turned up, a faded black seaman's cap with a short visor, grey corduroy trousers"
+    }
+  ],
+  "locations": [
+    {
+      "id": "bornholmer-crossing",
+      "name": "The Bornholmer Strasse crossing",
+      "locked_description": "an East Berlin border crossing at the end of a riveted steel road bridge with twin grey steel arches, low flat-roofed prefabricated guard huts, a red-and-white striped barrier pole across the roadway, sodium lamps on tall concrete masts"
+    },
+    {
+      "id": "border-street",
+      "name": "The ordinary Berlin street",
+      "locked_description": "a wide Berlin side street of grey cobblestones between two facing rows of five-storey stucco tenements, two tram tracks along the middle, a corner bakery with a green striped awning on the left pavement, iron gas lamps along both kerbs"
+    },
+    {
+      "id": "brandenburg-gate",
+      "name": "The Brandenburg Gate",
+      "locked_description": "the Brandenburg Gate in Berlin, a broad sandstone city gate with six tall fluted columns in one row and five passages between them, a low flat attic above, and on top a dark green copper chariot drawn by four horses side by side"
+    },
+    {
+      "id": "oberbaum-bridge",
+      "name": "The Oberbaum Bridge",
+      "locked_description": "the Oberbaum Bridge over the river Spree, a long red brick bridge of low pointed arches with two round brick tower stumps in the middle, their roofs gone since the war, and a covered brick arcade along one side"
+    },
+    {
+      "id": "western-face",
+      "name": "The western face of the wall",
+      "locked_description": "the western face of the Berlin Wall, smooth concrete slabs almost four metres high standing edge to edge, with one thick round concrete pipe laid along the top"
+    }
+  ],
+  "key_props": [
+    {
+      "id": "typed-sheet",
+      "name": "The typed sheet of November 9",
+      "locked_description": "one sheet of thin yellowish typing paper creased twice across the middle, five dense lines of faded grey typewriting too small to read, two short notes in blue ink squeezed into the left margin"
+    },
+    {
+      "id": "coal-barge",
+      "name": "The barge of coal and sand",
+      "locked_description": "a long low black steel river barge with two open holds, the front hold heaped with black coal and the back hold heaped with pale sand, a small white wheelhouse with three square windows at the stern"
+    },
+    {
+      "id": "moon-sign",
+      "name": "The sign about the moon",
+      "locked_description": "a hand-made wooden sign of three rough horizontal planks painted chalk white, nailed to two thin crooked posts in the grass of the riverbank"
+    }
+  ],
+  "notes": "Samostalna epizoda, ideja #50 u docs/ideas.md. Prva iz podkategorije u probi: istorijski dokumentarci SAMO od slika (vlasnik, 2026-12-12), 10-15 minuta, nikad preko 15. Uzor po formi: kanal Archive in Minutes; efekti preko slike (godina koja pada, ime osobe/zgrade/dogadjaja, podvlacenje, pin i krug na mapi) planiraju se tek u storyboard fazi. Radni naslov; konacni bira vlasnik. Skripta odobrena i cela naracija snimljena 2026-12-12 u dva dela (narrationPart1.mp3, narrationPart2.mp3), spojena sa join-narration.mjs. Motiv: linija na papiru (granica gradskih okruga iz protokola 12. sept 1944) postaje zid, a papir procitan dan ranije ga otvara. Povratni likovi: Harald Jager (navijao 1961, otvorio 1989), Allan Lightner (vratio se na spavanje, pa na putu za operu), Michael Sendsitzky (barza i znak o mesecu), Ulbricht i 'gradimo stanove'. VIZUELNO: stvarne osobe iz XX veka se ne crtaju kao prepoznatljiva lica; sahovski kadar, ledja, ruke, papir, uniforma. Fechter i Siekmann: bez krvi i bez tela u krupnom planu. Protagonists (2026-12-14): Berlinski zid; premisa i zavrsetak su o zidu, a Jager, Ulbricht, Sendsitzky i ostali nose pojedine delove."
+}

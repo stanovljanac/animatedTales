@@ -1,0 +1,453 @@
+{
+  "fetched_at": "2026-12-12T12:44:59.086Z",
+  "query": "berlin wall documentary",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "berlin wall documentary"
+  },
+  "idea": null,
+  "idea_title": null,
+  "videos": [
+    {
+      "rank": 1,
+      "id": "haxkWC6MgcQ",
+      "title": "The Stasi and the Berlin Wall | DW Documentary",
+      "channel_id": "UCW39zufHfsuGgpLviKh297Q",
+      "channel_title": "DW Documentary",
+      "published_at": "2021-08-11T16:00:17Z",
+      "views": 2512319,
+      "likes": 22356,
+      "comments": 3035,
+      "duration_s": 2546
+    },
+    {
+      "rank": 2,
+      "id": "fLFJzOM7zt4",
+      "title": "The Berlin Wall: How Communism Turned East Germany into a Prison State",
+      "channel_id": "UC_T3Zsw2257Ke-g3F20ZCRA",
+      "channel_title": "The Fat Electrician",
+      "published_at": "2023-12-30T20:01:44Z",
+      "views": 3779561,
+      "likes": 121858,
+      "comments": 8388,
+      "duration_s": 1242
+    },
+    {
+      "rank": 3,
+      "id": "A9fQPzZ1-hg",
+      "title": "The rise and fall of the Berlin Wall - Konrad H. Jarausch",
+      "channel_id": "UCsooa4yRKGN_zEE8iknghZA",
+      "channel_title": "TED-Ed",
+      "published_at": "2017-08-16T15:02:16Z",
+      "views": 10126209,
+      "likes": 177716,
+      "comments": 6920,
+      "duration_s": 386
+    },
+    {
+      "rank": 4,
+      "id": "myW1Padwxqk",
+      "title": "History Of Berlin Wall - Amazing Documentary TV",
+      "channel_id": "UCjeOpRmm0XJ_IprWw7wM9zQ",
+      "channel_title": "David S. Mitchell",
+      "published_at": "2016-11-09T04:46:50Z",
+      "views": 267866,
+      "likes": 1703,
+      "comments": 211,
+      "duration_s": 2696
+    },
+    {
+      "rank": 5,
+      "id": "dYqtgpBg1ag",
+      "title": "The Fall of Berlin Wall | Akhand Germany Unification | Ground Report by Dhruv Rathee",
+      "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+      "channel_title": "Dhruv Rathee",
+      "published_at": "2021-06-25T10:08:59Z",
+      "views": 4782394,
+      "likes": 157677,
+      "comments": 5705,
+      "duration_s": 981
+    },
+    {
+      "rank": 6,
+      "id": "KoJ0Pih0Ssc",
+      "title": "How the Berlin Wall Worked",
+      "channel_id": "UCtYKe7-XbaDjpUwcU5x0bLg",
+      "channel_title": "neo",
+      "published_at": "2024-04-09T17:49:00Z",
+      "views": 9416602,
+      "likes": 127429,
+      "comments": 3602,
+      "duration_s": 732
+    },
+    {
+      "rank": 7,
+      "id": "y8QXIjIXZ1E",
+      "title": "How German Citizens Ended the Cold War: The Fall of the Berlin Wall | Vice",
+      "channel_id": "UCx88hWQrq8fWZnpsiZZBqnA",
+      "channel_title": "Our History",
+      "published_at": "2025-12-18T17:01:45Z",
+      "views": 228039,
+      "likes": 1493,
+      "comments": 149,
+      "duration_s": 2619
+    },
+    {
+      "rank": 8,
+      "id": "yTJ4yGsQ7BA",
+      "title": "Rise and Fall of the Berlin Wall (2009)",
+      "channel_id": "UC9xjV3thZR4t_puTofG3fmg",
+      "channel_title": "THE History Channel",
+      "published_at": "2022-08-01T15:30:12Z",
+      "views": 15251,
+      "likes": 109,
+      "comments": 8,
+      "duration_s": 5439
+    },
+    {
+      "rank": 9,
+      "id": "khXGMcX59YE",
+      "title": "The Berlin Wall - How it worked | DW Documentary",
+      "channel_id": "UCW39zufHfsuGgpLviKh297Q",
+      "channel_title": "DW Documentary",
+      "published_at": "2018-02-05T16:23:22Z",
+      "views": 779441,
+      "likes": 8011,
+      "comments": 551,
+      "duration_s": 623
+    },
+    {
+      "rank": 10,
+      "id": "JZNSL9fT74Q",
+      "title": "Life Behind the Berlin Wall - Full Video",
+      "channel_id": "UCAOjzu5Ekix4fB8YLi0eBnA",
+      "channel_title": "izzitEDU",
+      "published_at": "2022-08-11T12:49:30Z",
+      "views": 727575,
+      "likes": 7185,
+      "comments": 873,
+      "duration_s": 1179
+    },
+    {
+      "rank": 11,
+      "id": "X3Xe4AdJaFQ",
+      "title": "History Brief: The Berlin Wall Explained",
+      "channel_id": "UChyG2JVCWQACzzTbzS3Z3jg",
+      "channel_title": "Reading Through History",
+      "published_at": "2017-05-20T11:41:05Z",
+      "views": 369745,
+      "likes": 1981,
+      "comments": 152,
+      "duration_s": 276
+    },
+    {
+      "rank": 12,
+      "id": "_8c3sRMnafA",
+      "title": "THE HISTORY OF THE BERLIN WALL Full Documentary",
+      "channel_id": "UCZLPf9PRnS8M4FruRn-braQ",
+      "channel_title": "Toni Carr",
+      "published_at": "2018-02-10T16:43:47Z",
+      "views": 29017,
+      "likes": 173,
+      "comments": 19,
+      "duration_s": 4363
+    },
+    {
+      "rank": 13,
+      "id": "q05rMyTzMrM",
+      "title": "How The CIA And KGB Fought Over Berlin | Battleground: Berlin | Timeline",
+      "channel_id": "UC88lvyJe7aHZmcvzvubDFRg",
+      "channel_title": "Timeline - World History Documentaries",
+      "published_at": "2018-10-14T15:00:05Z",
+      "views": 2782140,
+      "likes": 20584,
+      "comments": 1569,
+      "duration_s": 3106
+    },
+    {
+      "rank": 14,
+      "id": "219VUYmqnPc",
+      "title": "The Rise and Fall of the Berlin Wall |  Reunification of German",
+      "channel_id": "UCwbI9_kO6r8zTA5O_nksLaQ",
+      "channel_title": "Mighty Monk",
+      "published_at": "2024-06-05T15:51:05Z",
+      "views": 733725,
+      "likes": 8202,
+      "comments": 119,
+      "duration_s": 1463
+    },
+    {
+      "rank": 15,
+      "id": "OwQsTzGkbiY",
+      "title": "Walled in: The inner German border | DW English",
+      "channel_id": "UCknLrEdhRCp1aegoMqRaCZg",
+      "channel_title": "DW News",
+      "published_at": "2009-06-30T10:11:42Z",
+      "views": 1622365,
+      "likes": 11155,
+      "comments": 1548,
+      "duration_s": 640
+    },
+    {
+      "rank": 16,
+      "id": "8j2z-9tk1QQ",
+      "title": "100 Sleepy Facts About the Berlin Wall — Fall Asleep to History — No Adverts",
+      "channel_id": "UC32Km2_H8Lo5Ulop6Nhzwug",
+      "channel_title": "Sleepy History Channel",
+      "published_at": "2026-04-11T19:00:08Z",
+      "views": 35677,
+      "likes": 437,
+      "comments": 23,
+      "duration_s": 8901
+    },
+    {
+      "rank": 17,
+      "id": "Ihl8cCUQiWg",
+      "title": "How They Built The Berlin Wall In One Night",
+      "channel_id": "UCfuBtB3zJtdz_Z8YI23PHAQ",
+      "channel_title": "Engineering The Impossible",
+      "published_at": "2026-08-01T10:00:27Z",
+      "views": 524176,
+      "likes": 2760,
+      "comments": 199,
+      "duration_s": 909
+    },
+    {
+      "rank": 18,
+      "id": "LsBeG82huqQ",
+      "title": "Story of the Wall That Divided the World | An Exclusive Documentary",
+      "channel_id": "UCLWhUPF668K0jWTrMw-DpJg",
+      "channel_title": "The WillPower Star",
+      "published_at": "2025-12-17T12:30:28Z",
+      "views": 1479035,
+      "likes": 19418,
+      "comments": 992,
+      "duration_s": 2543
+    },
+    {
+      "rank": 19,
+      "id": "dvCL5sB2XH4",
+      "title": "Battleground Berlin: CIA vs. KGB in the Cold War",
+      "channel_id": "UCmOCpBKeoBPp-HwarhIBA2g",
+      "channel_title": "Best Documentary",
+      "published_at": "2025-07-14T11:55:42Z",
+      "views": 1098397,
+      "likes": 6565,
+      "comments": 203,
+      "duration_s": 3089
+    },
+    {
+      "rank": 20,
+      "id": "SskzZJtxnGU",
+      "title": "BBC The Secret Life of the Berlin Wall",
+      "channel_id": "UCG6ue0UIR0ptOs-o2xBYWXQ",
+      "channel_title": "BosnianLandmine",
+      "published_at": "2025-10-12T21:30:09Z",
+      "views": 4030,
+      "likes": 33,
+      "comments": 8,
+      "duration_s": 5372
+    },
+    {
+      "rank": 21,
+      "id": "LYiE_6_hm_0",
+      "title": "The Berlin Wall: Families separated between the East and West | 60 Minutes Australia",
+      "channel_id": "UC0L1suV8pVgO4pCAIBNGx5w",
+      "channel_title": "60 Minutes Australia",
+      "published_at": "2019-11-08T20:00:01Z",
+      "views": 165633,
+      "likes": 2119,
+      "comments": null,
+      "duration_s": 870
+    },
+    {
+      "rank": 22,
+      "id": "4dcF-I0TySs",
+      "title": "The Wall, Berlin 1990: The Documentary",
+      "channel_id": "UCToH0FRwD4bZ-DfNUNLH7ow",
+      "channel_title": "The Unfinished Self",
+      "published_at": "2025-03-08T00:36:21Z",
+      "views": 5179,
+      "likes": 111,
+      "comments": 3,
+      "duration_s": 1775
+    },
+    {
+      "rank": 23,
+      "id": "jHtUMHeZGg8",
+      "title": "Behind the Berlin Wall | Declassified: Rise and Fall of the Wall | Special",
+      "channel_id": "UC9MAhZQQd9egwWCxrwSIsJQ",
+      "channel_title": "HISTORY",
+      "published_at": "2026-11-01T23:00:07Z",
+      "views": 34261,
+      "likes": 209,
+      "comments": 3,
+      "duration_s": 2710
+    },
+    {
+      "rank": 24,
+      "id": "IXzODWlTWgk",
+      "title": "The Berlin Wall (1961-1989)",
+      "channel_id": "UC510QYlOlKNyhy_zdQxnGYw",
+      "channel_title": "Simple History",
+      "published_at": "2018-05-25T10:39:37Z",
+      "views": 1790610,
+      "likes": 34568,
+      "comments": 2501,
+      "duration_s": 423
+    },
+    {
+      "rank": 25,
+      "id": "hsGmM4C43Ug",
+      "title": "The birth of the Berlin Wall",
+      "channel_id": "UCXD5-f9urX1Foas68AL_HHQ",
+      "channel_title": "DW History",
+      "published_at": "2026-08-10T15:30:16Z",
+      "views": 30825,
+      "likes": 1303,
+      "comments": 30,
+      "duration_s": 171
+    }
+  ],
+  "channels": {
+    "UCAOjzu5Ekix4fB8YLi0eBnA": {
+      "title": "izzitEDU",
+      "subscribers": 37600
+    },
+    "UC9MAhZQQd9egwWCxrwSIsJQ": {
+      "title": "HISTORY",
+      "subscribers": 15600000
+    },
+    "UC88lvyJe7aHZmcvzvubDFRg": {
+      "title": "Timeline - World History Documentaries",
+      "subscribers": 5920000
+    },
+    "UC510QYlOlKNyhy_zdQxnGYw": {
+      "title": "Simple History",
+      "subscribers": 5120000
+    },
+    "UCXD5-f9urX1Foas68AL_HHQ": {
+      "title": "DW History",
+      "subscribers": 408000
+    },
+    "UCmOCpBKeoBPp-HwarhIBA2g": {
+      "title": "Best Documentary",
+      "subscribers": 8480000
+    },
+    "UCfuBtB3zJtdz_Z8YI23PHAQ": {
+      "title": "Engineering The Impossible",
+      "subscribers": 200000
+    },
+    "UCZLPf9PRnS8M4FruRn-braQ": {
+      "title": "Toni Carr",
+      "subscribers": 339
+    },
+    "UCtYKe7-XbaDjpUwcU5x0bLg": {
+      "title": "neo",
+      "subscribers": 3050000
+    },
+    "UCG6ue0UIR0ptOs-o2xBYWXQ": {
+      "title": "BosnianLandmine",
+      "subscribers": 19
+    },
+    "UCknLrEdhRCp1aegoMqRaCZg": {
+      "title": "DW News",
+      "subscribers": 6520000
+    },
+    "UC9xjV3thZR4t_puTofG3fmg": {
+      "title": "THE History Channel",
+      "subscribers": 11100
+    },
+    "UC_T3Zsw2257Ke-g3F20ZCRA": {
+      "title": "The Fat Electrician",
+      "subscribers": 2400000
+    },
+    "UCLWhUPF668K0jWTrMw-DpJg": {
+      "title": "The WillPower Star",
+      "subscribers": 2910000
+    },
+    "UC0L1suV8pVgO4pCAIBNGx5w": {
+      "title": "60 Minutes Australia",
+      "subscribers": 6770000
+    },
+    "UC-CSyyi47VX1lD9zyeABW3w": {
+      "title": "Dhruv Rathee",
+      "subscribers": 33400000
+    },
+    "UCx88hWQrq8fWZnpsiZZBqnA": {
+      "title": "Our History",
+      "subscribers": 1020000
+    },
+    "UCjeOpRmm0XJ_IprWw7wM9zQ": {
+      "title": "David S. Mitchell",
+      "subscribers": 724
+    },
+    "UCwbI9_kO6r8zTA5O_nksLaQ": {
+      "title": "Mighty Monk",
+      "subscribers": 1590000
+    },
+    "UCsooa4yRKGN_zEE8iknghZA": {
+      "title": "TED-Ed",
+      "subscribers": 23000000
+    },
+    "UCW39zufHfsuGgpLviKh297Q": {
+      "title": "DW Documentary",
+      "subscribers": 6550000
+    },
+    "UC32Km2_H8Lo5Ulop6Nhzwug": {
+      "title": "Sleepy History Channel",
+      "subscribers": 71600
+    },
+    "UChyG2JVCWQACzzTbzS3Z3jg": {
+      "title": "Reading Through History",
+      "subscribers": 107000
+    },
+    "UCToH0FRwD4bZ-DfNUNLH7ow": {
+      "title": "The Unfinished Self",
+      "subscribers": 10300
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 18,
+    "medianTop10": 1645880,
+    "newestTop10Days": 359,
+    "bigChannels": {
+      "big": 14,
+      "known": 24,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 1,
+        "title": "The Stasi and the Berlin Wall | DW Documentary",
+        "score": 3
+      },
+      {
+        "rank": 4,
+        "title": "History Of Berlin Wall - Amazing Documentary TV",
+        "score": 3
+      },
+      {
+        "rank": 9,
+        "title": "The Berlin Wall - How it worked | DW Documentary",
+        "score": 3
+      },
+      {
+        "rank": 12,
+        "title": "THE HISTORY OF THE BERLIN WALL Full Documentary",
+        "score": 3
+      },
+      {
+        "rank": 22,
+        "title": "The Wall, Berlin 1990: The Documentary",
+        "score": 3
+      }
+    ]
+  }
+}
