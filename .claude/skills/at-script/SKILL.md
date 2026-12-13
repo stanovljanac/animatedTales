@@ -94,12 +94,12 @@ Alat piše `factcheck-report.md` (DO-NOT-EDIT) i vraća exit 1 kad postoji BLOCK
 | **V3** | `script_says` nije u skripti | skripta je promenjena: uskladi stavku **i proveri da li je promena tačna** |
 | **V4** | navod („…") bez stavke | stavka sa izvorom ili prepričaj bez navodnika |
 | **V5** | stavka iz skripte nema pročitan izvor (`full` + tekst); `TRADITION` sme i na sažetku (tada A3) | pročitaj izvor ili izbaci tvrdnju; `not_read` ne nosi ni predanje |
-| **V6** | outro van 30–42 reči, `[sighs]`, `claims.json` van ugovora | po `04-script.md` i `schemas.md` §6 |
+| **V6** | outro van 30–42 reči, `[sighs]`, `claims.json` van ugovora, deo naracije preko 10.000 znakova | po `04-script.md` i `schemas.md` §6; predugačak deo podeli redom `--WARNING - 10k characters limit --` na granici pasusa |
 | A1 | `TRADITION`/`INTERPRETATION` bez ograde u rečenici | dodaj jednu ogradu |
 | A2 | izvori se razilaze (`variants`), a rečenica daje jedan broj | raspon ili „by one count" |
 | A3 | `RECORD` sa `weight: E` na jednom pročitanom izvoru ili samo `tertiary`; `TRADITION` samo kroz sažetak | `RECORD`: otvori izvor na koji fusnota vodi (`sources.mjs fetch`, sme i u koraku 5); ne ide → „Nije provereno“. `TRADITION`: samo u „Nije provereno“ |
 | A4 | superlativ (first, only, largest, never…) | obavezno u koraku 5.2 |
-| A5 | telo i outro preko ~1.160 reči | procena; meri se trajanje snimka (pravilo 10) |
+| A5 | telo i outro preko ~1.160 reči (dokumentarac od slika, `format: "documentary"`: ~2.340) | procena; meri se trajanje snimka (pravilo 10) |
 
 **Alat ne vidi:** ime na početku rečenice, ime malim slovom, naziv događaja kao opštu imenicu
 („the mutiny"), i smisao. Outro (formula kanala) je izuzet od V1, V4 i A4.

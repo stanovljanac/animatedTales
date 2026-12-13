@@ -7,6 +7,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import vm from 'node:vm';
 import {
   EDIT, lineBounds, mapSrc, planLines, markerTime, planVisuals, interpExpr, framingCorners, editSrt,
@@ -102,6 +103,14 @@ test('planVisuals: kadar menja cutLead pre glasa, prvi kreće od 0, poslednji tr
   assert.equal(v[0].frames, Math.round(v[0].len * 24));
   assert.throws(() => planVisuals({ visuals: [{ shot: '01', at: 'S2' }, { shot: '02', at: 'S3' }, { shot: '01', at: 'S2' }] }, lines, total, shots, '.'), /redosled/);
   assert.throws(() => planVisuals({ visuals: [{ shot: '77', at: 'S2' }] }, lines, total, shots, '.'), /77/);
+});
+
+test('planVisuals: file zamenjuje izvor samo tom kadru', () => {
+  const { lines, end } = planLines({ lines: [{ id: 'S2' }, { id: 'S3' }] }, TIMING, GAPS);
+  const shots = [{ shot_id: '01', source_file: 'shots/shot01.jpeg', render_mode: 'still' }, { shot_id: '02', source_file: 'shots/shot02.jpeg', render_mode: 'still' }];
+  const v = planVisuals({ visuals: [{ shot: '01', at: 'S2', file: 'short/a.jpeg' }, { shot: '02', at: 'S3' }] }, lines, end + 0.6, shots, '.');
+  assert.equal(v[0].file, path.resolve('.', 'short/a.jpeg'));
+  assert.equal(v[1].file, path.resolve('.', 'shots/shot02.jpeg'));
 });
 
 test('framingCorners: prozor klizi od prve do poslednje tačke i ne izlazi iz kadra', () => {

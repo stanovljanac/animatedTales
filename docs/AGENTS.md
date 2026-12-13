@@ -77,11 +77,18 @@
 ### Sadržaj
 
 10. **Plafon 8 minuta** (~1.160 reči) je tvrd; dužinu bira tema. Meri se izmereno trajanje narracije, nikad broj reči.
+    **Izuzetak: istorijski dokumentarci samo od slika** (podkategorija u probi, prva tema Berlinski zid) traju **10 do 15 minuta**,
+    nikad preko 15 (vlasnik, 12. dec 2026). ElevenLabs prima najviše 10.000 znakova odjednom: kad je tekst za lepljenje (sa audio
+    tagovima, bez komentara i naslova) duži, deli se na granici pasusa, tako da prvi deo bude što bliži 10.000 a ne preko, i na to
+    mesto u `script.md` ide zaseban red `--WARNING - 10k characters limit --`. `factcheck.mjs` meri delove (V6); `episode.json` nosi `format: "documentary"`.
 11. **Istorijski integritet**: svaka tvrdnja je HISTORICAL RECORD / TRADITION / INTERPRETATION; nesigurnost ostaje u tekstu kao jedna kratka ograda.
     Research i skripta se pišu i proveravaju **samo kroz skil `at-script`**: skripta ide vlasniku na snimanje tek sa
     `factcheck.mjs` BLOCKING 0 i pregledom smisla, a BLOCKING 0 se nikad ne predstavlja kao potvrda tačnosti.
     **Predanje se ne dokazuje**: mit, legenda i usmena priča nemaju zvaničan zapis, pa je dovoljno verno prepričavanje
     iz viđenog izvora, ograđeno u glasu; strogost je za RECORD (vlasnik, 6. dec 2026).
+    **„Lame" nikad ne stoji samo** (skripta, naslov, opis, Short): danas ga mnogi čitaju kao sleng za „glup". Piše se telesno
+    („born with a limp", „a bad leg") ili se objasni u istoj rečenici („born lame, unable to walk without a limp"). Gotovi
+    videi se ne menjaju (vlasnik, 12. dec 2026; komentar na Short „Svih dvanaest").
 12. **Mitski registar**: bog je veći od pejzaža, oružje gori, nebo odgovara. Kadar u kome bog stoji kao čovek u ogrtaču je promašen registar.
     Natprirodno je u razmeri/svetlu/sili, nikad u anahronom dizajnu.
 13. **Hard reset**: svaki klip od novog zasebnog startnog frejma; nikad `extend`/`continue` ni zadnji frejm kao startni.
@@ -105,6 +112,9 @@
 24. **Rekap prethodnih delova** serije: najviše 2–3 kadra / 15–20 s / 2–4 rečenice, pisan prema starim klipovima koji se kopiraju.
 25. **Klip 11–15 s** je izuzetak (sekunda iznad 10 s košta duplo); planer ostaje na 10 s, lint prijavljuje R8.
 26. **Video template**: perspective zum 1.06 (nikad `zoompan`), zvuk klipova 10,5%, animiran uvod, end kartica = poslednji shot.
+    **Dokumentarac od slika** (vlasnik, 13. dec 2026): mape crta `map.mjs`, ne Flow. Crvena linija je potpuno prava (dve tačke,
+    merene na izabranoj slici). Deblja crta ispod natpisa (`underline`) ide najviše **5 puta po epizodi**, samo za najvažnije
+    događaje, godine i mesta gde su se desili.
 27. **Nastavak scene nosi isti izgled.** Uzastopni shotovi iste scene (isti lik u istoj radnji ili na istom mestu, i kad se kadar
     menja) nose iste detalje **reč po reč**, u image i u animation promptu: kostim i prerušavanje, rekvizite, `LIGHT`, `PALETTE`
     i `time_light`. Prvi shot scene postavlja kanonski tekst, ostali ga prepisuju bez parafraze. `CAMERA` i strana ekrana ostaju

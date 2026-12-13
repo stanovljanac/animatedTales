@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stripAudioTags } from './audio-tags.mjs';
-import { BOT_CATEGORIES, BOT_DONE_CAP, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, safeLine, titleKey } from './contract.mjs';
+import { BOT_CATEGORIES, BOT_DONE_CAP, NARRATION_SPLIT_MARK, botInboxErrors, botOutboxErrors, botStateErrors, botVideosErrors, safeLine, titleKey } from './contract.mjs';
 import { CHANNEL, descriptionOf } from './medium.mjs';
 import { forms, nameRe, parseTitles } from './publish.mjs';
 import { PUBLISH_SCOPES } from './yt-publish.mjs';
@@ -295,7 +295,7 @@ export const KB_HEADER = '<!-- generisano: yt-reply --fetch; ne menjati -->';
  * (isti `stripAudioTags` kao `align.mjs`) i markdown naslova (`## OUTRO` nije izgovoren, tekst ispod jeste).
  */
 export function scriptToNarration(md) {
-  const noComments = String(md).replace(/<!--[\s\S]*?-->/g, ' ');
+  const noComments = String(md).replace(/<!--[\s\S]*?-->/g, ' ').replaceAll(NARRATION_SPLIT_MARK, ' ');
   return stripAudioTags(noComments).replace(/^#{1,6}\s.*$/gm, ' ').replace(/\s+/g, ' ').trim();
 }
 

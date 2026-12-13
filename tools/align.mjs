@@ -19,6 +19,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { probe, run as ffmpeg } from './ffmpeg.mjs';
 import { stripAudioTags, findBannedAudioTags } from './audio-tags.mjs';
+import { isSplitMark } from './contract.mjs';
 
 // ---------------------------------------------------------------------------
 // Normalizacija tokena — odluka C05
@@ -192,6 +193,10 @@ export function parseScript(md) {
       continue;
     }
     if (fence) continue;
+    if (isSplitMark(raw)) { // uputstvo za lepljenje u ElevenLabs, ne izgovara se (2026-12-12)
+      flush();
+      continue;
+    }
     const heading = raw.match(/^\s{0,3}#{1,6}\s+(.*)$/);
     if (heading) {
       flush();

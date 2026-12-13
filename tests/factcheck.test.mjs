@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import {
   ADVISORY, CHECKS, canon, checkEpisode, findElements, foldSource, main, renderReport,
 } from '../tools/factcheck.mjs';
-import { claimsErrors } from '../tools/contract.mjs';
+import { NARRATION_SPLIT_MARK, claimsErrors, narrationParts } from '../tools/contract.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OK = path.join(HERE, 'fixtures', 'factcheck-ok');
@@ -314,4 +314,38 @@ test('main: piše factcheck-report.md u folder epizode', async () => {
     console.log = log;
   }
   assert.ok(fs.existsSync(path.join(dir, 'factcheck-report.md')));
+});
+
+// ---------------------------------------------------------------- dugačka naracija (2026-12-12)
+// ElevenLabs prima najviše 10.000 znakova odjednom, pa duža skripta nosi red NARRATION_SPLIT_MARK.
+
+/** Pasus bez ijednog elementa koji traži stavku, približno zadate dužine. */
+const filler = (chars) => 'word '.repeat(Math.floor(chars / 5)).trim() + '.';
+
+test('narrationParts: bez komentara i naslova, sa audio tagovima, rez na oznaci', () => {
+  const md = `<!-- beleška -->\n[serious] One.\n\n${NARRATION_SPLIT_MARK}\n\nTwo.\n\n## OUTRO\n\n[happy] Bye.\n\n<!-- ALT 1: x -->\n`;
+  assert.deepEqual(narrationParts(md), ['[serious] One.', 'Two.\n\n[happy] Bye.']);
+  assert.deepEqual(narrationParts('One.'), ['One.']);
+});
+
+test('V6: deo naracije preko 10.000 znakova bez oznake podele', () => {
+  const long = (mark) => (md) => md.replace('Tradition says', `${filler(6000)}\n\n${mark}${filler(6000)}\n\nTradition says`);
+  const bad = checkEpisode(variant({ script: long('') }));
+  assert.deepEqual(codes(bad.findings), ['V6']);
+  assert.match(bad.findings[0].message, /10000/);
+  const good = checkEpisode(variant({ script: long(`${NARRATION_SPLIT_MARK}\n\n`) }));
+  assert.deepEqual(good.findings, []);
+  assert.equal(good.stats.parts.length, 2);
+  assert.match(renderReport(good), /delovi za ElevenLabs/);
+});
+
+test('A5: format documentary ima plafon 15 minuta, ne 8', () => {
+  const words = (n) => (md) => md.replace('Tradition says', `${'word '.repeat(n).trim()}. Tradition says`);
+  const asDocumentary = (n) => {
+    const dir = variant({ script: words(n) });
+    fs.writeFileSync(path.join(dir, 'episode.json'), JSON.stringify({ format: 'documentary' }));
+    return checkEpisode(dir);
+  };
+  assert.ok(!asDocumentary(1300).signals.some((s) => s.code === 'A5'));
+  assert.ok(asDocumentary(2400).signals.some((s) => s.code === 'A5'));
 });

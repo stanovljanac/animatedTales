@@ -66,6 +66,7 @@ probano uživo i gde su granice (link ide na opis slike, ne na samu sliku) piše
 [`docs/medium.md`](docs/medium.md).
 
 ```
+node tools/join-narration.mjs episodes/<slug>           # samo kad je naracija snimljena u delovima
 node tools/align.mjs     episodes/<slug>
 node tools/beatplan.mjs  episodes/<slug> --beats episodes/<slug>/beats.json --write
 node tools/lint.mjs      episodes/<slug> --no-media
@@ -73,6 +74,8 @@ node tools/render.mjs    episodes/<slug>
 node tools/shotlist.mjs  episodes/<slug>
 node tools/shotlist.mjs  episodes/<slug> --board | Set-Clipboard
 node tools/flow-images.mjs episodes/<slug>
+node tools/map.mjs       episodes/<slug>                # samo epizoda sa mapama: map/maps.json -> slike mapa iz pravih geopodataka
+node tools/assemble.mjs  episodes/<slug> --to 16        # uzorak: samo do tog shota, sa naracijom i efektima -> sample.mp4
 node tools/assemble.mjs  episodes/<slug>
 node tools/compile.mjs   episodes/<slug>                # compilation: sklapa delove serije u jednu epizodu (compile.json), pa assemble
 node tools/short.mjs     episodes/<slug> short1 --sheet

@@ -309,6 +309,7 @@ test('fetchVideoInfo: naslov i opis videa u paketima od 50 (videos.list)', async
 const FIX = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
 
 test('scriptToNarration: bez audio tagova, HTML komentara i markdown naslova, razmaci sažeti', () => {
+  assert.equal(scriptToNarration('One.\n\n--WARNING - 10k characters limit --\n\nTwo.'), 'One. Two.', 'oznaka podele nije izgovorena');
   assert.equal(scriptToNarration('[thoughtful] Croesus asked. <!-- x -->\n## Beat 2\nThe god answered.'),
     'Croesus asked. The god answered.');
 });

@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 
 import { parseScript } from './align.mjs';
 import { findBannedAudioTags } from './audio-tags.mjs';
-import { SCRIPT_LIMITS, claimsErrors, countWords, plural } from './contract.mjs';
+import { EPISODE_FORMATS, SCRIPT_LIMITS, claimsErrors, countWords, narrationParts, plural } from './contract.mjs';
 
 export const CHECKS = ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
 export const ADVISORY = ['A1', 'A2', 'A3', 'A4', 'A5'];
@@ -215,7 +215,7 @@ export function checkEpisode(dir) {
   const advise = (code, where, message) => signals.push({ code, where, message });
   const result = {
     slug: path.basename(path.resolve(dir)), findings, signals, doc: null, sentences: [],
-    stats: { words: 0, script: false }, unread: [], essential: [],
+    stats: { words: 0, script: false, wordLimit: SCRIPT_LIMITS.scriptWords, parts: [] }, unread: [], essential: [],
   };
 
   let doc = null;
@@ -225,6 +225,21 @@ export function checkEpisode(dir) {
     blocking('V6', 'claims.json', `nije ispravan JSON: ${err.message}`);
   }
   if (doc) for (const e of claimsErrors(doc)) blocking('V6', 'claims.json', e);
+
+  // ---- format epizode: samo plafon dužine ----
+  const episodeFile = path.join(dir, 'episode.json');
+  if (fs.existsSync(episodeFile)) {
+    let format;
+    try {
+      format = JSON.parse(fs.readFileSync(episodeFile, 'utf8'))?.format;
+    } catch (err) {
+      blocking('V6', 'episode.json', `nije ispravan JSON: ${err.message}`);
+    }
+    if (format !== undefined && !EPISODE_FORMATS.includes(format)) {
+      blocking('V6', 'episode.json', `format "${format}" van ${EPISODE_FORMATS.join('|')} (schemas.md 1.1)`);
+    }
+    if (format === 'documentary') result.stats.wordLimit = SCRIPT_LIMITS.documentaryWords;
+  }
 
   // ---- skripta: oblik (V6) ----
   const scriptFile = path.join(dir, 'script.md');
@@ -252,10 +267,18 @@ export function checkEpisode(dir) {
       if (n < min || n > max) blocking('V6', 'script.md', `outro ima ${n} reči, ugovor je ${min}–${max} (schemas.md 5.10)`);
     }
     result.stats.words = sentences.reduce((a, s) => a + countWords(s.text), 0);
-    if (result.stats.words > SCRIPT_LIMITS.scriptWords) {
-      advise('A5', 'script.md', `${result.stats.words} reči (telo + outro) preko ~${SCRIPT_LIMITS.scriptWords} — ` +
-        'procena 8 minuta; meri se trajanje snimka (pravilo 10)');
+    const limit = result.stats.wordLimit;
+    if (result.stats.words > limit) {
+      advise('A5', 'script.md', `${result.stats.words} reči (telo + outro) preko ~${limit} — ` +
+        `procena ${limit === SCRIPT_LIMITS.scriptWords ? 8 : 15} minuta; meri se trajanje snimka (pravilo 10)`);
     }
+    result.stats.parts = narrationParts(md).map((p) => p.length);
+    result.stats.parts.forEach((n, i) => {
+      if (n > SCRIPT_LIMITS.partChars) {
+        blocking('V6', 'script.md', `deo ${i + 1} ima ${n} znakova, a ElevenLabs prima ${SCRIPT_LIMITS.partChars} odjednom — ` +
+          'podeli ga na granici pasusa redom NARRATION_SPLIT_MARK (pravilo 10)');
+      }
+    });
   }
   result.sentences = sentences;
   if (!doc || findings.some((f) => f.where === 'claims.json')) return result;
@@ -452,7 +475,9 @@ export function renderReport(r) {
 
   L.push('## Brojke', '');
   if (r.stats.script) {
-    L.push(`- skripta: ${r.sentences.length} rečenica · ${r.stats.words} reči (telo + outro) / ~${SCRIPT_LIMITS.scriptWords}`);
+    L.push(`- skripta: ${r.sentences.length} rečenica · ${r.stats.words} reči (telo + outro) / ~${r.stats.wordLimit}`);
+    // samo kad je podeljena: izveštaji starih epizoda ostaju isti
+    if (r.stats.parts.length > 1) L.push(`- delovi za ElevenLabs: ${r.stats.parts.join(' + ')} znakova / ${SCRIPT_LIMITS.partChars}`);
   } else {
     L.push('- skripta: **ne postoji** — provereni su samo citati (V2) i izvori (V5)');
   }

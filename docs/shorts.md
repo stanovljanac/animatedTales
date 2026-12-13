@@ -68,6 +68,10 @@ stavlja ~0.4–0.6s posle poslednje reči, u tišini, nikad u sledeću rečenicu
 
 Prvih 10 frejmova klipa može da ima crnu traku pri vrhu (greek-gods-part-3 shot01); alat ih zamenjuje prvim čistim.
 
+**Dokumentarac od slika** ima natpise iz `fx.json` uz ivice kadra, pa ih središnji izrez editora seče usred reči. Pre nego što
+celinu upišeš kao rez, pogledaj frejmove `final.mp4` sa ucrtanim 9:16 prozorom i presečene kadrove navedi u `shorts.md`.
+Montaža ide iz izvornih slika, bez natpisa; kad je poenta baš na natpisu, kadar dobija `file` (berlin-wall, 14. dec 2026).
+
 ## Izrez 9:16
 
 Kadrovi su komponovani za 16:9, a fiksni središnji izrez (to radi i editor) seče likove. Svaki kadar dobija prozor:

@@ -21,7 +21,7 @@ import path from 'node:path';
 import {
   AUDIO_RATE, CLIP_VOLUME, ENCODE, INTRO_VOLUME, RES, STILL_SUPERSAMPLE, STILL_ZOOM, TAIL, ambientArgs, applyFreeze,
   assertAssemblable, build, canWrite, clipVolume, freezeSplit, freezeTail,
-  concatArgs, concatText, endcardArgs, endcardStart, introClip, mediaNames, muxArgs, parseArgs, planCuts, qcReport,
+  concatArgs, concatText, cutStoryboard, endcardArgs, endcardStart, introClip, mediaNames, muxArgs, parseArgs, planCuts, qcReport,
   readOutroStart, recipe, shotArgs, stillArgs, stillFilter, timeProblems, validate, videoFilter, filterToScript,
 } from '../tools/assemble.mjs';
 
@@ -681,8 +681,58 @@ test('recipe: isti ulaz daje isti recept, drugi frejmovi drugi', () => {
 test('parseArgs: podrazumevane vrednosti', () => {
   assert.deepEqual(parseArgs(['episodes/marathon']), {
     dir: 'episodes/marathon', res: '1080p', out: 'final.mp4', outroStart: null,
-    force: false, dissolve: 0, dryRun: false, help: false,
+    force: false, dissolve: 0, dryRun: false, help: false, to: null,
   });
+});
+
+test('parseArgs: --to pravi uzorak i nikad ne zauzima final.mp4', () => {
+  assert.equal(parseArgs(['ep', '--to', '16']).to, '16');
+  assert.equal(parseArgs(['ep', '--to', '16']).out, 'sample.mp4');
+  assert.equal(parseArgs(['ep', '--to=16', '--out', 'proba.mp4']).out, 'proba.mp4');
+  assert.throws(() => parseArgs(['ep', '--to', '16', '--out', 'final.mp4']), /nije dozvoljen/);
+});
+
+test('cutStoryboard: seče do traženog shota i naraciju završava sa njim', () => {
+  const sb = {
+    fps: 24, narration_duration: 30,
+    beats: [
+      { beat_id: 'B01', shots: [{ shot_id: '01', t_out: 5 }, { shot_id: '02', t_out: 9 }] },
+      { beat_id: 'B02', shots: [{ shot_id: '03', t_out: 14 }, { shot_id: '04', t_out: 30 }] },
+    ],
+  };
+  const cut = cutStoryboard(sb, '03');
+  assert.deepEqual(cut.beats.flatMap((b) => b.shots.map((s) => s.shot_id)), ['01', '02', '03']);
+  assert.equal(cut.narration_duration, 14);
+  assert.equal(sb.beats[1].shots.length, 2, 'ulaz ostaje netaknut');
+  assert.throws(() => cutStoryboard(sb, '77'), /--to 77: nema tog shota/);
+});
+
+test('muxArgs: limit uzorka seče izlaz, bez njega nema -t', () => {
+  const args = muxArgs('v.mp4', 'n.mp3', 's.mp4', 'a.wav', 75.667);
+  assert.equal(args[args.indexOf('-t') + 1], '75.667');
+  assert.equal(args.at(-1), 's.mp4');
+  assert.ok(!muxArgs('v.mp4', 'n.mp3', 'f.mp4', 'a.wav').includes('-t'));
+});
+
+test('stillFilter: efekti na slici idu pre zuma, natpisi posle njega', () => {
+  const f = stillFilter(1920, 1080, FPS, 'push', 120, { image: 'C:/e p/01.image.ass', screen: 'C:/e p/01.screen.ass' });
+  assert.ok(f.indexOf('01.image.ass') < f.indexOf('perspective='), f);
+  assert.ok(f.indexOf('01.screen.ass') > f.indexOf('scale=1920:1080'), f);
+  assert.equal(stillFilter(1920, 1080, FPS, 'push', 120, null), stillFilter(1920, 1080, FPS, 'push', 120));
+});
+
+test('stillFilter: hold sa efektima ostaje bez pokreta, a efekti se peku u 4:4:4', () => {
+  const f = stillFilter(1920, 1080, FPS, 'hold', 120, { image: 'a.ass', screen: null });
+  assert.ok(!f.includes('perspective'), f);
+  assert.ok(f.indexOf('yuv444p') < f.indexOf('a.ass') && f.indexOf('a.ass') < f.indexOf('yuv420p'), f);
+  assert.ok(!stillFilter(1920, 1080, FPS, 'hold', 120).includes('yuv444p'));
+});
+
+test('recipe: efekti ulaze samo kad postoje, pa stari keš ostaje važeći', () => {
+  const seg = { kind: 'shot', mode: 'still', motion: 'push', source: 'nema.jpeg', use_in: 0, frames: 10 };
+  const opt = { dir: '.', width: 1920, height: 1080, fps: 24 };
+  assert.ok(!('fx' in recipe(seg, opt)));
+  assert.notEqual(recipe({ ...seg, fx: { image: 'a', screen: null } }, opt).fx, recipe({ ...seg, fx: { image: 'b', screen: null } }, opt).fx);
 });
 
 test('parseArgs: oba oblika opcije sa vrednošću', () => {

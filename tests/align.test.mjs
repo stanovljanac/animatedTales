@@ -15,6 +15,7 @@ import {
   tokenize, parseScript, needlemanWunsch, buildTiming, timelineDuration,
   parseArgs, ensureAsr, scriptFromAsr,
 } from '../tools/align.mjs';
+import { NARRATION_SPLIT_MARK } from '../tools/contract.mjs';
 
 // ---------------------------------------------------------------- normalizacija tokena
 
@@ -446,4 +447,12 @@ test('scriptFromAsr: transkript postaje skripta, bez outra', () => {
   assert.equal(md, 'Rome slept. The Gauls came.');
   assert.deepEqual(script.sentences.map((s) => s.text), ['Rome slept.', 'The Gauls came.']);
   assert.equal(script.outroIndex, null);
+});
+
+// Podeljena naracija (2026-12-12): red oznake je uputstvo za lepljenje u ElevenLabs, ne tekst.
+test('parseScript: oznaka podele naracije nije rečenica, a zatvara pasus', () => {
+  const md = `One two.\nThree four\n${NARRATION_SPLIT_MARK}\nFive six.\n\n## OUTRO\n\nBye.`;
+  const p = parseScript(md);
+  assert.deepEqual(p.sentences.map((s) => s.text), ['One two.', 'Three four', 'Five six.', 'Bye.']);
+  assert.equal(p.outroIndex, 3);
 });

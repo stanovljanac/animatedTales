@@ -634,7 +634,37 @@ export const SOURCE_CACHE_DIR = '.cache/sources/';
 export const SCRIPT_LIMITS = {
   outroWords: { min: 30, max: 42 },
   scriptWords: 1160,
+  // Istorijski dokumentarac samo od slika traje 10–15 minuta, nikad preko 15 (vlasnik, 2026-12-12).
+  // 2.340 = 15 min × 156 reči/min, izmereno na 17 snimljenih epizoda.
+  documentaryWords: 2340,
+  // ElevenLabs prima najviše 10.000 znakova u jednom lepljenju (vlasnik, 2026-12-12).
+  partChars: 10000,
 };
+
+/** Opciono `episode.json.format`: menja samo plafon dužine. Bez polja važi plafon od 8 minuta. */
+export const EPISODE_FORMATS = ['documentary'];
+
+/**
+ * Red u `script.md` na kome se naracija deli na dva lepljenja u ElevenLabs. Tekst reda je
+ * zadao vlasnik (2026-12-12), zato se poredi doslovno. Nije narracija: `parseScript` ga preskače.
+ */
+export const NARRATION_SPLIT_MARK = '--WARNING - 10k characters limit --';
+export const isSplitMark = (line) => String(line).trim() === NARRATION_SPLIT_MARK;
+
+/**
+ * Delovi skripte onako kako se lepe u ElevenLabs: bez HTML komentara i naslova, sa audio
+ * tagovima (i oni troše znakove), isečeni na oznaci podele.
+ * @param {string} md
+ * @returns {string[]}
+ */
+export function narrationParts(md) {
+  const parts = [[]];
+  for (const line of String(md).replace(/\r\n?/g, '\n').replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
+    if (isSplitMark(line)) parts.push([]);
+    else if (!/^\s{0,3}#{1,6}\s/.test(line)) parts.at(-1).push(line.trimEnd());
+  }
+  return parts.map((p) => p.join('\n').replace(/\n{3,}/g, '\n\n').trim()).filter(Boolean);
+}
 
 /**
  * Prekršaji ugovora `claims.json` (schemas.md §6.1–6.4), svi odjednom. Prazan niz = ispravan.

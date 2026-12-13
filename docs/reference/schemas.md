@@ -158,6 +158,7 @@ redizajnira između shotova.
 | `title` | string | da | Ljudski naslov epizode. |
 | `protagonists` | array\<string \| array\<string\>\> | pre `publish.md` | Likovi o kojima je **ceo** video (svi, kad ih je dvoje-troje), tačno kako ih naslovi pišu; nepoznat lik je niz ravnopravnih oblika (`["Erra-imitti", "Gardener"]`). Iz njega `tools/publish.mjs` proverava naslove — `docs/publish.md` → WHOLE VIDEO, WHOLE CAST. |
 | `status` | enum | da | `draft` \| `in-progress` \| `done` |
+| `format` | enum | ne | `documentary` = istorijski dokumentarac samo od slika, 10–15 minuta (`EPISODE_FORMATS`, od 2026-12-12). Menja samo plafon dužine u `factcheck.mjs` (A5). Bez polja važi plafon od 8 minuta. |
 | `voice` | string \| null | da | ElevenLabs glas, npr. `"Nathaniel - Engaging, British and Calm"`. `null` kad nije zabeležen. |
 | `narration_file` | string \| null | da | Relativna putanja, obično `"narration.mp3"`. |
 | `final_file` | string \| null | da | Relativna putanja gotovog videa; `null` dok ne postoji. |
@@ -1458,13 +1459,22 @@ to je korak 5 skila. **BLOCKING 0 zato nije potvrda tačnosti**, i izveštaj to 
 Outro je izuzet od V1, V4 i A4 (formula kanala); meri ga samo V6.
 
 **6. Outro 30–42 reči (5.10) postaje mašinska provera** (`SCRIPT_LIMITS.outroWords`, V6).
-~1.160 reči je samo ADVISORY (A5): meri se trajanje snimka, nikad broj reči (pravilo 10).
+~1.160 reči je samo ADVISORY (A5): meri se trajanje snimka, nikad broj reči (pravilo 10). Za
+`episode.json.format = "documentary"` plafon je ~2.340 reči (`SCRIPT_LIMITS.documentaryWords`, 15 minuta).
 
 **7. Predanje se ne dokazuje (vlasnik, 2026-12-06).** Mit, legenda i usmena priča nemaju zvaničan
 zapis, samo prepričavanje. Zato za `TRADITION`: A3 ne važi (jedno prepričavanje je normalno), a
 stavka sme da stoji i na `summary` izvoru: umesto V5 dobija A3 i ide u „Nije provereno". `not_read`
 ostaje V5 i za predanje, jer bi to bila priča koju niko nije video. A3 za jedan izvor važi samo za
 `RECORD`; `INTERPRETATION` je po prirodi mišljenje jednog autora.
+
+**8. Podela naracije na 10.000 znakova (vlasnik, 2026-12-12).** ElevenLabs prima najviše 10.000 znakova
+odjednom (`SCRIPT_LIMITS.partChars`). Duža skripta nosi zaseban red `--WARNING - 10k characters limit --`
+(`NARRATION_SPLIT_MARK`, doslovno) na granici pasusa, što bliže granici a ne preko nje. Red nije narracija:
+`parseScript` i bot (`scriptToNarration`) ga preskaču. Deo preko granice je V6. Broje se znakovi onoga što se
+lepi: sa audio tagovima, bez HTML komentara i naslova (`narrationParts`).
+Snimljeni delovi su `narrationPart1.mp3`, `narrationPart2.mp3`, … pored `narration.mp3`; `narration.mp3` iz njih pravi
+`tools/join-narration.mjs` (nosi `comment=at-join-narration`, pa ga alat prepoznaje i sme da ga prepiše), a svi ostali alati čitaju samo njega.
 
 ---
 
@@ -1640,3 +1650,73 @@ svake objave; Claude ne može da ga zaobiđe sadržajem outbox-a.
 **4. `bot/run/` je zapečaćen.** `--fetch` potpisuje `inbox.json`, `meta.json`, `episodes.md` i sve u `kb/` HMAC-om
 (ključ je refresh token bota, koji Claude korak nema). `--post` ne objavljuje ništa kad potpis ne
 odgovara: izmenjen inbox bi značio odgovor u tuđoj niti, izmenjena baza lažan citat (10. dec 2026).
+
+---
+
+## 9. `fx.json` i `map/`: efekti preko slike i mape (od 2026-12-13)
+
+Oba su opciona. Epizoda bez njih radi kao i pre.
+
+### 9.1 `episodes/<slug>/fx.json`
+
+Piše agent, ručno. Čita `tools/fx.mjs` kroz `assemble.mjs`.
+
+```json
+{ "schema_version": 1, "shots": { "01": [ { "kind": "date", "top": "NOVEMBER 9", "year": "1989", "cue": "November", "year_cue": "1989" } ] } }
+```
+
+Ključ je `shot_id`, vrednost niz efekata. Svaki efekat ima `kind` i **tačno jedno** od `cue` (reči iz naracije tog shota) i
+`start` (sekunde od početka shota, kad efekat prethodi rečima). `delay` je pomeraj u sekundama. Efekat traje do kraja shota.
+Efekti rade samo na `render_mode: "still"`. Koordinate i poluprečnici su udeli kadra 0–1 (`rx`/`ry` oba u udelu **širine**), a
+veličine slova i debljine pikseli na 1920×1080.
+
+| `kind` | Sloj | Obavezno | Opciono |
+|---|---|---|---|
+| `date` | ekran | `year` | `top`, `year_cue`, `pos`, `underline`, `line_cue` |
+| `name` | ekran | `text` | `sub`, `size`, `pos`, `underline`, `line_cue` |
+| `place` | ekran | `text` | `pos`, `row: 2` (ispod datuma), `underline`, `line_cue` |
+| `count` | ekran | `from`, `to` | `to_cue`, `sub`, `prefix`, `suffix`, `dur`, `color`, `halo`, `scrim`, `size`, `dy`, `pos` |
+| `quote` | ekran | `text` | `marks`, `size`, `color`, `halo`, `scrim`, `dy`, `pos` |
+| `line` | slika | `points` ili `geo` | `dur`, `width` (broj, ili `[početak, kraj]` za perspektivu) |
+| `circle` | slika | `at` ili `geo`, `rx`, `ry` | `dur`, `width` |
+| `pin` | slika | `at` ili `geo` | `size` |
+| `area` | slika | `rings` ili `geo` | `color`, `opacity` |
+| `label` | slika | `at` ili `geo`, `text` | `size`, `spacing`, `color`, `halo`, `rotate` |
+| `typed` | slika | `at`, `text` | `size`, `rotate`, `dur`, `underline`, `line_cue` |
+| `list` | slika | `at`, `lines`, `step` | `size`, `every` |
+| `lights` | slika | `at` (niz tačaka), ili `geo` linije + `n` | `only` ili `except` (redni brojevi od 0), `every`, `off_cue`, `off_dur`, `size` |
+
+`pos`: `upper-left` · `upper-right` · `lower-left` · `lower-right`. Boje: `cream` · `ink` · `red` · `blue`.
+`geo` je `"<mapa>#<ime>"` iz `map/<mapa>.geo.json`.
+
+**`underline: true`** povlači crvenu crtu ispod natpisa kad natpis stigne, ili na `line_cue`. Crta je 16 px (na papiru, `typed`,
+11 px; `width` menja oba), deblja od linija na slici (8–9 px). Najviše **5 u celoj epizodi** (`MAX_UNDERLINES`), samo za
+najvažnije događaje, godine i mesta; šesta zaustavlja montažu, a vrsta koja ne ume `underline` je greška (vlasnik, 13. dec 2026).
+
+**Prava linija ima tačno dve tačke.** Alat ne dodaje podrhtavanje, pa je svaka tačka između početka i kraja skretanje. Linija
+koju nešto zaklanja (berlin-wall 08, kalem žice) su dva efekta sa iste prave. Kriva linija se uzima iz mape (`geo`).
+
+**`quote`** nema ni `cue` ni `start`: svaka reč izlazi kad je izgovorena. `text` zato mora da bude neprekinut niz reči iz naracije
+tog shota (veličina slova i interpunkcija ne smetaju), a red se prelama samo na `\n`. `marks: false` skida navodnike, za natpis koji
+nije ničiji citat (naslov vesti, „THE DEATH STRIP").
+
+**`to_cue`** drži početni broj brojača do druge reči: „eighty-one … only twelve" je `from: 81`, `cue: "eighty-one"`, `to: 12`,
+`to_cue: "twelve"`.
+
+**`lights`** raspoređuje `n` svetala ravnomerno po liniji iz mape; `only` i `except` dele isti raspored na dva efekta, pa neka
+svetla gore do kraja, a ostala se gase redom od `off_cue` za `off_dur` sekundi.
+
+Koordinate pripadaju **jednoj izabranoj slici**. Kad vlasnik izabere drugu sliku za shot sa linijom, krugom ili kucanim tekstom,
+koordinate tog shota se mere ponovo.
+
+### 9.2 `episodes/<slug>/map/`
+
+| Fajl | Piše | Git |
+|---|---|---|
+| `maps.json` | agent: `sources` (`file`, `url`, `license`) i `maps.<id>` (`view`, `layers`, `points`, `folds`) | da |
+| `data/*.geojson` | `map.mjs` skida sam kad fali | ne |
+| `<id>.geo.json` | `map.mjs`: `areas.<ime>.{center, rings}`, `lines.<ime>`, `points.<ime>` u udelima kadra | da |
+| `../shots/shot<id>.jpeg` | `map.mjs`, pravo u kadar montaže (`<id>` je `shot_id`) | ne (medij) |
+
+Izvor ulazi u `maps.json` samo sa licencom koja dozvoljava komercijalnu upotrebu. Slojevi (redom kojim su napisani): `sea`,
+`outline`, `groups`, `water`, `rivers`, `lines`, `text`. `view.km` je **visina** kadra u kilometrima.

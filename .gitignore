@@ -43,6 +43,10 @@ tests/fixtures/*-episode/storyboard.md
 episodes/*/factcheck-report.md
 tests/fixtures/factcheck-*/factcheck-report.md
 
+# --- Mape (tools/map.mjs) ---
+# Sirovi geopodaci su desetine MB i skidaju se sami iz url-a u maps.json. maps.json i *.geo.json se komituju.
+episodes/*/map/data/
+
 # --- Flow kandidati (tools/flow-images.mjs): slike, pregled i stanje jedne smene ---
 episodes/*/flow/
 

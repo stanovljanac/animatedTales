@@ -102,6 +102,7 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `audio-tags.mjs` | `[tag]` u skripti: skidanje, zabranjeni oblici (`sigh*`) | ceo |
 | `sources.mjs` | URL ili fajl → doslovan tekst u `.cache/sources/Sn.txt` + izvor u `claims.json` (`fetch`, `add`, `mark`, `list`); 403 → `curl`, PDF → pypdf | `htmlToText`, `toText`, `upsertSource` |
 | `factcheck.mjs` | `script.md` + `claims.json` + `.cache/sources/` → `factcheck-report.md`, exit 1 na BLOCKING (V1–V6); ADVISORY A1–A5. Meri vezu, ne smisao (schemas.md §6) | `checkEpisode`, `findElements`, `renderReport` |
+| `join-narration.mjs` | `narrationPart1.mp3` + `narrationPart2.mp3` + … → `narration.mp3` (šav = razmak između pasusa, 0,7 s); `narration.mp3` koji nije njegov izlaz čuva kao prvi deo | `findParts`, `edgeSilence`, `seamPads` |
 | `align.mjs` | `narration.mp3` + `script.md` → `timing.json` | `parseScript`, `needlemanWunsch`, `buildTiming` |
 | `timeline.mjs` | beat mapa → shotovi (`sliceBeat`, `planTimeline`) | ceo (bez CLI) |
 | `beatplan.mjs` | `timing.json` + `beats.json` → checkpoint; `--write` skelet `storyboard.json` (`--still`) | da |
@@ -111,7 +112,9 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `flow-risk.mjs` | rizične reči za filter + „sredina scene" u image promptu | da |
 | `cdp.mjs` | minimalan Chrome DevTools Protocol klijent (bez zavisnosti) | — |
 | `flow-images.mjs` | `storyboard.json` → Flow → `flow/index.html`, `flow/flow.json`; `--thumbnails`: `thumbnails.md` → `flow/thumbnails.html`, `flow/thumbnails.json` | `planShots`, hash prompta, `parseThumbnails` |
-| `assemble.mjs` | storyboard + klipovi + narracija + end kartica → `final.mp4`, `qc-report.md` | `planCuts`, filteri, recepti |
+| `map.mjs` | `map/maps.json` + geopodaci → `shots/shot<id>.jpeg` (3840×2160, Chrome headless) i `map/<id>.geo.json` za efekte (schemas §9.2) | `projector`, `buildGroups`, `renderMap` |
+| `fx.mjs` | `fx.json` + `timing.json` → efekti preko still kadra kao ASS slojevi; zove ga `assemble.mjs`, nema svoj CLI (§5.3a, schemas §9.1) | ceo osim `writeFx` |
+| `assemble.mjs` | storyboard + klipovi + narracija + end kartica (+ `fx.json`) → `final.mp4`, `qc-report.md`; `--to NN` → `sample.mp4` | `planCuts`, filteri, recepti |
 | `compile.mjs` | `compile.json` (rečenice i kadrovi delova) → montažni storyboard/timing/titlovi | planiranje prozora |
 | `publish.mjs` | `timing.json` → `subtitles.srt`; provera chaptera, naslova, `medium.md`, `community.md` | da |
 | `community.mjs` | `community.md` → provera, `community.jpeg` (kadar iz videa), tekst za paste sa linkom (`medium.json` ili feed), `posted:` | provera, `image:`, `posted:` |
@@ -130,6 +133,7 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 ```
 node tools/sources.mjs    fetch <url> --id S1 --kind tertiary <folder> | add --file f --id S2 … | mark --id S3 --status not_read … | list <folder>
 node tools/factcheck.mjs  episodes/<slug> [--no-write]
+node tools/join-narration.mjs episodes/<slug> [--pause 0.7]      # samo naracija iz delova
 node tools/align.mjs      episodes/<slug> [--model medium.en] [--force] [--asr-only] [--asr-script]
 node tools/beatplan.mjs   episodes/<slug> --beats episodes/<slug>/beats.json [--still] [--write]
 node tools/lint.mjs       episodes/<slug> [--no-media] [--no-write]
@@ -137,7 +141,8 @@ node tools/render.mjs     episodes/<slug> [--stdout]
 node tools/shotlist.mjs   episodes/<slug> [--only 07,12] [--board]
 node tools/flow-risk.mjs  episodes/<slug> [--only 23,26]
 node tools/flow-images.mjs episodes/<slug> [--only 07,12] [--count 4] [--login] [--download] [--thumbnails]
-node tools/assemble.mjs   episodes/<slug> [--dissolve 8] [--res 1080p] [--out f.mp4] [--force]
+node tools/map.mjs        episodes/<slug> [--only 13,15]
+node tools/assemble.mjs   episodes/<slug> [--dissolve 8] [--res 1080p] [--out f.mp4] [--force] [--to 16]
 node tools/compile.mjs    episodes/<slug> [--dry-run] [--no-audio] [--no-link]
 node tools/publish.mjs    episodes/<slug>
 node tools/short.mjs      episodes/<slug> <id> [--sheet] [--srt-only] [--no-captions] [--out f.mp4]
@@ -191,6 +196,23 @@ sa upozorenjima `intra-sentence-cut`, `blind-cut`, `forced-split`. Rep tišine s
 8. **`qc-report.md`**: prekratki izvori, zamrznuti repovi, shotovi odsečeni outro-m, iskorišćenost (`REGEN_SHARE 0.5`),
    drift protiv `DRIFT_TOL 0.2`.
 
+### 5.3a Efekti i mape (`fx.mjs`, `map.mjs`, 13. dec 2026)
+
+Za epizode samo od slika (prva: berlin-wall). Efekti su ASS titlovi koje libass iz istog ffmpeg-a peče u segment:
+svaki frejm pokreta je izračunat u `fx.mjs`, pa nema nove zavisnosti i isti ulaz daje isti izlaz.
+
+1. **Vreme iz naracije.** Efekat nosi `cue` (reči iz tog shota), a sekundu čita alat iz `timing.json`. Reč koja nije u shotu
+   zaustavlja montažu, uz ostale greške.
+2. **Dva sloja.** Linija, krug, okrug i natpis na mapi se peku **pre** `perspective`-a, na 2× platnu, pa se zumiraju sa slikom.
+   Datum, ime, mesto, brojač i citat se peku **posle**, pa stoje mirno. Citat (`quote`) pušta reč po reč kad je izgovorena i ne
+   prima reč koje nema u naraciji tog shota.
+3. **Keš.** Otisak efekata ulazi u recept segmenta samo kad efekata ima, pa stare epizode zadržavaju svoj keš.
+4. **Mapa** se crta iz GeoJSON-a (Lambertova projekcija jednakih površina), a grupe oblasti se spajaju po zajedničkim ivicama, pa
+   dva susedna okruga dele istu liniju. `geo.json` nosi iste oblike u udelima kadra: zato `"geo": "15#Pankow"` oboji tačno taj okrug.
+5. **Prava linija je prava.** Podrhtavanje i šetnja debljine su izbačeni 13. dec 2026, jer su u videu izgledali kao krzava linija.
+   `underline` je deblja crta ispod najvažnijih natpisa, najviše 5 po epizodi.
+6. **`--to NN`** pravi uzorak: naracija i slike do tog shota, bez end kartice. Ne dira pečat `final.mp4` ni `qc-report.md`.
+
 ### 5.4 Compilation (`compile.mjs`)
 
 `compile.json` navodi `runs` (`episode`, `prefix`, `from`..`to` rečenice, opciono `visual`, `chapter`, `tail`).
@@ -202,7 +224,7 @@ template bez obzira kad su prvi put sklopljeni. Rekap nastavaka i outro/end kart
 
 Dva tipa u `short/shorts.json`: **rez** (neprekinut komad `final.mp4`, `from`/`to` na granici kadra, `crops` po `shot_id`
 kao središte 9:16 prozora, smoothstep klizanje) i **montaža** (`"type": "edit"`: `lines` iz rečenica sa `from`/`before`,
-`visuals` sa prozorima `[cx, cy, z]`). Samo montaža se renderuje; rez ostaje na vlasniku (YouTube editor). Izlaz 1080×1920, 24 fps,
+`visuals` sa prozorima `[cx, cy, z]` i opcionim `file`, slikom umesto izvora shota). Samo montaža se renderuje; rez ostaje na vlasniku (YouTube editor). Izlaz 1080×1920, 24 fps,
 ugrađeni titlovi, zvuk klipova 10,5%, rez slike 0.08 s pre glasa. Kadrovi se čitaju po ugovoru **montaže**
 (`assertAssemblable`: `shot_id`, `source_file`, vremena), ne prikaza: Short je rez iz istih izvora iz kojih `assemble.mjs`
 sklapa video, pa radi i nad montažnim storyboardom compilationa, koji nema promptove (3. dec 2026).

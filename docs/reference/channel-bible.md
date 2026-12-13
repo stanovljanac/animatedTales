@@ -32,6 +32,9 @@ bio 5 minuta; tog dana je korisnik udvostručio sve (plafon i broj reči) na 10 
 prešao na Omni 1.2 Flash i cena klipa se otprilike udvostručila, korisnik je plafon spustio na **8 minuta**:
 10 minuta animacije je ~1.600 kredita, a mesec nosi 2.500 (`google-ai-plus.md` §2 i §4).
 
+- **Izuzetak (vlasnik, 2026-12-12):** istorijski dokumentarci samo od slika traju 10–15 minuta, nikad preko 15. Plafon od 8
+  minuta je uveden zbog cene klipova, a tu klipova nema. Izmereno na 17 epizoda: ~860 znakova u minuti sa audio tagovima, pa je
+  10–15 minuta ~8.600–12.900 znakova. Podela za ElevenLabs: `AGENTS.md` pravilo 10.
 - **Dužinu određuje tema, ne plafon.** Priča koja se zatvara za 4 minuta ostaje na 4 minuta; priča koja ima još
   materijala vredi, ide do 8. Orijentir iz izmerenih epizoda: narracija ide ~148–166 reči u minuti, pa 8 minuta
   znači najviše ~1.160 reči (telo + outro). Mere se uvek stvarno trajanje, ne broj reči.

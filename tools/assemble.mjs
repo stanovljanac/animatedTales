@@ -44,6 +44,7 @@ import { fileURLToPath } from 'node:url';
 
 import { EPS, STILL_MOTIONS, isStill, linkChains, plural, renderMode, round3 } from './contract.mjs';
 import { probe, run } from './ffmpeg.mjs';
+import { assFilter, attachFx, fxHash, loadFx, writeFx } from './fx.mjs';
 
 // ---------------------------------------------------------------- konstante
 
@@ -833,9 +834,12 @@ export function shotArgs(seg, { dir, width, height, fps, out }) {
  * @param {number} width @param {number} height @param {number} fps
  * @param {string} motion jedan od `STILL_MOTIONS`
  * @param {number} frames broj izlaznih frejmova
+ * @param {{image: string|null, screen: string|null}|null} effects ASS fajlovi efekata (`tools/fx.mjs`):
+ *   `image` se peče pre zuma, pa se linija i krug zumiraju sa slikom; `screen` posle njega,
+ *   pa datum i ime stoje mirno.
  * @returns {string}
  */
-export function stillFilter(width, height, fps, motion, frames) {
+export function stillFilter(width, height, fps, motion, frames, effects = null) {
   if (!STILL_MOTIONS.includes(motion)) {
     throw new Error(`nepoznat still_motion "${motion}" — očekuje se ${STILL_MOTIONS.join(' | ')}`);
   }
@@ -849,7 +853,7 @@ export function stillFilter(width, height, fps, motion, frames) {
   ];
 
   // Statičan kadar ne treba da prođe kroz perspective; skalira se pravo u izlaz.
-  if (motion === 'hold' || frames < 2) return fillFilter(width, height, fps);
+  if (motion === 'hold' || frames < 2) return fillFilter(width, height, fps, effects);
 
   const k = frames - 1;                              // poslednji frejm je `on = k`
   const d = round3(STILL_ZOOM - 1);                  // koliko zum putuje
@@ -876,8 +880,10 @@ export function stillFilter(width, height, fps, motion, frames) {
   return [
     ...fill,
     'format=yuv444p',
+    ...(effects?.image ? [assFilter(effects.image)] : []),
     `perspective=${corners}:interpolation=cubic:sense=source:eval=frame`,
     `scale=${width}:${height}:flags=lanczos`,
+    ...(effects?.screen ? [assFilter(effects.screen)] : []),
     `format=${ENCODE.pix}`,
     'setsar=1',
   ].join(',');
@@ -887,11 +893,14 @@ export function stillFilter(width, height, fps, motion, frames) {
  * Slika bez pokreta, popunjena na izlaz: `hold` still kadar i end card. `increase` + `crop`
  * iz istog razloga kao u `stillFilter` — Flow slika 43:24 bi na `pad`-u dobila crne trake.
  */
-export function fillFilter(width, height, fps) {
+export function fillFilter(width, height, fps, effects = null) {
+  const layers = [effects?.image, effects?.screen].filter(Boolean).map(assFilter);
   return [
     `fps=${fps}`,
     `scale=${width}:${height}:force_original_aspect_ratio=increase:flags=lanczos`,
     `crop=${width}:${height}`,
+    // 4:4:4 samo kad ima efekata: tanka crvena linija u 4:2:0 gubi boju po ivici.
+    ...(layers.length ? ['format=yuv444p', ...layers] : []),
     `format=${ENCODE.pix}`,
     'setsar=1',
   ].join(',');
@@ -911,7 +920,7 @@ export function stillArgs(seg, { dir, width, height, fps, out }) {
     '-loop', '1', '-framerate', String(fps), '-t', String(round3(seg.len + 2 / fps)),
     '-i', path.join(dir, seg.source),
     '-an',
-    '-vf', stillFilter(width, height, fps, seg.motion, seg.frames),
+    '-vf', stillFilter(width, height, fps, seg.motion, seg.frames, seg.fxFiles ?? null),
     '-frames:v', String(seg.frames),
     ...encodeArgs(),
     out,
@@ -1088,15 +1097,17 @@ export function ambientArgs(plan, { dir, fps, volume, sources = null, intro = nu
  * uključen, pa je zvuk tačno dug kao slika.
  *
  * @param {string|null} ambient WAV iz `ambientArgs`, ili `null` za nemi režim
+ * @param {number|null} limit dužina uzorka u sekundama (`--to`); naracija se tu seče
  */
-export function muxArgs(video, audio, out, ambient = null) {
+export function muxArgs(video, audio, out, ambient = null, limit = null) {
+  const cut = limit === null ? [] : ['-t', String(limit)];
   if (!ambient) {
     return [
       '-hide_banner', '-nostdin', '-loglevel', 'error', '-y',
       '-i', video, '-i', audio,
       '-map', '0:v:0', '-map', '1:a:0',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', ENCODE.audioBitrate,
-      '-movflags', '+faststart',
+      '-movflags', '+faststart', ...cut,
       out,
     ];
   }
@@ -1111,7 +1122,7 @@ export function muxArgs(video, audio, out, ambient = null) {
     '-filter_complex', graph,
     '-map', '0:v:0', '-map', '[a]',
     '-c:v', 'copy', '-c:a', 'aac', '-b:a', ENCODE.audioBitrate, '-ar', String(AUDIO_RATE),
-    '-movflags', '+faststart',
+    '-movflags', '+faststart', ...cut,
     out,
   ];
 }
@@ -1164,6 +1175,7 @@ export function recipe(seg, { dir, width, height, fps }) {
     // Samo kad postoji: polje koje bi svi segmenti nosili oborilo bi keš svih starih epizoda.
     ...(seg.freeze ? { freeze: seg.freeze } : {}),
     ...(seg.freezeHead ? { freezeHead: seg.freezeHead } : {}),
+    ...(seg.fx ? { fx: fxHash(seg.fx) } : {}),
     frames: seg.frames,
     width,
     height,
@@ -1299,7 +1311,9 @@ export async function build(plan, dir, opts) {
   const opt = { dir, width, height, fps };
   const argsFor = (seg, out_) => {
     if (seg.kind === 'endcard') return endcardArgs(seg, { ...opt, out: out_ });
-    if (seg.mode === 'still') return stillArgs(seg, { ...opt, out: out_ });
+    if (seg.mode === 'still') {
+      return stillArgs(seg.fx ? { ...seg, fxFiles: writeFx(seg.fx, path.join(cacheDir, 'fx'), seg.id) } : seg, { ...opt, out: out_ });
+    }
     return shotArgs(seg, { ...opt, out: out_ });
   };
   const makeShot = (seg) => make(seg, recipe(seg, opt), (out_) => argsFor(seg, out_), 'built');
@@ -1337,7 +1351,7 @@ export async function build(plan, dir, opts) {
 
   const outFile = path.join(dir, out);
   onProgress({ state: 'mux' });
-  await runner(muxArgs(videoFile, path.join(dir, narration), outFile, ambientFile));
+  await runner(muxArgs(videoFile, path.join(dir, narration), outFile, ambientFile, opts.limit ?? null));
 
   return {
     out: outFile, built, cached, dissolves,
@@ -1614,6 +1628,7 @@ const USAGE = `node tools/assemble.mjs <folder-epizode> [opcije]
   --dissolve ${DEFAULT_DISSOLVE}         cross-dissolve od N frejmova unutar link_group-a (0 = isključeno)
   --res 1080p          izlazna rezolucija: ${Object.keys(RES).join(' · ')} (podrazumevano 1080p)
   --out final.mp4      ime izlaznog fajla u folderu epizode
+  --to 16              uzorak: samo do tog shota, sa naracijom, bez end carda -> sample.mp4
   --outro-start 281.7  odakle end card preuzima sliku (inače iz timing.json)
   --force              dozvoli prepisivanje izlaza koji ovaj alat nije napravio
   --dry-run            samo validacija, plan rezova i ${QC_REPORT}, bez rendera
@@ -1622,8 +1637,9 @@ const USAGE = `node tools/assemble.mjs <folder-epizode> [opcije]
 export function parseArgs(argv) {
   const out = {
     dir: null, res: '1080p', out: 'final.mp4', outroStart: null, force: false,
-    dissolve: 0, dryRun: false, help: false,
+    dissolve: 0, dryRun: false, help: false, to: null,
   };
+  let outGiven = false;
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     // Vrednost opcije: `--res 1080p` i `--res=1080p` su isto. `i` se pomera samo u prvom obliku.
@@ -1642,6 +1658,9 @@ export function parseArgs(argv) {
       out.res = v;
     } else if (a === '--out' || a.startsWith('--out=')) {
       out.out = value('--out');
+      outGiven = true;
+    } else if (a === '--to' || a.startsWith('--to=')) {
+      out.to = value('--to');
     } else if (a === '--dissolve' || a.startsWith('--dissolve=')) {
       // Frejmovi, ne sekunde: prelaz mora da padne na frejm, a 8 frejmova na 24 fps
       // (0.333…s) nije predstavljivo u sekundama po §0.2.
@@ -1659,7 +1678,27 @@ export function parseArgs(argv) {
     else throw new Error(`višak argumenta ${a}\n\n${USAGE}`);
   }
   if (!out.help && !out.dir) throw new Error(`nedostaje folder epizode\n\n${USAGE}`);
+  // Uzorak nikad ne sme da zauzme ime gotovog videa.
+  if (out.to !== null && !outGiven) out.out = 'sample.mp4';
+  if (out.to !== null && out.out === 'final.mp4') throw new Error(`--to pravi uzorak; --out final.mp4 nije dozvoljen\n\n${USAGE}`);
   return out;
+}
+
+/**
+ * Uzorak: storyboard skraćen do shota `to`. Naracija se završava sa njim, pa ostatak epizode
+ * (prazni promptovi, slike koje još ne postoje) ne učestvuje ni u planu ni u validaciji.
+ */
+export function cutStoryboard(storyboard, to) {
+  const beats = [];
+  let end = null;
+  for (const b of storyboard.beats) {
+    const i = b.shots.findIndex((s) => s.shot_id === to);
+    const shots = i === -1 ? b.shots : b.shots.slice(0, i + 1);
+    beats.push({ ...b, shots });
+    if (i !== -1) { end = shots.at(-1).t_out; break; }
+  }
+  if (end === null) throw new Error(`--to ${to}: nema tog shota u storyboard.json`);
+  return { ...storyboard, beats, narration_duration: end };
 }
 
 /** `episodes/<slug>` skraćenica radi isto kao u `lint.mjs` i formaterima. */
@@ -1687,6 +1726,8 @@ export async function main(argv) {
   } catch (err) {
     throw new Error(`${file} nije ispravan JSON: ${err.message}`);
   }
+  const allIds = storyboard.beats.flatMap((b) => b.shots.map((s) => s.shot_id));
+  if (args.to !== null) storyboard = cutStoryboard(storyboard, args.to);
   assertAssemblable(storyboard);
 
   const shots = storyboard.beats.flatMap((b) => b.shots);
@@ -1697,11 +1738,12 @@ export async function main(argv) {
   }
 
   const media = mediaNames(dir);
+  if (args.to !== null) media.endcard = null;
   const intro = introClip(dir);
   const volume = clipVolume(dir);
-  const outro = args.outroStart === null && media.endcard !== null
-    ? { value: endcardStart(storyboard), source: 'poslednji shot' }
-    : readOutroStart(dir, storyboard, args.outroStart);
+  const outro = args.to !== null ? { value: null, source: `uzorak do shota ${args.to}` }
+    : args.outroStart === null && media.endcard !== null ? { value: endcardStart(storyboard), source: 'poslednji shot' }
+      : readOutroStart(dir, storyboard, args.outroStart);
   const [width, height] = RES[args.res];
 
   // Jedan probe po klipu, pre plana: dissolve mora da zna ima li izvor rezervu za produženje,
@@ -1754,6 +1796,12 @@ export async function main(argv) {
   };
 
   const problems = await validate(plan, dir, media, { sources });
+  const fxDoc = loadFx(dir);
+  if (fxDoc) {
+    const fx = attachFx(renderUnits(plan), fxDoc, { dir, shots, allIds, fps: plan.fps });
+    problems.push(...fx.problems);
+    console.log(`efekti ${fx.count} ${plural(fx.count, 'shot', 'shota', 'shotova')} (fx.json)`);
+  }
   if (problems.length) {
     // Izveštaj ide na disk **pre** pada: kad montaža stane, ovo je jedini fajl koji kaže
     // šta tačno fali, a poruka u terminalu ode sa istorijom.
@@ -1772,12 +1820,13 @@ export async function main(argv) {
     return 0;
   }
 
-  const allowed = canWrite(dir, args.out, { force: args.force });
+  // Uzorak je potrošan i uvek nov; pečat pripada samo celoj montaži.
+  const allowed = args.to !== null ? { ok: true } : canWrite(dir, args.out, { force: args.force });
   if (!allowed.ok) throw new Error(allowed.reason);
 
   const report = await build(plan, dir, {
     width, height, fps: plan.fps, narration: media.narration, out: args.out, intro,
-    clipVolume: volume, sources,
+    clipVolume: volume, sources, limit: args.to === null ? null : plan.duration,
     onProgress: ({ seg, state, ms }) => {
       if (state === 'built') console.log(`  ${seg.id} · ${seg.frames} frejmova · ${(ms / 1000).toFixed(1)}s`);
       else if (state === 'dissolve') console.log(`  lanac ${seg.id} · ${seg.parts.length} dela · ${(ms / 1000).toFixed(1)}s`);
@@ -1787,14 +1836,14 @@ export async function main(argv) {
       else if (state === 'mux') console.log('  narracija…');
     },
   });
-  writeStamp(dir, args.out);
+  if (args.to === null) writeStamp(dir, args.out);
 
   const measured = await probe(report.out);
   const drift = round3((measured.duration ?? 0) - plan.duration);
-  const qcFile = writeQcReport(dir, { ...qc, measured });
 
   console.log(`-> ${slash(report.out)}`);
-  console.log(`-> ${slash(qcFile)}`);
+  // QC izveštaj je nalaz o celoj epizodi; uzorak ga ne sme pregaziti.
+  if (args.to === null) console.log(`-> ${slash(writeQcReport(dir, { ...qc, measured }))}`);
   console.log(`${report.built} renderovano · ${report.cached} iz keša · ` +
     `${report.dissolves} ${plural(report.dissolves, 'prelaz', 'prelaza', 'prelaza')} · ` +
     `${(report.ms / 1000).toFixed(1)}s ukupno`);

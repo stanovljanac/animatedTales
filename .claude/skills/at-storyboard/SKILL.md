@@ -43,6 +43,9 @@ reci korisniku, ne uklanjaj ga sam (to traži novi render narracije).
 
 ### 1. Alignment
 
+Naracija snimljena u delovima (`narrationPart2.mp3`… u folderu) se prvo spaja:
+`node tools/join-narration.mjs episodes/<slug>`.
+
 ```
 node tools/align.mjs episodes/<slug>
 ```

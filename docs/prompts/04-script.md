@@ -105,6 +105,12 @@ speech. *Historian* — calm authority, clear explanation, accessible but mature
 warmth, curiosity, conversational rhythm, a sense of finding something out. *Dark* — restraint,
 seriousness, emotional control, weight around the major beats; never over-dramatized.
 
+**"Lame" never stands alone.** Many viewers today hear it as slang for stupid or uncool, not as a
+physical condition (a viewer misread "he was born lame" about Hephaestus). Name the body instead:
+*"he was born with a limp"*, *"he had a bad leg and could not walk like the others"*. When the
+source's own word matters, explain it in the same sentence: *"he was born lame, unable to walk
+without a limp"*. The same goes for titles, descriptions, posts and Shorts.
+
 **Visual awareness, without visual writing.** Where two accurate phrasings are equally good,
 prefer the one that gives the later visual stage something to work with — journeys, decisions,
 confrontations, changing environments, transformations, objects that matter. Write distinct

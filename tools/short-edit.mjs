@@ -22,7 +22,8 @@
 //            ("S28:none"). Kadar traje do početka sledećeg. `frame` su ključni prozori [cx, cy, z]:
 //            središte 9:16 prozora kao deo kadra (0..1) i zum (1 = cela visina). Jedan = statično,
 //            dva = klizanje (ease-in-out), tri i više = linearno kroz tačke. `in` je sekund izvornog
-//            klipa gde kadar počinje (podrazumevano 0).
+//            klipa gde kadar počinje (podrazumevano 0). `file` je druga slika umesto izvora shota, putanja od
+//            foldera epizode (berlin-wall, 14. dec 2026: natpis na tabli crta fx.mjs, pa ga izvorna slika nema).
 //   opciono  lead, gap, pause, tail, cutLead (v. EDIT).
 //
 // Odluke koje ovaj alat drži:
@@ -262,7 +263,7 @@ export function planVisuals(spec, lines, total, shots, dir, cfg = EDIT) {
     return {
       shot: v.shot,
       at: v.at,
-      file: path.resolve(dir, shot.source_file),
+      file: path.resolve(dir, v.file ?? shot.source_file),
       kind: shot.render_mode === 'still' ? 'still' : 'clip',
       in: v.in ?? 0,
       start,
