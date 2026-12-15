@@ -26,7 +26,7 @@ TITLE OPTIONS:
 2. 12 Greek Gods, One Prophecy: Cronus Swallowed His Children, and It Came Back for Zeus — the prophecy across generations
 3. Why Did the Greek Gods Keep Swallowing and Trapping Each Other? The Full Story of 12 Gods — the premise as a question
 4. Drawn by Lot, Won in War, Never Offered: How the 12 Greek Gods Got Their Share — how each got a share
-5. Zeus, Hera, Athena, Apollo, Aphrodite and 7 More: The 12 Greek Gods in One Story — famous names first
+5. The Complete Saga of the 12 Greek Gods: Story of Zeus, Hera, Athena, Apollo, Aphrodite and 7 More — the live title (chosen by the owner)
 
 DESCRIPTION:
 A Titan was warned that one of his children would overthrow him, so he swallowed them as they were born. One child got away, and this is the story of his family: twelve gods, four stories, one family.
