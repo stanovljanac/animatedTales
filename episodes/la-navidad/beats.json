@@ -3,7 +3,7 @@
     "viewer_sees": "At first light, Spanish sailors pry planks from the broken hull of a wrecked ship lying on a sandbank, carrying them up the beach to a rough wooden tower rising on a low mound; nobody else is there",
     "tags": { "location": "wreck-shore", "time_light": "dawn-grey" } },
   { "beat_id": "B02", "sentences": ["S03", "S04"], "device": "animated-map",
-    "viewer_sees": "ANIMATED MAP — on an aged parchment of the Caribbean, three small ship markers sail in from the east; one peels away toward the south and fades, the other two keep going to a large island",
+    "viewer_sees": "ANIMATED MAP — on an aged parchment of the Caribbean, three small ink ship markers sail in single file eastward, toward screen-right, between the islands; the red one, the Pinta, turns off across the open sea toward the upper right and fades, the other two keep going toward a large island at the lower right",
     "tags": { "location": "parchment-map", "time_light": "lamplight-warm" } },
   { "beat_id": "B03", "sentences": ["S05"], "device": null,
     "viewer_sees": "Two Spanish ships, a tall round-hulled flagship and a small lateen-rigged caravel, glide along a green mountainous coast at dawn while Columbus stands at the flagship's rail and a native dugout canoe paddles out toward them",

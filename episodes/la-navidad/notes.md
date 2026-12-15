@@ -48,9 +48,19 @@ Nijedan `link_group`.
 
 - **01, 04–07, 12–20, 25–27, 29–31, 33, 35, 42, 49–50:** Španci levo, Taíno desno; kruna ide s desna ulevo (20), pokazivanje
   ka brdima ide udesno (18, 26).
-- **Izuzeci bez ose:** mape (02, 03, 43, 44), spoljašnji i noćni kadrovi na moru bez dve strane (08, 11, 14), enterijeri sa
+- **Mape 02–03 prate osu** (od 15. dec 2026): tri markera plove u koloni udesno, Pinta (crveni marker) skreće gore desno ka
+  otvorenom moru i bledi, dva smeđa nastavljaju udesno ka velikom ostrvu i uvode u 04 (brodovi plove udesno). Kamera je
+  zaključana, tačkasti trag je samo iza krme, bez strelica. Prva verzija je u 02 imala jedan marker koji kruži i vraća se,
+  pa su u 03 došla tri broda ulevo: prebrzo, preko ostrva i suprotno strelicama sa slike.
+- **Izuzeci bez ose:** mape (43, 44), spoljašnji i noćni kadrovi na moru bez dve strane (08, 11, 14), enterijeri sa
   jednom stranom (23, 28, 45–48), savremeni kadrovi (51–56), 57 i 58 (poster).
 - **Kadar 14** ima dva broda: Niña desno (posada odbija čamac), Santa María levo (nagnuta na sprudu).
+- **13–14 su jedna scena** (od 15. dec 2026): brodovi su daleko jedan od drugog (Niña je po dnevniku bila oko pola lige
+  daleko; to je iz sećanja, nije u `research.md`), čamac je mali na vodi između njih. 13: široko odozgo, olupina levo,
+  Niña desno daleko, čamac vesla pramcem udesno. 14: kamera kod Niñe, olupina sitna levo, čamac se vraća pramcem ulevo.
+  Niña nema vesla i stoji u mestu (jedra mlitava u bonaci), kamera je u oba zaključana; veslači sede licem ka krmi, a
+  zaveslaj je opisan sa smerom vode i smerom čamca. Prva verzija: čamac veliki u prvom planu i išao je suprotno
+  zaveslaju (13), a Niña sa veslima duž boka je stajala par metara od olupine i plovila zajedno sa čamcem (14).
 
 ## Lockovi i kontinuitet
 
