@@ -1,0 +1,83 @@
+{
+  "source_hash": "3515ff8bd5d475bf7289d5017ab104bcb5a47129b62c031156a73009002eb640",
+  "title_n": 1,
+  "title_en": "The Emu War: Australia Sent Machine Guns Against Birds. Who Won?",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": 2,
+  "glossary": {
+    "Emu War": {
+      "es": "Guerra del Emú",
+      "pt": "Guerra dos Emus",
+      "hi": "एमू युद्ध"
+    },
+    "Australia": {
+      "es": "Australia",
+      "pt": "Austrália",
+      "hi": "ऑस्ट्रेलिया"
+    },
+    "Western Australia": {
+      "es": "Australia Occidental",
+      "pt": "Austrália Ocidental",
+      "hi": "पश्चिमी ऑस्ट्रेलिया"
+    },
+    "First World War": {
+      "es": "Primera Guerra Mundial",
+      "pt": "Primeira Guerra Mundial",
+      "hi": "प्रथम विश्व युद्ध"
+    },
+    "Depression": {
+      "es": "Gran Depresión",
+      "pt": "Grande Depressão",
+      "hi": "महामंदी"
+    },
+    "Sir George Pearce": {
+      "es": "Sir George Pearce",
+      "pt": "Sir George Pearce",
+      "hi": "सर जॉर्ज पीयर्स"
+    },
+    "Major Meredith": {
+      "es": "mayor Meredith",
+      "pt": "major Meredith",
+      "hi": "मेजर मेरेडिथ"
+    },
+    "Campion": {
+      "es": "Campion",
+      "pt": "Campion",
+      "hi": "कैंपियन"
+    },
+    "Lewis": {
+      "es": "Lewis",
+      "pt": "Lewis",
+      "hi": "लुईस"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "La Guerra del Emú: Australia envió ametralladoras contra aves. ¿Quién ganó?",
+      "description": "En 1932, Australia envió soldados con ametralladoras para derrotar a un ave. 6 días y 2500 disparos después, nadie se ponía de acuerdo sobre cuántos emús habían muerto a tiros.\n\nEsta es la historia de la Guerra del Emú en la región triguera de Australia Occidental: veteranos de la Primera Guerra Mundial que luchaban por salir adelante en tierras pobres durante la Gran Depresión, hasta 20000 emús según un cálculo, y un ministro de Defensa, Sir George Pearce, que aceptó prestar las armas con condiciones. El mayor Meredith llegó a Campion con 2 soldados, 2 ametralladoras Lewis y 10000 cartuchos.\n\nUna ametralladora se atascó, el camión no pudo alcanzar a las aves y un miembro del Parlamento preguntó si habría una medalla. ¿De verdad ganaron los emús, como a la gente le gusta decir? Ni siquiera los periódicos se ponían de acuerdo.\n\nSuscríbete a Animated Tales para ver más historias animadas de la historia, la mitología, las leyendas y los rincones extraños pero reales del pasado.\n\nChapters:\n0:00 Ametralladoras contra un ave\n0:24 Y entonces llegaron los emús\n0:53 2 ametralladoras, 10000 cartuchos\n1:13 Emboscada en la presa\n1:27 Sin bajas salvo su dignidad\n1:49 Las armas se van y regresan\n2:09 Exactamente 10 balas por cada una\n2:37 El ejército nunca regresó\n2:59 Entonces, ¿quién ganó?",
+      "cues": 59,
+      "back": {
+        "title": "The Emu War: Australia sent machine guns against birds. Who won?",
+        "description": "In 1932, Australia sent soldiers with machine guns to defeat a bird. 6 days and 2500 shots later, nobody could agree on how many emus had been shot dead.\n\nThis is the story of the Emu War in the wheat region of Western Australia: veterans of the First World War who were struggling to get by on poor lands during the Great Depression, up to 20000 emus according to one calculation, and a Minister of Defence, Sir George Pearce, who agreed to lend the weapons with conditions. Major Meredith arrived in Campion with 2 soldiers, 2 Lewis machine guns and 10000 cartridges.\n\nA machine gun jammed, the truck could not catch up with the birds and a member of Parliament asked whether there would be a medal. Did the emus really win, as people like to say? Not even the newspapers could agree.\n\nSubscribe to Animated Tales to see more animated stories of history, mythology, legends and the strange but real corners of the past.\n\nChapters:\n0:00 Machine guns against a bird\n0:24 And then the emus arrived\n0:53 2 machine guns, 10000 cartridges\n1:13 Ambush at the dam\n1:27 No casualties except their dignity\n1:49 The weapons leave and return\n2:09 Exactly 10 bullets for each one\n2:37 The army never returned\n2:59 So, who won?"
+      }
+    },
+    "pt": {
+      "title": "A Guerra dos Emus: a Austrália mandou metralhadoras contra aves. Quem venceu?",
+      "description": "Em 1932, a Austrália mandou soldados com metralhadoras para derrotar uma ave. 6 dias e 2500 disparos depois, ninguém chegava a um acordo sobre quantos emus tinham sido abatidos.\n\nEsta é a história da Guerra dos Emus na região do trigo da Austrália Ocidental: veteranos da Primeira Guerra Mundial lutando para sobreviver em terras pobres durante a Grande Depressão, até 20000 emus segundo uma contagem, e um ministro da Defesa, Sir George Pearce, que aceitou emprestar as armas com condições. O major Meredith chegou a Campion com 2 soldados, 2 metralhadoras Lewis e 10000 cartuchos.\n\nUma metralhadora emperrou, o caminhão não conseguiu alcançar as aves e um membro do Parlamento perguntou se haveria uma medalha. Os emus venceram mesmo, como as pessoas gostam de dizer? Nem os jornais concordavam.\n\nInscreva-se no Animated Tales para ver mais histórias animadas da história, da mitologia, das lendas e dos cantos estranhos, mas reais, do passado.\n\nChapters:\n0:00 Metralhadoras contra uma ave\n0:24 E então chegaram os emus\n0:53 2 metralhadoras, 10000 cartuchos\n1:13 Emboscada na represa\n1:27 Sem baixas, exceto a dignidade\n1:49 As armas vão embora e voltam\n2:09 Exatamente 10 balas para cada um\n2:37 O exército nunca mais voltou\n2:59 Então, quem venceu?",
+      "cues": 59,
+      "back": {
+        "title": "The Emu War: Australia sent machine guns against birds. Who won?",
+        "description": "In 1932, Australia sent soldiers with machine guns to defeat a bird. 6 days and 2500 shots later, no one could reach an agreement about how many emus had been shot down.\n\nThis is the story of the Emu War in the wheat region of Western Australia: veterans of the First World War struggling to survive on poor lands during the Great Depression, up to 20000 emus according to one count, and a Minister of Defence, Sir George Pearce, who agreed to lend the weapons with conditions. Major Meredith arrived at Campion with 2 soldiers, 2 Lewis machine guns and 10000 cartridges.\n\nOne machine gun jammed, the truck could not manage to reach the birds and a member of Parliament asked whether there would be a medal. Did the emus really win, as people like to say? Not even the newspapers agreed.\n\nSubscribe to Animated Tales to see more animated stories from history, mythology, legends and the strange, but real, corners of the past.\n\nChapters:\n0:00 Machine guns against a bird\n0:24 And then the emus arrived\n0:53 2 machine guns, 10000 cartridges\n1:13 Ambush at the dam\n1:27 No casualties, except dignity\n1:49 The guns go away and come back\n2:09 Exactly 10 bullets for each one\n2:37 The army never came back\n2:59 So, who won?"
+      }
+    },
+    "hi": {
+      "title": "एमू युद्ध: ऑस्ट्रेलिया ने पक्षियों के ख़िलाफ़ मशीन गन भेजीं। जीत किसकी हुई?",
+      "description": "1932 में ऑस्ट्रेलिया ने एक पक्षी को हराने के लिए मशीन गन वाले सैनिक भेजे। 6 दिन और 2500 गोलियों के बाद भी इस पर कोई सहमति नहीं थी कि कितने एमू मारे गए।\n\nयह पश्चिमी ऑस्ट्रेलिया के गेहूँ वाले इलाक़े में हुए एमू युद्ध की कहानी है: प्रथम विश्व युद्ध के पूर्व सैनिक, जो महामंदी के दौर में कमज़ोर खेतों पर गुज़ारे के लिए जूझ रहे थे, एक गिनती के अनुसार 20000 तक एमू, और रक्षा मंत्री सर जॉर्ज पीयर्स, जो कुछ शर्तों पर हथियार देने को राज़ी हुए। मेजर मेरेडिथ 2 सैनिकों, 2 लुईस गन और 10000 कारतूसों के साथ कैंपियन पहुँचे।\n\nएक बंदूक़ जाम हो गई, ट्रक पक्षियों को पकड़ नहीं पाया, और संसद के एक सदस्य ने पूछा कि क्या कोई पदक दिया जाएगा। क्या सचमुच एमू जीत गए, जैसा लोग कहना पसंद करते हैं? अख़बार भी इस पर एकमत नहीं थे।\n\nइतिहास, पौराणिक कथाओं, लोककथाओं और अतीत के अजीब मगर सच्चे कोनों की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nChapters:\n0:00 एक पक्षी के ख़िलाफ़ मशीन गन\n0:24 और फिर आए एमू\n0:53 2 बंदूक़ें, 10000 कारतूस\n1:13 बाँध पर घात\n1:27 सम्मान के सिवा कोई हताहत नहीं\n1:49 बंदूक़ें जाती हैं और लौट आती हैं\n2:09 हर एक पर ठीक 10 गोलियाँ\n2:37 सेना फिर कभी नहीं लौटी\n2:59 तो जीत किसकी हुई?",
+      "cues": 59,
+      "back": {
+        "title": "Emu War: Australia sent machine guns against birds. Whose victory was it?",
+        "description": "In 1932, Australia sent soldiers with machine guns to defeat a bird. Even after 6 days and 2500 bullets, there was no agreement on how many emus were killed.\n\nThis is the story of the Emu War that happened in the wheat area of Western Australia: former soldiers of the First World War, who in the period of the Great Depression were struggling to get by on weak fields, up to 20000 emus according to one count, and Defence Minister Sir George Pearce, who agreed to give weapons on some conditions. Major Meredith arrived at Campion with 2 soldiers, 2 Lewis guns and 10000 cartridges.\n\nOne gun jammed, the truck could not catch the birds, and a member of Parliament asked whether any medal would be given. Did the emus really win, as people like to say? Newspapers too were not of one opinion on this.\n\nSubscribe to Animated Tales for more animated stories of history, mythology, folk tales and the strange but true corners of the past.\n\nChapters:\n0:00 Machine guns against a bird\n0:24 And then came the emus\n0:53 2 guns, 10000 cartridges\n1:13 Ambush at the dam\n1:27 No casualties except honour\n1:49 The guns leave and come back\n2:09 Exactly 10 bullets on each one\n2:37 The army never returned again\n2:59 So whose victory was it?"
+      }
+    }
+  }
+}
