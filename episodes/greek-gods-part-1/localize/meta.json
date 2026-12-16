@@ -1,0 +1,88 @@
+{
+  "source_hash": "7bb61524b5ce501ef74c5df11ad76fc7079837d4afed91b784ca3cbba1ddc1a7",
+  "title_n": 1,
+  "title_en": "Zeus, Poseidon and Hades Drew Lots for the Universe (Greek Gods, Part 1)",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": 2,
+  "glossary": {
+    "Greek Gods": {
+      "es": "Dioses griegos",
+      "pt": "Deuses Gregos",
+      "hi": "यूनानी देवता"
+    },
+    "Zeus": {
+      "es": "Zeus",
+      "pt": "Zeus",
+      "hi": "ज़्यूस"
+    },
+    "Poseidon": {
+      "es": "Poseidón",
+      "pt": "Poseidon",
+      "hi": "पोसाइडन"
+    },
+    "Hades": {
+      "es": "Hades",
+      "pt": "Hades",
+      "hi": "हेडीज़"
+    },
+    "Cronus": {
+      "es": "Cronos",
+      "pt": "Cronos",
+      "hi": "क्रोनस"
+    },
+    "Rhea": {
+      "es": "Rea",
+      "pt": "Reia",
+      "hi": "रिया"
+    },
+    "Crete": {
+      "es": "Creta",
+      "pt": "Creta",
+      "hi": "क्रीट"
+    },
+    "Titans": {
+      "es": "Titanes",
+      "pt": "Titãs",
+      "hi": "टाइटन"
+    },
+    "Homer": {
+      "es": "Homero",
+      "pt": "Homero",
+      "hi": "होमर"
+    },
+    "Plouton": {
+      "es": "Plutón",
+      "pt": "Plutão",
+      "hi": "प्लूटोन"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "Zeus, Poseidón y Hades sortearon el universo (Dioses griegos, Parte 1)",
+      "description": "3 hermanos agitaron 3 suertes en un casco, y lo que le tocara a cada uno, lo gobernaría para siempre. Así fue como Zeus, Poseidón y Hades se repartieron el universo de la mitología griega, y por eso el hermano al que le tocó lo peor se convirtió en el dios que los griegos casi siempre evitaban nombrar.\n\nTodo empieza con su padre. A Cronos le habían dicho que uno de sus hijos lo derrocaría, así que cada vez que Rea daba a luz, él se tragaba al niño. Cuando venía el 6.º, ella se escondió en una cueva de Creta y en su lugar le entregó una piedra envuelta en una manta de bebé. Ese niño era Zeus. Regresó, obligó a su padre a devolver a sus hermanos y hermanas, y lo que siguió fue una guerra de 10 años contra los Titanes que ningún bando podía terminar.\n\nLos vencedores tenían un universo y ningún acuerdo sobre quién era su dueño. Según Homero, no pelearon por él. Echaron suertes. Pero Poseidón nunca aceptó el resultado, una parte del mundo quedó fuera del sorteo a propósito, y el hermano al que le tocaron los muertos acabó con un nombre muy distinto: Plutón, el rico.\n\nEsta es la Parte 1 de nuestra serie Dioses griegos. A continuación: sus 3 hermanas, tragadas por el mismo padre, liberadas por el mismo hermano y sin ningún reino. Suscríbete a Animated Tales para ver más historias animadas de la mitología, las leyendas, la historia y el mundo antiguo.\n\nChapters:\n0:00 3 suertes en un casco\n0:12 El padre que se tragó a sus hijos\n0:59 10 años de guerra\n1:26 El sorteo del universo\n1:56 Lo que Zeus ganó de verdad\n2:15 Poseidón nunca lo aceptó\n2:41 El hermano al que le tocó lo peor\n3:05 Por qué lo llamaban Plutón",
+      "cues": 74,
+      "back": {
+        "title": "Zeus, Poseidon and Hades drew lots for the universe (Greek Gods, Part 1)",
+        "description": "3 brothers shook 3 lots in a helmet, and whatever fell to each one, he would govern it forever. That is how Zeus, Poseidon and Hades divided up among themselves the universe of Greek mythology, and that is why the brother who got the worst became the god that the Greeks almost always avoided naming.\n\nEverything begins with their father. Cronus had been told that one of his children would overthrow him, so every time Rhea gave birth, he swallowed the child. When the 6th was coming, she hid in a cave on Crete and in its place handed him a stone wrapped in a baby blanket. That child was Zeus. He came back, forced his father to give back his brothers and sisters, and what followed was a 10-year war against the Titans that neither side could finish.\n\nThe winners had a universe and no agreement about who was its owner. According to Homer, they did not fight over it. They cast lots. But Poseidon never accepted the result, one part of the world was left out of the draw on purpose, and the brother who got the dead ended up with a very different name: Plouton, the rich one.\n\nThis is Part 1 of our series Greek Gods. Next: their 3 sisters, swallowed by the same father, freed by the same brother and without any kingdom. Subscribe to Animated Tales to see more animated stories of mythology, legends, history and the ancient world.\n\nChapters:\n0:00 3 lots in a helmet\n0:12 The father who swallowed his children\n0:59 10 years of war\n1:26 The draw for the universe\n1:56 What Zeus really won\n2:15 Poseidon never accepted it\n2:41 The brother who got the worst\n3:05 Why they called him Plouton"
+      }
+    },
+    "pt": {
+      "title": "Zeus, Poseidon e Hades sortearam o universo (Deuses Gregos, Parte 1)",
+      "description": "3 irmãos sacudiram 3 sortes dentro de um elmo, e o que coubesse a cada um ele governaria para sempre. Foi assim que Zeus, Poseidon e Hades dividiram o universo da mitologia grega, e por isso o irmão que tirou a pior parte se tornou o deus que os gregos quase sempre evitavam nomear.\n\nTudo começa com o pai deles. Cronos tinha sido avisado de que um de seus filhos o derrubaria, então, toda vez que Reia dava à luz, ele engolia a criança. Quando o 6.º estava para nascer, ela se escondeu em uma caverna em Creta e, no lugar dele, entregou uma pedra enrolada em uma manta de bebê. Essa criança era Zeus. Ele voltou, obrigou o pai a devolver seus irmãos e irmãs, e o que veio depois foi uma guerra de 10 anos contra os Titãs que nenhum dos lados conseguia terminar.\n\nOs vencedores tinham um universo e nenhum acordo sobre quem era o dono. Segundo Homero, eles não lutaram por ele. Tiraram a sorte. Mas Poseidon nunca aceitou o resultado, uma parte do mundo ficou de fora do sorteio de propósito, e o irmão que ficou com os mortos acabou com um nome bem diferente: Plutão, o rico.\n\nEsta é a Parte 1 da nossa série Deuses Gregos. A seguir: as 3 irmãs deles, engolidas pelo mesmo pai, libertadas pelo mesmo irmão e sem reino nenhum. Inscreva-se no Animated Tales para ver mais histórias animadas da mitologia, das lendas, da história e do mundo antigo.\n\nChapters:\n0:00 3 sortes em um elmo\n0:12 O pai que engoliu os próprios filhos\n0:59 10 anos de guerra\n1:26 O sorteio do universo\n1:56 O que Zeus realmente ganhou\n2:15 Poseidon nunca aceitou\n2:41 O irmão que tirou a pior parte\n3:05 Por que o chamavam de Plutão",
+      "cues": 74,
+      "back": {
+        "title": "Zeus, Poseidon and Hades raffled off the universe (Greek Gods, Part 1)",
+        "description": "3 brothers shook 3 lots inside a helmet, and whatever fell to each one he would govern forever. That is how Zeus, Poseidon and Hades divided the universe of Greek mythology, and that is why the brother who drew the worst part became the god that the Greeks almost always avoided naming.\n\nIt all begins with their father. Cronus had been warned that one of his children would overthrow him, so, every time Rhea gave birth, he swallowed the child. When the 6th was about to be born, she hid in a cave on Crete and, in its place, handed over a stone rolled up in a baby blanket. That child was Zeus. He came back, forced his father to give back his brothers and sisters, and what came after was a 10-year war against the Titans that neither of the sides could finish.\n\nThe winners had a universe and no agreement about who was the owner. According to Homer, they did not fight for it. They drew lots. But Poseidon never accepted the result, one part of the world was left out of the draw on purpose, and the brother who got the dead ended up with a very different name: Pluto, the rich one.\n\nThis is Part 1 of our Greek Gods series. Coming next: their 3 sisters, swallowed by the same father, freed by the same brother and with no kingdom at all. Subscribe to Animated Tales to see more animated stories from mythology, legends, history and the ancient world.\n\nChapters:\n0:00 3 lots in a helmet\n0:12 The father who swallowed his own children\n0:59 10 years of war\n1:26 The raffle of the universe\n1:56 What Zeus really won\n2:15 Poseidon never accepted\n2:41 The brother who drew the worst part\n3:05 Why they called him Pluto"
+      }
+    },
+    "hi": {
+      "title": "ज़्यूस, पोसाइडन और हेडीज़ ने ब्रह्मांड के लिए पर्ची डाली (यूनानी देवता, भाग 1)",
+      "description": "3 भाइयों ने एक शिरस्त्राण में 3 पर्चियाँ हिलाईं, और जिसके हिस्से जो आता, उस पर वह हमेशा के लिए राज करता। इसी तरह ज़्यूस, पोसाइडन और हेडीज़ ने यूनानी पौराणिक कथाओं का ब्रह्मांड आपस में बाँटा, और इसी वजह से सबसे बुरा हिस्सा पाने वाला भाई वह देवता बन गया जिसका नाम लेने से यूनानी ज़्यादातर बचते थे।\n\nकहानी उनके पिता से शुरू होती है। क्रोनस को बताया गया था कि उसकी अपनी ही एक संतान उसे गद्दी से हटा देगी, इसलिए जब भी रिया बच्चे को जन्म देती, वह उसे निगल जाता। जब 6वाँ बच्चा होने वाला था, तो वह क्रीट की एक गुफा में छिप गई और बच्चे की जगह कपड़े में लिपटा एक पत्थर उसे थमा दिया। वही बच्चा ज़्यूस था। वह लौटा, अपने पिता को अपने भाइयों और बहनों को बाहर निकालने पर मजबूर किया, और उसके बाद टाइटनों के ख़िलाफ़ 10 साल का ऐसा युद्ध चला जिसे कोई भी पक्ष ख़त्म नहीं कर पा रहा था।\n\nजीतने वालों के पास एक ब्रह्मांड था, पर इस पर कोई सहमति नहीं थी कि उसका मालिक कौन है। होमर के अनुसार, उन्होंने इसके लिए लड़ाई नहीं की। उन्होंने पर्ची डाली। लेकिन पोसाइडन ने नतीजा कभी स्वीकार नहीं किया, दुनिया का एक हिस्सा जानबूझकर बँटवारे से बाहर रखा गया, और जिस भाई को मृतक मिले, उसे आख़िर में एक बिल्कुल अलग नाम मिला: प्लूटोन, यानी धनवान।\n\nयह हमारी यूनानी देवता शृंखला का भाग 1 है। आगे: उनकी 3 बहनें, जिन्हें उसी पिता ने निगला, उसी भाई ने छुड़ाया, और जिन्हें कोई राज्य नहीं मिला। पौराणिक कथाओं, लोककथाओं, इतिहास और प्राचीन दुनिया की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nChapters:\n0:00 एक शिरस्त्राण में 3 पर्चियाँ\n0:12 वह पिता जो अपने बच्चों को निगल गया\n0:59 10 साल का युद्ध\n1:26 ब्रह्मांड के लिए पर्ची\n1:56 ज़्यूस ने असल में क्या जीता\n2:15 पोसाइडन ने कभी स्वीकार नहीं किया\n2:41 वह भाई जिसे सबसे बुरा हिस्सा मिला\n3:05 उसे प्लूटोन क्यों कहा गया",
+      "cues": 74,
+      "back": {
+        "title": "Zeus, Poseidon and Hades cast lots for the universe (Greek Gods, Part 1)",
+        "description": "3 brothers shook 3 slips of paper (lots) in a helmet, and whatever came to each one's share, he would rule over it forever. This is how Zeus, Poseidon and Hades divided the universe of Greek mythology among themselves, and for this reason the brother who got the worst share became the god whose name the Greeks mostly avoided taking.\n\nThe story begins with their father. Cronus had been told that one of his very own children would remove him from the throne, so whenever Rhea gave birth to a child, he would swallow it. When the 6th child was about to be born, she hid in a cave of Crete and, in place of the child, handed him a stone wrapped in cloth. That child was Zeus. He returned, forced his father to take his brothers and sisters out, and after that there was such a war of 10 years against the Titans that neither side was able to end.\n\nThe winners had a universe, but there was no agreement on who its owner was. According to Homer, they did not fight for it. They cast lots. But Poseidon never accepted the result, one part of the world was deliberately kept out of the division, and the brother who got the dead, in the end received a completely different name: Plouton, that is, the wealthy one.\n\nThis is Part 1 of our Greek Gods series. Next: their 3 sisters, whom the same father swallowed, the same brother rescued, and who got no kingdom. Subscribe to Animated Tales for more animated stories of mythology, folklore, history and the ancient world.\n\nChapters:\n0:00 3 lots in a helmet\n0:12 The father who swallowed his children\n0:59 The war of 10 years\n1:26 Lots for the universe\n1:56 What Zeus actually won\n2:15 Poseidon never accepted\n2:41 The brother who got the worst share\n3:05 Why he was called Plouton"
+      }
+    }
+  }
+}
