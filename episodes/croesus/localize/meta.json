@@ -1,0 +1,78 @@
+{
+  "source_hash": "9dd97c0269dfe052e3aa5b5936ad07bc371e8d83b9a88f037b9d282c38a80788",
+  "title_n": 1,
+  "title_en": "The Last Lydian King — The Prophecy That Destroyed Croesus Kingdom #history #oracle #prophecy #delfi",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": 2,
+  "glossary": {
+    "Croesus": {
+      "es": "Creso",
+      "pt": "Creso",
+      "hi": "क्रीसस"
+    },
+    "Lydia": {
+      "es": "Lidia",
+      "pt": "Lídia",
+      "hi": "लीडिया"
+    },
+    "Persia": {
+      "es": "Persia",
+      "pt": "Pérsia",
+      "hi": "फ़ारस"
+    },
+    "Cyrus": {
+      "es": "Ciro",
+      "pt": "Ciro",
+      "hi": "साइरस"
+    },
+    "Delphi": {
+      "es": "Delfos",
+      "pt": "Delfos",
+      "hi": "डेल्फ़ी"
+    },
+    "Halys": {
+      "es": "Halis",
+      "pt": "Hális",
+      "hi": "हैलिस"
+    },
+    "Pteria": {
+      "es": "Pteria",
+      "pt": "Ptéria",
+      "hi": "टेरिया"
+    },
+    "Sardis": {
+      "es": "Sardes",
+      "pt": "Sárdis",
+      "hi": "सार्डिस"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "El último rey de Lidia: la profecía que destruyó el reino de Creso",
+      "description": "Creso creyó que un oráculo le había prometido la victoria sobre Persia. En cambio, su decisión destruyó su propio reino.\n\nEsta es la historia de la profecía que se cumplió, pero no como Creso esperaba.\n\nCreso, rey de Lidia, tenía riqueza, poder y una pregunta peligrosa:\n\n¿Debía ir a la guerra contra Persia?\n\nAntes de atacar a Ciro el Grande, Creso consultó al famoso oráculo de Delfos. La respuesta parecía prometer justo lo que él quería oír.\n\nSi Creso cruzaba el río Halis y atacaba Persia, dijo el oráculo, un gran imperio sería destruido.\n\nCreso dio por hecho que la profecía se refería a Persia.\n\nSe equivocaba.\n\nCruzó el río, combatió contra Ciro en Pteria, se retiró a Sardes y esperaba tener tiempo para preparar la siguiente batalla. En cambio, Ciro lo siguió.\n\n14 días después, Sardes cayó.\n\nCreso fue capturado y Lidia fue destruida.\n\nSolo entonces se aclaró la profecía.\n\nEl oráculo nunca había dicho qué imperio caería.\n\nFue la propia suposición de Creso la que lo condenó.\n\nEsta es la historia de Creso, el rey inmensamente rico que creyó haber descubierto el destino de Persia, solo para descubrir que la profecía siempre había hablado de él.\n\nAnimated Tales da vida a la historia, la mitología y los relatos extraordinarios del pasado con una animación cinematográfica dibujada a mano.\n\nDesde civilizaciones antiguas y figuras legendarias hasta sucesos olvidados y viajes extraordinarios, cada video se centra en una historia apasionante, no en un libro de texto lleno de datos.\n\nCreado con ayuda de IA.\n\nChapters:\n0:00 La promesa de victoria\n0:12 El rico rey de Lidia\n0:38 La advertencia de Solón\n1:01 Los oráculos a prueba\n1:35 La pregunta que importaba\n1:55 Al otro lado del Halis\n2:17 Ciro marcha sobre Sardes\n2:38 Lo que quiso decir el oráculo",
+      "cues": 51,
+      "back": {
+        "title": "The last king of Lydia: the prophecy that destroyed the kingdom of Croesus",
+        "description": "Croesus believed that an oracle had promised him victory over Persia. Instead, his decision destroyed his own kingdom.\n\nThis is the story of the prophecy that came true, but not as Croesus expected.\n\nCroesus, king of Lydia, had wealth, power and a dangerous question:\n\nShould he go to war against Persia?\n\nBefore attacking Cyrus the Great, Croesus consulted the famous oracle of Delphi. The answer seemed to promise exactly what he wanted to hear.\n\nIf Croesus crossed the river Halys and attacked Persia, said the oracle, a great empire would be destroyed.\n\nCroesus took for granted that the prophecy referred to Persia.\n\nHe was wrong.\n\nHe crossed the river, fought against Cyrus at Pteria, withdrew to Sardis and expected to have time to prepare the next battle. Instead, Cyrus followed him.\n\n14 days later, Sardis fell.\n\nCroesus was captured and Lydia was destroyed.\n\nOnly then did the prophecy become clear.\n\nThe oracle had never said which empire would fall.\n\nIt was Croesus's own assumption that condemned him.\n\nThis is the story of Croesus, the immensely rich king who believed he had discovered the fate of Persia, only to discover that the prophecy had always spoken of him.\n\nAnimated Tales brings to life history, mythology and the extraordinary tales of the past with hand-drawn cinematic animation.\n\nFrom ancient civilizations and legendary figures to forgotten events and extraordinary journeys, each video focuses on a gripping story, not on a textbook full of facts.\n\nCreated with the help of AI.\n\nChapters:\n0:00 The promise of victory\n0:12 The rich king of Lydia\n0:38 Solon's warning\n1:01 The oracles put to the test\n1:35 The question that mattered\n1:55 On the other side of the Halys\n2:17 Cyrus marches on Sardis\n2:38 What the oracle meant"
+      }
+    },
+    "pt": {
+      "title": "O último rei da Lídia: a profecia que destruiu o reino de Creso",
+      "description": "Creso achou que um oráculo tinha lhe prometido a vitória sobre a Pérsia. Em vez disso, sua decisão destruiu o próprio reino.\n\nEsta é a história da profecia que se cumpriu, mas não do jeito que Creso esperava.\n\nCreso, rei da Lídia, tinha riqueza, poder e uma pergunta perigosa:\n\nEle deveria entrar em guerra contra a Pérsia?\n\nAntes de atacar Ciro, o Grande, Creso consultou o famoso oráculo de Delfos. A resposta parecia prometer exatamente o que ele queria ouvir.\n\nSe Creso atravessasse o rio Hális e atacasse a Pérsia, disse o oráculo, um grande império seria destruído.\n\nCreso presumiu que a profecia se referia à Pérsia.\n\nEle estava errado.\n\nAtravessou o rio, lutou contra Ciro em Ptéria, recuou para Sárdis e esperava ter tempo para preparar a próxima batalha. Em vez disso, Ciro foi atrás dele.\n\n14 dias depois, Sárdis caiu.\n\nCreso foi capturado e a Lídia foi destruída.\n\nSó então a profecia ficou clara.\n\nO oráculo nunca tinha dito qual império cairia.\n\nFoi a própria suposição de Creso que o condenou.\n\nEsta é a história de Creso, o rei imensamente rico que acreditou ter descoberto o destino da Pérsia, apenas para descobrir que a profecia era sobre ele o tempo todo.\n\nO Animated Tales dá vida à história, à mitologia e a relatos marcantes do passado com animação cinematográfica desenhada à mão.\n\nDe civilizações antigas e figuras lendárias a acontecimentos esquecidos e viagens extraordinárias, cada vídeo se concentra em uma história envolvente, não em um livro didático cheio de dados.\n\nCriado com a ajuda de IA.\n\nChapters:\n0:00 A promessa de vitória\n0:12 O rico rei da Lídia\n0:38 O aviso de Sólon\n1:01 Os oráculos à prova\n1:35 A pergunta que importava\n1:55 Do outro lado do Hális\n2:17 Ciro marcha sobre Sárdis\n2:38 O que o oráculo quis dizer",
+      "cues": 51,
+      "back": {
+        "title": "The last king of Lydia: the prophecy that destroyed the kingdom of Croesus",
+        "description": "Croesus thought that an oracle had promised him victory over Persia. Instead, his decision destroyed his own kingdom.\n\nThis is the story of the prophecy that came true, but not in the way Croesus expected.\n\nCroesus, king of Lydia, had wealth, power and a dangerous question:\n\nShould he enter into war against Persia?\n\nBefore attacking Cyrus, the Great, Croesus consulted the famous oracle of Delphi. The answer seemed to promise exactly what he wanted to hear.\n\nIf Croesus crossed the Halys river and attacked Persia, said the oracle, a great empire would be destroyed.\n\nCroesus presumed that the prophecy referred to Persia.\n\nHe was wrong.\n\nHe crossed the river, fought against Cyrus at Pteria, retreated to Sardis and expected to have time to prepare the next battle. Instead, Cyrus went after him.\n\n14 days later, Sardis fell.\n\nCroesus was captured and Lydia was destroyed.\n\nOnly then did the prophecy become clear.\n\nThe oracle had never said which empire would fall.\n\nIt was Croesus's own assumption that condemned him.\n\nThis is the story of Croesus, the immensely rich king who believed he had discovered the fate of Persia, only to discover that the prophecy was about him the whole time.\n\nAnimated Tales brings to life history, mythology and remarkable accounts from the past with hand-drawn cinematic animation.\n\nFrom ancient civilizations and legendary figures to forgotten events and extraordinary journeys, each video focuses on a compelling story, not on a textbook full of data.\n\nCreated with the help of AI.\n\nChapters:\n0:00 The promise of victory\n0:12 The rich king of Lydia\n0:38 Solon's warning\n1:01 The oracles put to the test\n1:35 The question that mattered\n1:55 On the other side of the Halys\n2:17 Cyrus marches on Sardis\n2:38 What the oracle meant"
+      }
+    },
+    "hi": {
+      "title": "लीडिया का आख़िरी राजा: वह भविष्यवाणी जिसने क्रीसस का राज्य मिटा दिया",
+      "description": "क्रीसस को लगा कि एक देववाणी ने उसे फ़ारस पर जीत का वचन दिया है। लेकिन उसके फ़ैसले ने उसका अपना ही राज्य तबाह कर दिया।\n\nयह उस भविष्यवाणी की कहानी है जो सच निकली, पर वैसे नहीं जैसे क्रीसस ने सोचा था।\n\nलीडिया के राजा क्रीसस के पास दौलत थी, ताक़त थी, और एक ख़तरनाक सवाल था:\n\nक्या उसे फ़ारस से युद्ध करना चाहिए?\n\nमहान साइरस पर हमला करने से पहले क्रीसस ने डेल्फ़ी की प्रसिद्ध देववाणी से पूछा। जवाब ठीक वही वादा करता लग रहा था जो वह सुनना चाहता था।\n\nदेववाणी ने कहा कि अगर क्रीसस हैलिस नदी पार करके फ़ारस पर हमला करेगा, तो एक महान साम्राज्य नष्ट हो जाएगा।\n\nक्रीसस ने मान लिया कि भविष्यवाणी फ़ारस के बारे में है।\n\nवह ग़लत था।\n\nउसने नदी पार की, टेरिया में साइरस से लड़ा, पीछे हटकर सार्डिस लौटा, और सोचा कि अगली लड़ाई की तैयारी का समय मिलेगा। पर साइरस उसके पीछे-पीछे आ गया।\n\n14 दिन बाद सार्डिस का पतन हो गया।\n\nक्रीसस बंदी बना लिया गया और लीडिया नष्ट हो गया।\n\nतभी भविष्यवाणी का मतलब साफ़ हुआ।\n\nदेववाणी ने कभी नहीं कहा था कि कौन सा साम्राज्य गिरेगा।\n\nक्रीसस को उसकी अपनी ही धारणा ले डूबी।\n\nयह क्रीसस की कहानी है, उस बेहद अमीर राजा की जिसे लगा कि उसने फ़ारस की क़िस्मत जान ली है, पर बाद में पता चला कि भविष्यवाणी शुरू से उसी के बारे में थी।\n\nAnimated Tales हाथ से बनी सिनेमाई एनिमेशन के ज़रिए इतिहास, पौराणिक कथाओं और अतीत की अनोखी कहानियों को जीवंत करता है।\n\nप्राचीन सभ्यताओं और महान किरदारों से लेकर भूली हुई घटनाओं और अद्भुत यात्राओं तक, हर वीडियो एक दिलचस्प कहानी पर टिका होता है, तथ्यों से भरी किसी पाठ्यपुस्तक पर नहीं।\n\nAI की सहायता से बनाया गया।\n\nChapters:\n0:00 जीत का वादा\n0:12 लीडिया का अमीर राजा\n0:38 सोलन की चेतावनी\n1:01 देववाणियों की परीक्षा\n1:35 वह सवाल जो मायने रखता था\n1:55 हैलिस के पार\n2:17 साइरस का सार्डिस पर कूच\n2:38 देववाणी का असली मतलब",
+      "cues": 51,
+      "back": {
+        "title": "The Last King of Lydia: The Prophecy That Wiped Out Croesus's Kingdom",
+        "description": "Croesus felt that an oracle had given him a promise of victory over Persia. But his decision devastated his very own kingdom.\n\nThis is the story of that prophecy which turned out true, but not the way Croesus had thought.\n\nCroesus, king of Lydia, had wealth, had power, and had a dangerous question:\n\nShould he make war on Persia?\n\nBefore attacking the great Cyrus, Croesus asked the famous oracle of Delphi. The answer seemed to be promising exactly what he wanted to hear.\n\nThe oracle said that if Croesus crosses the Halys River and attacks Persia, then a great empire will be destroyed.\n\nCroesus took it for granted that the prophecy was about Persia.\n\nHe was wrong.\n\nHe crossed the river, fought Cyrus at Pteria, retreated and returned to Sardis, and thought that he would get time to prepare for the next battle. But Cyrus came right behind him.\n\nAfter 14 days Sardis fell.\n\nCroesus was taken prisoner and Lydia was destroyed.\n\nOnly then did the meaning of the prophecy become clear.\n\nThe oracle had never said which empire would fall.\n\nCroesus was sunk by his very own assumption.\n\nThis is the story of Croesus, of that extremely rich king who felt that he had learned Persia's fate, but later it turned out that the prophecy had been about him from the start.\n\nAnimated Tales brings history, mythology and unusual stories of the past to life through hand-made cinematic animation.\n\nFrom ancient civilizations and great characters to forgotten events and amazing journeys, every video rests on an interesting story, not on some textbook full of facts.\n\nMade with the help of AI.\n\nChapters:\n0:00 The promise of victory\n0:12 The rich king of Lydia\n0:38 Solon's warning\n1:01 The test of the oracles\n1:35 The question that mattered\n1:55 Across the Halys\n2:17 Cyrus's march on Sardis\n2:38 The real meaning of the oracle"
+      }
+    }
+  }
+}
