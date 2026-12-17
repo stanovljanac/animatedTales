@@ -3,7 +3,7 @@
 Video: `final.mp4` · thumbnail: `thumb.jpg` · titlovi: `subtitles.srt` · napravljeno po `docs/publish.md`.
 
 TITLE OPTIONS:
-1. Athena, Apollo & Artemis: The Gods Who Were Never Supposed to Be Born (Greek Gods, Part 3) — names + premise
+1. The Greek Gods Born Against All Odds - Athena, Apollo & Artemis (Greek Gods, Part 3) — the live title (chosen by the owner)
 2. Zeus Swallowed One Mother, Hera Hunted the Other: Athena, Apollo & Artemis (Greek Gods, Part 3) — what stood against them
 3. Why Were Athena, Apollo and Artemis Never Supposed to Be Born? (Greek Gods, Part 3) — the premise as a question
 4. One Born From Zeus's Head, Two on a Floating Island: Athena, Apollo & Artemis (Greek Gods, Part 3) — how all three arrived

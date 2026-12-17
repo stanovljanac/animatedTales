@@ -1,0 +1,108 @@
+{
+  "source_hash": "14730dacc8ff8e9cdd42a634937b390c8d1dbd0a2b685db09d89a1a04476e159",
+  "title_n": 1,
+  "title_en": "The Greek Gods Born Against All Odds - Athena, Apollo & Artemis (Greek Gods, Part 3)",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": 2,
+  "glossary": {
+    "Greek Gods": {
+      "es": "Dioses griegos",
+      "pt": "Deuses Gregos",
+      "hi": "यूनानी देवता"
+    },
+    "Athena": {
+      "es": "Atenea",
+      "pt": "Atena",
+      "hi": "एथेना"
+    },
+    "Apollo": {
+      "es": "Apolo",
+      "pt": "Apolo",
+      "hi": "अपोलो"
+    },
+    "Artemis": {
+      "es": "Artemisa",
+      "pt": "Ártemis",
+      "hi": "आर्टेमिस"
+    },
+    "Zeus": {
+      "es": "Zeus",
+      "pt": "Zeus",
+      "hi": "ज़्यूस"
+    },
+    "Cronus": {
+      "es": "Cronos",
+      "pt": "Cronos",
+      "hi": "क्रोनस"
+    },
+    "Metis": {
+      "es": "Metis",
+      "pt": "Métis",
+      "hi": "मेटिस"
+    },
+    "Athens": {
+      "es": "Atenas",
+      "pt": "Atenas",
+      "hi": "एथेंस"
+    },
+    "Poseidon": {
+      "es": "Poseidón",
+      "pt": "Poseidon",
+      "hi": "पोसाइडन"
+    },
+    "Leto": {
+      "es": "Leto",
+      "pt": "Leto",
+      "hi": "लेटो"
+    },
+    "Hera": {
+      "es": "Hera",
+      "pt": "Hera",
+      "hi": "हेरा"
+    },
+    "Delos": {
+      "es": "Delos",
+      "pt": "Delos",
+      "hi": "डेलोस"
+    },
+    "Olympus": {
+      "es": "Olimpo",
+      "pt": "Olimpo",
+      "hi": "ओलंपस"
+    },
+    "Delphi": {
+      "es": "Delfos",
+      "pt": "Delfos",
+      "hi": "डेल्फ़ी"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "Dioses griegos nacidos contra todo: Atenea, Apolo y Artemisa (Dioses griegos, Parte 3)",
+      "description": "Zeus oyó la misma profecía que había perseguido a su padre Cronos: su esposa tendría un hijo que sería rey de dioses y hombres. Así que no esperó. Se la tragó entera, y la hija que ella esperaba salió de la propia cabeza de él.\n\nEn esta parte de nuestra serie Dioses griegos, 3 dioses que nunca debieron nacer llegan de todos modos. Atenea salta completamente armada, le gana Atenas a su tío Poseidón con un olivo y se convierte en la favorita de su padre. Leto, embarazada de los gemelos de Zeus, es perseguida por Hera por toda la tierra hasta que Delos, una roca pelada que según algunos relatos flotaba suelta en el mar, acepta acogerla.\n\n9 días de parto, un collar de oro de 9 codos de largo y un dios recién nacido que habla nada más llegar. Apolo reclama la lira, el arco y la voluntad de Zeus, y su hermana gemela Artemisa crece como cazadora en la naturaleza salvaje. Hay un hijo que nunca llega.\n\nEsta es la Parte 3 de nuestra serie Dioses griegos. A continuación: el dios al que su madre arrojó del Olimpo se casa con la diosa más hermosa y la atrapa en una red. Suscríbete a Animated Tales para ver más historias animadas de la mitología, las leyendas, la historia y el mundo antiguo.\n\nChapters:\n0:00 Zeus se traga a Metis\n0:44 Nacida de la cabeza de su padre\n1:19 Atenea contra Poseidón\n1:50 Hera persigue a Leto\n2:26 9 días de parto\n3:06 La gemela que nació primero\n3:24 El oráculo de Delfos\n3:47 La isla que prohibió nacer",
+      "cues": 76,
+      "back": {
+        "title": "Greek gods born against all odds: Athena, Apollo and Artemis (Greek Gods, Part 3)",
+        "description": "Zeus heard the same prophecy that had haunted his father Cronus: his wife would have a son who would be king of gods and men. So he did not wait. He swallowed her whole, and the daughter she was expecting came out of his own head.\n\nIn this part of our Greek Gods series, 3 gods who should never have been born arrive anyway. Athena leaps out fully armed, wins Athens from her uncle Poseidon with an olive tree and becomes her father's favourite. Leto, pregnant with the twins of Zeus, is chased by Hera across the whole earth until Delos, a bare rock that according to some accounts floated loose on the sea, agrees to take her in.\n\n9 days of labour, a gold necklace 9 cubits long and a newborn god who speaks as soon as he arrives. Apollo claims the lyre, the bow and the will of Zeus, and his twin sister Artemis grows up as a huntress in the wild nature. There is a son who never arrives.\n\nThis is Part 3 of our Greek Gods series. Coming next: the god whose mother threw him from Olympus marries the most beautiful goddess and catches her in a net. Subscribe to Animated Tales to see more animated stories from mythology, legends, history and the ancient world.\n\nChapters:\n0:00 Zeus swallows Metis\n0:44 Born from her father's head\n1:19 Athena against Poseidon\n1:50 Hera chases Leto\n2:26 9 days of labour\n3:06 The twin who was born first\n3:24 The oracle of Delphi\n3:47 The island that banned being born"
+      }
+    },
+    "pt": {
+      "title": "Deuses Gregos que nasceram contra tudo: Atena, Apolo e Ártemis (Deuses Gregos, Parte 3)",
+      "description": "Zeus ouviu a mesma profecia que havia perseguido seu pai, Cronos: sua esposa teria um filho que seria rei dos deuses e dos homens. Então ele não esperou. Engoliu-a inteira, e a filha que ela esperava saiu da cabeça dele.\n\nNesta parte da nossa série Deuses Gregos, 3 deuses que nunca deveriam ter nascido chegam assim mesmo. Atena salta para fora completamente armada, conquista Atenas do tio Poseidon com uma oliveira e se torna a favorita do pai. Leto, grávida dos gêmeos de Zeus, é caçada por Hera pela terra inteira até que Delos, uma rocha nua que segundo alguns relatos flutuava solta no mar, aceita acolhê-la.\n\n9 dias de parto, um colar de ouro de 9 côvados de comprimento e um deus recém-nascido que fala assim que chega. Apolo reivindica a lira, o arco e a vontade de Zeus, e sua irmã gêmea Ártemis cresce como caçadora na natureza selvagem. Há um filho que nunca chega.\n\nEsta é a Parte 3 da nossa série Deuses Gregos. A seguir: o deus que a própria mãe jogou do Olimpo se casa com a deusa mais bela e a apanha em uma rede. Inscreva-se no Animated Tales para ver mais histórias animadas da mitologia, das lendas, da história e do mundo antigo.\n\nChapters:\n0:00 Zeus engole Métis\n0:44 Nascida da cabeça do pai\n1:19 Atena contra Poseidon\n1:50 Hera persegue Leto\n2:26 9 dias de parto\n3:06 A gêmea que nasceu primeiro\n3:24 O oráculo de Delfos\n3:47 A ilha que proibiu nascimentos",
+      "cues": 76,
+      "back": {
+        "title": "Greek Gods who were born against all odds: Athena, Apollo and Artemis (Greek Gods, Part 3)",
+        "description": "Zeus heard the same prophecy that had haunted his father, Cronus: his wife would have a son who would be king of the gods and of men. So he did not wait. He swallowed her whole, and the daughter she was expecting came out of his head.\n\nIn this part of our Greek Gods series, 3 gods who should never have been born arrive all the same. Athena leaps out fully armed, wins Athens from her uncle Poseidon with an olive tree and becomes her father's favourite. Leto, pregnant with Zeus's twins, is hunted by Hera across the whole earth until Delos, a bare rock that according to some accounts floated loose on the sea, agrees to take her in.\n\n9 days of labour, a golden necklace 9 cubits long and a newborn god who speaks as soon as he arrives. Apollo claims the lyre, the bow and the will of Zeus, and his twin sister Artemis grows up as a huntress in the wild. There is a son who never arrives.\n\nThis is Part 3 of our Greek Gods series. Next: the god whom his own mother threw from Olympus marries the most beautiful goddess and catches her in a net. Subscribe to Animated Tales to see more animated stories of mythology, legends, history and the ancient world.\n\nChapters:\n0:00 Zeus swallows Metis\n0:44 Born from her father's head\n1:19 Athena against Poseidon\n1:50 Hera chases Leto\n2:26 9 days of labour\n3:06 The twin who was born first\n3:24 The oracle of Delphi\n3:47 The island that banned births"
+      }
+    },
+    "hi": {
+      "title": "हर रुकावट के बावजूद जन्मे यूनानी देवता: एथेना, अपोलो और आर्टेमिस (यूनानी देवता, भाग 3)",
+      "description": "ज़्यूस ने वही भविष्यवाणी सुनी जिसने उसके पिता क्रोनस को सताया था: उसकी पत्नी एक ऐसे बेटे को जन्म देगी जो देवताओं और मनुष्यों का राजा बनेगा। इसलिए उसने इंतज़ार नहीं किया। उसने उसे पूरा निगल लिया, और जो बेटी उसकी कोख में थी, वह ज़्यूस के अपने सिर से बाहर निकली।\n\nहमारी यूनानी देवता शृंखला के इस भाग में, 3 देवता जिन्हें कभी जन्म ही नहीं लेना था, फिर भी आ जाते हैं। एथेना पूरे हथियारों के साथ उछलकर बाहर आती है, जैतून के एक पेड़ से अपने चाचा पोसाइडन से एथेंस जीत लेती है, और अपने पिता की सबसे चहेती बन जाती है। ज़्यूस के जुड़वाँ बच्चों को गर्भ में लिए लेटो को हेरा धरती भर में खदेड़ती है, जब तक कि डेलोस, एक नंगी चट्टान जो कुछ कथाओं के अनुसार समुद्र पर खुली तैरती थी, उसे शरण देने को राज़ी नहीं हो जाती।\n\n9 दिन की प्रसव पीड़ा, 9 हाथ लंबा सोने का एक हार, और एक नवजात देवता जो पैदा होते ही बोलने लगता है। अपोलो वीणा, धनुष और ज़्यूस की इच्छा पर अपना हक़ जताता है, और उसकी जुड़वाँ बहन आर्टेमिस जंगल में एक शिकारी बनकर बड़ी होती है। एक संतान कभी आती ही नहीं।\n\nयह हमारी यूनानी देवता शृंखला का भाग 3 है। आगे: वह देवता जिसे उसकी माँ ने ओलंपस से नीचे फेंक दिया था, सबसे सुंदर देवी से विवाह करता है, और उसे एक जाल में पकड़ लेता है। पौराणिक कथाओं, लोककथाओं, इतिहास और प्राचीन दुनिया की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nChapters:\n0:00 ज़्यूस ने मेटिस को निगला\n0:44 पिता के सिर से जन्म\n1:19 एथेना बनाम पोसाइडन\n1:50 हेरा लेटो के पीछे पड़ती है\n2:26 9 दिन की प्रसव पीड़ा\n3:06 वह जुड़वाँ जो पहले आई\n3:24 डेल्फ़ी की देववाणी\n3:47 वह द्वीप जिसने जन्म पर रोक लगा दी",
+      "cues": 76,
+      "back": {
+        "title": "Greek gods born despite every obstacle: Athena, Apollo and Artemis (Greek Gods, Part 3)",
+        "description": "Zeus heard the same prophecy that had tormented his father Cronus: his wife would give birth to a son who would become king of gods and humans. So he did not wait. He swallowed her whole, and the daughter who was in her womb came out of Zeus's own head.\n\nIn this part of our Greek Gods series, 3 gods who were never supposed to take birth at all arrive anyway. Athena leaps out fully armed, wins Athens from her uncle Poseidon with an olive tree, and becomes her father's most favourite. Hera chases Leto, carrying Zeus's twin children in her womb, all over the earth, until Delos, a bare rock which according to some tales floated freely on the sea, agrees to give her shelter.\n\n9 days of labour pain, a necklace of gold 9 cubits long, and a newborn god who starts speaking as soon as he is born. Apollo claims his right over the lyre, the bow and the will of Zeus, and his twin sister Artemis grows up in the forest as a huntress. One child never comes at all.\n\nThis is Part 3 of our Greek Gods series. Next: the god whom his mother had thrown down from Olympus marries the most beautiful goddess, and catches her in a net. Subscribe to Animated Tales for more animated stories of mythology, folklore, history and the ancient world.\n\nChapters:\n0:00 Zeus swallowed Metis\n0:44 Birth from the father's head\n1:19 Athena versus Poseidon\n1:50 Hera goes after Leto\n2:26 9 days of labour pain\n3:06 The twin who came first\n3:24 The oracle of Delphi\n3:47 The island that banned birth"
+      }
+    }
+  }
+}
