@@ -1,0 +1,93 @@
+{
+  "source_hash": "7e133a4d9650f214df0d9eb51acc7b42f0aea821af818f4c547d04504b2368a8",
+  "title_n": 5,
+  "title_en": "Hera, Demeter or Hestia: Which Goddess Held the Real Power? (Greek Gods, Part 2)",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": 2,
+  "glossary": {
+    "Greek Gods": {
+      "es": "Dioses griegos",
+      "pt": "Deuses Gregos",
+      "hi": "यूनानी देवता"
+    },
+    "Hera": {
+      "es": "Hera",
+      "pt": "Hera",
+      "hi": "हेरा"
+    },
+    "Demeter": {
+      "es": "Deméter",
+      "pt": "Deméter",
+      "hi": "डेमेटर"
+    },
+    "Hestia": {
+      "es": "Hestia",
+      "pt": "Héstia",
+      "hi": "हेस्टिया"
+    },
+    "Zeus": {
+      "es": "Zeus",
+      "pt": "Zeus",
+      "hi": "ज़्यूस"
+    },
+    "Poseidon": {
+      "es": "Poseidón",
+      "pt": "Poseidon",
+      "hi": "पोसाइडन"
+    },
+    "Hades": {
+      "es": "Hades",
+      "pt": "Hades",
+      "hi": "हेडीज़"
+    },
+    "Cronus": {
+      "es": "Cronos",
+      "pt": "Cronos",
+      "hi": "क्रोनस"
+    },
+    "Persephone": {
+      "es": "Perséfone",
+      "pt": "Perséfone",
+      "hi": "पर्सेफ़ोनी"
+    },
+    "Apollo": {
+      "es": "Apolo",
+      "pt": "Apolo",
+      "hi": "अपोलो"
+    },
+    "Olympia": {
+      "es": "Olimpia",
+      "pt": "Olímpia",
+      "hi": "ओलंपिया"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "Hera, Deméter o Hestia: ¿qué diosa tenía el verdadero poder? (Dioses griegos, Parte 2)",
+      "description": "3 hermanos echaron suertes por el universo. A sus 3 hermanas nunca les dieron una, y aun así una de ellas detuvo el grano durante un año entero hasta que el rey del cielo cedió.\n\nHera, Deméter y Hestia fueron tragadas por su padre Cronos y Zeus las hizo volver a salir, igual que a sus hermanos. Pero cuando Zeus, Poseidón y Hades se repartieron el cielo, el mar y los muertos, las hermanas no recibieron ningún reino. En la mitología griega recibieron algo más pequeño y más cercano al hogar: un matrimonio, una cosecha y un fuego en el centro de la casa.\n\nHera se convirtió en reina de los dioses, casada con el marido menos fiel del mito griego, y aun así su templo en Olimpia llevaba en pie más de un siglo antes que el de él. Deméter, cuya hija Perséfone fue arrastrada a la tierra de los muertos, encontró la forma de defenderse sin tener un reino propio. Y Hestia, a quien Poseidón y Apolo pidieron en matrimonio, juró no casarse jamás.\n\nEsta es la Parte 2 de nuestra serie Dioses griegos. A continuación: 3 dioses que nunca debieron nacer, uno de ellos salido directamente de la cabeza de su padre. Suscríbete a Animated Tales para ver más historias animadas de la mitología, las leyendas, la historia y el mundo antiguo.\n\nChapters:\n0:00 Fuera del sorteo\n0:47 Hera se casa con el ganador\n1:14 Niña, esposa y viuda\n1:40 El rapto de Perséfone\n2:16 El año en que nada creció\n2:48 1 semilla de granada\n3:14 La diosa que se quedó en casa\n3:56 Los lugares donde vive la gente",
+      "cues": 75,
+      "back": {
+        "title": "Hera, Demeter or Hestia: which goddess had the real power? (Greek Gods, Part 2)",
+        "description": "3 brothers cast lots for the universe. Their 3 sisters were never given one, and even so one of them stopped the grain for a whole year until the king of the sky gave in.\n\nHera, Demeter and Hestia were swallowed by their father Cronus and Zeus made them come out again, the same as their brothers. But when Zeus, Poseidon and Hades divided up the sky, the sea and the dead, the sisters received no kingdom. In Greek mythology they received something smaller and closer to the home: a marriage, a harvest and a fire in the center of the house.\n\nHera became queen of the gods, married to the least faithful husband in Greek myth, and even so her temple at Olympia had been standing for more than a century before his. Demeter, whose daughter Persephone was dragged to the land of the dead, found the way to defend herself without having a kingdom of her own. And Hestia, whom Poseidon and Apollo asked for in marriage, swore never to marry.\n\nThis is Part 2 of our Greek Gods series. Next: 3 gods who should never have been born, one of them come directly out of the head of his or her father. Subscribe to Animated Tales to see more animated stories of mythology, legends, history and the ancient world.\n\nChapters:\n0:00 Outside the draw\n0:47 Hera marries the winner\n1:14 Girl, wife and widow\n1:40 The abduction of Persephone\n2:16 The year in which nothing grew\n2:48 1 pomegranate seed\n3:14 The goddess who stayed at home\n3:56 The places where people live"
+      }
+    },
+    "pt": {
+      "title": "Hera, Deméter ou Héstia: qual deusa tinha o poder de verdade? (Deuses Gregos, Parte 2)",
+      "description": "3 irmãos tiraram a sorte pelo universo. As 3 irmãs deles nunca receberam uma parte no sorteio, e mesmo assim uma delas fez o grão parar de crescer por um ano inteiro até o rei do céu ceder.\n\nHera, Deméter e Héstia foram engolidas pelo pai, Cronos, e Zeus as trouxe de volta, assim como os irmãos. Mas quando Zeus, Poseidon e Hades dividiram o céu, o mar e os mortos, as irmãs não ganharam reino nenhum. Na mitologia grega, elas ganharam algo menor e mais perto de casa: um casamento, uma colheita e um fogo no meio da casa.\n\nHera se tornou rainha dos deuses, casada com o marido menos fiel do mito grego, e mesmo assim o templo dela em Olímpia já estava de pé mais de um século antes do dele. Deméter, cuja filha Perséfone foi levada para a terra dos mortos, achou um jeito de reagir sem ter um reino próprio. E Héstia, pedida em casamento por Poseidon e Apolo, jurou nunca se casar.\n\nEsta é a Parte 2 da nossa série Deuses Gregos. A seguir: 3 deuses que nunca deveriam ter nascido, um deles saído direto da cabeça do pai. Inscreva-se no Animated Tales para ver mais histórias animadas da mitologia, das lendas, da história e do mundo antigo.\n\nChapters:\n0:00 De fora do sorteio\n0:47 Hera se casa com o vencedor\n1:14 Menina, esposa e viúva\n1:40 O rapto de Perséfone\n2:16 O ano em que nada cresceu\n2:48 1 semente de romã\n3:14 A deusa que ficou em casa\n3:56 Os lugares onde as pessoas vivem",
+      "cues": 75,
+      "back": {
+        "title": "Hera, Demeter or Hestia: which goddess had the real power? (Greek Gods, Part 2)",
+        "description": "3 brothers drew lots for the universe. Their 3 sisters never received a share in the draw, and even so one of them made the grain stop growing for a whole year until the king of the sky gave in.\n\nHera, Demeter and Hestia were swallowed by their father, Cronus, and Zeus brought them back, as well as the brothers. But when Zeus, Poseidon and Hades divided the sky, the sea and the dead, the sisters did not get any kingdom. In Greek mythology, they got something smaller and closer to home: a marriage, a harvest and a fire in the middle of the house.\n\nHera became queen of the gods, married to the least faithful husband of Greek myth, and even so her temple at Olympia was already standing more than a century before his. Demeter, whose daughter Persephone was taken to the land of the dead, found a way to react without having a kingdom of her own. And Hestia, asked in marriage by Poseidon and Apollo, swore never to marry.\n\nThis is Part 2 of our Greek Gods series. Next: 3 gods who should never have been born, one of them come straight out of the father's head. Subscribe to Animated Tales to see more animated stories from mythology, legends, history and the ancient world.\n\nChapters:\n0:00 Left out of the draw\n0:47 Hera marries the winner\n1:14 Girl, wife and widow\n1:40 The abduction of Persephone\n2:16 The year in which nothing grew\n2:48 1 pomegranate seed\n3:14 The goddess who stayed home\n3:56 The places where people live"
+      }
+    },
+    "hi": {
+      "title": "हेरा, डेमेटर या हेस्टिया: असली ताक़त किस देवी के पास थी? (यूनानी देवता, भाग 2)",
+      "description": "3 भाइयों ने ब्रह्मांड के लिए पर्ची डाली। उनकी 3 बहनों के नाम की कभी कोई पर्ची डाली ही नहीं गई, फिर भी उनमें से एक ने पूरे एक साल तक अनाज उगना रोक दिया, जब तक आकाश का राजा झुक नहीं गया।\n\nहेरा, डेमेटर और हेस्टिया को उनके पिता क्रोनस ने निगल लिया था और ज़्यूस ने उन्हें वापस बाहर निकलवाया, बिल्कुल उनके भाइयों की तरह। लेकिन जब ज़्यूस, पोसाइडन और हेडीज़ ने आकाश, समुद्र और मृतकों को आपस में बाँटा, तो बहनों को कोई राज्य नहीं मिला। यूनानी पौराणिक कथाओं में उन्हें कुछ छोटा और घर के ज़्यादा क़रीब मिला: एक विवाह, एक फ़सल और घर के बीच जलती एक आग।\n\nहेरा देवताओं की रानी बनी, जिसका विवाह यूनानी कथाओं के सबसे बेवफ़ा पति से हुआ, फिर भी ओलंपिया में उसका मंदिर उसके पति के मंदिर से एक सदी से भी ज़्यादा पहले से खड़ा था। डेमेटर, जिसकी बेटी पर्सेफ़ोनी को मृतकों की दुनिया में ले जाया गया, उसने अपना कोई राज्य न होते हुए भी पलटकर लड़ने का तरीक़ा ढूँढ़ लिया। और हेस्टिया, जिसका हाथ पोसाइडन और अपोलो ने माँगा था, उसने कभी विवाह न करने की क़सम खाई।\n\nयह हमारी यूनानी देवता शृंखला का भाग 2 है। आगे: 3 देवता जिन्हें कभी जन्म ही नहीं लेना था, उनमें से एक सीधे अपने पिता के सिर से निकली। पौराणिक कथाओं, लोककथाओं, इतिहास और प्राचीन दुनिया की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nChapters:\n0:00 बँटवारे से बाहर\n0:47 हेरा की विजेता से शादी\n1:14 कन्या, पत्नी और विधवा\n1:40 पर्सेफ़ोनी का अपहरण\n2:16 वह साल जब कुछ नहीं उगा\n2:48 अनार का 1 दाना\n3:14 वह देवी जो घर पर रही\n3:56 वे जगहें जहाँ लोग रहते हैं",
+      "cues": 75,
+      "back": {
+        "title": "Hera, Demeter or Hestia: Which goddess had the real power? (Greek Gods, Part 2)",
+        "description": "3 brothers cast slips for the universe. No slip was ever cast for their 3 sisters, yet one of them stopped the grain from growing for a whole year, until the king of the sky bowed.\n\nHera, Demeter and Hestia had been swallowed by their father Cronus, and Zeus had them brought back out, just like their brothers. But when Zeus, Poseidon and Hades divided the sky, the sea and the dead among themselves, the sisters got no kingdom. In Greek mythology they got something smaller and closer to home: a marriage, a harvest and a fire burning in the middle of the house.\n\nHera became queen of the gods, married to the most unfaithful husband in Greek stories, yet at Olympia her temple had been standing for more than a century before her husband's temple. Demeter, whose daughter Persephone was taken to the world of the dead, found a way to fight back despite having no kingdom of her own. And Hestia, whose hand Poseidon and Apollo had asked for, swore never to marry.\n\nThis is Part 2 of our Greek Gods series. Next: 3 gods who were never meant to be born at all, one of them came straight out of his own father's head. For more animated stories of mythology, folklore, history and the ancient world, subscribe to Animated Tales.\n\nChapters:\n0:00 Left out of the division\n0:47 Hera's marriage to the winner\n1:14 Maiden, wife and widow\n1:40 The abduction of Persephone\n2:16 The year nothing grew\n2:48 1 pomegranate seed\n3:14 The goddess who stayed at home\n3:56 The places where people live"
+      }
+    }
+  }
+}

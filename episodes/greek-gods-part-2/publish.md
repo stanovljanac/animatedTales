@@ -7,7 +7,7 @@ TITLE OPTIONS:
 2. Three Brothers Drew Lots for the Universe. Their Sisters Never Got One (Greek Gods, Part 2) — left out of the draw
 3. Why the Greeks Never Treated Hera as the Loser (Greek Gods, Part 2) — the contradiction
 4. She Turned Down Poseidon and Apollo, and Got Every Home Instead (Greek Gods, Part 2) — Hestia's surprise
-5. Marriage, Harvest or Hearth: Which Goddess Held the Real Power? (Greek Gods, Part 2) — the open question
+5. Hera, Demeter or Hestia: Which Goddess Held the Real Power? (Greek Gods, Part 2) — the live title (chosen by the owner)
 
 DESCRIPTION:
 Three brothers drew lots for the universe. Their three sisters were never given one, and yet one of them stopped the grain for a whole year until the king of the sky gave in.
