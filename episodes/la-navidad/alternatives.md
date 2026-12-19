@@ -45,7 +45,7 @@ swaying slightly on its own.* Animacija: prorezi opisuju samo krmanoša koji odl
 
 ## Shot 30 — top i okršaj
 
-**Plan A (aktivan).** Top ispaljen, dim preko peska; dva reda naoružanih mornara jure jedan na drugog.
+**Plan A (aktivan, prepisan 18. dec 2026).** Slika je početni frejm: top napunjen u donjem desnom uglu, cev ka olupini levo, artiljerac prinosi fitilj; dva tima po šest ljudi stoje licem u lice (levo crvene kape, mačevi i drveni štitovi; desno čelični šlemovi i duge štuke). Animacija: pucanj, đule pogađa trup, pa timovi jure jedan na drugog.
 
 **Plan B.** Zamenjeno u slici i animaciji: nema juriša ni sudara.
 

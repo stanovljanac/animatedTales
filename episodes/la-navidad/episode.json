@@ -7,6 +7,7 @@
   "final_file": null,
   "endcard_file": "shots/shot58.jpeg",
   "intro_file": null,
+  "freeze_split": ["14"],
   "intro_volume": 0.2,
   "protagonists": [
     "Columbus",

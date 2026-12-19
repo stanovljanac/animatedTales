@@ -899,6 +899,11 @@ export class Flow {
     let created = false;
     for (let attempt = 1; attempt <= 4 && !created; attempt += 1) {
       // Prvi klik posle učitavanja ume da propadne (dugme još nema handler), pa se proverava.
+      // Od 20. dec 2026 početna strana se otvara na kartici „Quick Flows", a „New project" je pod „Projects".
+      if (!await this.find({ selector: 'button', label: 'New project' })) {
+        const tab = await this.find({ selector: 'button,[role=tab],[role=radio]', label: 'Projects' });
+        if (tab) { await this.page.click(tab.x, tab.y); await sleep(800); }
+      }
       await this.clickSpec({ selector: 'button', label: 'New project' }, 'dugme New project', 30_000);
       created = await this.page.waitFor(() => /^\/project\/[0-9a-f-]{36}\/?$/i.test(location.pathname),
         { timeout: 8000, what: 'nov projekat' }).catch(() => false);

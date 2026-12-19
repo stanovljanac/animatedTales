@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  Flow,
   batchPayloads, deepHas, editUrl, extFor, imageBase, imageName, loadState, main, normalizeProjectUrl,
   parseArgs, parseGenerated, planShots, projectNameFor, promptHash, recordBatch, recordFailure,
   parseThumbnails, renderIndex, renderThumbIndex, requestHasPrompt, saveState, stateFile, summaryOf,
@@ -715,4 +716,25 @@ test('sameFile: bajt-za-bajt isti fajl druge slike je duplikat; različit ili ne
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('createProject: kad „New project" nije na strani, prvo otvara karticu „Projects"', async () => {
+  const clicked = [];
+  let tab = false;
+  const flow = Object.create(Flow.prototype);
+  flow.find = async (spec) => {
+    if (spec.label === 'Projects') return { x: 1, y: 1 };
+    return tab ? { x: 2, y: 2 } : null;
+  };
+  flow.clickSpec = async () => { assert.ok(tab, 'New project pre kartice Projects'); clicked.push('new'); };
+  flow.page = {
+    navigate: async () => {},
+    waitFor: async () => true,
+    click: async () => { tab = true; clicked.push('tab'); },
+    url: async () => 'https://flow.google.com/project/00000000-0000-0000-0000-000000000000',
+  };
+  flow.waitGrid = async () => {};
+  flow.renameProject = async () => {};
+  await flow.createProject('X');
+  assert.deepEqual(clicked, ['tab', 'new']);
 });
