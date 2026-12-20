@@ -133,3 +133,12 @@ Posle pregleda 16 slika (20. dec 2026; svi natpisi su tačni): **`thumb1B-1`** (
 **`thumb4B-4`** (naslov 4). Tri udice (olupina, izgubljena tvrđava, „sreća") i tri palete (zlatni sat, vatra, ljubičasta zora).
 
 - **1B-2, 1B-4:** toranj izgleda zidan od kamena; tvrđava je bila od brodskih dasaka. Isto za 2B-2.
+
+## Izmene kadrova (20. dec 2026, na zahtev)
+
+Natpis dodat u Flow-u preko „Edit" na postojećoj slici, pa ovi nemaju ```text prompt i nisu u `flow/thumbnails.html`.
+
+| Fajl u `flow/` | Izvor | Natpis | Uz naslov |
+|---|---|---|---|
+| `thumb5B-1.jpeg` | `shot08-2` | CHRISTMAS EVE / SHIPWRECK | 1 |
+| `thumb6B-1.jpeg` | `shot38-2` | 17 SHIPS CAME BACK / NO ONE ANSWERED | 3 |
