@@ -18,7 +18,7 @@ import {
   inlineHtml, bodyHtml, bodyText, parseFeed, matchEpisode, videoIdFrom, watchUrl, parseArgs,
   checkEpisode, loadEpisode, isPending,
   SWEEP_LOG_MAX_BYTES, stamp, nextMonday2100, sweepCommand, launcherVbs, sweepTaskXml,
-  utf16leFile, stampedSweep,
+  utf16leFile, stampedSweep, localThumbnail,
 } from '../tools/medium.mjs';
 
 // ---------------------------------------------------------------- gradivo
@@ -321,6 +321,19 @@ test('videoIdFrom i watchUrl', () => {
 });
 
 // ---------------------------------------------------------------- CLI i profil
+
+test('--thumb: slika sa diska umesto one sa YouTube-a, samo JPEG', (t) => {
+  assert.equal(parseArgs(['episodes/x', '--post', '--thumb', 'a/b.jpg']).thumb, 'a/b.jpg');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'medium-thumb-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const jpg = path.join(dir, 'thumb5.jpg');
+  fs.writeFileSync(jpg, Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]));
+  const got = localThumbnail(jpg);
+  assert.deepEqual([got.name, got.buf.length], ['thumb5.jpg', 7]);
+  fs.writeFileSync(path.join(dir, 'a.png'), 'x');
+  assert.throws(() => localThumbnail(path.join(dir, 'a.png')), /JPEG/);
+  assert.throws(() => localThumbnail(path.join(dir, 'nema.jpg')), /nema fajla/);
+});
 
 test('parseArgs', () => {
   assert.equal(parseArgs(['episodes/x']).action, 'check', 'folder bez akcije = provera');

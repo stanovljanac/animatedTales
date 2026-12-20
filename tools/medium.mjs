@@ -450,6 +450,17 @@ export async function fetchThumbnail(id) {
   throw new Error(`thumbnail videa ${id} nije dostupan na i.ytimg.com`);
 }
 
+/**
+ * Slika sa diska umesto one sa YouTube-a (`--thumb`; vlasnik bira kadar bez natpisa, 15. 12. 2026).
+ * Samo JPEG: uploadThumbnail lepi bajtove kao image/jpeg.
+ */
+export function localThumbnail(file) {
+  if (!fs.existsSync(file)) throw new Error(`--thumb: nema fajla ${file}`);
+  const buf = fs.readFileSync(file);
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) throw new Error(`--thumb: ${file} nije JPEG`);
+  return { buf, name: path.basename(file) };
+}
+
 // ------------------------------------------------------------------ epizoda: ulaz i stanje
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -1095,7 +1106,7 @@ export async function writeProfile(m) {
 
 const USAGE = `upotreba:
   node tools/medium.mjs episodes/<slug> --check           provera medium.md
-  node tools/medium.mjs episodes/<slug> --post [--video ID|URL] [--draft] [--force]
+  node tools/medium.mjs episodes/<slug> --post [--video ID|URL] [--thumb slika.jpg] [--draft] [--force]
   node tools/medium.mjs episodes/<slug> --watch [--every 10]   (minuta)
   node tools/medium.mjs --sweep [--draft]                 svi neobjavljeni, jedan prolaz
   node tools/medium.mjs --login | --status | --profile
@@ -1107,7 +1118,7 @@ const USAGE = `upotreba:
   --port N  port Chrome-a alata (podrazumevano ${DEFAULT_PORT})`;
 
 export function parseArgs(argv) {
-  const out = { dir: null, action: null, draft: false, force: false, every: 10, video: null, port: DEFAULT_PORT, url: null };
+  const out = { dir: null, action: null, draft: false, force: false, every: 10, video: null, thumb: null, port: DEFAULT_PORT, url: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     switch (a) {
@@ -1118,6 +1129,7 @@ export function parseArgs(argv) {
       case '--draft': out.draft = true; break;
       case '--force': out.force = true; break;
       case '--video': out.video = argv[++i]; break;
+      case '--thumb': out.thumb = argv[++i]; break;
       case '--every': out.every = Number(argv[++i]); break;
       case '--port': out.port = Number(argv[++i]); break;
       case '-h': case '--help': out.action = 'help'; break;
@@ -1183,7 +1195,7 @@ async function postEpisode(args, ep, feed) {
 
   const parsed = parseMedium(ep.mediumText);
   const videoUrl = watchUrl(id);
-  const thumb = await fetchThumbnail(id);
+  const thumb = args.thumb ? localThumbnail(args.thumb) : await fetchThumbnail(id);
   log(`  thumbnail: ${thumb.name} (${Math.round(thumb.buf.length / 1024)} KB)`);
 
   const shotDir = path.join(ep.dir, 'medium');
