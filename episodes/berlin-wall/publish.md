@@ -5,11 +5,11 @@ Video: `final.mp4` (13:17, narracija 13:15) · titlovi: `subtitles.srt` · thumb
 Glavni lik u `episode.json` je **Berlinski zid**. Pitanje s početka („how does a city get cut in half in a single night … how does a border like that end by mistake?") i završetak („It began as a line on a sheet of paper, and it ended with another sheet of paper") su o zidu, ne o jednom čoveku: Jäger, Ulbricht, Siekmann, Fechter, Sendsitzky i Schabowski nose pojedine delove. Svih pet naslova imenuje zid.
 
 TITLE OPTIONS:
-1. The Berlin Wall Went Up in One Night and Came Down by Mistake — the whole arc
-2. Drawn on One Sheet of Paper, Opened by Another: The Berlin Wall — the two papers
-3. "No One Has the Intention of Building a Wall": How the Berlin Wall Rose and Fell — the famous sentence
-4. Why Was the Berlin Wall Built Overnight, and How Did a Press Conference Open It? — the double question
-5. Barbed Wire at Night, 28 Years of Guards, One Wrong Word: The Berlin Wall — the story in three images
+1. The Berlin Wall, the Cold War and Life in Divided Germany (1944–1990) — the whole period, owner's choice
+2. Berlin Wall Rise and Fall: Why Was It Built Overnight and Opened by a Press Conference? — the double question
+3. The Berlin Wall: Barbed Wire at Night, 28 Years of Guards and Borders, One Divided Nation — the story in three images
+4. The Berlin Wall Went Up in One Night and Came Down by Mistake — the whole arc
+5. Drawn on One Sheet of Paper, Opened by Another: The Berlin Wall — the two papers
 
 DESCRIPTION:
 On the evening of November 9, 1989, a border officer named Harald Jäger was eating dinner when a man on television opened the Berlin Wall. Nobody had told the guards. Twenty-eight years earlier, when the wall went up, Jäger had cheered.

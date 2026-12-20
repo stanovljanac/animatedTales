@@ -1,0 +1,93 @@
+{
+  "source_hash": "7e6cf6baa54b16eef849e046660e2f4e80d5446c43e2bc444ed83ed381983913",
+  "title_n": 1,
+  "title_en": "The Berlin Wall, the Cold War and Life in Divided Germany (1944–1990)",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": 2,
+  "glossary": {
+    "Berlin Wall": {
+      "es": "Muro de Berlín",
+      "pt": "Muro de Berlim",
+      "hi": "बर्लिन की दीवार"
+    },
+    "Berlin": {
+      "es": "Berlín",
+      "pt": "Berlim",
+      "hi": "बर्लिन"
+    },
+    "Germany": {
+      "es": "Alemania",
+      "pt": "Alemanha",
+      "hi": "जर्मनी"
+    },
+    "Cold War": {
+      "es": "Guerra Fría",
+      "pt": "Guerra Fria",
+      "hi": "शीत युद्ध"
+    },
+    "Harald Jäger": {
+      "es": "Harald Jäger",
+      "pt": "Harald Jäger",
+      "hi": "हेराल्ड येगर"
+    },
+    "Jäger": {
+      "es": "Jäger",
+      "pt": "Jäger",
+      "hi": "येगर"
+    },
+    "Checkpoint Charlie": {
+      "es": "Checkpoint Charlie",
+      "pt": "Checkpoint Charlie",
+      "hi": "चेकपॉइंट चार्ली"
+    },
+    "Peter Fechter": {
+      "es": "Peter Fechter",
+      "pt": "Peter Fechter",
+      "hi": "पीटर फ़ेक्टर"
+    },
+    "KGB": {
+      "es": "KGB",
+      "pt": "KGB",
+      "hi": "केजीबी"
+    },
+    "Bernauer Strasse": {
+      "es": "Bernauer Strasse",
+      "pt": "Bernauer Strasse",
+      "hi": "बर्नाउअर श्ट्रासे"
+    },
+    "Bornholmer Strasse": {
+      "es": "Bornholmer Strasse",
+      "pt": "Bornholmer Strasse",
+      "hi": "बोर्नहोल्मर श्ट्रासे"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "El Muro de Berlín, la Guerra Fría y la vida en la Alemania dividida (1944–1990)",
+      "description": "La noche del 9 de noviembre de 1989, un oficial de fronteras llamado Harald Jäger estaba cenando cuando un hombre en la televisión abrió el Muro de Berlín. Nadie había avisado a los guardias. Veintiocho años antes, cuando se levantó el muro, Jäger lo había celebrado.\n\nEsta es la historia del Muro de Berlín, desde su primera línea sobre el papel hasta la noche en que se abrió: los distritos de la ciudad que tres aliados se repartieron en 1944, la noche de agosto de 1961 en que el alambre de púas siguió esa línea por las calles, y los años en que Berlín y Alemania vivieron partidas en dos. Pasa por los tanques en Checkpoint Charlie, por Peter Fechter, por un túnel de espionaje que el KGB conocía y por un barquero que leía cada día el mismo chiste sobre la luna.\n\n¿Cómo sabían los hombres del alambre exactamente dónde ponerlo? ¿Qué hizo Occidente aquella noche? ¿Y cómo se abre una frontera vigilada por un papel leído un día antes de tiempo?\n\nSuscríbete a Animated Tales para ver más historias animadas de la historia, la mitología, las leyendas y las personas que las vivieron.\n\nChapters:\n0:00 La cena del 9 de noviembre de 1989\n0:39 Una línea sobre el papel\n1:44 Un país con una fuga\n2:49 Una noche de agosto de 1961\n3:44 ¿Qué hizo Occidente?\n4:22 Bernauer Strasse\n5:15 Tanques en Checkpoint Charlie\n6:23 Cómo funcionaba el Muro de Berlín\n7:41 El túnel que el KGB conocía\n8:33 Un equipo, dos equipos\n9:27 1989: la fuga se abre de nuevo\n10:31 Una hoja de papel, un día antes\n11:17 La noche en Bornholmer Strasse\n12:20 De nuevo un solo país",
+      "cues": 218,
+      "back": {
+        "title": "The Berlin Wall, the Cold War and life in divided Germany (1944–1990)",
+        "description": "On the night of November 9, 1989, a border officer named Harald Jäger was having dinner when a man on television opened the Berlin Wall. Nobody had warned the guards. Twenty-eight years earlier, when the wall was raised, Jäger had celebrated it.\n\nThis is the story of the Berlin Wall, from its first line on paper to the night it was opened: the city districts that three allies shared out among themselves in 1944, the August night in 1961 when the barbed wire followed that line through the streets, and the years in which Berlin and Germany lived split in two. It goes through the tanks at Checkpoint Charlie, Peter Fechter, a spy tunnel that the KGB knew about, and a boatman who read the same joke about the moon every day.\n\nHow did the men with the wire know exactly where to put it? What did the West do that night? And how is a guarded border opened by a paper read one day ahead of time?\n\nSubscribe to Animated Tales to see more animated stories of history, mythology, legends and the people who lived them.\n\nChapters:\n0:00 The dinner of November 9, 1989\n0:39 A line on paper\n1:44 A country with a leak\n2:49 A night in August 1961\n3:44 What did the West do?\n4:22 Bernauer Strasse\n5:15 Tanks at Checkpoint Charlie\n6:23 How the Berlin Wall worked\n7:41 The tunnel that the KGB knew about\n8:33 One team, two teams\n9:27 1989: the leak opens again\n10:31 A sheet of paper, one day early\n11:17 The night at Bornholmer Strasse\n12:20 One single country again"
+      }
+    },
+    "pt": {
+      "title": "O Muro de Berlim, a Guerra Fria e a vida na Alemanha dividida (1944–1990)",
+      "description": "Na noite de 9 de novembro de 1989, um oficial de fronteira chamado Harald Jäger estava jantando quando um homem na televisão abriu o Muro de Berlim. Ninguém tinha avisado os guardas. Vinte e oito anos antes, quando o muro foi erguido, Jäger havia comemorado.\n\nEsta é a história do Muro de Berlim, da sua primeira linha no papel até a noite em que se abriu: os distritos da cidade que três aliados dividiram entre si em 1944, a noite de agosto de 1961 em que o arame farpado seguiu essa linha pelas ruas, e os anos em que Berlim e a Alemanha viveram partidas em duas. Ela passa pelos tanques no Checkpoint Charlie, por Peter Fechter, por um túnel de espionagem que a KGB conhecia e por um barqueiro que lia todos os dias a mesma piada sobre a lua.\n\nComo os homens com o arame sabiam exatamente onde colocá-lo? O que o Ocidente fez naquela noite? E como uma fronteira vigiada se abre por causa de um papel lido um dia antes da hora?\n\nInscreva-se no Animated Tales para ver mais histórias animadas da história, da mitologia, das lendas e das pessoas que as viveram.\n\nChapters:\n0:00 O jantar em 9 de novembro de 1989\n0:39 Uma linha no papel\n1:44 Um país com um vazamento\n2:49 Uma noite em agosto de 1961\n3:44 O que o Ocidente fez?\n4:22 Bernauer Strasse\n5:15 Tanques no Checkpoint Charlie\n6:23 Como funcionava o Muro de Berlim\n7:41 O túnel que a KGB conhecia\n8:33 Um time, dois times\n9:27 1989: o vazamento se abre de novo\n10:31 Uma folha de papel, um dia antes\n11:17 A noite na Bornholmer Strasse\n12:20 Um só país outra vez",
+      "cues": 218,
+      "back": {
+        "title": "The Berlin Wall, the Cold War and life in divided Germany (1944–1990)",
+        "description": "On the night of November 9, 1989, a border officer called Harald Jäger was having dinner when a man on television opened the Berlin Wall. Nobody had warned the guards. Twenty-eight years before, when the wall was raised, Jäger had celebrated.\n\nThis is the story of the Berlin Wall, from its first line on paper to the night it opened: the city districts that three allies divided among themselves in 1944, the night of August 1961 when the barbed wire followed that line through the streets, and the years in which Berlin and Germany lived broken in two. It passes by the tanks at Checkpoint Charlie, by Peter Fechter, by a spy tunnel that the KGB knew about and by a boatman who read every day the same joke about the moon.\n\nHow did the men with the wire know exactly where to place it? What did the West do that night? And how does a guarded border open because of a paper read one day ahead of time?\n\nSubscribe to Animated Tales to see more animated stories of history, of mythology, of legends and of the people who lived them.\n\nChapters:\n0:00 The dinner on November 9, 1989\n0:39 A line on paper\n1:44 A country with a leak\n2:49 A night in August 1961\n3:44 What did the West do?\n4:22 Bernauer Strasse\n5:15 Tanks at Checkpoint Charlie\n6:23 How the Berlin Wall worked\n7:41 The tunnel the KGB knew about\n8:33 One team, two teams\n9:27 1989: the leak opens again\n10:31 A sheet of paper, one day before\n11:17 The night on Bornholmer Strasse\n12:20 One single country once again"
+      }
+    },
+    "hi": {
+      "title": "बर्लिन की दीवार, शीत युद्ध और बँटे हुए जर्मनी का जीवन (1944–1990)",
+      "description": "9 नवंबर 1989 की शाम, हेराल्ड येगर नाम का एक सीमा अधिकारी खाना खा रहा था, जब टेलीविज़न पर एक आदमी ने बर्लिन की दीवार खोल दी। पहरेदारों को किसी ने नहीं बताया था। 28 साल पहले, जब दीवार खड़ी हुई थी, येगर ने खुशी मनाई थी।\n\nयह बर्लिन की दीवार की कहानी है, काग़ज़ पर उसकी पहली रेखा से लेकर उस रात तक जब वह खुली: शहर के वे ज़िले जिन्हें 3 मित्र देशों ने 1944 में आपस में बाँटा था, 1961 की अगस्त की वह रात जब कँटीले तार उसी रेखा पर सड़कों के बीच से गुज़रे, और वे साल जब बर्लिन और जर्मनी 2 हिस्सों में जीते रहे। इसमें चेकपॉइंट चार्ली के टैंक हैं, पीटर फ़ेक्टर हैं, एक जासूसी सुरंग है जिसके बारे में केजीबी जानता था, और एक नाविक है जो हर दिन चाँद के बारे में वही मज़ाक पढ़ता था।\n\nतार लगाने वालों को ठीक-ठीक कैसे पता था कि उसे कहाँ लगाना है? उस रात पश्चिम ने क्या किया? और 1 दिन पहले पढ़े गए एक काग़ज़ की वजह से पहरे वाली सीमा कैसे खुल जाती है?\n\nइतिहास, पौराणिक कथाओं, किंवदंतियों और उन्हें जीने वाले लोगों की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nChapters:\n0:00 9 नवंबर 1989 का रात का खाना\n0:39 काग़ज़ पर एक रेखा\n1:44 रिसाव वाला देश\n2:49 1961 के अगस्त की एक रात\n3:44 पश्चिम ने क्या किया?\n4:22 बर्नाउअर श्ट्रासे\n5:15 चेकपॉइंट चार्ली पर टैंक\n6:23 बर्लिन की दीवार कैसे काम करती थी\n7:41 वह सुरंग जिसे केजीबी जानता था\n8:33 1 टीम, 2 टीमें\n9:27 1989: रिसाव फिर खुलता है\n10:31 एक काग़ज़, 1 दिन पहले\n11:17 बोर्नहोल्मर श्ट्रासे की रात\n12:20 फिर से एक देश",
+      "cues": 218,
+      "back": {
+        "title": "The Berlin Wall, the Cold War and the life of divided Germany (1944–1990)",
+        "description": "On the evening of 9 November 1989, a border officer named Harald Jäger was eating food, when a man on television opened the Berlin Wall. Nobody had told the guards. 28 years earlier, when the wall was erected, Jäger had celebrated.\n\nThis is the story of the Berlin Wall, from its first line on paper to the night when it opened: those districts of the city which 3 allied countries had divided among themselves in 1944, that night of August 1961 when barbed wire passed through the middle of the streets on that same line, and those years when Berlin and Germany kept living in 2 parts. In it there are the tanks of Checkpoint Charlie, there is Peter Fechter, there is a spy tunnel about which the KGB knew, and there is a boatman who every day read the same joke about the moon.\n\nHow did the people putting up the wire know exactly where to put it? What did the West do that night? And how does a guarded border open because of a paper read 1 day early?\n\nSubscribe to Animated Tales for more animated stories of history, mythology, legends and the people who lived them.\n\nChapters:\n0:00 The night meal of 9 November 1989\n0:39 A line on paper\n1:44 The country with a leak\n2:49 One night of August 1961\n3:44 What did the West do?\n4:22 Bernauer Strasse\n5:15 Tanks at Checkpoint Charlie\n6:23 How the Berlin Wall worked\n7:41 That tunnel which the KGB knew\n8:33 1 team, 2 teams\n9:27 1989: the leak opens again\n10:31 A paper, 1 day early\n11:17 The night of Bornholmer Strasse\n12:20 One country again"
+      }
+    }
+  }
+}

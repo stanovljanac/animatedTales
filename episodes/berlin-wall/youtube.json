@@ -1,0 +1,27 @@
+{
+  "video_id": "_LrnEwaxqnY",
+  "privacy": "private",
+  "publish_at": null,
+  "title_n": 1,
+  "thumbnail": "shots/thumb4-clean.jpg",
+  "thumbnail_sha": "99f6baab5632b3c911edeec47f6131fbfc22e95800e2d276948400cdb8630310",
+  "ai_disclosure": true,
+  "captions": {
+    "en": {
+      "id": "AUieDaZ6dkAeXH15fytPsKiWjeCMXGBi5rmMSOJ8oaDjyMj1xh6HGHPX",
+      "sha": "6a46d19ca4c762fc7c346fe2944863f8bf33fffbdabb53049af141184d180ee9"
+    },
+    "es": {
+      "id": "AUieDabszkPhyHxd3egG9xzTTJCQ2Xwdau7_z9I4qU9ztujsWtGquNnh8g",
+      "sha": "bb7f0c8e164ee364fdc90f3fa46d32014d965bf7e819c27dbd2c9c98552bf822"
+    },
+    "pt": {
+      "id": "AUieDaYzXPQTiWTik-wIc3537adyYmiJgwZQ4zEYvBIgVv737wZVGRn7lcto",
+      "sha": "69ff8c736ee58e34ff4a99ba133566b3b7f9d1ce3d5cf156199d9be4df02613b"
+    },
+    "hi": {
+      "id": "AUieDaabN6K4cvTegzvG4XUhg7IDOeTxtNf-QXIYFh1fsUBMCXB9Iungl2w3hb3gpuSKDME",
+      "sha": "5b329ef27277827012422d0964647f5d531b1431bc4c98d6defcd69f31ec6fa5"
+    }
+  }
+}

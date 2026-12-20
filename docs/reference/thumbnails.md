@@ -104,3 +104,5 @@ node tools/flow-images.mjs episodes/<slug> --thumbnails
   Za samo neke prompte: `--only 6B,7B`, a za još četiri kandidata `--redo 8B`.
 - **Nova serija posle odbijene** dobija nove brojeve koncepata (posle 1–5 ide 6–10), da se nove slike ne mešaju sa starim ni u
   Flow-u ni na disku. Stari fajlovi ostaju u `flow/`, a pregled pokazuje samo koncepte iz trenutnog `thumbnails.md`.
+
+**Dopuna 20. dec 2026 (vlasnik, berlin-wall):** kadar je jedan prizor koji priča celu priču, ne slika podeljena na odvojene segmente (dve osobe uz istu ploču čitane su kao ljubavna priča). Kad je tema sukob dve strane, obe dobijaju oznaku koja se čita na prvi pogled (zastave levo i desno).

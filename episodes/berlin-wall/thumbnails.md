@@ -191,3 +191,67 @@ PALETTE: blazing gold, night blue, turquoise, scarf yellow, graffiti pink and gr
 DETAIL: strands of hair lit at the edges, tear tracks catching the light, white petals in the air, breath clouds, thick paint on the concrete.
 NOT IN FRAME: guns, hammers, broken concrete, police lines, blood, flags, banners, cartoon expressions, extra words or letters.
 ```
+
+---
+
+## 6. Zid i dve velike sile
+
+**Poenta:** jedan prizor, bez para koji se dodiruje: zid seče Berlin, zastave SAD i SSSR odmah kažu da je reč o Istoku i Zapadu.
+**Natpis (B):** „ONE CITY. TWO WORLDS.“
+**Naslov uz njega:** The Berlin Wall, the Cold War and Life in Divided Germany (1944–1990)
+**Pazi:** Zapad levo, Istok desno; vlasnik (20. dec 2026) traži zastave sa obe strane, da se tema čita na prvi pogled.
+**Izvor:** koncept 1, shot 80.
+
+### 6B — sa natpisom
+
+```text
+STYLE: detailed hand-drawn 2D historical animation illustration, clean dark outlines, expressive stylized characters, layered environments, 16:9.
+THUMBNAIL: a YouTube thumbnail showing one city cut in two by a giant concrete wall, a huge flag on each side and one big title, bold saturated colors, strong contrast, the Cold War readable at phone size.
+SHOT: the Berlin Wall with barbed wire runs from the near foreground straight back through the middle of Berlin, the free crowded West on the left and the guarded empty East on the right.
+SUBJECT: one border wall of grey concrete slabs almost four metres high with a thick round concrete pipe and coils of barbed wire along the top, starting very large at the lower center and running straight away to the horizon
+SUBJECT 2: the flag of the United States with red and white stripes and white stars on a blue field, huge, waving from a tall pole and filling the upper left of the frame
+SUBJECT 3: the red flag of the Soviet Union with a gold hammer and sickle and a small gold star in its upper corner, huge, waving from a tall pole and filling the upper right of the frame
+SUBJECT 4: lower left, a tight crowd of five West Berliners in coats seen from behind, looking up at the wall; lower right, one East German border guard in a stone-grey greatcoat and steel helmet, large, his rifle slung on his shoulder, standing with his back half turned to the camera
+SETTING: Berlin at dusk; on the left bright shop windows and coloured neon shapes without writing; on the right dark grey tenements, a tall concrete watchtower with a white searchlight beam and a strip of bare raked sand; far away on the right side of the wall the broad sandstone Brandenburg Gate with six columns and a copper chariot.
+CAMERA: raised slightly above head height, looking straight along the wall, perfectly centered.
+FRAME LAYOUT: center: the wall running into depth; top center between the two flags: the title; upper left and upper right: the flags; lower left: the crowd; lower right: the guard; lower right corner: only coat fabric.
+TEXT: the title in two lines at the top center: "ONE CITY." and below it "TWO WORLDS.", in huge heavy bold serif capital letters like the title of an epic film poster, metallic gold with a carved bevel, a thick black outline and a soft black drop shadow, about 45 percent of the frame width; spelled exactly like this with both full stops, nothing else written anywhere.
+FACING: the crowd facing screen-right toward the wall; the guard facing screen-left toward the wall.
+LIGHT: warm golden light on the western left side, cold blue light on the eastern right side, a hard line between the two colours exactly at the wall.
+PALETTE: left side blazing gold and orange; right side deep blue and slate grey; vivid flag colours on top.
+DETAIL: folds in both flags, sharp barbs on the wire, hairline cracks in the concrete.
+NOT IN FRAME: a romantic couple, pointed guns, blood, a hole in the wall, a second wall, extra words or letters.
+```
+
+---
+
+## 7. Zid i dve Nemačke
+
+**Poenta:** jedan prizor, bez para koji se dodiruje: zid seče Berlin, zastave dve Nemačke odmah kažu da je reč o Istoku i Zapadu.
+**Natpis (B):** „ONE CITY. TWO WORLDS.“
+**Naslov uz njega:** The Berlin Wall, the Cold War and Life in Divided Germany (1944–1990)
+**Pazi:** Zapad levo, Istok desno; vlasnik (20. dec 2026) traži zastave sa obe strane, da se tema čita na prvi pogled.
+**Izvor:** koncept 1, shot 80.
+
+### 7B — sa natpisom
+
+```text
+STYLE: detailed hand-drawn 2D historical animation illustration, clean dark outlines, expressive stylized characters, layered environments, 16:9.
+THUMBNAIL: a YouTube thumbnail showing one city cut in two by a giant concrete wall, a huge flag on each side and one big title, bold saturated colors, strong contrast, the Cold War readable at phone size.
+SHOT: the Berlin Wall with barbed wire runs from the near foreground straight back through the middle of Berlin, the free crowded West on the left and the guarded empty East on the right.
+SUBJECT: one border wall of grey concrete slabs almost four metres high with a thick round concrete pipe and coils of barbed wire along the top, starting very large at the lower center and running straight away to the horizon
+SUBJECT 2: the flag of West Germany with three plain horizontal stripes, black at the top, red in the middle, gold at the bottom, huge, waving from a tall pole and filling the upper left of the frame
+SUBJECT 3: the flag of East Germany with three horizontal stripes, black, red and gold, and in the middle a large emblem of a hammer and a drafting compass inside a ring of golden grain, huge, waving from a tall pole and filling the upper right of the frame
+SUBJECT 4: lower left, a tight crowd of five West Berliners in coats seen from behind, looking up at the wall; lower right, one East German border guard in a stone-grey greatcoat and steel helmet, large, his rifle slung on his shoulder, standing with his back half turned to the camera
+SETTING: Berlin at dusk; on the left bright shop windows and coloured neon shapes without writing; on the right dark grey tenements, a tall concrete watchtower with a white searchlight beam and a strip of bare raked sand; far away on the right side of the wall the broad sandstone Brandenburg Gate with six columns and a copper chariot.
+CAMERA: raised slightly above head height, looking straight along the wall, perfectly centered.
+FRAME LAYOUT: center: the wall running into depth; top center between the two flags: the title; upper left and upper right: the flags; lower left: the crowd; lower right: the guard; lower right corner: only coat fabric.
+TEXT: the title in two lines at the top center: "ONE CITY." and below it "TWO WORLDS.", in huge heavy bold serif capital letters like the title of an epic film poster, metallic gold with a carved bevel, a thick black outline and a soft black drop shadow, about 45 percent of the frame width; spelled exactly like this with both full stops, nothing else written anywhere.
+FACING: the crowd facing screen-right toward the wall; the guard facing screen-left toward the wall.
+LIGHT: warm golden light on the western left side, cold blue light on the eastern right side, a hard line between the two colours exactly at the wall.
+PALETTE: left side blazing gold and orange; right side deep blue and slate grey; vivid flag colours on top.
+DETAIL: folds in both flags, sharp barbs on the wire, hairline cracks in the concrete.
+NOT IN FRAME: a romantic couple, pointed guns, blood, a hole in the wall, a second wall, extra words or letters.
+```
+
+**Dopuna 20. dec 2026:** koncepti 6 (SAD i SSSR) i 7 (dve Nemačke) po zahtevu vlasnika; predlog 6B-1. Koncept 1 je odbijen.
