@@ -64,7 +64,7 @@ postojeće (Severna Amerika za ravnice); odlučuje se pri objavi, kao i za `#33`
 
 **Dopuna 2026-11-28:** vlasnik je tražio azijske i nordijske ideje. Dodate su (bodovane, `scored`) četiri nordijske — `#41` Thor u venčanom velu, `#42` Baldr, `#43` Lokijeva opklada i Thorov čekić, `#44` Utgarda-Loki — i pet azijskih — `#45` Qin Shi Huang (Kina, Drevni svet), `#46` Kralj majmuna (Kina, roman), `#47` Ganeša (Indija), `#48` Amaterasu (Japan), `#49` Mulan (Kina, legenda). Izbor prati prvi snimak kanala: pretraga dolazi na poznata imena; komentari nisu signal (mnogi su vlasnikovi).
 
-**Dopuna 2026-12-12:** vlasnik je uveo podkategoriju u probi, istorijske dokumentarce samo od slika (10 do 15 minuta, AGENTS §3/10). Prva je `#50 berlin-wall` (Berlin, 1944–1990, Moderno doba; faza 01→04, `done`, naraciju snima vlasnik). Sledeće dve koje su pomenute, Pompeja i Francuska revolucija, još nisu bodovane.
+**Dopuna 2026-12-12:** vlasnik je uveo podkategoriju u probi, istorijske dokumentarce samo od slika (10 do 15 minuta, AGENTS §3/10). Prva je `#50 berlin-wall` (Berlin, 1944–1990, Moderno doba; faza 01→04, `done`, naraciju snima vlasnik). Sledeće dve koje su pomenute, Pompeja i Francuska revolucija, još nisu bodovane. (20. dec 2026: Pompeja je `#51`, faza 01→04.)
 
 **Stanje 2026-12-05 — cilj je zatvoren.** Sve četiri epizode iz tabele su javne: `hero-twins` 15. nov, `el-dorado`
 26. nov, `mansa-musa` 29. nov, `emu-war` 4. dec. Obe prazne epohe su popunjene (Srednji vek: Mansa Musa 1324; Moderno
@@ -157,6 +157,7 @@ Legenda kolona: **M1** snaga hooka (×3) · **M2** naslov + tambnejl (×3) · **
 | 22 | The Man Who Stole Fire From the Gods | 4 | 4 | 5 | 3 | 5 | 4 | 1 | 5 | 4 | 5 | **80.0** | radi odmah | `scored` |
 | 34 | El Dorado Was Never a City. It Was a Man on a Raft | 4 | 5 | 4 | 4 | 3 | 5 | 3 | 4 | 3 | 3 | **79.5** | oštriji ugao | `done` |
 | 50 | The Berlin Wall Went Up in One Night and Came Down by Mistake | 4 | 4 | 4 | 4 | 4 | 5 | 2 | 4 | 5 | 3 | **78.9** | oštriji ugao | `done` |
+| 51 | Pompeii Had Hours to Run. Why Did People Stay? | 4 | 4 | 5 | 4 | 4 | 5 | 2 | 5 | 5 | 2 | **81.6** | radi odmah | `done` |
 | 40 | How Hunters With No Horse and No Gun Herded Bison Off a Cliff | 4 | 4 | 4 | 4 | 3 | 5 | 4 | 4 | 4 | 3 | **78.9** | oštriji ugao | `done` |
 | 1 | The Emperor Who Fought a War Against the Ocean | 5 | 5 | 4 | 3 | 3 | 5 | 3 | 4 | 3 | 1 | **78.4** | oštriji ugao | `scored` |
 | 19 | The Disease That Changed Medieval Europe | 4 | 4 | 4 | 4 | 5 | 4 | 2 | 4 | 5 | 2 | **77.9** | oštriji ugao | `scored` |
@@ -877,6 +878,20 @@ Zašto ovaj skor: Tema koju svi znaju po imenu, sa čvrstim izvorima (M9 = 5) i 
 M7 po pretrazi 2026-12-12 (`analytics/idea-scan/2026-12-12T134459-berlin-wall-documentary.json`, `…-berlin-wall-explained.json`, `…-how-the-berlin-wall-fell.json`, top 25 po relevantnosti): 18/25, 16/25 i 17/25 videa > 100k pregleda · medijana top 10 1,65 M, 1,29 M i 192k. Pretraga je velika, ali su na vrhu veliki kanali.
 
 Dodata 2026-12-12 na zahtev vlasnika, prva iz podkategorije „istorijski dokumentarci samo od slika“. M3 je ocenjen prema plafonu te podkategorije (10 do 15 minuta), ne prema 8. Stvarne osobe iz XX veka se ne crtaju kao prepoznatljiva lica.
+
+#### #51 — Pompeii Had Hours to Run. Why Did People Stay?
+
+`status: done` · **81.6** · radi odmah · izvorna oznaka: dodata 2026-12-20 (najavljena 2026-12-12) · `episodes/pompeii`
+
+Ocene M1–M10: 4 / 4 / 5 / 4 / 4 / 5 / 2 / 5 / 5 / 2 — sirovo 77.5 / 95.
+
+Story: In autumn 79 pumice falls on Pompeii for about eighteen hours while people can still leave. Pliny the Elder sails toward the mountain to rescue a woman and never comes home. In the second morning the hot surges reach those who stayed. Their plaster casts inspire stories that DNA later partly overturns.
+
+Hook: “Vesuvius did not bury Pompeii in a single moment. First it rained stones on the town, for about eighteen hours.”
+
+Zašto ovaj skor: Ime koje svi znaju, ličan svedok i ugao istrage (ko je ostao i zašto); spuštaju je zasićenost (M7 = 2) i mase u kadru (M10 = 2).
+
+M7 po pretrazi 2026-12-20 (`analytics/idea-scan/2026-12-20T153805-pompeii-documentary.json`, `…-last-day-of-pompeii.json`, `…-why-did-people-stay-in-pompeii.json`, top 25 po relevantnosti): 20/25, 8/25 i 14/25 videa > 100k pregleda · medijana top 10 366k, 68k i 2,5 M. Ugao „why did they stay“ već nose mali kanali sa vrlo malo pregleda.
 
 ---
 

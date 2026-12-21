@@ -1,0 +1,417 @@
+{
+  "fetched_at": "2026-12-20T14:38:05.916Z",
+  "query": "pompeii documentary",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "pompeii documentary"
+  },
+  "idea": null,
+  "idea_title": null,
+  "videos": [
+    {
+      "rank": 1,
+      "id": "tdz3etjKsjQ",
+      "title": "The Last Hours of Pompeii: Inside History's Greatest Volcanic Disaster - Full Documentary",
+      "channel_id": "UCqD5_a82vcsECJQfmlAoZ-Q",
+      "channel_title": "Easy Documentary",
+      "published_at": "2026-06-26T16:30:19Z",
+      "views": 20430,
+      "likes": 200,
+      "comments": 19,
+      "duration_s": 3139
+    },
+    {
+      "rank": 2,
+      "id": "IG4Y6IPNRho",
+      "title": "What Happened to the Survivors of Pompeii? | The Records Rome Kept And The Stories Never Told",
+      "channel_id": "UCpr1JAIc49gu9-FAlO4uAKw",
+      "channel_title": "TimeWarp Cities",
+      "published_at": "2026-09-28T15:13:26Z",
+      "views": 13857,
+      "likes": 281,
+      "comments": 17,
+      "duration_s": 6593
+    },
+    {
+      "rank": 3,
+      "id": "NP4RrJCYFGs",
+      "title": "Secrets of Pompeii's Dead (Full Episode) | Drain the Oceans | National Geographic",
+      "channel_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+      "channel_title": "National Geographic",
+      "published_at": "2025-07-20T15:00:36Z",
+      "views": 3157684,
+      "likes": 22866,
+      "comments": 547,
+      "duration_s": 2657
+    },
+    {
+      "rank": 4,
+      "id": "epZ1KT5cBrE",
+      "title": "Pompeii's Downfall: The Power Of Vesuvius | Pompeii's Pyroclastic Flow | Timeline",
+      "channel_id": "UC88lvyJe7aHZmcvzvubDFRg",
+      "channel_title": "Timeline - World History Documentaries",
+      "published_at": "2018-08-23T17:00:04Z",
+      "views": 1681252,
+      "likes": 11616,
+      "comments": 690,
+      "duration_s": 2992
+    },
+    {
+      "rank": 5,
+      "id": "WITAiHXppMI",
+      "title": "Pompeii: Inside The Ancient City That Was Buried Alive | Lost World Of Pompeii | Real History",
+      "channel_id": "UCs5QhJQF9I1m81bCJy0WO-w",
+      "channel_title": "Real History",
+      "published_at": "2022-03-31T21:00:16Z",
+      "views": 3051332,
+      "likes": 23409,
+      "comments": 1013,
+      "duration_s": 2884
+    },
+    {
+      "rank": 6,
+      "id": "9fGO5TMe8E4",
+      "title": "The Rise, Fall, and Rediscovery of Pompeii | History for Sleep",
+      "channel_id": "UCKDRru3yD00CpqKZRs69vWg",
+      "channel_title": "History at Night",
+      "published_at": "2026-01-29T19:05:23Z",
+      "views": 273818,
+      "likes": 2656,
+      "comments": 292,
+      "duration_s": 4564
+    },
+    {
+      "rank": 7,
+      "id": "ZN_TtvtHh1I",
+      "title": "Pompeii: What Was Life Like For People Before The Deadly Eruption?",
+      "channel_id": "UC11MjaCTJzTdTYhePzxNdRQ",
+      "channel_title": "Unearthed History - Archaeology Documentaries",
+      "published_at": "2025-05-09T21:00:40Z",
+      "views": 169137,
+      "likes": 1662,
+      "comments": 70,
+      "duration_s": 8325
+    },
+    {
+      "rank": 8,
+      "id": "KOfgoh121RE",
+      "title": "Pompeii's Secret Underworld | Full Documentary | NOVA | PBS",
+      "channel_id": "UCjHz5SVHeMT0AViCYZvsGDA",
+      "channel_title": "NOVA PBS Official",
+      "published_at": "2025-02-20T02:00:06Z",
+      "views": 458087,
+      "likes": 5196,
+      "comments": 188,
+      "duration_s": 3236
+    },
+    {
+      "rank": 9,
+      "id": "f2n9Nbt_jMk",
+      "title": "The Destruction of Pompeii (Documentary)",
+      "channel_id": "UCK-SilN5e8UIZ-5mdj1igqA",
+      "channel_title": "Astraway",
+      "published_at": "2026-06-01T19:22:02Z",
+      "views": 11313095,
+      "likes": 59823,
+      "comments": 2421,
+      "duration_s": 4221
+    },
+    {
+      "rank": 10,
+      "id": "e-fInA8tK9U",
+      "title": "Vesuvius Reconstructed: How The Eruption Annihilated Pompeii | The Riddle Of Pompeii | Real History",
+      "channel_id": "UCs5QhJQF9I1m81bCJy0WO-w",
+      "channel_title": "Real History",
+      "published_at": "2022-07-20T21:00:21Z",
+      "views": 216099,
+      "likes": 2224,
+      "comments": 133,
+      "duration_s": 2972
+    },
+    {
+      "rank": 11,
+      "id": "jYlS0IknTsQ",
+      "title": "Archeologists Uncover New Evidence Of Pompeii's Last Hours",
+      "channel_id": "UC88lvyJe7aHZmcvzvubDFRg",
+      "channel_title": "Timeline - World History Documentaries",
+      "published_at": "2025-12-15T22:00:51Z",
+      "views": 306883,
+      "likes": 2897,
+      "comments": 160,
+      "duration_s": 2886
+    },
+    {
+      "rank": 12,
+      "id": "sqfQXL8gxGE",
+      "title": "UNCOVERED: Hidden Secrets of Pompeii (Full Episode) | Lost Treasures of Rome",
+      "channel_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+      "channel_title": "National Geographic",
+      "published_at": "2023-11-30T16:00:38Z",
+      "views": 1486262,
+      "likes": 13865,
+      "comments": 392,
+      "duration_s": 2665
+    },
+    {
+      "rank": 13,
+      "id": "55DIAHRhAV8",
+      "title": "Pompeii: Exploring The Remnants Of An Ancient Empire",
+      "channel_id": "UCV-yCAXMS-nWrHtORuDfSuQ",
+      "channel_title": "Odyssey - Ancient History Documentaries",
+      "published_at": "2026-05-01T21:00:12Z",
+      "views": 28948,
+      "likes": 437,
+      "comments": 48,
+      "duration_s": 2911
+    },
+    {
+      "rank": 14,
+      "id": "0J82pCiwbZc",
+      "title": "Pompeii: Out of Time with Tom Hiddleston - Official Trailer (2026)",
+      "channel_id": "UCWJ5MfdQZ6jXbF5gYuSAf5Q",
+      "channel_title": "IGN Movie Trailers",
+      "published_at": "2026-06-16T17:49:50Z",
+      "views": 16812,
+      "likes": 265,
+      "comments": 19,
+      "duration_s": 125
+    },
+    {
+      "rank": 15,
+      "id": "_xECnMywBHY",
+      "title": "What Was Normal Life Like In Pompeii Before The Eruption? | Lost Lives Of Pompeii",
+      "channel_id": "UCV-yCAXMS-nWrHtORuDfSuQ",
+      "channel_title": "Odyssey - Ancient History Documentaries",
+      "published_at": "2024-05-29T21:00:19Z",
+      "views": 245696,
+      "likes": 3457,
+      "comments": 205,
+      "duration_s": 2464
+    },
+    {
+      "rank": 16,
+      "id": "MN6Ows1NIkI",
+      "title": "What Happened To The Preserved Remains Of Pompeii's Victims? | Riddle Of Pompeii | Unearthed History",
+      "channel_id": "UC11MjaCTJzTdTYhePzxNdRQ",
+      "channel_title": "Unearthed History - Archaeology Documentaries",
+      "published_at": "2023-06-09T21:00:19Z",
+      "views": 713532,
+      "likes": 8569,
+      "comments": 540,
+      "duration_s": 3030
+    },
+    {
+      "rank": 17,
+      "id": "NOEBVWc8crI",
+      "title": "The Ancient City Frozen In Ash | Lost World Of Pompeii | Timeline",
+      "channel_id": "UC88lvyJe7aHZmcvzvubDFRg",
+      "channel_title": "Timeline - World History Documentaries",
+      "published_at": "2018-05-20T11:00:01Z",
+      "views": 15403720,
+      "likes": 87390,
+      "comments": 4980,
+      "duration_s": 2884
+    },
+    {
+      "rank": 18,
+      "id": "plbBIOXm3-I",
+      "title": "Historian Guided Tour of Pompeii",
+      "channel_id": "UCZwU2G-KVl-P-O-B35chZOQ",
+      "channel_title": "History Hit",
+      "published_at": "2024-06-24T17:00:38Z",
+      "views": 390169,
+      "likes": 6018,
+      "comments": 353,
+      "duration_s": 4378
+    },
+    {
+      "rank": 19,
+      "id": "a7QhFm5OyLk",
+      "title": "How Mount Vesuvius Destroyed Pompeii | Ancient Splendours Of Rome",
+      "channel_id": "UCnfJ-NeOvfuA9fuIZUmA2UA",
+      "channel_title": "Journal - History Documentaries",
+      "published_at": "2026-09-30T18:00:04Z",
+      "views": 6958,
+      "likes": 48,
+      "comments": 5,
+      "duration_s": 2806
+    },
+    {
+      "rank": 20,
+      "id": "7k52aJRs3gA",
+      "title": "Pompeii: Out of Time with Tom Hiddleston | Official Trailer | National Geographic",
+      "channel_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+      "channel_title": "National Geographic",
+      "published_at": "2026-06-16T15:59:48Z",
+      "views": 605733,
+      "likes": 11416,
+      "comments": 638,
+      "duration_s": 125
+    },
+    {
+      "rank": 21,
+      "id": "fRcY2SL-jDk",
+      "title": "Lost Lives of Pompeii | Best History Documentaries",
+      "channel_id": "UCDQ3dBlROEdEXGVAIOVDm7Q",
+      "channel_title": "Best History Documentaries",
+      "published_at": "2025-03-28T18:00:35Z",
+      "views": 414671,
+      "likes": 4413,
+      "comments": 203,
+      "duration_s": 2433
+    },
+    {
+      "rank": 22,
+      "id": "gpv8BK_zgoY",
+      "title": "What Happened The Day Pompeii Died? | Riddle Of Pompeii | Odyssey",
+      "channel_id": "UCV-yCAXMS-nWrHtORuDfSuQ",
+      "channel_title": "Odyssey - Ancient History Documentaries",
+      "published_at": "2021-08-03T21:00:16Z",
+      "views": 457383,
+      "likes": 5134,
+      "comments": 352,
+      "duration_s": 2980
+    },
+    {
+      "rank": 23,
+      "id": "_q4r2sokt8I",
+      "title": "The Last Hours Of Pompeii: New Discoveries Unearthed",
+      "channel_id": "UCV-yCAXMS-nWrHtORuDfSuQ",
+      "channel_title": "Odyssey - Ancient History Documentaries",
+      "published_at": "2025-07-27T21:00:36Z",
+      "views": 397627,
+      "likes": 5746,
+      "comments": 323,
+      "duration_s": 2959
+    },
+    {
+      "rank": 24,
+      "id": "f-doAnx4dXE",
+      "title": "Escaping a Volcano's Deadly Pyroclastic Flow | Pompeii: The New Dig",
+      "channel_id": "UCgyeJxD05YnoDquRMNBfBqw",
+      "channel_title": "PBS",
+      "published_at": "2024-05-29T22:00:33Z",
+      "views": 552171,
+      "likes": 3723,
+      "comments": 150,
+      "duration_s": 458
+    },
+    {
+      "rank": 25,
+      "id": "G_jL4H4m1oM",
+      "title": "The Final Moments of Pompeii's Destruction (ft Tom Hiddleston)",
+      "channel_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+      "channel_title": "National Geographic",
+      "published_at": "2026-11-12T14:00:17Z",
+      "views": 601218,
+      "likes": 5378,
+      "comments": 288,
+      "duration_s": 2466
+    }
+  ],
+  "channels": {
+    "UCqD5_a82vcsECJQfmlAoZ-Q": {
+      "title": "Easy Documentary",
+      "subscribers": 73800
+    },
+    "UCDQ3dBlROEdEXGVAIOVDm7Q": {
+      "title": "Best History Documentaries",
+      "subscribers": 130000
+    },
+    "UCK-SilN5e8UIZ-5mdj1igqA": {
+      "title": "Astraway",
+      "subscribers": 1700000
+    },
+    "UCnfJ-NeOvfuA9fuIZUmA2UA": {
+      "title": "Journal - History Documentaries",
+      "subscribers": 163000
+    },
+    "UCWJ5MfdQZ6jXbF5gYuSAf5Q": {
+      "title": "IGN Movie Trailers",
+      "subscribers": 412000
+    },
+    "UCpr1JAIc49gu9-FAlO4uAKw": {
+      "title": "TimeWarp Cities",
+      "subscribers": 68900
+    },
+    "UCV-yCAXMS-nWrHtORuDfSuQ": {
+      "title": "Odyssey - Ancient History Documentaries",
+      "subscribers": 1060000
+    },
+    "UC88lvyJe7aHZmcvzvubDFRg": {
+      "title": "Timeline - World History Documentaries",
+      "subscribers": 5920000
+    },
+    "UCKDRru3yD00CpqKZRs69vWg": {
+      "title": "History at Night",
+      "subscribers": 76100
+    },
+    "UC11MjaCTJzTdTYhePzxNdRQ": {
+      "title": "Unearthed History - Archaeology Documentaries",
+      "subscribers": 312000
+    },
+    "UCgyeJxD05YnoDquRMNBfBqw": {
+      "title": "PBS",
+      "subscribers": 1830000
+    },
+    "UCs5QhJQF9I1m81bCJy0WO-w": {
+      "title": "Real History",
+      "subscribers": 552000
+    },
+    "UCpVm7bg6pXKo1Pr6k5kxG9A": {
+      "title": "National Geographic",
+      "subscribers": 26700000
+    },
+    "UCZwU2G-KVl-P-O-B35chZOQ": {
+      "title": "History Hit",
+      "subscribers": 2040000
+    },
+    "UCjHz5SVHeMT0AViCYZvsGDA": {
+      "title": "NOVA PBS Official",
+      "subscribers": 1560000
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 20,
+    "medianTop10": 365952.5,
+    "newestTop10Days": 83,
+    "bigChannels": {
+      "big": 7,
+      "known": 15,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 1,
+        "title": "The Last Hours of Pompeii: Inside History's Greatest Volcanic Disaster - Full Documentary",
+        "score": 2
+      },
+      {
+        "rank": 8,
+        "title": "Pompeii's Secret Underworld | Full Documentary | NOVA | PBS",
+        "score": 2
+      },
+      {
+        "rank": 9,
+        "title": "The Destruction of Pompeii (Documentary)",
+        "score": 2
+      },
+      {
+        "rank": 2,
+        "title": "What Happened to the Survivors of Pompeii? | The Records Rome Kept And The Stories Never Told",
+        "score": 1
+      },
+      {
+        "rank": 3,
+        "title": "Secrets of Pompeii's Dead (Full Episode) | Drain the Oceans | National Geographic",
+        "score": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,1169 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Eruption of Mount Vesuvius in 79 AD - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S1.txt"
+    },
+    {
+      "id": "S2",
+      "title": "Pompeii - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pompeii",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S2.txt"
+    },
+    {
+      "id": "S3",
+      "title": "Pliny: Letters - Book 6",
+      "url": "https://www.attalus.org/old/pliny6.html",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S3.txt"
+    },
+    {
+      "id": "S4",
+      "title": "Herculaneum - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Herculaneum",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S4.txt"
+    },
+    {
+      "id": "S5",
+      "title": "Giuseppe Fiorelli - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Giuseppe_Fiorelli",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S5.txt"
+    },
+    {
+      "id": "S6",
+      "title": "AD 62 Pompeii earthquake - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AD_62_Pompeii_earthquake",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S6.txt"
+    },
+    {
+      "id": "S7",
+      "title": "When Did Vesuvius Erupt? The Evidence for and against August 24 | Getty News",
+      "url": "https://www.getty.edu/news/when-did-vesuvius-erupt-august-october-24/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S7.txt"
+    },
+    {
+      "id": "S11",
+      "title": "Mount Vesuvius Didn't Kill Everyone in Pompeii. Where Did the Survivors Go? | Live Science",
+      "url": "https://www.livescience.com/64854-where-pompeii-refugees-fled.html",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S11.txt"
+    },
+    {
+      "id": "S14",
+      "title": "Pliny the Elder - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pliny_the_Elder",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S14.txt"
+    },
+    {
+      "id": "S8",
+      "title": "Regio V excavations (Parco Archeologico di Pompei)",
+      "url": "https://pompeiisites.org/wp-content/uploads/REGIO-V-EXCAVATIONS-ENG.pdf",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S8.txt"
+    },
+    {
+      "id": "S9",
+      "title": "New DNA evidence upends what we thought we knew about Pompeii victims (NPR)",
+      "url": "https://www.npr.org/2024/11/08/g-s1-33553/pompeii-dna-evidence-vesuvius-victims",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S9.txt"
+    },
+    {
+      "id": "S13",
+      "title": "Suetonius, The Lives of the Twelve Caesars (Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/6400/pg6400.txt",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S13.txt"
+    },
+    {
+      "id": "S12",
+      "title": "Cassius Dio, Rome, tr. Foster (Gutenberg 10890)",
+      "url": "https://www.gutenberg.org/cache/epub/10890/pg10890.txt",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S12.txt"
+    },
+    {
+      "id": "S10",
+      "title": "Frontiers | A novel view of the destruction of Pompeii during the 79 CE eruption of Vesuvius (Italy): syn-eruptive earthquakes as an additional cause of building collapse and deaths",
+      "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1386960/full",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S10.txt"
+    },
+    {
+      "id": "S15",
+      "title": "Garden of the Fugitives - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Garden_of_the_Fugitives",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S15.txt"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Pumice fell on Pompeii for about 18 hours",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "The first phase was of pumice rain (lapilli) lasting about 18 hours, allowing most inhabitants to escape."
+        }
+      ],
+      "variants": [
+        {
+          "value": "18 to 20 hours",
+          "source": "S1"
+        }
+      ],
+      "script_says": [
+        "Vesuvius did not bury Pompeii in a single moment",
+        "for about eighteen hours"
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "About 1,150 bodies have been found at Pompeii",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "Only approximately 1,150 bodies"
+        },
+        {
+          "source": "S1",
+          "quote": "approximately 1,044 casts made from impressions of bodies in the ash deposits had been recovered in and around Pompeii"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "the bodies of about 1,150 people"
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "INTERPRETATION",
+      "weight": "S",
+      "text": "Population estimates range from about 11,500 to 20,000",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "By 79, Pompeii had a population of 20,000"
+        },
+        {
+          "source": "S2",
+          "quote": "although more recent estimates are up to 11,500 based on household counts"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "By the estimates, somewhere between about 11,500 and 20,000 people lived in Pompeii"
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Pompeii was near the Bay of Naples, with trade and hot-food counters",
+      "support": [
+        {
+          "source": "S8",
+          "quote": "generically indicated a place where drinks"
+        },
+        {
+          "source": "S2",
+          "quote": "The city became an important passage for goods that arrived by sea"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "a working town near the Bay of Naples"
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "At least 31 bakeries and an amphitheatre",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "There were at least 31 bakeries in the town"
+        },
+        {
+          "source": "S2",
+          "quote": "the Amphitheatre of Pompeii in 70 BC"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "at least 31 bakeries and a great stone amphitheatre"
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Earthquake of 5 February 62 damaged Pompeii and Herculaneum",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "On 5 February AD 62, an earthquake of an estimated magnitude of between 5 and 6"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the fifth of February, in the year 62, a powerful earthquake struck Pompeii and the neighboring town of Herculaneum"
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Seneca reported 600 sheep dead, attributed to poisonous gases",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "Seneca reported the death of a flock of 600 sheep that he attributed to the effects of poisonous gases."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The philosopher Seneca, writing soon after, reported that a flock of 600 sheep died"
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Damage was at least partly repaired by 79",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "was at least partly repaired in both Pompeii and Herculaneum by the time of the AD 79 eruption"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "much of the damage was patched and rebuilt, though not all of it"
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Pliny: slight shocks for many days, common in Campania",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "For many days previous there had been slight shocks of earthquake, which were not particularly alarming, because they are common enough in Campania."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "His name was Pliny, and for many days before the disaster, he says, there had been slight shocks",
+        "they were common in that part of Italy",
+        "The people of this coast"
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Manuscripts give 24 August 79",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "On the 24th of August * , about the seventh hour"
+        },
+        {
+          "source": "S1",
+          "quote": "In 79 AD, Mount Vesuvius"
+        },
+        {
+          "source": "S8",
+          "quote": "refer to different months (August, September, October and November)"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "the story has said August 24th, in the year 79",
+        "many copies of Pliny's letter say, although not all copies agree"
+      ]
+    },
+    {
+      "id": "C11",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Charcoal inscription dated 17 October found 2018 in a house being renovated",
+      "support": [
+        {
+          "source": "S8",
+          "quote": "The inscription is in fact dated to the sixteenth day before the Kalends of November, corresponding"
+        },
+        {
+          "source": "S8",
+          "quote": "The inscription appears in a room (the atrium) of the house which was being renovated at the time"
+        },
+        {
+          "source": "S1",
+          "quote": "In October 2018, Italian archaeologists uncovered a charcoal inscription"
+        },
+        {
+          "source": "S8",
+          "quote": "XVI ( ante) K(alendas) Nov(embres)"
+        },
+        {
+          "source": "S8",
+          "quote": "since charcoal is so fragile and evanescent that it could not have lasted for a long time"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "in 2018, archaeologists working in Pompeii",
+        "the sixteenth day before the first of November",
+        "That is October 17th"
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "INTERPRETATION",
+      "weight": "E",
+      "text": "Eruption probably around 24 October",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "about 24 October"
+        },
+        {
+          "source": "S8",
+          "quote": "may have occurred on the 24th October, rather than the 24th August"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "many experts now think the mountain erupted around October 24th",
+        "probably wrong by two months"
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Eruption began in the early afternoon",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "In the early afternoon, Mount Vesuvius erupted violently"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Early that afternoon, Vesuvius opened"
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Pliny's mother noticed the cloud; the uncle commanded the fleet at Misenum",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "My uncle was stationed at Misenum, where he was in active command of the fleet, with full powers."
+        },
+        {
+          "source": "S3",
+          "quote": "my mother drew his attention to the fact that a cloud of unusual size and shape had made its appearance"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "at a place called Misenum, Pliny's mother noticed a strange cloud",
+        "known to us as Pliny the Elder, was in command of the Roman fleet there"
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Pliny the Elder wrote the Natural History",
+      "support": [
+        {
+          "source": "S14",
+          "quote": "Natural History"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He had written a huge work on the natural world"
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Cloud like a pine tree; mountain not identifiable",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "in likeness and form it more closely resembled a pine-tree than anything else"
+        },
+        {
+          "source": "S3",
+          "quote": "Those who were looking at the cloud from some distance could not make out from which mountain it was rising"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "like a pine tree",
+        "nobody could tell which mountain"
+      ]
+    },
+    {
+      "id": "C17",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "He ordered a galley, invited the nephew, who stayed to study",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "He ordered a Liburnian galley to be got ready, and offered to take me with him, if I desired to accompany him, but I replied that I preferred to go on with my studies"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He ordered a fast ship",
+        "The young man said he would rather stay and study"
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Rectina sent a message asking to be saved",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "a written message from Rectina, the wife of Tascus, who was terrified at the peril threatening her - for her villa lay just beneath the mountain, and there were no means of escape save by shipboard"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "A woman named Rectina, whose house lay just beneath the mountain"
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "He launched galleys to rescue",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "He had the galleys launched and went on board himself"
+        },
+        {
+          "source": "S3",
+          "quote": "He hastened, therefore, towards the place whence others were fleeing"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He launched the galleys and sailed toward the place everyone else was fleeing"
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Pumice layer 2.8 m towards Pompeii",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "spread pumice and ashes, forming a 2.8 m (9 ft) layer to the south, towards Pompeii"
+        },
+        {
+          "source": "S1",
+          "quote": "clastic fragments of up to 3 centimetres (1 in)"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In Pompeii, the stones had started to fall",
+        "almost nine feet deep",
+        "barely more than an inch across"
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "INTERPRETATION",
+      "weight": "S",
+      "text": "A family dumped its strongbox of records about a mile outside the city",
+      "support": [
+        {
+          "source": "S11",
+          "quote": "Outside the walls of Pompeii"
+        },
+        {
+          "source": "S11",
+          "quote": "but then about a mile outside the city, dumped it"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "According to the historian Steven Tuck, one family carried off a strongbox",
+        "about a mile outside the city"
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Ashfall collapsed roofs",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "causing roofs to collapse"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "roofs began to fall in"
+      ]
+    },
+    {
+      "id": "C23",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "38% of the recovered casts were in the ashfall deposits, mostly indoors",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Thirty-eight percent of the 1,044 were found in the ash fall deposits, the majority inside buildings."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "More than a third of the people whose bodies were recovered in Pompeii"
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Ships met ash, hot stones and shallows; helmsman advised turning back",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "Already ashes were beginning to fall upon the ships"
+        },
+        {
+          "source": "S3",
+          "quote": "while their way was barred by the sudden shoaling of the sea bottom"
+        },
+        {
+          "source": "S3",
+          "quote": "when the helmsman warned him to do so"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The helmsman advised turning back"
+      ]
+    },
+    {
+      "id": "C25",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Fortune favours the bold; to Pomponianus at Stabiae",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "he exclaimed, \"Fortune favours the bold ; try to reach Pomponianus.\" The latter was at Stabiae"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "\"Fortune favours the bold,\"",
+        "he turned for Stabiae",
+        "his friend Pomponianus"
+      ]
+    },
+    {
+      "id": "C26",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Pomponianus had loaded baggage; onshore wind",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "Pomponianus had got his baggage together on shipboard, and had determined upon flight, and was waiting for the wind which was blowing on shore to fall"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Pomponianus had already loaded his belongings"
+      ]
+    },
+    {
+      "id": "C27",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Bath and dinner in good spirits, real or assumed",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "he ordered the servants to carry him to the bath, and, after his ablutions, he sat down and had dinner in the best of spirits, or with that assumption of good spirits"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Then he sat down to dinner in good spirits"
+      ]
+    },
+    {
+      "id": "C28",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Flames; he blamed abandoned fires; slept and snored",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "broad sheets of flame, which rose high in the air, were breaking out in a number of places on Mount Vesuvius"
+        },
+        {
+          "source": "S3",
+          "quote": "kept declaring that the country people in their terror had left their fires burning"
+        },
+        {
+          "source": "S3",
+          "quote": "was heard by those who were waiting at the door of his chamber"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Sheets of flame were breaking out on Vesuvius"
+      ]
+    },
+    {
+      "id": "C29",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Courtyard filled with ash; delay would have trapped him",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "if he had delayed any longer in the bedchamber there would have been no means of escape"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "a little longer would have trapped him"
+      ]
+    },
+    {
+      "id": "C30",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Debated; went out with pillows tied on heads",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "buildings were beginning to shake with the repeated and intensely severe shocks of earthquake"
+        },
+        {
+          "source": "S3",
+          "quote": "They placed pillows on their heads and secured them with cloths"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "They tied pillows to their heads"
+      ]
+    },
+    {
+      "id": "C31",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Choice of reasons vs choice of fears",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "With my uncle it was a choice of reasons which prevailed, with the rest a choice of fears."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "With his uncle, it was a choice between reasons"
+      ]
+    },
+    {
+      "id": "C32",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Column collapse produced pyroclastic currents",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "The collapse of the edges of these clouds generated the first dilute PDCs"
+        },
+        {
+          "source": "S1",
+          "quote": "Early in the second morning, the grey cloud began to collapse to a greater degree."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Now it began to collapse"
+      ]
+    },
+    {
+      "id": "C33",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Early second morning surges struck Pompeii",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Early in the second morning, the grey cloud began to collapse to a greater degree. Two major surges struck and destroyed Pompeii."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Early in the second morning, they reached Pompeii"
+      ]
+    },
+    {
+      "id": "C34",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Garden of the Fugitives: 13 casts above 3.5 m of pumice, apparently heading for Nocera Gate",
+      "support": [
+        {
+          "source": "S15",
+          "quote": "It contains the casts of 13 victims"
+        },
+        {
+          "source": "S15",
+          "quote": "They died apparently while trying to find a way out of the Nocera Gate, as they were above the layer of pumice that had already reached a height of 3.5 metres (12 feet)"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "thirteen people, adults and children",
+        "about twelve feet deep",
+        "the Nocera Gate"
+      ]
+    },
+    {
+      "id": "C35",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Two men survived the Plinian phase and were killed by earthquake wall collapse (published 2024)",
+      "support": [
+        {
+          "source": "S10",
+          "quote": "the peculiar evidence of building collapses, that overwhelmed two individuals"
+        },
+        {
+          "source": "S10",
+          "quote": "our conclusions point to the occurrence of syn-eruptive earthquake-induced failures of masonry structures"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 2024, a team of researchers reported two men"
+      ]
+    },
+    {
+      "id": "C36",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "About 300 people at Herculaneum beach and vaults",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "296 skeletons on the beach or huddled in 9 of the 12 stone vaults facing the sea"
+        },
+        {
+          "source": "S1",
+          "quote": "300 in arched vaults discovered in 1980"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "in Herculaneum, closer to the mountain, about three hundred people"
+      ]
+    },
+    {
+      "id": "C37",
+      "category": "INTERPRETATION",
+      "weight": "S",
+      "text": "Waiting for rescue; killed almost instantly by heat",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "The last inhabitants waiting for rescue from the sea were probably killed instantly by the intense heat of the pyroclastic flow"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "They were probably waiting for rescue by boat",
+        "probably killed them almost at once"
+      ]
+    },
+    {
+      "id": "C38",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Night shocks, courtyard, flight at dawn",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "on that night the shocks were so intense"
+        },
+        {
+          "source": "S3",
+          "quote": "We sat down in the courtyard of the house"
+        },
+        {
+          "source": "S1",
+          "quote": "At another tremor at dawn, the population abandoned the village."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "At Misenum, the young Pliny",
+        "At dawn, they finally fled the town"
+      ]
+    },
+    {
+      "id": "C39",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Mother begged him to go; he took her hand",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "Then my mother prayed, entreated, and commanded me to fly as best I could"
+        },
+        {
+          "source": "S3",
+          "quote": "after taking tight hold of her hand, I forced her to quicken her steps"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "His mother begged him to run on without her"
+      ]
+    },
+    {
+      "id": "C40",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Cries in the dark; no gods, endless night",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "some were trying to find their parents, others their children, others their wives"
+        },
+        {
+          "source": "S3",
+          "quote": "more were declaring that now there were no more gods, and that this night would last for ever"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Some were certain there were no gods left"
+      ]
+    },
+    {
+      "id": "C41",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Light returned; ash like snow",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "covered with a deep layer of ashes, like snow"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "like snow"
+      ]
+    },
+    {
+      "id": "C42",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Uncle's death at Stabiae",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "A sheet was spread on the ground, and on this my uncle lay, and twice he called for a draught of cold water"
+        },
+        {
+          "source": "S3",
+          "quote": "Leaning on two slaves, he rose to his feet and immediately fell down again"
+        },
+        {
+          "source": "S3",
+          "quote": "his body was found untouched, uninjured"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the shore at Stabiae",
+        "leaning on two slaves",
+        "twice asked for cold water"
+      ]
+    },
+    {
+      "id": "C43",
+      "category": "INTERPRETATION",
+      "weight": "E",
+      "text": "Tuck: family names; most survived",
+      "support": [
+        {
+          "source": "S11",
+          "quote": "Tuck made a database of family names that were distinct to Pompeii and Herculaneum and then checked whether these names showed up elsewhere after A.D. 79."
+        },
+        {
+          "source": "S11",
+          "quote": "the majority of them survived"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The historian Steven Tuck traced family names from Pompeii and Herculaneum",
+        "such as Naples, Cumae and Ostia",
+        "By his account, most people from the two cities probably survived"
+      ]
+    },
+    {
+      "id": "C44",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Titus applied heirless estates to repairing ruined cities",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "The estates of those who had perished by the eruption of Vesuvius, and who had left no heirs, he applied to the repair of the ruined cities."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The emperor Titus sent help"
+      ]
+    },
+    {
+      "id": "C45",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Reoccupied; name and place forgotten",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "the site was reoccupied by survivors as a small informal settlement that lasted until the fifth century"
+        },
+        {
+          "source": "S2",
+          "quote": "its name and location were forgotten"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Some survivors even came back"
+      ]
+    },
+    {
+      "id": "C46",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "1748 Alcubierre; identified 1763",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "the Spanish military engineer Roque Joaquín de Alcubierre made excavations to find further remains at the site of Pompeii in 1748, even if the city was not identified"
+        },
+        {
+          "source": "S2",
+          "quote": "On 20 August 1763, an inscription"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1748, a Spanish engineer",
+        "until 1763"
+      ]
+    },
+    {
+      "id": "C47",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Fiorelli 1863, plaster casts",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "Giuseppe Fiorelli took charge of the excavations in 1863"
+        },
+        {
+          "source": "S5",
+          "quote": "plaster of Paris was poured in and left to harden"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Giuseppe Fiorelli, who took charge of the excavations in 1863"
+      ]
+    },
+    {
+      "id": "C48",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Adult with gold bracelet was long believed a mother",
+      "support": [
+        {
+          "source": "S9",
+          "quote": "an adult wearing a golden bracelet and holding a child, long believed to be a mother and child"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "An adult with a golden bracelet, holding a child"
+      ]
+    },
+    {
+      "id": "C49",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "2024 DNA: man, unrelated; sisters include a male",
+      "support": [
+        {
+          "source": "S9",
+          "quote": "were actually an adult man and a biologically unrelated child"
+        },
+        {
+          "source": "S9",
+          "quote": "in fact include at least one genetic male"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 2024, scientists studied ancient DNA",
+        "at least one was male",
+        "two sisters"
+      ]
+    },
+    {
+      "id": "C50",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "AD 59 amphitheatre riot with Nucerians; ten-year ban",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "In AD 59, there was a serious riot and bloodshed in the amphitheatre between Pompeians and Nucerians"
+        },
+        {
+          "source": "S2",
+          "quote": "ban further events for ten years"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In the year 59",
+        "visitors from nearby Nuceria",
+        "Rome banned the games for ten years"
+      ]
+    },
+    {
+      "id": "C51",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Man on top of 2-3 m of pumice with a bag of twenty coins",
+      "support": [
+        {
+          "source": "S8",
+          "quote": "above 2/3 metres of pumice"
+        },
+        {
+          "source": "S8",
+          "quote": "The victim had with him a small bag with twenty bronze and silver coins."
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "one man lying on top of six to ten feet of pumice",
+        "twenty bronze and silver coins"
+      ]
+    },
+    {
+      "id": "C52",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Cassius Dio: giants in the smoke, world ending, ash reached Rome",
+      "support": [
+        {
+          "source": "S12",
+          "quote": "Some thought the giants were"
+        },
+        {
+          "source": "S12",
+          "quote": "the whole world was disappearing in"
+        },
+        {
+          "source": "S12",
+          "quote": "it also entered Rome"
+        },
+        {
+          "source": "S12",
+          "quote": "cast the sun into shadow"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "A later Roman historian, Cassius Dio, wrote",
+        "some people believed giants were rising",
+        "it dimmed the sun over Rome"
+      ]
+    }
+  ],
+  "terms": {
+    "Pompeii": "C02",
+    "Vesuvius": "C13",
+    "Herculaneum": "C06",
+    "Pliny": "C09",
+    "Stabiae": "C25",
+    "Misenum": "C14",
+    "Pomponianus": "C25",
+    "Cassius Dio": "C52",
+    "Nuceria": "C50"
+  }
+}
