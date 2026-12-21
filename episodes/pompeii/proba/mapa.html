@@ -1,0 +1,151 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Courier P;src:url('../../../tools/fonts/CourierPrime-Regular.ttf')}
+@font-face{font-family:Barlow C;src:url('../../../tools/fonts/BarlowCondensed-SemiBold.ttf')}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0a1430}
+canvas{display:block}
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+let seed = 11; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const COS = Math.cos(40.77 * Math.PI / 180);
+const layers = [ // [fajl, zapad, jug, istok, sever]
+  ['media/sat-wide.jpg', .30, 34.82, 28.30, 46.72],
+  ['media/sat-mid.jpg', 11.90, 39.75, 16.70, 41.79],
+  ['media/sat-bay.jpg', 13.90, 40.60, 14.70, 40.94],
+];
+let view; // {lon, lat, w}
+const px = (lon, lat) => [(lon - view.lon) / view.w * 1920 + 960, (view.lat - lat) / (view.w * COS * 9 / 16) * 1080 + 540];
+const lerp = (a, b, p) => a + (b - a) * p;
+
+const VENT = [14.4260, 40.8214];
+const puffs = Array.from({ length: 260 }, () => {
+  const k = Math.pow(rnd(), .8);
+  return { k, lon: VENT[0] + k * .125 + (rnd() - .5) * .10 * k, lat: VENT[1] - k * .10 + (rnd() - .5) * .075 * k, r: .007 + k * .022 + rnd() * .006, s: rnd() };
+});
+// ruta flote je priblizna: od Mizena ka podnozju vulkana, pa ka Stabiji
+const route = [[14.086, 40.787], [14.17, 40.768], [14.26, 40.772], [14.330, 40.778], [14.372, 40.745], [14.420, 40.716], [14.468, 40.704]];
+function along(p) { // Catmull-Rom kroz tacke rute
+  const n = route.length - 1, f = clamp(p) * n, i = Math.min(n - 1, Math.floor(f)), u = f - i;
+  const P = (k) => route[Math.max(0, Math.min(n, k))];
+  return [0, 1].map((d) => .5 * (2 * P(i)[d] + (P(i + 1)[d] - P(i - 1)[d]) * u + (2 * P(i - 1)[d] - 5 * P(i)[d] + 4 * P(i + 1)[d] - P(i + 2)[d]) * u * u + (3 * P(i)[d] - P(i - 1)[d] - 3 * P(i + 1)[d] + P(i + 2)[d]) * u * u * u));
+}
+
+function label(text, lon, lat, dx, dy, at, t, size = 46) {
+  const k = out((t - at) / .5); if (k <= 0) return;
+  const [x, y] = px(lon, lat);
+  g.save(); g.globalAlpha = k;
+  g.font = `${size}px 'Barlow C'`; g.letterSpacing = '3px';
+  const w = g.measureText(text).width + 30, h = size + 16;
+  const bx = x + dx + (dx < 0 ? -w : 0), by = y + dy - h / 2 + (1 - k) * 18;
+  g.strokeStyle = '#f3e9d2'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx, y + dy); g.stroke();
+  g.fillStyle = '#f3e9d2'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill();
+  g.fillStyle = 'rgba(14,12,10,.82)'; g.fillRect(bx, by, w, h);
+  g.fillStyle = '#f3e9d2'; g.textBaseline = 'middle'; g.fillText(text, bx + 16, by + h / 2 + 2);
+  g.restore();
+}
+
+window.renderAt = (t) => {
+  // let kamere: Italija -> zaliv, zum je eksponencijalan da brzina deluje ravnomerno
+  const z = ease((t - .8) / 4.0);
+  const push = ease((t - 9) / 6);
+  view = {
+    w: Math.exp(lerp(Math.log(20), Math.log(.70), z)) * (1 - .05 * push),
+    lon: lerp(13.2, 14.29, out(z * 1.6)) + .012 * push,
+    lat: lerp(41.4, 40.775, out(z * 1.6)),
+  };
+  g.fillStyle = '#0a1430'; g.fillRect(0, 0, 1920, 1080);
+  layers.forEach(([, w, s, e, n], i) => {
+    const img = window.imgs[i]; // more je vec ujednaceno
+    const [x0, y0] = px(w, n), [x1, y1] = px(e, s);
+    // finiji sloj se pretapa tek kad popuni dobar deo kadra, da se ivica ne vidi
+    const a = i === 0 ? 1 : clamp(((x1 - x0) / 1920 - .75) / .6);
+    if (a <= 0) return;
+    g.globalAlpha = a; g.drawImage(img, x0, y0, x1 - x0, y1 - y0); g.globalAlpha = 1;
+  });
+
+  // oblak pepela
+  const ash = clamp((t - 7.0) / 4.2);
+  if (ash > 0) {
+    const scale = 1920 / view.w;
+    for (const p of puffs) {
+      const k = clamp((ash * 1.25 - p.k) / .25); if (k <= 0) continue;
+      const [x, y] = px(p.lon + Math.sin(t * .5 + p.s * 9) * .0016, p.lat);
+      const r = p.r * scale * (.6 + .4 * k);
+      const c = Math.round(120 + p.s * 70);
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, `rgba(${c},${c - 8},${c - 18},${.30 * k})`);
+      gr.addColorStop(1, `rgba(${c},${c - 8},${c - 18},0)`);
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+  }
+
+  // puls na krateru
+  if (t > 5) for (let i = 0; i < 3; i++) {
+    const u = ((t - 5) * .7 + i / 3) % 1;
+    const [x, y] = px(...VENT);
+    g.strokeStyle = `rgba(255,96,40,${(1 - u) * .9})`; g.lineWidth = 6;
+    g.beginPath(); g.arc(x, y, 14 + u * 90, 0, 7); g.stroke();
+  }
+
+  // ruta flote
+  const rp = ease((t - 9.0) / 4.6);
+  if (rp > 0) {
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const [color, width] of [['rgba(0,0,0,.5)', 13], ['#ff5436', 7]]) {
+      g.strokeStyle = color; g.lineWidth = width; g.setLineDash([24, 18]); g.beginPath();
+      for (let i = 0; i <= 160; i++) { const q = px(...along(rp * i / 160)); i ? g.lineTo(...q) : g.moveTo(...q); }
+      g.stroke();
+    }
+    g.setLineDash([]);
+    const [x, y] = px(...along(rp)), [x2, y2] = px(...along(rp + .01)), [x1, y1] = px(...along(rp - .01));
+    g.translate(x, y); g.rotate(Math.atan2(y2 - y1, x2 - x1));
+    g.fillStyle = '#f3e9d2'; g.strokeStyle = '#14100c'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(34, 0); g.quadraticCurveTo(4, -20, -30, -13); g.lineTo(-30, 13); g.quadraticCurveTo(4, 20, 34, 0); g.fill(); g.stroke();
+    g.restore();
+  }
+
+  label('VESUVIUS', ...VENT, 70, -100, 5.0, t, 54);
+  label('POMPEII', 14.4850, 40.7510, 90, -10, 5.7, t);
+  label('HERCULANEUM', 14.3480, 40.8060, -90, -80, 6.1, t);
+  label('MISENUM', 14.0830, 40.7830, 50, -110, 8.4, t);
+  label('STABIAE', 14.4800, 40.7040, 80, 70, 12.8, t);
+
+  // godina i potpis izvora
+  const k = out((t - .3) / .6);
+  g.save(); g.globalAlpha = k;
+  g.fillStyle = 'rgba(14,12,10,.82)'; g.fillRect(70, 70, 250, 112);
+  g.fillStyle = '#ff5436'; g.fillRect(70, 70, 10, 112);
+  g.fillStyle = '#f3e9d2'; g.font = "84px 'Barlow C'"; g.textBaseline = 'middle'; g.fillText('AD 79', 108, 130);
+  g.font = "19px 'Courier P'"; g.fillStyle = 'rgba(255,255,255,.75)'; g.textBaseline = 'alphabetic';
+  g.shadowColor = '#000'; g.shadowBlur = 5;
+  if (t > 9) g.fillText('Fleet route approximate.', 40, 1028);
+  g.fillText("Today's coastline. Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 & 2017), CC BY 4.0", 40, 1056);
+  g.restore();
+
+  const v = g.createRadialGradient(960, 540, 520, 960, 540, 1150);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = v; g.fillRect(0, 0, 1920, 1080);
+};
+// mozaik uz obalu ima drugu nijansu mora (trake); sve tamnoplavo dobija jednu boju
+function flatSea(im) {
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data, sea = [15, 30, 56];
+  for (let i = 0; i < p.length; i += 4) {
+    const k = clamp((p[i + 2] - p[i] * 1.05 - 4) / 14) * clamp((100 - p[i + 1]) / 25);
+    for (let j = 0; j < 3; j++) p[i + j] += (sea[j] - p[i + j]) * k;
+  }
+  x.putImageData(d, 0, 0); return c;
+}
+window.ready = Promise.all([
+  document.fonts.load("20px 'Courier P'"), document.fonts.load("20px 'Barlow C'"),
+  ...layers.map(([src]) => { const im = new Image(); im.src = src; return im.decode().then(() => im); }),
+]).then((all) => { window.imgs = all.slice(2).map((im, i) => (i === 2 ? im : flatSea(im))); window.renderAt(0); });
+</script>

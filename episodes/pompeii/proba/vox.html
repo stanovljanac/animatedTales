@@ -1,0 +1,204 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Courier P;src:url('../../../tools/fonts/CourierPrime-Regular.ttf')}
+@font-face{font-family:Barlow C;src:url('../../../tools/fonts/BarlowCondensed-SemiBold.ttf')}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+canvas{display:block}
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; };
+let seed = 5; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const INK = '#221d19', CREAM = '#f6efdc', RED = '#b0210d', YELLOW = '#f2c21b', GOLD = '#e6b422';
+
+function speckle(w, h, n, colors, alpha) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.globalAlpha = alpha;
+  for (let i = 0; i < n; i++) { x.fillStyle = colors[i % colors.length]; x.fillRect(rnd() * w, rnd() * h, rnd() * 3 + 1, rnd() * 3 + 1); }
+  return c;
+}
+const paper = speckle(1920, 1080, 70000, ['#7d6b4a', '#fff7e2'], .22);
+
+// isecak donje figure iz fotografije (koordinate na slici sirine 2264)
+const CUT = [[70,1000],[140,940],[180,880],[165,825],[230,782],[280,785],[340,855],[420,840],[540,815],[640,860],[780,895],[860,862],[960,848],[1100,880],[1250,940],[1400,1030],[1520,1085],[1650,1060],[1780,1000],[1870,935],[1940,940],[1975,1000],[2033,1125],[1990,1132],[1930,1105],[1988,1180],[1985,1222],[1940,1215],[1870,1150],[1780,1125],[1650,1175],[1500,1245],[1415,1275],[1345,1262],[1240,1185],[1100,1145],[950,1092],[850,1070],[700,1122],[520,1100],[482,1095],[500,1200],[535,1255],[490,1297],[448,1290],[390,1230],[378,1170],[300,1150],[157,1137],[162,1112],[200,1095],[185,1060],[230,1052],[340,1095],[385,1125],[370,1025],[190,1028],[90,1030]];
+let sticker;
+function makeSticker(img) {
+  const k = img.naturalWidth / 2264, ox = 40, oy = 750;
+  const c = document.createElement('canvas'); c.width = 2040; c.height = 590;
+  const x = c.getContext('2d');
+  const path = new Path2D(); const Q = CUT.map(([a, b]) => [a - ox, b - oy]), mid = (i) => [(Q[i][0] + Q[(i + 1) % Q.length][0]) / 2, (Q[i][1] + Q[(i + 1) % Q.length][1]) / 2];
+  path.moveTo(...mid(Q.length - 1)); Q.forEach((p, i) => path.quadraticCurveTo(...p, ...mid(i))); path.closePath();
+  x.lineJoin = 'round'; x.strokeStyle = '#fffaf0'; x.lineWidth = 30; x.stroke(path);
+  x.save(); x.clip(path); x.filter = 'contrast(1.15)'; x.drawImage(img, -ox, -oy, img.naturalWidth / k, img.naturalHeight / k); x.restore();
+  return c;
+}
+
+// crtana figura od "isecenog papira": bela ivica pa tamna ispuna
+function cutShape(paths, fill = INK) {
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  g.strokeStyle = '#fffaf0'; g.lineWidth = 24; for (const p of paths) g.stroke(p);
+  g.fillStyle = fill; for (const p of paths) g.fill(p);
+}
+const P = (d) => new Path2D(d);
+const circle = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, 7); return p; };
+const adultBody = [circle(0, -300, 74), P('M-95 -205 C-40 -245 45 -245 100 -205 C150 -120 165 60 175 250 L-170 250 C-160 60 -140 -110 -95 -205 Z')];
+const childBody = [circle(92, -112, 50), P('M52 -55 C105 -80 160 -50 172 10 C182 80 165 150 150 200 L45 200 C30 110 28 0 52 -55 Z')];
+const adultArm = [P('M-92 -170 C-150 -90 -130 20 -20 55 L140 62 C180 62 182 8 142 4 L5 -8 C-55 -30 -62 -90 -35 -160 Z')];
+
+// nabori na tunici
+function folds() {
+  g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(246,239,220,.28)'; g.lineWidth = 7; g.lineCap = 'round';
+  for (const d of ['M-55 -160 C-85 -20 -105 90 -115 225', 'M5 -175 C15 -30 -10 100 -25 228', 'M75 -150 C110 -10 115 110 130 222', 'M-75 -212 C-30 -170 40 -170 80 -212']) g.stroke(P(d));
+}
+function figure(x, y, scale, parts) {
+  g.save(); g.translate(x, y); g.scale(scale, scale);
+  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 26; g.shadowOffsetY = 18;
+  parts();
+  g.restore();
+}
+
+// veliki natpis na crvenom polju; marker = zuta traka iza reci
+function line(text, y, at, t, { size = 92, marker = -1, strike = -1, color = CREAM } = {}) {
+  const k = out((t - at) / .35); if (k <= 0) return;
+  g.save(); g.globalAlpha = k;
+  g.font = `${size}px 'Barlow C'`; g.letterSpacing = '2px'; g.textBaseline = 'alphabetic';
+  const x = 90 - (1 - k) * 40, w = g.measureText(text).width;
+  if (marker >= 0) {
+    const m = ease((t - marker) / .45);
+    if (m > 0) { g.fillStyle = YELLOW; g.fillRect(x - 12, y - size * .80, (w + 24) * m, size * .98); color = m > .5 ? INK : color; }
+  }
+  g.fillStyle = color; g.fillText(text, x, y);
+  if (strike >= 0) {
+    const s = ease((t - strike) / .35);
+    if (s > 0) { g.strokeStyle = INK; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 14, y - size * .30); g.lineTo(x - 14 + (w + 28) * s, y - size * .40); g.stroke(); }
+  }
+  g.restore();
+}
+
+function helix(t, at) {
+  const k = ease((t - at) / 1.1); if (k <= 0) return;
+  g.save(); g.lineCap = 'round';
+  const x0 = 90, y0 = 880, len = 640 * k;
+  for (let x = 0; x <= len; x += 34) {
+    const a = x / 70 - t * 2.2;
+    g.strokeStyle = 'rgba(246,239,220,.55)'; g.lineWidth = 6; g.beginPath();
+    g.moveTo(x0 + x, y0 + Math.sin(a) * 60); g.lineTo(x0 + x, y0 - Math.sin(a) * 60); g.stroke();
+  }
+  for (const [sign, color] of [[1, CREAM], [-1, YELLOW]]) {
+    g.strokeStyle = color; g.lineWidth = 11; g.beginPath();
+    for (let x = 0; x <= len; x += 6) { const y = y0 + sign * Math.sin(x / 70 - t * 2.2) * 60; x ? g.lineTo(x0 + x, y) : g.moveTo(x0 + x, y); }
+    g.stroke();
+  }
+  g.restore();
+}
+
+function tag(text, x, y, at, t, { size = 40, rot = -.03, bg = CREAM, fg = INK } = {}) {
+  const k = back((t - at) / .4); if (t < at) return;
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k);
+  g.font = `${size}px 'Barlow C'`; g.letterSpacing = '3px';
+  const w = g.measureText(text).width + 40, h = size * 1.45;
+  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 8;
+  g.fillStyle = bg; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = 'transparent';
+  g.fillStyle = fg; g.textBaseline = 'middle'; g.fillText(text, -w / 2 + 20, 3);
+  g.restore();
+}
+
+// hod na 12 slika u sekundi, da isecci "trepere" kao u stop-animaciji
+const jit = (t, s) => Math.sin(Math.floor(t * 12) * 12.9898 + s * 78.233) * 2.2;
+
+// koraci po recenicama skripte
+const A = 0, B = 2.8, C = 6.6, D = 9.4, E = 12.0;
+
+window.renderAt = (t) => {
+  g.fillStyle = '#d8c9a4'; g.fillRect(0, 0, 1920, 1080); g.drawImage(paper, 0, 0);
+
+  // desna polovina
+  if (t < B) {
+    const k = back((t - .15) / .6), s = .50 + .025 * ease(t / B);
+    g.save(); g.translate(1390 + jit(t, 1) + (1 - k) * 700, 540 + jit(t, 2)); g.rotate(-.07); g.scale(s, s);
+    g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 40; g.shadowOffsetY = 30;
+    g.drawImage(sticker, -1020, -295); g.restore();
+    tag('PLASTER CAST, PHOTOGRAPHED c. 1875', 1390, 850, 1.0, t, { size: 36 });
+  } else if (t < E) {
+    const k = back((t - B) / .55);
+    const apart = 150 * ease((t - D) / .7);
+    const y = 640 + (1 - k) * 800;
+    figure(1350 - apart + jit(t, 3), y + jit(t, 4), 1.12, () => { cutShape(adultBody); folds(); });
+    figure(1350 + apart * 1.1 + jit(t, 5), y + jit(t, 6), 1.12, () => { cutShape(childBody, t > C ? '#5a4c40' : INK); });
+    figure(1350 - apart + jit(t, 3), y + jit(t, 4), 1.12, () => {
+      cutShape(adultArm);
+      g.shadowColor = 'transparent'; g.strokeStyle = GOLD; g.lineWidth = 17; g.beginPath(); g.ellipse(112, 33, 13, 36, 0, 0, 7); g.stroke();
+    });
+    // zaokruzivanje narukvice markerom
+    const ring = ease((t - 3.9) / .7) * (1 - ease((t - C) / .3));
+    if (ring > 0) {
+      g.strokeStyle = RED; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath();
+      g.ellipse(1475, y + 37, 74, 92, -.25, -2.2, -2.2 + 6.6 * ring); g.stroke();
+      tag('GOLD BRACELET', 1710, 840, 4.5, t, { rot: .04 });
+    }
+    if (t > B + .6 && t < C) tag('MOTHER?', 1360, 112, B + .7, t, { size: 110, rot: -.05 });
+    if (t > C && t < D) tag('A MAN', 1360, 112, C + .35, t, { size: 110, rot: .05, bg: RED, fg: CREAM });
+    if (t > D) {
+      const br = ease((t - D - .3) / .5);
+      g.strokeStyle = RED; g.lineWidth = 9; g.setLineDash([22, 18]); g.beginPath();
+      g.moveTo(1350 - apart + 120, 420); g.lineTo(1350 - apart + 120 + 60 * br, 420);
+      g.moveTo(1350 + apart * 1.1 + 90, 420); g.lineTo(1350 + apart * 1.1 + 90 - 60 * br, 420); g.stroke(); g.setLineDash([]);
+      tag('NOT RELATED', 1380, 112, D + .45, t, { size: 110, rot: -.03, bg: RED, fg: CREAM });
+    }
+    tag('DRAWING, NOT THE ACTUAL CAST', 1390, 1000, B + .5, t, { size: 30, rot: 0 });
+  } else {
+    const k = back((t - E) / .55), y = 690 + (1 - k) * 800;
+    const reveal = ease((t - E - 1.5) / .4);
+    figure(1180 + jit(t, 7), y + jit(t, 8), .92, () => { g.rotate(.06); cutShape(adultBody); folds(); });
+    figure(1570 + jit(t, 9), y + jit(t, 10), .92, () => { g.rotate(-.06); g.scale(-1, 1); cutShape(adultBody, reveal > .5 ? RED : INK); folds(); });
+    tag('"TWO SISTERS"', 1380, 130, E + .4, t, { size: 90, rot: -.03 });
+    tag('?', 1180, 280, E + .8, t, { size: 90 });
+    tag(t < E + 1.6 ? '?' : 'MALE', 1570, 280, E + 1.0, t, { size: 90, bg: t < E + 1.6 ? CREAM : RED, fg: t < E + 1.6 ? INK : CREAM });
+    tag('DRAWING, NOT THE ACTUAL CASTS', 1390, 1000, E + .3, t, { size: 30, rot: 0 });
+  }
+
+  // leva polovina: crveno polje sa pocepanom ivicom
+  const w = 860 * out(t / .4);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 24;
+  g.fillStyle = RED; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, 0);
+  for (let y = 0; y <= 1080; y += 18) g.lineTo(w + ((y * 37) % 23) - 11, y);
+  g.lineTo(0, 1080); g.closePath(); g.fill(); g.restore();
+
+  if (t < B) {
+    line('NATURALLY,', 420, .35, t);
+    line('WE GAVE THEM', 535, .55, t);
+    line('STORIES.', 650, .8, t, { marker: 1.5 });
+  } else if (t < C) {
+    line('A GOLD BRACELET.', 360, B + .1, t);
+    line('A CHILD.', 475, B + 1.2, t);
+    line('LONG BELIEVED', 640, B + 2.0, t);
+    line('TO BE A MOTHER', 755, B + 2.3, t, { marker: B + 2.8 });
+  } else if (t < D) {
+    line('A MOTHER', 360, C, t, { strike: C + .4 });
+    line('2024: ANCIENT DNA', 520, C + .2, t, { size: 76 });
+    line('IT WAS A MAN.', 660, C + .8, t, { size: 110, marker: C + 1.3 });
+    helix(t, C + .3);
+  } else if (t < E) {
+    line('HE AND THE CHILD', 420, D + .1, t);
+    line('WERE NOT RELATED', 540, D + .4, t, { marker: D + 1.0 });
+    line('AT ALL.', 660, D + .8, t);
+    helix(t, D - 2);
+  } else {
+    line('AND THE', 360, E + .1, t);
+    line('"TWO SISTERS"?', 475, E + .3, t);
+    line('AT LEAST ONE', 640, E + 1.3, t, { size: 110 });
+    line('WAS MALE.', 775, E + 1.5, t, { size: 110, marker: E + 1.9 });
+  }
+  g.fillStyle = 'rgba(246,239,220,.8)'; g.font = "22px 'Courier P'"; g.letterSpacing = '0px';
+  if (t > C) g.fillText('Source: Pilli et al., Current Biology, 2024', 90, 1030);
+};
+window.ready = Promise.all([
+  document.fonts.load("20px 'Courier P'"), document.fonts.load("20px 'Barlow C'"),
+  (() => { const im = new Image(); im.src = 'media/casts-l.jpg'; return im.decode().then(() => im); })(),
+]).then(([, , im]) => { sticker = makeSticker(im); window.renderAt(0); });
+</script>
