@@ -28,11 +28,16 @@
 //      koliko shot i ne sme biti stariji od `scenes.json` ni `timing.json`. Ovaj alat zato samo
 //      crta; promenjena slika ili crtež bez izmene `scenes.json` traže ručni `--only <id>` (faza 2).
 
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { EPS, LIMITS, SLUG, isScene, loadStoryboard, round3 } from './contract.mjs';
+import { ENCODE } from './assemble.mjs';
+import { CDP, Page, findChrome, sleep } from './cdp.mjs';
+import { EPS, LIMITS, SLUG, isScene, loadStoryboard, round3, sceneSource } from './contract.mjs';
+import { ffmpegPath } from './ffmpeg.mjs';
 import { cueTime, cueTimes } from './fx.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -497,6 +502,134 @@ export function scenePayload({ scene, doc }, { dir, fps }) {
   return { id: scene.id, kind: scene.kind, fps, frames: scene.frames, len: scene.len, scene, media, drawings };
 }
 
+// ---------------------------------------------------------------- crtanje (Chrome + ffmpeg)
+
+export const PAGE_FILE = path.join(HERE, 'scenes', 'page.html');
+
+/** Port i putanja koje Chrome upiše u profil kad sam izabere port (`--remote-debugging-port=0`). */
+async function activePort(profile, chrome, timeout = 20_000) {
+  const file = path.join(profile, 'DevToolsActivePort');
+  const deadline = Date.now() + timeout;
+  for (;;) {
+    if (chrome.exitCode !== null) throw new Error(`Chrome se ugasio pre nego što se javio (exit ${chrome.exitCode})`);
+    if (fs.existsSync(file)) {
+      const [port, wsPath] = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+      if (port && wsPath) return { port: Number(port), wsPath };
+    }
+    if (Date.now() > deadline) throw new Error(`Chrome se nije javio za ${timeout / 1000}s (nema ${slash(file)})`);
+    await sleep(100);
+  }
+}
+
+const exited = (child, ms) => new Promise((resolve) => {
+  if (child.exitCode !== null || child.signalCode !== null) { resolve(true); return; }
+  const timer = setTimeout(() => resolve(false), ms);
+  child.once('exit', () => { clearTimeout(timer); resolve(true); });
+});
+
+/**
+ * Chrome bez prozora, sa privremenim profilom i portom koji sam izabere; sve se gasi u `finally`, i
+ * kad render pukne (AGENTS pravilo 30). Ne dira Flow profil ni port 9333.
+ * @template T
+ * @param {(page: Page) => Promise<T>} fn
+ * @returns {Promise<T>}
+ */
+export async function withChrome(fn) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'at-scene-'));
+  const chrome = spawn(findChrome(), [
+    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--hide-scrollbars',
+    '--allow-file-access-from-files', '--no-first-run', '--no-default-browser-check', '--window-size=1920,1080',
+    '--force-device-scale-factor=1', 'about:blank',
+  ], { stdio: 'ignore', windowsHide: true });
+  let cdp = null;
+  try {
+    const { port, wsPath } = await activePort(profile, chrome);
+    cdp = await CDP.connect(`ws://127.0.0.1:${port}${wsPath}`);
+    const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+    const page = new Page(cdp, sessionId, targetId);
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+    return await fn(page);
+  } finally {
+    if (cdp) {
+      await cdp.send('Browser.close').catch(() => {});
+      cdp.close();
+    }
+    if (!(await exited(chrome, 5000))) {
+      chrome.kill();
+      await exited(chrome, 3000);
+    }
+    for (let i = 0; i < 10; i += 1) {
+      try { fs.rmSync(profile, { recursive: true, force: true }); break; } catch { await sleep(300); }
+    }
+  }
+}
+
+/** Otvara stranicu scene i čeka da učita fontove, medije i crteže. */
+export async function loadInPage(page, payload) {
+  await page.navigate(pathToFileURL(PAGE_FILE).href);
+  await page.evaluate(`window.loadScene(${JSON.stringify(payload)})`);
+}
+
+/** Dnevnik frejma u trenutku `t` (s od početka scene). */
+export const stateAt = (page, t) => page.evaluate(`window.renderAt(${Number(t)})`);
+
+/** Otisak piksela frejma u trenutku `t`. */
+export const frameHash = (page, t) => page.evaluate(`(window.renderAt(${Number(t)}), AT.hash())`);
+
+/**
+ * ffmpeg za scenu: JPEG frejmovi sa stdin-a, `yuv420p` u ograničenom opsegu sa bt709 oznakama (probe
+ * su izašle u punom opsegu, `yuvj420p` — ista greška koju je montaža već imala, schemas.md §5.13),
+ * tačan broj frejmova, bez zvuka. crf i preset iz `ENCODE` montaže.
+ */
+export function sceneEncodeArgs({ fps, frames, out }) {
+  return ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
+    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    '-c:v', 'libx264', '-preset', String(ENCODE.preset), '-crf', String(ENCODE.crf), '-pix_fmt', String(ENCODE.pix),
+    '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+    '-frames:v', String(frames), '-an', out];
+}
+
+/**
+ * Crta sve frejmove scene u `out`. Piše u `<out>.part.mp4` i preimenuje tek na uspehu: klip pravog
+ * imena a pogrešne dužine bi montaža prihvatila. Na grešci ubija ffmpeg, briše `.part` i baca dalje.
+ * Od `payload` čita samo `fps` i `frames`; od stranice samo `evaluate` i `Page.captureScreenshot`.
+ */
+export async function renderScene(payload, { page, out }) {
+  const part = `${out.replace(/\.mp4$/i, '')}.part.mp4`;
+  const ff = spawn(ffmpegPath(), sceneEncodeArgs({ fps: payload.fps, frames: payload.frames, out: part }),
+    { stdio: ['pipe', 'ignore', 'pipe'], windowsHide: true });
+  let stderr = '';
+  let spawnError = null;
+  ff.stderr.setEncoding('utf8');
+  ff.stderr.on('data', (d) => { stderr += d; });
+  ff.on('error', (err) => { spawnError = err; });
+  ff.stdin.on('error', () => {}); // EPIPE kad ffmpeg pukne: razlog se čita iz exit koda i stderr-a
+  const closed = new Promise((resolve) => ff.on('close', (code) => resolve(code)));
+  const failed = closed.then((code) => { throw new Error(`ffmpeg se ugasio usred scene (exit ${code}): ${stderr.trim().split('\n').slice(-3).join(' | ')}`); });
+  failed.catch(() => {});
+
+  try {
+    for (let f = 0; f < payload.frames; f += 1) {
+      await page.evaluate(`window.renderAt(${f / payload.fps}); new Promise((r) => requestAnimationFrame(() => r(true)))`);
+      const { data } = await page.send('Page.captureScreenshot', { format: 'jpeg', quality: 95 });
+      if (spawnError) throw new Error(`ffmpeg se ne može pokrenuti: ${spawnError.message}`);
+      if (!ff.stdin.write(Buffer.from(data, 'base64'))) {
+        await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), failed]);
+      }
+    }
+    ff.stdin.end();
+    const code = await closed;
+    if (code !== 0) throw new Error(`ffmpeg pao (exit ${code}): ${stderr.trim().split('\n').slice(-3).join(' | ')}`);
+    fs.renameSync(part, out);
+  } catch (err) {
+    ff.kill();
+    await closed;
+    fs.rmSync(part, { force: true });
+    throw err;
+  }
+}
+
 // ---------------------------------------------------------------- CLI
 
 const USAGE = `node tools/scene.mjs <folder-epizode> --check            # bez Chrome-a: reči, vremena, slike, licence
@@ -562,8 +695,25 @@ export async function main(argv, { log = console.log } = {}) {
   if (problems.length) return 1;
   if (args.check) return 0;
 
-  log('render scena još ne postoji (--check radi)');
-  return resolved.size ? 1 : 0;
+  const unknown = (args.only ?? []).filter((id) => !resolved.has(id));
+  if (unknown.length) {
+    log(`greška: --only ${unknown.join(', ')} — nema te scene ni u jednom shotu (ima: ${[...resolved.keys()].join(', ') || '—'})`);
+    return 1;
+  }
+  const ids = args.only ?? [...resolved.keys()];
+  if (!ids.length) return 0;
+  fs.mkdirSync(path.join(ep.dir, 'shots'), { recursive: true });
+  await withChrome(async (page) => {
+    for (const id of ids) {
+      const r = resolved.get(id);
+      const payload = scenePayload({ shot: r.shot, scene: r.scene, doc: ep.doc }, { dir: ep.dir, fps: ep.storyboard.fps });
+      const rel = sceneSource(id);
+      await loadInPage(page, payload);
+      await renderScene(payload, { page, out: path.join(ep.dir, rel) });
+      log(`scena ${id} -> ${rel} (${payload.frames} frejmova, ${fmt(payload.len)}s)`);
+    }
+  });
+  return 0;
 }
 
 const invokedDirectly = process.argv[1]

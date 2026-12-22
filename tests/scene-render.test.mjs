@@ -1,0 +1,114 @@
+// tests/scene-render.test.mjs
+//
+//   node --test "tests/*.test.mjs"
+//
+// Crtač scena (spec `docs/superpowers/specs/2026-12-20-scene-i-naracija.md` §5 „Crtanje", §8): Chrome bez
+// prozora, stranica `tools/scenes/page.html` kao čista funkcija vremena, ffmpeg na kraju. Testovi mere
+// **dnevnik frejma** (`AT.log`): šta je na ekranu i koliko je odmaklo, ne izgled. Izgled se gleda na
+// frejmu iz gotovog klipa.
+//
+// Bez Chrome-a se Chrome testovi preskaču; test pucanja rendera ide i bez njega (lažna stranica).
+// Folder epizode ima razmak u imenu, kao pravi repo.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+import { findChrome } from '../tools/cdp.mjs';
+import { ffmpegPath, run } from '../tools/ffmpeg.mjs';
+import {
+  frameHash, loadInPage, loadStrokes, renderScene, resolveScene, sceneEncodeArgs, scenePayload, stateAt, withChrome,
+} from '../tools/scene.mjs';
+
+const noChrome = (() => { try { findChrome(); return false; } catch { return 'Chrome nije nađen'; } })();
+let noBinary = false;
+try { ffmpegPath(); } catch { noBinary = 'ffmpeg nije nađen u ovom okruženju'; }
+
+const W = (text, start) => text.split(/\s+/).map((word, i) => ({ word, start: Math.round((start + 0.4 * i) * 1000) / 1000 }));
+const SHOT = { shot_id: '07', t_in: 100, t_out: 105, use_in: 0, use_len: 5, use_out: 5, render_mode: 'scene', scene: 's1' };
+const words = W('one two three four five six seven eight', 100.2);
+
+function tmpEpisode(files = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'at scene '));
+  for (const [name, content] of Object.entries(files)) {
+    const file = path.join(dir, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+  }
+  return dir;
+}
+
+const payloadOf = (doc, dir) => {
+  const { scene, problems } = resolveScene(doc, 's1', SHOT, { words, fps: 24, dir, strokes: loadStrokes() });
+  assert.deepEqual(problems, []);
+  return scenePayload({ shot: SHOT, scene, doc }, { dir, fps: 24 });
+};
+
+// ---------------------------------------------------------------- Task 8: stranica, pečat, kamera, potpis
+
+const stampDoc = { schema_version: 1, media: {}, scenes: { s1: { kind: 'board',
+  items: [{ id: 'st', type: 'stamp', at: [0.5, 0.5], text: '= 17 OCTOBER', cue: 'three' }],
+  camera: [{ start: 0, to: 'all' }, { cue: 'five', to: 'st' }],
+  captions: [{ text: 'Charcoal on a wall (redrawn)', cue: 'three' }] } } };
+
+test('sceneEncodeArgs: ograničen opseg bt709, tačan broj frejmova, bez zvuka', () => {
+  const a = sceneEncodeArgs({ fps: 24, frames: 120, out: 'x.mp4' });
+  assert.ok(a.includes('scale=out_color_matrix=bt709:out_range=tv,format=yuv420p'));
+  assert.deepEqual(a.slice(a.indexOf('-frames:v'), a.indexOf('-frames:v') + 2), ['-frames:v', '120']);
+  assert.ok(a.includes('-an'));
+  assert.equal(a[a.indexOf('-color_range') + 1], 'tv');
+});
+
+test('board: pečat se ne vidi pre reči, posle ulaska je ceo; kamera stiže na pečat', { skip: noChrome }, async () => {
+  const dir = tmpEpisode({});
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(stampDoc, dir));
+    const p = (log, id) => log.find((e) => e.id === id)?.p ?? 0;
+    assert.equal(p(await stateAt(page, 0.5), 'st'), 0);
+    const tCue = 1.0; // "three" = 100.2 + 2·0.4 − 100
+    assert.equal(p(await stateAt(page, tCue + 0.45), 'st'), 1);
+    // "five" = 1.8 → kamera kreće na 1.5 i traje 1.0; zum pečata je na plafonu 1.8 (dnevnik ne nosi drift)
+    const cam = (await stateAt(page, 2.5)).find((e) => e.id === 'camera');
+    assert.ok(cam.zoom >= 1.75, `zum ${cam.zoom}`);
+  });
+});
+
+test('board: isti trenutak daje isti frejm bez obzira na redosled', { skip: noChrome }, async () => {
+  const dir = tmpEpisode({});
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(stampDoc, dir));
+    const a = await frameHash(page, 1.3);
+    await frameHash(page, 4.2);
+    assert.equal(await frameHash(page, 1.3), a);
+  });
+});
+
+test('renderScene: klip od 120 frejmova u yuv420p(tv, bt709), bez .part fajla', { skip: noChrome || noBinary }, async () => {
+  const dir = tmpEpisode({});
+  const out = path.join(dir, 'shots', 'scene-s1.mp4');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  await withChrome(async (page) => { await loadInPage(page, payloadOf(stampDoc, dir)); await renderScene(payloadOf(stampDoc, dir), { page, out }); });
+  const { stderr } = await run(['-hide_banner', '-i', out, '-map', '0:v:0', '-c', 'copy', '-f', 'null', '-'], { check: false });
+  assert.match(stderr, /yuv420p\(tv, bt709/);
+  assert.match(stderr, /frame=\s*120\b/);
+  assert.ok(!fs.existsSync(path.join(dir, 'shots', 'scene-s1.part.mp4')));
+});
+
+test('renderScene: kad hvatanje frejma pukne na pola, ne ostaje ni klip ni .part', { skip: noBinary }, async () => {
+  const dir = tmpEpisode({});
+  const jpg = path.join(dir, 'f.jpg');
+  await run(['-y', '-f', 'lavfi', '-i', 'color=c=black:s=1920x1080', '-frames:v', '1', jpg]);
+  const data = fs.readFileSync(jpg).toString('base64');
+  fs.rmSync(jpg);
+  let n = 0;
+  const page = { evaluate: async () => [], send: async (m) => {
+    if (m !== 'Page.captureScreenshot') return {};
+    n += 1; if (n > 4) throw new Error('pukao'); return { data };
+  } };
+  const out = path.join(dir, 'shots', 'scene-s1.mp4');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  await assert.rejects(renderScene({ fps: 24, frames: 24 }, { page, out }), /pukao/);
+  assert.deepEqual(fs.readdirSync(path.dirname(out)), []);
+});

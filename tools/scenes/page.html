@@ -1,0 +1,18 @@
+<!doctype html>
+<!--
+  tools/scenes/page.html — stranica na kojoj tools/scene.mjs crta scenu (spec scena §5 „Crtanje").
+  Jedno platno 1920×1080; svaka vrsta crta na njemu kao čista funkcija vremena (window.renderAt).
+  Klasične skripte, ne ES moduli: file:// blokira module. Fontovi samo iz tools/fonts/.
+-->
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Barlow C'; src: url('../fonts/BarlowCondensed-SemiBold.ttf'); }
+@font-face { font-family: 'Barlow M'; src: url('../fonts/BarlowCondensed-Medium.ttf'); }
+@font-face { font-family: 'Courier P'; src: url('../fonts/CourierPrime-Regular.ttf'); }
+@font-face { font-family: 'Courier P'; font-weight: 700; src: url('../fonts/CourierPrime-Bold.ttf'); }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+canvas { display: block; }
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="runtime.js"></script>
+<script src="board.js"></script>
