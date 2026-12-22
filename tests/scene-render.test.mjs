@@ -112,3 +112,33 @@ test('renderScene: kad hvatanje frejma pukne na pola, ne ostaje ni klip ni .part
   await assert.rejects(renderScene({ fps: 24, frames: 24 }, { page, out }), /pukao/);
   assert.deepEqual(fs.readdirSync(path.dirname(out)), []);
 });
+
+// ---------------------------------------------------------------- Task 9: kartice, ugalj, konac, oznake
+
+const cardDoc = { schema_version: 1, media: {}, scenes: { s1: { kind: 'board',
+  items: [
+    { id: 'letter', type: 'card', paper: 'paper', at: [0.25, 0.3], start: 0, title: 'THE LETTER', text: 'On the {date|24th of August}' },
+    { id: 'wall', type: 'card', paper: 'plaster', at: [0.6, 0.3], cue: 'two', write: 'XVI K NOV', write_cue: 'three', crumble_cue: 'six' },
+    { id: 'verdict', type: 'card', paper: 'note', at: [0.75, 0.7], cue: 'four', title: 'PROBABLY', text: '24 OCTOBER', text_cue: 'five' } ],
+  strings: [{ from: 'wall', to: 'verdict', cue: 'four' }],
+  marks: [{ type: 'circle', on: 'verdict.text', cue: 'five' }, { type: 'strike', on: 'letter.date', cue: 'seven' }] } } };
+// reči: one 0.2 · two 0.6 · three 1.0 · four 1.4 · five 1.8 · six 2.2 · seven 2.6
+
+test('board: kartica, ispisivanje, krunjenje, konac i oznake idu redom reči', { skip: noChrome }, async () => {
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(cardDoc, tmpEpisode({})));
+    const at = async (t) => Object.fromEntries((await stateAt(page, t)).map((e) => [`${e.id}/${e.what}`, e.p]));
+    let s = await at(0.1);
+    assert.equal(s['letter/enter'], 1);
+    assert.equal(s['wall/enter'] ?? 0, 0);
+    s = await at(1.0 + 0.55);           // pola ispisivanja (1.1 s)
+    assert.ok(s['wall/write'] > 0.3 && s['wall/write'] < 0.7, String(s['wall/write']));
+    assert.equal(s['verdict/text'] ?? 0, 0);
+    s = await at(2.6 + 0.5);
+    assert.equal(s['string:wall-verdict/draw'], 1);
+    assert.equal(s['mark:verdict.text/circle'], 1);
+    assert.equal(s['mark:letter.date/strike'], 1);
+    assert.ok(s['wall/crumble'] > 0);
+    assert.equal((await at(2.55))['mark:letter.date/strike'] ?? 0, 0);
+  });
+});
