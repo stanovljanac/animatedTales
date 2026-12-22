@@ -109,6 +109,11 @@ njega oslanjaju nose oznaku *(A 28. nov)*.
    `#46` Kralj majmuna (83.7). `#23` Had i Persefona nosi ime, ali otmica je već u Greek Gods Part 2
    (`docs/series/greek-gods.md` §7), pa bi pre izbora morala da se preboduje. Predlog: `#28`, pa `#25`. Rangiranje Top 5
    ostaje po rubrici.
+   **22. dec 2026, vlasnik:** mitologija ostaje, ali se kulture smenjuju; `#25` Meduza je sledeća grčka, a uz nju idu dva
+   Thora (`#43` i `#41`). Pretraga istog dana (zapisi u karticama): „how thor got his hammer" medijana top 10 203k,
+   „thor dressed as a bride" 979 (dva velika videa, ostalo sveža mala prepričavanja), „medusa myth" 346k uz 11/23 velikih
+   kanala. Predlog redosleda: `#43` (kako je čekić napravljen) → `#25` → `#41` (kako je čekić ukraden), Thor i Loki sa
+   istim opisom u obe nordijske epizode.
 4. **`#8` i `#9` ostaju jake za Shortove**: apsurdna premisa bez imena je ono što je Emu War Shortu dalo 1.428 prvog dana.
    Idu iza tema sa imenom, ne iz liste.
 5. **Analytics:** vlasnik pokreće `node tools/yt-stats.mjs --login`, pa novi snimak. Bez toga se ne vidi da li Part 1 i
@@ -621,6 +626,8 @@ Hook: “What if the monster with snakes for hair wasn't always a monster?”
 
 Zašto ovaj skor: Naslov je hook, a payoff prevrće ono što gledalac misli da zna o najprepoznatljivijem čudovištu — pada samo na zasićenosti i na tome što se najzanimljivija verzija oslanja na kasan izvor.
 
+M7 pri planu sledećih epizoda (2026-12-22): Pretraga YouTube-a 2026-12-22 („medusa myth", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T203144-medusa-myth.json`): 19/25 videa > 100k pregleda · medijana top 10 346k · najnoviji u top 10 star 71 d · kanali > 1M 11/23. Brojke potvrđuju M7 = 2 (zasićeno, veliki kanali na vrhu); potražnja je velika.
+
 #### #26 — The God Who Lost His Hand to a Wolf
 
 `status: done` · **91.6** · radi odmah · izvorna oznaka: kat. 3 #6 · `episodes/tyr-and-fenrir`
@@ -769,6 +776,8 @@ Zašto ovaj skor: Najjači bog u nevestinskom velu je apsurd koji je doslovno u 
 
 Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.** Thor i Loki su imena koja publika već zna (M8 = 4). Ton je komičan; nevesta je uvek obučena, veo preko lica.
 
+M7 pri planu sledećih epizoda (2026-12-22): Pretraga YouTube-a 2026-12-22 („thor dressed as a bride", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T203142-thor-dressed-as-a-bride.json`): 3/25 videa > 100k pregleda · medijana top 10 979 · najnoviji u top 10 star 3 d · kanali > 1M 1/25. Dva velika videa (907k, 217k) pokazuju da se priča gleda, a ostatak top 10 su sveža mala prepričavanja (od 6 do 5k pregleda), pa M7 = 3 stoji: nije zasićeno velikim kanalima, ali se upravo masovno radi.
+
 #### #42 — The Only Thing in the World That Could Kill Baldr
 
 `status: scored` · **83.7** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
@@ -796,6 +805,8 @@ Hook: “Thor's hammer exists because Loki cut off a goddess's hair for a joke, 
 Zašto ovaj skor: Poreklo najpoznatijeg oružja iz šale i opklade daje hook, a kratka drška kao trag sabotaže i izvlačenje na „vrat" su obrt za obrtom; kovačnica, mehovi, muva i darovi koji se šire i množe daju najviše uređaja od nordijskih ideja; spuštaju je imena (Sif, Brokk, Ivaldijevi sinovi) i to što je „kako je Thor dobio čekić" već ispričano.
 
 Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.**
+
+M7 pri planu sledećih epizoda (2026-12-22): Pretraga YouTube-a 2026-12-22 („how thor got his hammer", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T203143-how-thor-got-his-hammer.json`): 12/25 videa > 100k pregleda · medijana top 10 203k · najnoviji u top 10 star 1 d · kanali > 1M 4/23. Pola top 10 je Marvel (film, Hemsworth); mit drže TED-Ed (14M) i Mythology in Comics (310k). Fraza se traži mnogo, M7 = 3 stoji.
 
 #### #44 — Thor Lost Every Contest in the Giant King's Hall
 

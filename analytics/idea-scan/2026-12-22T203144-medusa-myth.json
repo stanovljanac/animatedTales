@@ -1,0 +1,449 @@
+{
+  "fetched_at": "2026-12-22T19:31:44.347Z",
+  "query": "medusa myth",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "medusa myth"
+  },
+  "idea": 25,
+  "idea_title": "Medusa Wasn't Always a Monster",
+  "videos": [
+    {
+      "rank": 1,
+      "id": "O18-FA83BaM",
+      "title": "The myth of Medusa",
+      "channel_id": "UCsooa4yRKGN_zEE8iknghZA",
+      "channel_title": "TED-Ed",
+      "published_at": "2025-05-01T15:00:36Z",
+      "views": 1195773,
+      "likes": 20301,
+      "comments": 803,
+      "duration_s": 346
+    },
+    {
+      "rank": 2,
+      "id": "egNJXvg811g",
+      "title": "Medusa The Real History | Greek Mythology",
+      "channel_id": "UCZwU2G-KVl-P-O-B35chZOQ",
+      "channel_title": "History Hit",
+      "published_at": "2025-02-17T18:00:27Z",
+      "views": 563458,
+      "likes": 11172,
+      "comments": 838,
+      "duration_s": 3575
+    },
+    {
+      "rank": 3,
+      "id": "Zm22oN1QjmI",
+      "title": "Medusa: Monster or Goddess? | Myths and Legends | History",
+      "channel_id": "UC9MAhZQQd9egwWCxrwSIsJQ",
+      "channel_title": "HISTORY",
+      "published_at": "2023-08-25T14:00:22Z",
+      "views": 93641,
+      "likes": 1211,
+      "comments": 105,
+      "duration_s": 607
+    },
+    {
+      "rank": 4,
+      "id": "JWdy2EGjJ9E",
+      "title": "Medusa and Athena - Ancient Greek Goddesses - Greek Mythology",
+      "channel_id": "UCGVrxaJHUQHbPSUVDZ8sUVQ",
+      "channel_title": "Geethanjali Kids - Rhymes and Stories",
+      "published_at": "2018-12-18T10:00:02Z",
+      "views": 943913,
+      "likes": 3938,
+      "comments": 0,
+      "duration_s": 319
+    },
+    {
+      "rank": 5,
+      "id": "isAvboCZK3M",
+      "title": "The Story Of Medusa - Greek Mythology Explained",
+      "channel_id": "UCfdNM3NAhaBOXCafH7krzrA",
+      "channel_title": "The Infographics Show",
+      "published_at": "2023-12-01T02:15:01Z",
+      "views": 230007,
+      "likes": 5047,
+      "comments": 261,
+      "duration_s": 1075
+    },
+    {
+      "rank": 6,
+      "id": "3qI5uWq5800",
+      "title": "\"Medusa – the monster\" | A Myth Reimagined (Animated Short Film)",
+      "channel_id": "UCs52VAtIi8_MkkM9YAmHH-g",
+      "channel_title": "RolederArt",
+      "published_at": "2026-10-12T16:00:08Z",
+      "views": 462012,
+      "likes": 34192,
+      "comments": 915,
+      "duration_s": 395
+    },
+    {
+      "rank": 7,
+      "id": "mVuEJBok8w4",
+      "title": "Medusa: The origins of the Gorgon | Dark Mythologies",
+      "channel_id": "UCRyUuHHvQesy1w3sQX-g4bA",
+      "channel_title": "Lady of the Library",
+      "published_at": "2022-11-11T17:45:23Z",
+      "views": 139584,
+      "likes": 6816,
+      "comments": 464,
+      "duration_s": 1785
+    },
+    {
+      "rank": 8,
+      "id": "Q9pr2Xxaagw",
+      "title": "The Story Of Medusa - Greek Mythology Explained",
+      "channel_id": "UCH4Bz5Swatl5iHSuCT_Hlxg",
+      "channel_title": "Mythology & Fiction Explained",
+      "published_at": "2017-11-21T16:38:19Z",
+      "views": 9116907,
+      "likes": 205877,
+      "comments": 7490,
+      "duration_s": 258
+    },
+    {
+      "rank": 9,
+      "id": "nrmjcQuG-Gg",
+      "title": "Medusa - Monstrous Misconceptions - Greek - Extra Mythology",
+      "channel_id": "UCCODtTcd5M1JavPCOr_Uydg",
+      "channel_title": "Extra History",
+      "published_at": "2021-04-21T17:31:55Z",
+      "views": 217239,
+      "likes": 9185,
+      "comments": 768,
+      "duration_s": 466
+    },
+    {
+      "rank": 10,
+      "id": "VywGe30aUJA",
+      "title": "The Original Medusa Was NOT a Woman",
+      "channel_id": "UCy6v91210figZrnMvfnhZhw",
+      "channel_title": "Mysteries of Mythology",
+      "published_at": "2026-08-14T19:21:25Z",
+      "views": 99897,
+      "likes": 2320,
+      "comments": 336,
+      "duration_s": 1001
+    },
+    {
+      "rank": 11,
+      "id": "BPRnzh4vBR4",
+      "title": "THE REAL STORY OF MEDUSA | Urdu/Hindi - Story, Origin & Inquiry (Greek Mythology)",
+      "channel_id": "UCN8TIBuaC-9E2Af-Dgg2icg",
+      "channel_title": "THINKSOME",
+      "published_at": "2026-08-19T15:00:15Z",
+      "views": 544845,
+      "likes": 3155,
+      "comments": 496,
+      "duration_s": 2167
+    },
+    {
+      "rank": 12,
+      "id": "Dpcmuo2CsP0",
+      "title": "MSA Myth - Medusa Curse",
+      "channel_id": "UCSVngVJ_0s0ZX4oiN_4ZkaQ",
+      "channel_title": "MSA Myth",
+      "published_at": "2025-11-26T16:05:49Z",
+      "views": 4672849,
+      "likes": 72468,
+      "comments": 2521,
+      "duration_s": 814
+    },
+    {
+      "rank": 13,
+      "id": "ATaw83jNLf8",
+      "title": "Women can’t win | Medusa #art #arthistory #history #mythology #medusa",
+      "channel_id": "UCFicBM8Tx2PBr07ImCbrPFg",
+      "channel_title": "Lyra's Letters",
+      "published_at": "2024-09-20T12:00:10Z",
+      "views": 3531309,
+      "likes": 368042,
+      "comments": 4241,
+      "duration_s": 16
+    },
+    {
+      "rank": 14,
+      "id": "s_tRSZuQ1i0",
+      "title": "Was Medusa a Villain or a Victim? (Full Breakdown) - Mythinformation",
+      "channel_id": "UC8Og0gsbPIAPFkS_TCNzrxQ",
+      "channel_title": "The Mythology Guy",
+      "published_at": "2025-10-17T19:20:02Z",
+      "views": 225545,
+      "likes": 13105,
+      "comments": 2528,
+      "duration_s": 2317
+    },
+    {
+      "rank": 15,
+      "id": "Fa31rK5EVSY",
+      "title": "Medusa | The Tragic Story Behind the Monster | Greek Mythology",
+      "channel_id": "UC6LYB8YhQKo2H6EK3q6U6kw",
+      "channel_title": "Bedtime & Historian ",
+      "published_at": "2025-11-27T00:15:01Z",
+      "views": 52543,
+      "likes": 838,
+      "comments": 43,
+      "duration_s": 10745
+    },
+    {
+      "rank": 16,
+      "id": "SyCrrGGql6o",
+      "title": "The tragic myth of Medusa",
+      "channel_id": "UCt5Lq1Kb-pTe5ZBOgDlPYHA",
+      "channel_title": "mythospaths",
+      "published_at": "2026-10-12T17:30:09Z",
+      "views": 16943,
+      "likes": 759,
+      "comments": 153,
+      "duration_s": 923
+    },
+    {
+      "rank": 17,
+      "id": "NfXYr4L7QEA",
+      "title": "The Story Of Medusa: Victim or Villain? | Boring Greek Myths For Sleep",
+      "channel_id": "UCy3Hgwj12x3fDQUcutNm2DA",
+      "channel_title": "Sleepless Historian",
+      "published_at": "2026-10-04T21:52:59Z",
+      "views": 26053,
+      "likes": 355,
+      "comments": 53,
+      "duration_s": 8401
+    },
+    {
+      "rank": 18,
+      "id": "-Jues51RNEI",
+      "title": "The Punishment of Medusa: The Story of The Cursed Priestess - Mythological Comics - Greek Mythology",
+      "channel_id": "UC9u3UqkoikJ9Nr8t4wvyNRQ",
+      "channel_title": "See U in History / Mythology",
+      "published_at": "2020-07-02T14:00:01Z",
+      "views": 4068189,
+      "likes": 94925,
+      "comments": 6182,
+      "duration_s": 766
+    },
+    {
+      "rank": 19,
+      "id": "UQTYhWOePfk",
+      "title": "Medusa and Poseidon: The Sad Story of The Cursed Priestess - Animated Version - See U in History",
+      "channel_id": "UC9u3UqkoikJ9Nr8t4wvyNRQ",
+      "channel_title": "See U in History / Mythology",
+      "published_at": "2023-03-14T15:00:21Z",
+      "views": 111669,
+      "likes": 3162,
+      "comments": 327,
+      "duration_s": 760
+    },
+    {
+      "rank": 20,
+      "id": "QrF-0VPAO-I",
+      "title": "The Messed Up Origins of Medusa | Mythology Explained - Jon Solo",
+      "channel_id": "UCX03lOmgl3iRAzj8yPFxcVQ",
+      "channel_title": "Jon Solo",
+      "published_at": "2019-05-16T17:04:29Z",
+      "views": 1139957,
+      "likes": 70566,
+      "comments": 2670,
+      "duration_s": 635
+    },
+    {
+      "rank": 21,
+      "id": "e6VqJUmZLI0",
+      "title": "Medusa: Victim or Villain? | Monstrum",
+      "channel_id": "UCO6nDCimkF79NZRRb8YiDcA",
+      "channel_title": "Storied",
+      "published_at": "2019-11-27T19:39:54Z",
+      "views": 1354134,
+      "likes": 42286,
+      "comments": 2168,
+      "duration_s": 362
+    },
+    {
+      "rank": 22,
+      "id": "D0aVHK7tY2A",
+      "title": "What you might not know about Medusa",
+      "channel_id": "UC8Og0gsbPIAPFkS_TCNzrxQ",
+      "channel_title": "The Mythology Guy",
+      "published_at": "2021-09-02T22:35:16Z",
+      "views": 2606708,
+      "likes": 259983,
+      "comments": 1988,
+      "duration_s": 47
+    },
+    {
+      "rank": 23,
+      "id": "bzKra4ivDQI",
+      "title": "Medusa Was the Victim: The Greek Myth That Got Everything Wrong",
+      "channel_id": "UCHplymln6Xmyy-yz_RHkCsA",
+      "channel_title": "AJSquaredMyth",
+      "published_at": "2026-11-17T09:58:52Z",
+      "views": 2255,
+      "likes": 52,
+      "comments": 2,
+      "duration_s": 64
+    },
+    {
+      "rank": 24,
+      "id": "H8YSFAbkUKM",
+      "title": "Medusa: a monster or a victim ? 🥀 #history #art #myth #medusa #athena #poseidon #greekmythology",
+      "channel_id": "UCo4_BS3Qs6F0cSP_tKMOD_A",
+      "channel_title": "Tale Twine",
+      "published_at": "2025-04-24T14:46:00Z",
+      "views": 709368,
+      "likes": 31811,
+      "comments": 519,
+      "duration_s": 55
+    },
+    {
+      "rank": 25,
+      "id": "X4h8vzK60yk",
+      "title": "The Story of Perseus & Medusa... kinda - Greek Mythology Explained",
+      "channel_id": "UC3OdvPCG6N759LhjNiDh0jQ",
+      "channel_title": "Jake Doubleyoo",
+      "published_at": "2021-05-19T16:30:30Z",
+      "views": 1403382,
+      "likes": 40167,
+      "comments": 842,
+      "duration_s": 333
+    }
+  ],
+  "channels": {
+    "UCSVngVJ_0s0ZX4oiN_4ZkaQ": {
+      "title": "MSA Myth",
+      "subscribers": 747000
+    },
+    "UCCODtTcd5M1JavPCOr_Uydg": {
+      "title": "Extra History",
+      "subscribers": 4640000
+    },
+    "UC6LYB8YhQKo2H6EK3q6U6kw": {
+      "title": "Bedtime & Historian ",
+      "subscribers": 130000
+    },
+    "UCfdNM3NAhaBOXCafH7krzrA": {
+      "title": "The Infographics Show",
+      "subscribers": 15500000
+    },
+    "UCo4_BS3Qs6F0cSP_tKMOD_A": {
+      "title": "Tale Twine",
+      "subscribers": 167000
+    },
+    "UCRyUuHHvQesy1w3sQX-g4bA": {
+      "title": "Lady of the Library",
+      "subscribers": 380000
+    },
+    "UC3OdvPCG6N759LhjNiDh0jQ": {
+      "title": "Jake Doubleyoo",
+      "subscribers": 572000
+    },
+    "UCGVrxaJHUQHbPSUVDZ8sUVQ": {
+      "title": "Geethanjali Kids - Rhymes and Stories",
+      "subscribers": 1650000
+    },
+    "UCy6v91210figZrnMvfnhZhw": {
+      "title": "Mysteries of Mythology",
+      "subscribers": 214000
+    },
+    "UCt5Lq1Kb-pTe5ZBOgDlPYHA": {
+      "title": "mythospaths",
+      "subscribers": 3040
+    },
+    "UCsooa4yRKGN_zEE8iknghZA": {
+      "title": "TED-Ed",
+      "subscribers": 23100000
+    },
+    "UCZwU2G-KVl-P-O-B35chZOQ": {
+      "title": "History Hit",
+      "subscribers": 2040000
+    },
+    "UC8Og0gsbPIAPFkS_TCNzrxQ": {
+      "title": "The Mythology Guy",
+      "subscribers": 1210000
+    },
+    "UCX03lOmgl3iRAzj8yPFxcVQ": {
+      "title": "Jon Solo",
+      "subscribers": 1840000
+    },
+    "UCy3Hgwj12x3fDQUcutNm2DA": {
+      "title": "Sleepless Historian",
+      "subscribers": 720000
+    },
+    "UCHplymln6Xmyy-yz_RHkCsA": {
+      "title": "AJSquaredMyth",
+      "subscribers": 48
+    },
+    "UCH4Bz5Swatl5iHSuCT_Hlxg": {
+      "title": "Mythology & Fiction Explained",
+      "subscribers": 1540000
+    },
+    "UCFicBM8Tx2PBr07ImCbrPFg": {
+      "title": "Lyra's Letters",
+      "subscribers": 449000
+    },
+    "UC9u3UqkoikJ9Nr8t4wvyNRQ": {
+      "title": "See U in History / Mythology",
+      "subscribers": 2360000
+    },
+    "UC9MAhZQQd9egwWCxrwSIsJQ": {
+      "title": "HISTORY",
+      "subscribers": 15600000
+    },
+    "UCN8TIBuaC-9E2Af-Dgg2icg": {
+      "title": "THINKSOME",
+      "subscribers": 22700
+    },
+    "UCs52VAtIi8_MkkM9YAmHH-g": {
+      "title": "RolederArt",
+      "subscribers": 93000
+    },
+    "UCO6nDCimkF79NZRRb8YiDcA": {
+      "title": "Storied",
+      "subscribers": 1140000
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 19,
+    "medianTop10": 346009.5,
+    "newestTop10Days": 71,
+    "bigChannels": {
+      "big": 11,
+      "known": 23,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 3,
+        "title": "Medusa: Monster or Goddess? | Myths and Legends | History",
+        "score": 3
+      },
+      {
+        "rank": 6,
+        "title": "\"Medusa – the monster\" | A Myth Reimagined (Animated Short Film)",
+        "score": 3
+      },
+      {
+        "rank": 24,
+        "title": "Medusa: a monster or a victim ? 🥀 #history #art #myth #medusa #athena #poseidon #greekmythology",
+        "score": 3
+      },
+      {
+        "rank": 1,
+        "title": "The myth of Medusa",
+        "score": 2
+      },
+      {
+        "rank": 12,
+        "title": "MSA Myth - Medusa Curse",
+        "score": 2
+      }
+    ]
+  }
+}
