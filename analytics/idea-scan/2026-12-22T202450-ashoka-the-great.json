@@ -1,0 +1,445 @@
+{
+  "fetched_at": "2026-12-22T19:24:50.345Z",
+  "query": "ashoka the great",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "ashoka the great"
+  },
+  "idea": 38,
+  "idea_title": "The Emperor Who Won a War and Carved His Regret in Stone",
+  "videos": [
+    {
+      "rank": 1,
+      "id": "Vpv6ZsXR1aA",
+      "title": "Ashoka the Great - The Buddhist Expansion - World History - Part 3 - Extra History",
+      "channel_id": "UCCODtTcd5M1JavPCOr_Uydg",
+      "channel_title": "Extra History",
+      "published_at": "2023-08-12T17:29:57Z",
+      "views": 365598,
+      "likes": 12930,
+      "comments": 531,
+      "duration_s": 753
+    },
+    {
+      "rank": 2,
+      "id": "Ed6UZtVTI64",
+      "title": "Ashoka the Great - Rise of the Mauryan Empire Documentary",
+      "channel_id": "UCMmaBzfCCwZ2KqaBJjkj0fw",
+      "channel_title": "Kings and Generals",
+      "published_at": "2019-04-18T12:59:54Z",
+      "views": 3961108,
+      "likes": 96061,
+      "comments": 15749,
+      "duration_s": 1019
+    },
+    {
+      "rank": 3,
+      "id": "HvTdiKzQEKE",
+      "title": "Was the Indian Emperor Ashoka truly GREAT?",
+      "channel_id": "UCpZYcHFVksxNCwrUKgJMDyw",
+      "channel_title": "Odd Compass",
+      "published_at": "2021-06-19T18:47:55Z",
+      "views": 288621,
+      "likes": 9401,
+      "comments": 3208,
+      "duration_s": 944
+    },
+    {
+      "rank": 4,
+      "id": "8Nn5uqE3C9w",
+      "title": "Buddha and Ashoka: Crash Course World History #6",
+      "channel_id": "UCX6b17PVsYBQ0ip5gyeme-Q",
+      "channel_title": "CrashCourse",
+      "published_at": "2012-03-01T22:21:34Z",
+      "views": 7319416,
+      "likes": 79966,
+      "comments": 7521,
+      "duration_s": 737
+    },
+    {
+      "rank": 5,
+      "id": "MinT9Jkmcp4",
+      "title": "Story Of Ashoka Was Taught Wrong | Keerthi History         #india #history #ashoka",
+      "channel_id": "UCK-HHyVCfKYzhxVOJgBt73w",
+      "channel_title": "Keerthi",
+      "published_at": "2024-04-29T11:31:06Z",
+      "views": 4228812,
+      "likes": 185782,
+      "comments": 5320,
+      "duration_s": 53
+    },
+    {
+      "rank": 6,
+      "id": "vWI1bCvqwds",
+      "title": "Ashoka the Great & the Maurya Empire: Golden Age in Indian History | UPSC | GS History by Aadesh",
+      "channel_id": "UC5V3vs6uXi4We7a8e3Rug5g",
+      "channel_title": "GS History by Aadesh Singh",
+      "published_at": "2023-09-27T13:30:09Z",
+      "views": 1047212,
+      "likes": 16997,
+      "comments": 673,
+      "duration_s": 1026
+    },
+    {
+      "rank": 7,
+      "id": "xYYGeLIlLTA",
+      "title": "ASHOKA: The BRUTAL Emperor Who Became BUDDHISM's Greatest King",
+      "channel_id": "UCf6oZ5g1QglnpG0GpBrjxSQ",
+      "channel_title": "Buddha's Wisdom",
+      "published_at": "2026-01-12T14:09:20Z",
+      "views": 50292,
+      "likes": 1394,
+      "comments": 190,
+      "duration_s": 2022
+    },
+    {
+      "rank": 8,
+      "id": "jEohfETq9r0",
+      "title": "Ashoka the Great: A Story of Remorse, Redemption, and Dharma",
+      "channel_id": "UCC1d2c2s_ExGRVwR4VZ_jWA",
+      "channel_title": "Tales Of History",
+      "published_at": "2024-06-20T17:43:23Z",
+      "views": 34478,
+      "likes": 540,
+      "comments": 4,
+      "duration_s": 358
+    },
+    {
+      "rank": 9,
+      "id": "ZoxWvBcmAvI",
+      "title": "Ashoka The Great - The Emperor Who Gave Up War",
+      "channel_id": "UCDMAA3OzLl4l_fQlSbPej4g",
+      "channel_title": "History Journo",
+      "published_at": "2025-12-27T20:01:23Z",
+      "views": 14648,
+      "likes": 180,
+      "comments": 18,
+      "duration_s": 5484
+    },
+    {
+      "rank": 10,
+      "id": "6C9icvUL-MI",
+      "title": "What If Ashoka The Great Came Back?",
+      "channel_id": "UCVy2-rMrkhVNkh5bGYSCD-Q",
+      "channel_title": "Sach Side",
+      "published_at": "2024-12-12T11:49:14Z",
+      "views": 1836080,
+      "likes": 57728,
+      "comments": 921,
+      "duration_s": 61
+    },
+    {
+      "rank": 11,
+      "id": "L2HaKjUjHvc",
+      "title": "Samrat Ashoka Full Story Through Animation | Ashoka The Great | StudyIQ IAS",
+      "channel_id": "UCrC8mOqJQpoB7NuIMKIS6rQ",
+      "channel_title": "StudyIQ IAS",
+      "published_at": "2025-06-30T12:30:06Z",
+      "views": 117151,
+      "likes": 2209,
+      "comments": 61,
+      "duration_s": 1026
+    },
+    {
+      "rank": 12,
+      "id": "btfguAIiyGg",
+      "title": "Ashoka the Great | Complete Ancient History Through Animation For UPSC | Aadesh Singh | StudyIQ IAS",
+      "channel_id": "UCrC8mOqJQpoB7NuIMKIS6rQ",
+      "channel_title": "StudyIQ IAS",
+      "published_at": "2024-05-07T11:07:08Z",
+      "views": 125806,
+      "likes": 3400,
+      "comments": 47,
+      "duration_s": 1051
+    },
+    {
+      "rank": 13,
+      "id": "e9it8IrfdB8",
+      "title": "How King Ashoka Went From Butcher To Buddha",
+      "channel_id": "UCrUx6S_9gSwOpuI0RJDXEAA",
+      "channel_title": "Mahfooz Visual Studio",
+      "published_at": "2023-10-07T12:44:48Z",
+      "views": 181593,
+      "likes": 2333,
+      "comments": 87,
+      "duration_s": 23
+    },
+    {
+      "rank": 14,
+      "id": "wPuTR-r6myk",
+      "title": "India’s Greatest Emperor? | Ashoka the Great | Documentary",
+      "channel_id": "UCkhpjd-A8REgHKYtcYimJjQ",
+      "channel_title": "Our Ancient World",
+      "published_at": "2025-06-14T15:01:29Z",
+      "views": 2660,
+      "likes": 20,
+      "comments": 3,
+      "duration_s": 666
+    },
+    {
+      "rank": 15,
+      "id": "gxWg1wxmJqY",
+      "title": "Wo Kon Tha - Ashoka the Great | Complete Documentary Film by Faisal Warraich",
+      "channel_id": "UChOzmkBxTHbZNZdiiYolWoA",
+      "channel_title": "Dekho Suno Jano",
+      "published_at": "2025-12-25T14:15:41Z",
+      "views": 240691,
+      "likes": 3447,
+      "comments": 256,
+      "duration_s": 2270
+    },
+    {
+      "rank": 16,
+      "id": "lZLRjM1h5sM",
+      "title": "One of the greatest emperors of the world King Ashoka:the great#samratashoka #buddhism",
+      "channel_id": "UCApKyL3XumxWIKBL3eddyqw",
+      "channel_title": "समुद्र_editzzz 108🗿🕉️",
+      "published_at": "2024-06-13T12:42:13Z",
+      "views": 31402,
+      "likes": 606,
+      "comments": 34,
+      "duration_s": 18
+    },
+    {
+      "rank": 17,
+      "id": "03QoNkmn244",
+      "title": "Ashoka, The Great | Quick edit | #buddha #buddhism #ashoka #maurya #history #edit #viral #shorts",
+      "channel_id": "UCQ8e4KZYIEvx12BWAHt0Ptg",
+      "channel_title": "Śākyaputra. ☸︎",
+      "published_at": "2026-09-18T02:26:35Z",
+      "views": 8550,
+      "likes": 204,
+      "comments": 15,
+      "duration_s": 16
+    },
+    {
+      "rank": 18,
+      "id": "B4Vx2ljTjao",
+      "title": "Ancient History of India Series | Lecture 10: Ashoka The Great | GS History by Aadesh | UPSC",
+      "channel_id": "UC5V3vs6uXi4We7a8e3Rug5g",
+      "channel_title": "GS History by Aadesh Singh",
+      "published_at": "2023-11-03T12:45:12Z",
+      "views": 231087,
+      "likes": 6169,
+      "comments": 132,
+      "duration_s": 1025
+    },
+    {
+      "rank": 19,
+      "id": "VxRLecg1Tss",
+      "title": "The reality behind Ashoka's conversion to Buddhism? | Anand Ranganathan",
+      "channel_id": "UCv4uxkK9NVRA2-1Xbxku3cA",
+      "channel_title": "India Unravelled",
+      "published_at": "2023-04-14T12:00:32Z",
+      "views": 274833,
+      "likes": 14716,
+      "comments": 645,
+      "duration_s": 24
+    },
+    {
+      "rank": 20,
+      "id": "3A8sc1vJHvM",
+      "title": "Was Ashoka Really Great? | Sanjeev Sanyal",
+      "channel_id": "UCv4uxkK9NVRA2-1Xbxku3cA",
+      "channel_title": "India Unravelled",
+      "published_at": "2024-01-08T11:30:01Z",
+      "views": 118269,
+      "likes": 5214,
+      "comments": 274,
+      "duration_s": 47
+    },
+    {
+      "rank": 21,
+      "id": "o0s0OthTsnU",
+      "title": "Ashoka The Great Edit.🗿",
+      "channel_id": "UCP2y02d--4sry_GPIP9buhQ",
+      "channel_title": "KSHATRIYA",
+      "published_at": "2024-05-14T02:30:31Z",
+      "views": 119199,
+      "likes": 2722,
+      "comments": 192,
+      "duration_s": 16
+    },
+    {
+      "rank": 22,
+      "id": "VJS0WgCUtoo",
+      "title": "Ashoka the Great: From Bloodshed to Buddhism | The King Who Changed Forever",
+      "channel_id": "UC1xtqBTDo9dAsnQ4H0V503w",
+      "channel_title": "BodhiQ",
+      "published_at": "2026-11-19T05:48:33Z",
+      "views": 315,
+      "likes": 4,
+      "comments": 0,
+      "duration_s": 174
+    },
+    {
+      "rank": 23,
+      "id": "muS8tj5kzwQ",
+      "title": "Why was Ashoka called as great?",
+      "channel_id": "UCABe2FgVNv2hgBeMu2mySVg",
+      "channel_title": "Let's Crack UPSC CSE",
+      "published_at": "2025-11-02T07:52:53Z",
+      "views": 21748,
+      "likes": 291,
+      "comments": 6,
+      "duration_s": 87
+    },
+    {
+      "rank": 24,
+      "id": "AYuYYc_t7Es",
+      "title": "Buddhism has 500 million followers...because of him!",
+      "channel_id": "UCJsUvAqDzczYv2UpFmu4PcA",
+      "channel_title": "Nas Daily",
+      "published_at": "2025-06-29T14:31:40Z",
+      "views": 862338,
+      "likes": 38152,
+      "comments": 1269,
+      "duration_s": 86
+    },
+    {
+      "rank": 25,
+      "id": "Ydn8q87frhQ",
+      "title": "Real Portrait of Emperor Ashoka Found in Karnataka! 🛕 | Shocking Discovery | #History #India",
+      "channel_id": "UCl9HsnUFaRBrkql1Gly6ICQ",
+      "channel_title": "UPSC Mentorship by Study IQ",
+      "published_at": "2024-11-24T11:30:19Z",
+      "views": 2434158,
+      "likes": 66009,
+      "comments": 947,
+      "duration_s": 58
+    }
+  ],
+  "channels": {
+    "UCCODtTcd5M1JavPCOr_Uydg": {
+      "title": "Extra History",
+      "subscribers": 4640000
+    },
+    "UCrC8mOqJQpoB7NuIMKIS6rQ": {
+      "title": "StudyIQ IAS",
+      "subscribers": 20600000
+    },
+    "UCv4uxkK9NVRA2-1Xbxku3cA": {
+      "title": "India Unravelled",
+      "subscribers": 346000
+    },
+    "UCMmaBzfCCwZ2KqaBJjkj0fw": {
+      "title": "Kings and Generals",
+      "subscribers": 4230000
+    },
+    "UCkhpjd-A8REgHKYtcYimJjQ": {
+      "title": "Our Ancient World",
+      "subscribers": 5110
+    },
+    "UCJsUvAqDzczYv2UpFmu4PcA": {
+      "title": "Nas Daily",
+      "subscribers": 14000000
+    },
+    "UCl9HsnUFaRBrkql1Gly6ICQ": {
+      "title": "UPSC Mentorship by Study IQ",
+      "subscribers": 338000
+    },
+    "UCABe2FgVNv2hgBeMu2mySVg": {
+      "title": "Let's Crack UPSC CSE",
+      "subscribers": 5210000
+    },
+    "UC5V3vs6uXi4We7a8e3Rug5g": {
+      "title": "GS History by Aadesh Singh",
+      "subscribers": 394000
+    },
+    "UCVy2-rMrkhVNkh5bGYSCD-Q": {
+      "title": "Sach Side",
+      "subscribers": 200000
+    },
+    "UChOzmkBxTHbZNZdiiYolWoA": {
+      "title": "Dekho Suno Jano",
+      "subscribers": 2920000
+    },
+    "UCK-HHyVCfKYzhxVOJgBt73w": {
+      "title": "Keerthi",
+      "subscribers": 3030000
+    },
+    "UCX6b17PVsYBQ0ip5gyeme-Q": {
+      "title": "CrashCourse",
+      "subscribers": 17300000
+    },
+    "UCC1d2c2s_ExGRVwR4VZ_jWA": {
+      "title": "Tales Of History",
+      "subscribers": 163000
+    },
+    "UCApKyL3XumxWIKBL3eddyqw": {
+      "title": "समुद्र_editzzz 108🗿🕉️",
+      "subscribers": 392
+    },
+    "UCpZYcHFVksxNCwrUKgJMDyw": {
+      "title": "Odd Compass",
+      "subscribers": 412000
+    },
+    "UCDMAA3OzLl4l_fQlSbPej4g": {
+      "title": "History Journo",
+      "subscribers": 38000
+    },
+    "UCP2y02d--4sry_GPIP9buhQ": {
+      "title": "KSHATRIYA",
+      "subscribers": 403
+    },
+    "UCQ8e4KZYIEvx12BWAHt0Ptg": {
+      "title": "Śākyaputra. ☸︎",
+      "subscribers": 624
+    },
+    "UCf6oZ5g1QglnpG0GpBrjxSQ": {
+      "title": "Buddha's Wisdom",
+      "subscribers": 199000
+    },
+    "UC1xtqBTDo9dAsnQ4H0V503w": {
+      "title": "BodhiQ",
+      "subscribers": 31600
+    },
+    "UCrUx6S_9gSwOpuI0RJDXEAA": {
+      "title": "Mahfooz Visual Studio",
+      "subscribers": 1130
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 17,
+    "medianTop10": 706405,
+    "newestTop10Days": 344,
+    "bigChannels": {
+      "big": 8,
+      "known": 22,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 9,
+        "title": "Ashoka The Great - The Emperor Who Gave Up War",
+        "score": 4
+      },
+      {
+        "rank": 3,
+        "title": "Was the Indian Emperor Ashoka truly GREAT?",
+        "score": 3
+      },
+      {
+        "rank": 14,
+        "title": "India’s Greatest Emperor? | Ashoka the Great | Documentary",
+        "score": 3
+      },
+      {
+        "rank": 16,
+        "title": "One of the greatest emperors of the world King Ashoka:the great#samratashoka #buddhism",
+        "score": 3
+      },
+      {
+        "rank": 1,
+        "title": "Ashoka the Great - The Buddhist Expansion - World History - Part 3 - Extra History",
+        "score": 2
+      }
+    ]
+  }
+}

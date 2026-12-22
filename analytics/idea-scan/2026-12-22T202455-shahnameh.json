@@ -1,0 +1,433 @@
+{
+  "fetched_at": "2026-12-22T19:24:55.088Z",
+  "query": "shahnameh",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "shahnameh"
+  },
+  "idea": 39,
+  "idea_title": "The Hero Who Killed His Own Son Without Knowing It",
+  "videos": [
+    {
+      "rank": 1,
+      "id": "kRNJt2a22xE",
+      "title": "Shahnameh: The Epic Of The Persian Kings | The Persians: A History Of Iran | BBC Select",
+      "channel_id": "UCMTx_OGd-g4dVvhRKVUu9aQ",
+      "channel_title": "BBC Select",
+      "published_at": "2022-01-13T01:00:08Z",
+      "views": 64098,
+      "likes": 989,
+      "comments": 85,
+      "duration_s": 177
+    },
+    {
+      "rank": 2,
+      "id": "u37-0-y5lz4",
+      "title": "This Book is The Reason Persian Still Exists | Shahnameh (Epic of Kings)",
+      "channel_id": "UC0soYvKbvNVQdIYP9qgYJUw",
+      "channel_title": "Daughter of Iran",
+      "published_at": "2026-06-17T17:37:50Z",
+      "views": 70840,
+      "likes": 3877,
+      "comments": 918,
+      "duration_s": 973
+    },
+    {
+      "rank": 3,
+      "id": "b_IhoMbrC4s",
+      "title": "THE FIRST KING OF PERSIA - Shahnameh: The Origins | Urdu/Hindi",
+      "channel_id": "UCN8TIBuaC-9E2Af-Dgg2icg",
+      "channel_title": "THINKSOME",
+      "published_at": "2026-09-10T15:00:28Z",
+      "views": 56931,
+      "likes": 910,
+      "comments": 262,
+      "duration_s": 1241
+    },
+    {
+      "rank": 4,
+      "id": "NSWDhgRP0gY",
+      "title": "The Shahnameh in Under 60 Seconds",
+      "channel_id": "UC2PoapsntKNE4__qnlWSt2Q",
+      "channel_title": "Rostam Cole Productions",
+      "published_at": "2021-12-03T19:40:57Z",
+      "views": 24311,
+      "likes": 335,
+      "comments": 20,
+      "duration_s": 60
+    },
+    {
+      "rank": 5,
+      "id": "bOJYuFlP814",
+      "title": "The Legend of Zal & Simurgh | Epic Persian Myth from the Shahnameh (4K Animation)",
+      "channel_id": "UCU1Yi1qmizatxCvBhwXPfUA",
+      "channel_title": "Animation DNA",
+      "published_at": "2025-03-06T22:25:34Z",
+      "views": 6289,
+      "likes": null,
+      "comments": 9,
+      "duration_s": 335
+    },
+    {
+      "rank": 6,
+      "id": "cuEGVSiybFE",
+      "title": "Ferdowsi Shahnameh: A Genius of Persian literature",
+      "channel_id": "UCZlodzngfsaCQAKE6wXiuMw",
+      "channel_title": "Fiction Beast",
+      "published_at": "2020-12-29T13:00:10Z",
+      "views": 35203,
+      "likes": 953,
+      "comments": 143,
+      "duration_s": 810
+    },
+    {
+      "rank": 7,
+      "id": "08yZTgySGn8",
+      "title": "Ferdowsi's Shahnameh, The Story of Zahhak, Part 1",
+      "channel_id": "UCxV5ZfGJjJhrzy_9am-S4QQ",
+      "channel_title": "Learn Persian with Chai and Conversation",
+      "published_at": "2026-03-04T23:15:00Z",
+      "views": 4925,
+      "likes": 133,
+      "comments": 11,
+      "duration_s": 1692
+    },
+    {
+      "rank": 8,
+      "id": "M_hkfHIiFFM",
+      "title": "Bookshelf Essentials #1: The Shahnameh!",
+      "channel_id": "UC1B9FfvVLRt8s6scUa79oag",
+      "channel_title": "Steve Donoghue",
+      "published_at": "2023-11-26T20:51:06Z",
+      "views": 4155,
+      "likes": null,
+      "comments": 30,
+      "duration_s": 534
+    },
+    {
+      "rank": 9,
+      "id": "DTPY185phZI",
+      "title": "Shahnameh: The Epic of Kings | The Persian Epic – Part 1",
+      "channel_id": "UCD-q6AbUhJZvCrKjFWRvlzw",
+      "channel_title": "На ТОПчане",
+      "published_at": "2025-01-13T22:34:29Z",
+      "views": 18041,
+      "likes": 302,
+      "comments": 22,
+      "duration_s": 1354
+    },
+    {
+      "rank": 10,
+      "id": "_mph9hchyjk",
+      "title": "The Battle of Rustam and Akvan Div | A Legend from the Shahnameh",
+      "channel_id": "UCc0B4aLYlda_5jjJR8_jv9g",
+      "channel_title": "Shahnameh",
+      "published_at": "2026-09-25T17:17:31Z",
+      "views": 1095,
+      "likes": 4,
+      "comments": 3,
+      "duration_s": 349
+    },
+    {
+      "rank": 11,
+      "id": "TcKCaffczcI",
+      "title": "Ferdowsi's Shahnameh, On the Creation of the World with Dr. Omid Arabian, Part 1",
+      "channel_id": "UCxV5ZfGJjJhrzy_9am-S4QQ",
+      "channel_title": "Learn Persian with Chai and Conversation",
+      "published_at": "2025-11-28T22:45:01Z",
+      "views": 3160,
+      "likes": 102,
+      "comments": 5,
+      "duration_s": 2292
+    },
+    {
+      "rank": 12,
+      "id": "sPThs-pH1nY",
+      "title": "Ferdowsi's Shahnameh with Dr. Sahba Shayani, Part 1",
+      "channel_id": "UCxV5ZfGJjJhrzy_9am-S4QQ",
+      "channel_title": "Learn Persian with Chai and Conversation",
+      "published_at": "2025-08-18T05:00:48Z",
+      "views": 6089,
+      "likes": 188,
+      "comments": 37,
+      "duration_s": 1718
+    },
+    {
+      "rank": 13,
+      "id": "jNpJ9wbWS64",
+      "title": "میراث شاهنامه - فصل اول  | Legends of Shahnameh (SEASON 1)  English Subtitles",
+      "channel_id": "UCMZpXTEnbdr-psVN1IYy9MA",
+      "channel_title": "MOKHAKI",
+      "published_at": "2025-10-02T11:09:20Z",
+      "views": 6446,
+      "likes": 256,
+      "comments": 134,
+      "duration_s": 1819
+    },
+    {
+      "rank": 14,
+      "id": "_S_WRNueVNs",
+      "title": "He ruled the world for 700 years... then said one sentence 👑 Shahnameh Saga Part 1 #shorts",
+      "channel_id": "UCFbNs_vOjY8CE5LX_E6tv3A",
+      "channel_title": "Ember Legends",
+      "published_at": "2026-12-09T15:41:28Z",
+      "views": 51,
+      "likes": 2,
+      "comments": 0,
+      "duration_s": 57
+    },
+    {
+      "rank": 15,
+      "id": "_NiNe5Tby0A",
+      "title": "Shahnameh | Episode 09 THE NEW DAY |  نوروز | شاهنامه",
+      "channel_id": "UCVCOxCEWX2IUnuAod9FVcsA",
+      "channel_title": "Little Black Fish Studio",
+      "published_at": "2026-07-30T16:12:52Z",
+      "views": 21686,
+      "likes": 904,
+      "comments": 122,
+      "duration_s": 97
+    },
+    {
+      "rank": 16,
+      "id": "kwIUAp3fwjE",
+      "title": "Shahnameh EP.17 | THE NIGHTMARE  | کابوس ضحاک | شاهنامه",
+      "channel_id": "UCVCOxCEWX2IUnuAod9FVcsA",
+      "channel_title": "Little Black Fish Studio",
+      "published_at": "2026-11-25T15:30:09Z",
+      "views": 28738,
+      "likes": 687,
+      "comments": 196,
+      "duration_s": 171
+    },
+    {
+      "rank": 17,
+      "id": "4vQY-81l7DA",
+      "title": "شاهنامه از آغاز | قسمت اول؛ وقتی جهان و پادشاهی تازه آغاز شده بود",
+      "channel_id": "UCrCAXnOZ-1iZFN6_U7ziUgw",
+      "channel_title": "Radio Ghesse Aramesh ",
+      "published_at": "2026-08-22T18:22:05Z",
+      "views": 313669,
+      "likes": 7486,
+      "comments": 1613,
+      "duration_s": 2657
+    },
+    {
+      "rank": 18,
+      "id": "W0FE68TbeUM",
+      "title": "the Epic of Iranian people | Ferdowsi Shahnameh",
+      "channel_id": "UCZlodzngfsaCQAKE6wXiuMw",
+      "channel_title": "Fiction Beast",
+      "published_at": "2026-02-07T12:58:35Z",
+      "views": 10203,
+      "likes": 416,
+      "comments": 265,
+      "duration_s": 1470
+    },
+    {
+      "rank": 19,
+      "id": "Om2ZfKQK24o",
+      "title": "Biggest Tragedy in Persian Mythology - Shahnameh : Rustam & Sohrab l Urdu/Hindi",
+      "channel_id": "UCN8TIBuaC-9E2Af-Dgg2icg",
+      "channel_title": "THINKSOME",
+      "published_at": "2026-07-17T15:00:34Z",
+      "views": 320296,
+      "likes": 5057,
+      "comments": 634,
+      "duration_s": 2678
+    },
+    {
+      "rank": 20,
+      "id": "RWvZ44bNdRI",
+      "title": "The Shahnameh: The Epic That Preserved Persian Identity",
+      "channel_id": "UCJKyqIqy03v6rR5tVsuSedw",
+      "channel_title": "Litcenter",
+      "published_at": "2026-03-06T21:20:35Z",
+      "views": 3199,
+      "likes": 64,
+      "comments": 6,
+      "duration_s": 530
+    },
+    {
+      "rank": 21,
+      "id": "V7-OnN1qppE",
+      "title": "Sohrab and Rustum Story. History Of Shahnameh by Ferdowsi | Firdausi Shahnama Story",
+      "channel_id": "UCz8QKBDxS3loYn4xPdvS7Iw",
+      "channel_title": "MERI SOCH",
+      "published_at": "2024-09-19T14:07:43Z",
+      "views": 18811,
+      "likes": 189,
+      "comments": 20,
+      "duration_s": 1228
+    },
+    {
+      "rank": 22,
+      "id": "QO1dTGHuQ_4",
+      "title": "شاهنامه | قسمت اول : از کیومرث تا جمشید؛ نخستین پادشاهان ایران | Shahnameh part1: The First Kings",
+      "channel_id": "UCTWCUCBUlabtxr750iLhdKw",
+      "channel_title": "Ashiyan Simurgh",
+      "published_at": "2026-11-06T20:31:24Z",
+      "views": 79525,
+      "likes": 1756,
+      "comments": 173,
+      "duration_s": 1204
+    },
+    {
+      "rank": 23,
+      "id": "ILDlwQGfjUY",
+      "title": "The Great Epic of Persia • The Shahnameh | ASMR Soft Spoken History & Literature ",
+      "channel_id": "UCsDghDG43xzVzFYs8mnumHw",
+      "channel_title": "Jessa Lynn ASMR",
+      "published_at": "2026-05-09T04:06:49Z",
+      "views": 37795,
+      "likes": 828,
+      "comments": 58,
+      "duration_s": 3712
+    },
+    {
+      "rank": 24,
+      "id": "eSS4opjAsMY",
+      "title": "Shahnameh EP.13 | THE INVITATION | شاهنامه |  دعوت",
+      "channel_id": "UCVCOxCEWX2IUnuAod9FVcsA",
+      "channel_title": "Little Black Fish Studio",
+      "published_at": "2026-09-19T16:12:54Z",
+      "views": 54709,
+      "likes": 1402,
+      "comments": 381,
+      "duration_s": 123
+    },
+    {
+      "rank": 25,
+      "id": "_zGgZN6s4Tk",
+      "title": "Shahnameh's Influence on The Godfather | Francis Ford Coppola",
+      "channel_id": "UCw2ijg2nqTP9pdHLUR-GXoQ",
+      "channel_title": "Adinitum",
+      "published_at": "2023-09-28T10:53:39Z",
+      "views": 7563,
+      "likes": 147,
+      "comments": null,
+      "duration_s": 46
+    }
+  ],
+  "channels": {
+    "UCU1Yi1qmizatxCvBhwXPfUA": {
+      "title": "Animation DNA",
+      "subscribers": 154
+    },
+    "UCrCAXnOZ-1iZFN6_U7ziUgw": {
+      "title": "Radio Ghesse Aramesh ",
+      "subscribers": 13500
+    },
+    "UCMTx_OGd-g4dVvhRKVUu9aQ": {
+      "title": "BBC Select",
+      "subscribers": 301000
+    },
+    "UCxV5ZfGJjJhrzy_9am-S4QQ": {
+      "title": "Learn Persian with Chai and Conversation",
+      "subscribers": 40400
+    },
+    "UCJKyqIqy03v6rR5tVsuSedw": {
+      "title": "Litcenter",
+      "subscribers": 2360
+    },
+    "UCFbNs_vOjY8CE5LX_E6tv3A": {
+      "title": "Ember Legends",
+      "subscribers": 14
+    },
+    "UC0soYvKbvNVQdIYP9qgYJUw": {
+      "title": "Daughter of Iran",
+      "subscribers": 53200
+    },
+    "UCsDghDG43xzVzFYs8mnumHw": {
+      "title": "Jessa Lynn ASMR",
+      "subscribers": 47100
+    },
+    "UCz8QKBDxS3loYn4xPdvS7Iw": {
+      "title": "MERI SOCH",
+      "subscribers": 37100
+    },
+    "UCMZpXTEnbdr-psVN1IYy9MA": {
+      "title": "MOKHAKI",
+      "subscribers": 1460
+    },
+    "UCc0B4aLYlda_5jjJR8_jv9g": {
+      "title": "Shahnameh",
+      "subscribers": 68
+    },
+    "UCVCOxCEWX2IUnuAod9FVcsA": {
+      "title": "Little Black Fish Studio",
+      "subscribers": 8220
+    },
+    "UC2PoapsntKNE4__qnlWSt2Q": {
+      "title": "Rostam Cole Productions",
+      "subscribers": 114
+    },
+    "UCN8TIBuaC-9E2Af-Dgg2icg": {
+      "title": "THINKSOME",
+      "subscribers": 22700
+    },
+    "UCw2ijg2nqTP9pdHLUR-GXoQ": {
+      "title": "Adinitum",
+      "subscribers": 4
+    },
+    "UCTWCUCBUlabtxr750iLhdKw": {
+      "title": "Ashiyan Simurgh",
+      "subscribers": 2570
+    },
+    "UCZlodzngfsaCQAKE6wXiuMw": {
+      "title": "Fiction Beast",
+      "subscribers": 295000
+    },
+    "UCD-q6AbUhJZvCrKjFWRvlzw": {
+      "title": "На ТОПчане",
+      "subscribers": 100000
+    },
+    "UC1B9FfvVLRt8s6scUa79oag": {
+      "title": "Steve Donoghue",
+      "subscribers": 23100
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 2,
+    "medianTop10": 21176,
+    "newestTop10Days": 88,
+    "bigChannels": {
+      "big": 0,
+      "known": 19,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 1,
+        "title": "Shahnameh: The Epic Of The Persian Kings | The Persians: A History Of Iran | BBC Select",
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "title": "This Book is The Reason Persian Still Exists | Shahnameh (Epic of Kings)",
+        "score": 1
+      },
+      {
+        "rank": 3,
+        "title": "THE FIRST KING OF PERSIA - Shahnameh: The Origins | Urdu/Hindi",
+        "score": 1
+      },
+      {
+        "rank": 4,
+        "title": "The Shahnameh in Under 60 Seconds",
+        "score": 1
+      },
+      {
+        "rank": 5,
+        "title": "The Legend of Zal & Simurgh | Epic Persian Myth from the Shahnameh (4K Animation)",
+        "score": 1
+      }
+    ]
+  }
+}

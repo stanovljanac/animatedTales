@@ -362,6 +362,8 @@ Zašto ovaj skor: Osvajač koji u kamenu sam broji žrtve nosi hook i naslov, a 
 
 Dodata van C03 liste, u sesiji u kojoj je izabrana (2026-11-16): jedna od dve „istorijska bitka ili bitan događaj" koje je korisnik tražio; prva priča iz Južne Azije na kanalu. Kategorija 1. Čitan je pravi tekst: Dhammikin prevod svih 14 edikata i dva kalinška edikta (accesstoinsight.org), plus Wikipedia (Kalinga War, Ashoka); drugi prevod ni moderna monografija (Thapar) nisu otvoreni. Brojke su Ashokine, ne nezavisne, i skripta to kaže jednom. Legenda o braći i „Ashoka the Fierce" (Mahavamsa) stoji u skripti jednom, označena kao kasna; priče iz Ashokavadane su izostavljene jer ih edikti ne potvrđuju. **Popularnost nije izmerena brojkama.**
 
+M7 posle slika, pre klipova (2026-12-22, pri izboru sledeće epizode): Pretraga YouTube-a 2026-12-22 („kalinga war", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T202449-kalinga-war.json`): 8/25 videa > 100k pregleda · medijana top 10 160k · najnoviji u top 10 star 76 d · kanali > 1M 8/23. Pretraga YouTube-a 2026-12-22 („ashoka the great", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T202450-ashoka-the-great.json`): 17/25 videa > 100k pregleda · medijana top 10 706k · najnoviji u top 10 star 344 d · kanali > 1M 8/22. Ime se traži (bliže Emu War nego Rostamu), a vrh drže veliki kanali i školski sadržaj (BYJU'S); brojke govore za M7 2–3. Ocena se ne menja jer je ideja `done`.
+
 #### #45 — China's First Emperor Wanted to Live Forever
 
 `status: scored` · **82.6** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
@@ -750,6 +752,8 @@ Hook: “Rostam, the greatest hero of Persia, fought a young stranger on a battl
 Zašto ovaj skor: Pitanje „jesi li ti Rostam?" bez odgovora nosi hook, a lanac prećutkivanja iz razumnih razloga (ponos, zaštita, ambicija, strah, zavist) pretvara tragediju u nešto više od sudbine; spuštaju je šest imena i to što je zapisana kao legenda, a izvor je prepričavanje (Zimmern 1883), ne prevod.
 
 Dodata van C03 liste, u sesiji u kojoj je izabrana (2026-11-16): korisnik je tražio jednu basnu/izmišljenu priču/mit koji je interesantan; prva priča iz Irana na kanalu. Kategorija 3 jer je jezgro legenda; ispričana je kao legenda, u glasu predanja. Čitano je celo poglavlje „Rustem and Sohrab" u Zimmernovom *The Epic of Kings* (1883, archive.org), uz Wikipediju; detalji o Zindehu i trima Hujirovim lažima nisu proveravani u drugom prevodu (Warner, Davis, Clinton). Paralele — Hildebrandova pesma, irski *Aided Óenfhir Aífe*, indijski Babruvahana — nisu u skripti nego su sačuvane kao seme za plejlistu „Same Story, Different World" (otac ubija sina ne znajući). **Popularnost nije izmerena brojkama.**
+
+M7 posle narracije, pre storyboarda (2026-12-22, pri izboru sledeće epizode): Pretraga YouTube-a 2026-12-22 („rostam and sohrab", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T202454-rostam-and-sohrab.json`): 6/25 videa > 100k pregleda · medijana top 10 4k · najnoviji u top 10 star 113 d · kanali > 1M 3/24. Pretraga YouTube-a 2026-12-22 („shahnameh", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T202455-shahnameh.json`): 2/25 videa > 100k pregleda · medijana top 10 21k · najnoviji u top 10 star 88 d · kanali > 1M 0/19. Brojke potvrđuju M7 = 4 (malo zasićeno), ali pokazuju i malu potražnju: AI prepričavanja iste priče imaju 84–505 pregleda.
 
 #### #41 — Thor Wore a Wedding Veil to Get His Hammer Back
 
