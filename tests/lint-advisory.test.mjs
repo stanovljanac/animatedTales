@@ -786,3 +786,12 @@ test('C2 nad epizodom bez ijednog klipa kaže da klipova nema', () => {
   const s = of(advise(mkSb(shots), mkEp(), BARE), 'C2');
   assert.match(s[0].message, /nema klipova/);
 });
+
+// ---------------------------------------------------------------- scena (schemas.md §3.3.3)
+
+test('scene-episode: scena ne daje signale koji mere prompt ili cenu, i ne pada', () => {
+  const dir = path.join(FIX, 'scene-episode');
+  const { sb, ep } = load(dir);
+  const onScene = advise(sb, ep).filter((s) => /\b03\b/.test(s.where) && ['R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10'].includes(s.code));
+  assert.deepEqual(onScene, [], onScene.map((s) => `[${s.code}] ${s.where}: ${s.message}`).join('\n'));
+});

@@ -802,3 +802,52 @@ test('F1: slika koja ne postoji je nalaz i na still shotu', { skip: noBinary }, 
   assert.equal(f.length, 1);
   assert.match(f[0].message, /nema slike/);
 });
+
+// ---------------------------------------------------------------- scena (schemas.md §3.3.3)
+
+const mkScene = (over = {}) => ({ ...mkShot({ render_mode: 'scene', scene: 'proba', still_motion: null, image_prompt: null,
+  animation_prompt: null, gen_len: null, motion_budget: null, ingredient_image: null, source_file: 'shots/scene-proba.mp4',
+  use_in: 0, use_len: 12, use_out: 12, t_out: 12 }), ...over });
+const runScene = (over) => lintStatic(mkSb([mkScene(over)]), mkEp(), { lists: LISTS });
+const PROMPT_CODES = ['S1', 'S2', 'S3', 'P1', 'P2', 'T4', 'C1', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'C2'];
+
+test('scena: bez prompta i kredita nema nalaza; T2 je 3–30 s', () => {
+  assert.deepEqual(codes(runScene({})).filter((c) => PROMPT_CODES.includes(c) || ['M1', 'T2', 'T3'].includes(c)), []);
+  const t2 = (len) => codes(only(runScene({ use_len: len, use_out: len, t_out: len }), 'T2'));
+  assert.deepEqual(t2(30), []);
+  assert.deepEqual(t2(31), ['T2']);
+  assert.deepEqual(t2(2.9), ['T2']);
+});
+
+test('scena M1: ime, izvor po imenu, bez still_motion, prompta i link_group', () => {
+  const m1 = (over) => only(runScene(over), 'M1').map((f) => f.message);
+  assert.deepEqual(m1({}), []);
+  assert.match(m1({ scene: 'Proba 1' })[0], /scene "Proba 1"/);
+  assert.match(m1({ source_file: 'shots/part01.mp4' })[0], /shots\/scene-proba\.mp4/);
+  assert.match(m1({ still_motion: 'push' })[0], /still_motion/);
+  assert.match(m1({ image_prompt: 'x' })[0], /image_prompt/);
+  assert.match(m1({ link_group: 'L1' })[0], /link_group/);
+});
+
+test('scena T2/T3: use_in je 0, motion_budget je null', () => {
+  assert.deepEqual(codes(only(runScene({ use_in: 0.5, use_out: 12.5 }), 'T2')), ['T2']);
+  assert.deepEqual(codes(only(runScene({ motion_budget: 6 }), 'T3')), ['T3']);
+});
+
+test('scene-episode: nula BLOCKING nalaza (statički sloj)', () => {
+  const dir = path.join(FIX, 'scene-episode');
+  const sb = JSON.parse(fs.readFileSync(path.join(dir, 'storyboard.json'), 'utf8'));
+  const ep = JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8'));
+  const blocking = lintStatic(sb, ep, { lists: LISTS }).filter((f) => CHECKS.includes(f.code));
+  assert.deepEqual(blocking, [], blocking.map((f) => `[${f.code}] ${f.where}: ${f.message}`).join('\n'));
+});
+
+test('F1: scena tačne dužine prolazi, a razlika veća od frejma je nalaz sa komandom', { skip: noBinary }, async () => {
+  const dir = path.join(FIX, 'scene-episode');
+  const sb = JSON.parse(fs.readFileSync(path.join(dir, 'storyboard.json'), 'utf8'));
+  assert.deepEqual(await checkF1(sb, dir), []);
+  Object.assign(sb.beats[1].shots[0], { use_len: 5.1, use_out: 5.1 });
+  const f = await checkF1(sb, dir);
+  assert.equal(f.length, 1);
+  assert.match(f[0].message, /scena proba traje 5s, a shot 5\.1s — pusti node tools\/scene\.mjs .+ --only proba/);
+});

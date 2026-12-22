@@ -649,9 +649,9 @@ Tabela je prođena red po red.
 
 | # | Provera | Prag | Polja koja je nose | Pokriveno |
 |---|---|---|---|---|
-| **M1** | režim rendera: `still_motion` važeći na still shotu, odsutan na clip shotu, `ingredient_image` prazan na still shotu | — | `shot.render_mode`, `shot.still_motion`, `shot.ingredient_image` | da |
+| **M1** | režim rendera: `still_motion` važeći na still shotu, odsutan na clip shotu, `ingredient_image` prazan na still shotu; **na sceni: `scene` je slug, `source_file` je `shots/scene-<scene>.mp4`, a `still_motion`, `ingredient_image`, `gen_len`, `image_prompt`, `animation_prompt` i `link_group` su `null`** | — | `shot.render_mode`, `shot.still_motion`, `shot.ingredient_image`, `shot.scene` | da |
 | **T1** | pokrivenost tajmlajna: gapovi / preklapanja / `sum(use)` vs trajanje narracije | ±0.2s | `shot.t_in`, `shot.t_out`, `shot.use_len`, `beat.start`, `beat.end`, `storyboard.narration_duration` | da |
-| **T2** | `use_len` u granicama; na still shotu i `use_in = 0` | clip 3.0–15.0s (iznad 10.0 javlja R8); **still 2.5–9.0s** | `shot.use_len`, `shot.use_in`, `shot.render_mode` | da |
+| **T2** | `use_len` u granicama; na still shotu i sceni i `use_in = 0` | clip 3.0–15.0s (iznad 10.0 javlja R8); **still 2.5–9.0s**; **scena 3.0–30.0s** | `shot.use_len`, `shot.use_in`, `shot.render_mode` | da |
 | **T3** | `motion_budget` prisutan kad `use_len < 9.0`; **na still shotu mora da bude `null`** | — | `shot.motion_budget`, `shot.use_len`, `shot.render_mode` | da |
 | **S1** | zabranjene prostorne fraze bez screen-position klauzule; na still shotu samo image prompt | — | `shot.image_prompt`, `shot.animation_prompt` | da |
 | **S2** | obavezni blokovi `CAMERA`, `FRAME LAYOUT`, `FACING`, `SCREEN DIRECTION`, `NOT IN FRAME`; **shema 2 uz njih `SUBJECT` i `DETAIL`** | — | `shot.image_prompt` | da |
@@ -662,10 +662,10 @@ Tabela je prođena red po red.
 | **P2** | dužina animation prompta; **na still shotu prompta ne sme biti** | 60–600 reči; 60–900 kad je `gen_len` > 10s | `shot.animation_prompt` + `countWords` (0.6), `shot.render_mode` | da |
 | **T4** | `gen_len` je član `GEN_TIERS` i ne kraći od `use_len`; **na still shotu `null`**; animation prompt imenuje istu brojku (`… the <gen_len>s generation`). Da li je **najmanji** koji pokriva `use_len` je R8, ne T4 | cela sekunda 3–15s | `shot.gen_len`, `shot.use_len`, `shot.render_mode`, `shot.animation_prompt` | da |
 | **C1** | `locked_description` doslovno u svakom shotu gde lik učestvuje | — | `shot.characters[]` → `episode.json.{characters,locations,key_props}[].locked_description`, traži se u `shot.image_prompt` po `normalize` (0.7) | da |
-| **F1** | svaki shot ima svoj `shots/partNN.mp4`, izvor ≥ `use_out`; **na still shotu: `shots/shotNN.jpeg` postoji i čita se** | — | `shot.source_file`, `shot.use_out`, `shot.render_mode` (+ `probe()` iz `ffmpeg.mjs`) | da |
+| **F1** | svaki shot ima svoj `shots/partNN.mp4`, izvor ≥ `use_out`; **na still shotu: `shots/shotNN.jpeg` postoji i čita se**; **na sceni: klip traje koliko shot, ±1 frejm, inače „pusti node tools/scene.mjs … --only <scene>"** | — | `shot.source_file`, `shot.use_out`, `shot.render_mode` (+ `probe()` iz `ffmpeg.mjs`) | da |
 
 **Grananje ide po shotu, ne po shemi.** `schema_version` bira P1 plafon i S2 blokove;
-`render_mode` bira granu u M1, T2, T3, S3, P2 i F1. To su dve nezavisne ose i namerno se ne
+`render_mode` bira granu u M1, T2, T3, S3, P2 i F1. Scena (3.3.3) ide svojom granom: meri se samo M1, T2, T3 i F1, a ADVISORY R4–R10 i C2 je ne vide (nema prompt ni cenu). To su dve nezavisne ose i namerno se ne
 mešaju — inače bi svaka kombinacija tražila novu verziju sheme. Sedam provera (T1, S1, S2, S4,
 S5, P1, C1) ne zna ni za jednu od te dve.
 

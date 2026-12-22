@@ -11,9 +11,10 @@
 // Provere su determinističke, sa jednoznačnim odgovorom da/ne
 // (docs/plan/C06-lint-blocking.md, docs/reference/schemas.md §4):
 //
-//   M1  režim rendera — still_motion je važeći na still shotu i odsutan na clip shotu
+//   M1  režim rendera — still_motion je važeći na still shotu i odsutan na clip shotu; scena nosi
+//       ime (SLUG), izvor shots/scene-<ime>.mp4 i nema prompt, gen_len, ingredient ni link_group
 //   T1  pokrivenost tajmlajna — gapovi, preklapanja, sum(use_len) vs narration_duration (±0.2s)
-//   T2  use_len u 3.0–15.0s (still: 2.5–9.0s, uz use_in = 0); iznad 10s javlja se R8
+//   T2  use_len u 3.0–15.0s (still: 2.5–9.0s, scena: 3.0–30.0s, obe uz use_in = 0); iznad 10s javlja se R8
 //   T3  motion_budget prisutan kad use_len < 9.0 (still: mora da bude null)
 //   S1  zabranjene prostorne fraze bez screen-position klauzule
 //   S2  pet obaveznih blokova u image promptu
@@ -22,7 +23,8 @@
 //   P2  animation prompt 60–600 reči, 60–900 kad se generiše duže od 10s (still: mora da bude null)
 //   T4  gen_len je cela sekunda 3–15s koja pokriva use_len; prompt imenuje istu brojku
 //   C1  locked_description doslovno u image promptu svakog shota gde entitet učestvuje
-//   F1  svaki shot ima svoj klip, izvor ≥ use_out (still: slika postoji i čita se)
+//   F1  svaki shot ima svoj klip, izvor ≥ use_out (still: slika postoji i čita se; scena: klip traje
+//       koliko shot, ±1 frejm)
 //
 // **Grananje ide po shotu, ne po shemi** (schemas.md §3.3.2). Režim rendera i oblik prompta su
 // dve nezavisne ose: `schema_version` bira P1 plafon i S2 blokove, `render_mode` bira gornju
@@ -55,8 +57,8 @@ import {
   R4_MIN_WORDS, R10_AGENCY, R10_ALONG, R10_CLAUSE_BREAKS, R10_CLIMB, R10_INERT, R10_LIGHT,
   RENDER_MODES, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, STILL_MOTIONS,
   STILL_MOTION_CAMERA, TAGS,
-  countWords, isStill, loadCameraLanguage, loadFixedPromptLines, loadStyleString,
-  normalize, q, r4Tokens, renderMode, round3, s1Violations, segments,
+  countWords, isScene, isStill, loadCameraLanguage, loadFixedPromptLines, loadStyleString,
+  normalize, q, r4Tokens, renderMode, round3, s1Violations, sceneSource, segments, SLUG,
 } from './contract.mjs';
 
 /**
@@ -249,7 +251,51 @@ const MOTION_LINE = /MOTION BUDGET:[^\n]*?(\d+(?:\.\d+)?)\s*s\b/i;
  */
 const GEN_LINE = /(\d+(?:\.\d+)?)\s*s generation\b/i;
 
+/**
+ * Scena (schemas.md §3.3.3, 21. dec 2026): meri se samo ono što scena ima — ime, izvor, dužina i
+ * prazna polja Flow-a. Ostale provere po shotu mere prompt, kojeg na sceni nema, pa bi svaka
+ * prijavila „prompt od jedne reči" (`countWords(null)`) umesto da ćuti.
+ */
+function checkScene(shot) {
+  const out = [];
+  const where = `shot ${shot.shot_id}`;
+  const { min, max } = LIMITS.sceneUseLen;
+
+  if (typeof shot.scene !== 'string' || !SLUG.test(shot.scene)) {
+    out.push(finding('M1', where, `scene "${shot.scene}" nije ime scene (mala slova, cifre, crtica)`,
+      `"${shot.scene}"`, 'slug, npr. date-2'));
+  } else if (shot.source_file !== sceneSource(shot.scene)) {
+    out.push(finding('M1', where,
+      `source_file je "${shot.source_file}", a izvor scene ${shot.scene} je ${sceneSource(shot.scene)}`,
+      `"${shot.source_file}"`, sceneSource(shot.scene)));
+  }
+  for (const k of ['still_motion', 'ingredient_image', 'gen_len', 'image_prompt', 'animation_prompt', 'link_group']) {
+    if (shot[k] !== null && shot[k] !== undefined) {
+      const v = typeof shot[k] === 'string' && shot[k].length > 40 ? `${shot[k].slice(0, 40)}…` : shot[k];
+      out.push(finding('M1', where, `${k} je "${v}", a scena ga nema — crta je tools/scene.mjs, ne Flow ni montaža`,
+        `"${v}"`, 'null'));
+    }
+  }
+
+  if (shot.use_len < min - EPS || shot.use_len > max + EPS) {
+    out.push(finding('T2', where,
+      `use_len ${fmt(shot.use_len)}s — izvan granica ${min.toFixed(1)}–${max.toFixed(1)} (scena)`,
+      `${fmt(shot.use_len)}s`, `${min.toFixed(1)}–${max.toFixed(1)}s`));
+  }
+  if (!near(shot.use_in, 0)) {
+    out.push(finding('T2', where, `use_in ${fmt(shot.use_in)}s na sceni — klip scene počinje sa shotom`,
+      `${fmt(shot.use_in)}s`, '0'));
+  }
+  if (shot.motion_budget !== null && shot.motion_budget !== undefined) {
+    out.push(finding('T3', where,
+      `motion_budget je ${fmt(shot.motion_budget)}s, a scena nema model kome bi ga zadao`,
+      `${fmt(shot.motion_budget)}s`, 'null'));
+  }
+  return out;
+}
+
 function checkShot(shot, { lists, entities, v = 1, endCard = false }) {
+  if (isScene(shot)) return checkScene(shot);
   const out = [];
   const where = `shot ${shot.shot_id}`;
   const still = isStill(shot);
@@ -515,7 +561,12 @@ export async function checkF1(storyboard, dir, { probe: probeFn = probe } = {}) 
       const where = `shot ${s.shot_id}`;
       const file = path.join(dir, s.source_file);
       const still = isStill(s);
+      const rerender = isScene(s) ? `pusti node tools/scene.mjs ${slash(dir)} --only ${s.scene}` : '';
 
+      if (isScene(s) && !fs.existsSync(file)) {
+        out.push(finding('F1', where, `nema scene ${s.source_file} — ${rerender}`, 'fajl ne postoji', s.source_file));
+        continue;
+      }
       if (!fs.existsSync(file)) {
         out.push(still
           ? finding('F1', where, `nema slike ${s.source_file}`, 'fajl ne postoji', s.source_file)
@@ -551,6 +602,16 @@ export async function checkF1(storyboard, dir, { probe: probeFn = probe } = {}) 
       }
 
       const available = round3(p.duration - (p.start ?? 0));
+      // Scena ima tačno onoliko frejmova koliko shot (spec scena §3.4): nov snimak naracije menja
+      // dužine rečenica, pa stara scena ovde pukne sama, a ne tek u montaži.
+      if (isScene(s)) {
+        if (Math.abs(available - s.use_len) > tol + 1e-6) {
+          out.push(finding('F1', where,
+            `scena ${s.scene} traje ${fmt(available)}s, a shot ${fmt(s.use_len)}s — ${rerender}`,
+            `${fmt(available)}s`, `${fmt(s.use_len)}s (±1 frejm)`));
+        }
+        continue;
+      }
       if (available < s.use_out - tol) {
         out.push(finding('F1', where,
           `${s.source_file} traje ${fmt(available)}s, a use_out je ${fmt(s.use_out)}s`,
@@ -1104,20 +1165,31 @@ function checkR8(storyboard) {
 export function advise(storyboard, episode, opts = {}) {
   assertShape(storyboard, episode);
   const lists = opts.lists || loadCameraLanguage();
+  // R4–R10 i C2 mere prompt, cenu i klipove; scena nema nijedno od toga (schemas.md §3.3.3). R1–R3
+  // mere tagove i uređaje, koje scena ima kao i svaki kadar, pa vide ceo storyboard.
+  const promptsOnly = withoutScenes(storyboard);
   return sortSignals([
     ...checkR1(storyboard),
     ...checkR2(storyboard),
     ...checkR3(storyboard),
-    ...checkR4(storyboard, episode, opts),
-    ...checkR5(storyboard),
-    ...checkR6(storyboard, lists),
-    ...checkR7(storyboard),
-    ...checkR8(storyboard),
-    ...checkR9(storyboard, episode),
-    ...checkR10(storyboard),
-    ...checkC2(storyboard),
+    ...checkR4(promptsOnly, episode, opts),
+    ...checkR5(promptsOnly),
+    ...checkR6(promptsOnly, lists),
+    ...checkR7(promptsOnly),
+    ...checkR8(promptsOnly),
+    ...checkR9(promptsOnly, episode),
+    ...checkR10(promptsOnly),
+    ...checkC2(promptsOnly),
   ]);
 }
+
+/** Pogled na storyboard bez scena: beatovi sa filtriranim shotovima, prazni beatovi otpadaju. */
+export const withoutScenes = (storyboard) => ({
+  ...storyboard,
+  beats: storyboard.beats
+    .map((b) => ({ ...b, shots: b.shots.filter((s) => !isScene(s)) }))
+    .filter((b) => b.shots.length),
+});
 
 // ---------------------------------------------------------------- lint
 
