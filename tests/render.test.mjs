@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { assertDisplayable, countWords, linkChains } from '../tools/contract.mjs';
+import { assertDisplayable, countWords, linkChains, loadStoryboard } from '../tools/contract.mjs';
 import { HEADER, clock, fence, main, parseArgs, renderStoryboard } from '../tools/render.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -400,4 +400,16 @@ test('storyboard.md still epizode nema ni undefined ni null u tekstu', () => {
   const md = renderStoryboard(load(STILL));
   assert.ok(!md.includes('undefined'), 'undefined u prikazu izgleda kao podatak');
   assert.ok(!/\bnull\b/.test(md.replace(/`[^`]*`/g, '')), md.split('\n').find((l) => /\bnull\b/.test(l)));
+});
+
+// ---------------------------------------------------------------- scena (schemas.md §3.3.3)
+
+const SCENE = path.join(FIX, 'scene-episode');
+
+test('render: scena u tabeli i u detalju, bez bloka prompta', () => {
+  const md = renderStoryboard(loadStoryboard(SCENE).storyboard);
+  assert.match(md, /^\| 03 \|.*\| scene proba \|.*\| —\/— \|$/m);
+  const block = md.split('### shot 03')[1].split('### shot 04')[0];
+  assert.match(block, /- scena: `proba` · klip: `shots\/scene-proba\.mp4` · 5s · pravi je tools\/scene\.mjs/);
+  assert.doesNotMatch(block, /IMAGE PROMPT|ANIMATION PROMPT/);
 });

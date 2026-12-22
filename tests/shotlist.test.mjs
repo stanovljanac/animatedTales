@@ -17,6 +17,7 @@ import {
   CEILING, DAILY, MONTHLY, clipGenLen, creditLines, creditPlan, genCost,
   imageFile, main, parseArgs, renderBoard, renderShotlist, resolveOnly, shiftLine,
 } from '../tools/shotlist.mjs';
+import { loadStoryboard } from '../tools/contract.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIX = path.join(HERE, 'fixtures');
@@ -511,4 +512,20 @@ test('CLI: --board piše tablu na stdout', () => {
     process.stdout.write = write;
   }
   assert.ok(out.startsWith('# good-episode — Flow tabla\n'), out.split('\n')[0]);
+});
+
+// ---------------------------------------------------------------- scena (schemas.md §3.3.3)
+
+const SCENE = path.join(FIX, 'scene-episode');
+
+test('shotlist: scena se ne generiše u Flow-u i to piše u zaglavlju', () => {
+  const out = renderShotlist(loadStoryboard(SCENE).storyboard);
+  assert.doesNotMatch(out, /shot 03/);
+  assert.match(out, /^scene se ne generišu u Flow-u \(1\): 03 proba — pravi ih tools\/scene\.mjs$/m);
+});
+
+test('Flow tabla: ni tabla ne nosi scenu, a red sa razlogom stoji i tu', () => {
+  const out = renderBoard(loadStoryboard(SCENE).storyboard, { now: NOW });
+  assert.doesNotMatch(out, /## shot 03/);
+  assert.match(out, /^scene se ne generišu u Flow-u \(1\): 03 proba — pravi ih tools\/scene\.mjs$/m);
 });

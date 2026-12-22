@@ -10,7 +10,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { blocks, main, parseArgs, renderReport, scanShot, scanStoryboard } from '../tools/flow-risk.mjs';
+import { loadStoryboard } from '../tools/contract.mjs';
 
 const prompt = (o) => Object.entries(o).map(([k, v]) => `${k}: ${v}`).join('\n');
 const shot = (id, image, animation = null, extra = {}) => ({
@@ -94,4 +98,15 @@ test('parseArgs i main: --only normalizuje nule, exit code je uvek 0', () => {
   assert.throws(() => parseArgs([]), /nedostaje folder/);
   assert.throws(() => parseArgs(['ep', '--nepoznato']), /nepoznata opcija/);
   assert.equal(main(['--help']), 0);
+});
+
+// ---------------------------------------------------------------- scena (schemas.md §3.3.3)
+
+const SCENE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'scene-episode');
+
+test('flow-risk: scena se ne skenira ni kad nosi zaostao rizičan prompt', () => {
+  const sb = loadStoryboard(SCENE).storyboard;
+  // Prompt na sceni je greška koju meri lint M1; flow-risk je i tada ne sme prijaviti, jer scena ne ide u Flow.
+  sb.beats[1].shots[0].image_prompt = prompt({ ACTION: 'the twins embrace and leap into the flames' });
+  assert.ok(!scanStoryboard(sb).some((r) => r.shot_id === '03'));
 });

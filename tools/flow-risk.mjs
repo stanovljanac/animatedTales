@@ -16,7 +16,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { isStill, loadStoryboard } from './contract.mjs';
+import { isScene, isStill, loadStoryboard } from './contract.mjs';
 
 const USAGE = `Upotreba: node tools/flow-risk.mjs episodes/<slug> [--only 07,12]
 
@@ -129,6 +129,7 @@ export function scanStoryboard(storyboard, { only = null } = {}) {
   for (const beat of storyboard.beats) {
     for (const shot of beat.shots) {
       if (only && !only.has(String(shot.shot_id).replace(/^0+/, ''))) continue;
+      if (isScene(shot)) continue; // scena ne ide u Flow (schemas.md §3.3.3)
       const { risk, mid } = scanShot(shot);
       if (risk.length || mid.length) out.push({ shot_id: shot.shot_id, still: isStill(shot), risk, mid });
     }

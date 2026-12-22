@@ -22,7 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  R1_AXES, chainLetter, countWords, isStill, linkChains, loadStoryboard, plural, round3,
+  R1_AXES, chainLetter, countWords, isScene, isStill, linkChains, loadStoryboard, plural, round3,
 } from './contract.mjs';
 
 export const HEADER =
@@ -99,7 +99,7 @@ function boardRows(storyboard) {
           c.group === null ? '—' : `${c.group} ${chainLetter(i)}`,
           // Režim se ne skraćuje navodnikom: niz od pet slika je režijska činjenica koja se
           // gleda, a ne ponavljanje koje smeta (§3.3.2).
-          isStill(s) ? `still ${s.still_motion}` : '—',
+          isStill(s) ? `still ${s.still_motion}` : isScene(s) ? `scene ${s.scene}` : '—',
           t.subject_type,
           t.shot_size,
           t.angle,
@@ -107,7 +107,8 @@ function boardRows(storyboard) {
           ditto(cur.location, prev.location),
           ditto(cur.light, prev.light),
           s.characters.length ? s.characters.join(' + ') : '—',
-          `${countWords(s.image_prompt)}/${isStill(s) ? '—' : countWords(s.animation_prompt)}`,
+          // Scena nema prompt (schemas.md §3.3.3): `countWords(null)` bi ispisao „1".
+          isScene(s) ? '—/—' : `${countWords(s.image_prompt)}/${isStill(s) ? '—' : countWords(s.animation_prompt)}`,
         ].join(' | ') + ' |');
         prev = cur;
       });
@@ -146,8 +147,8 @@ export function renderStoryboard(storyboard) {
       `\`${DITTO}\` znači „isto kao red iznad"; ` +
       'kolone `lokacija` i `svetlo` su ose po kojima R1 meri razliku, pa se ponavljanje ' +
       'vidi u tabeli pre nego u izveštaju. `lockovi` su `shot.characters` u zapisanom ' +
-      'redosledu — na shemi 2 je prvi PRIMARY. `režim` je `—` za klip i `still <pokret>` za ' +
-      'kadar koji je jedna slika (schemas.md §3.3.2).',
+      'redosledu — na shemi 2 je prvi PRIMARY. `režim` je `—` za klip, `still <pokret>` za ' +
+      'kadar koji je jedna slika (schemas.md §3.3.2) i `scene <ime>` za scenu (§3.3.3).',
     '',
     ...boardRows(storyboard),
     '',
@@ -192,7 +193,9 @@ export function renderStoryboard(storyboard) {
 
         // Still kadar nema ni `use` raspon ni ingredient: slika je izvor, a pokret pravi
         // montaža. Prikaz koji bi mu ispisao `use 0 → 4.5s` tvrdio bi da postoji klip.
-        const source = isStill(s)
+        const source = isScene(s)
+          ? [`- scena: \`${s.scene}\` · klip: \`${s.source_file}\` · ${fmt(s.use_len)}s · pravi je tools/scene.mjs iz scenes.json`]
+          : isStill(s)
           ? [`- slika: \`${s.source_file}\` · pokret: ${s.still_motion}`]
           : [
             `- klip: \`${s.source_file}\` · use ${fmt(s.use_in)} → ${fmt(s.use_out)}s ` +
@@ -216,11 +219,13 @@ export function renderStoryboard(storyboard) {
             ? [`- visual_priority: ${s.visual_priority.map((v, i) => `${i + 1}. ${v}`).join(' · ')}`]
             : []),
           `- tags: ${tagLine(s.tags)}`,
-          '',
-          `**IMAGE PROMPT** · ${countWords(s.image_prompt)} reči`,
-          '',
-          fence(s.image_prompt),
-          ...(isStill(s) ? [] : [
+          ...(isScene(s) ? [] : [
+            '',
+            `**IMAGE PROMPT** · ${countWords(s.image_prompt)} reči`,
+            '',
+            fence(s.image_prompt),
+          ]),
+          ...(isStill(s) || isScene(s) ? [] : [
             '',
             `**ANIMATION PROMPT** · ${countWords(s.animation_prompt)} reči`,
             '',

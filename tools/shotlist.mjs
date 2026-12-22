@@ -28,7 +28,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  LIMITS, chainLetter, countWords, genCost, genLen, isStill, linkChains, loadStoryboard, plural,
+  LIMITS, chainLetter, countWords, genCost, genLen, isClip, isScene, isStill, linkChains, loadStoryboard, plural,
 } from './contract.mjs';
 
 const RULE = '='.repeat(74);
@@ -278,20 +278,36 @@ const countLabel = (kept, all, only) =>
   `${kept} ${plural(kept, 'shot', 'shota', 'shotova')}` + (only ? ` od ${all} (--only)` : '');
 
 /**
+ * Šta ide u Flow: izabrani shotovi bez scena (schemas.md §3.3.3). Scenu crta `tools/scene.mjs`, pa
+ * na čeklisti i tabli nema šta da se generiše; ostaje samo red koji kaže zašto fali.
+ * @returns {{kept: object[], scenes: object[]}}
+ */
+function flowShots(all, only) {
+  const chosen = only ? all.filter((s) => only.has(s.shot_id)) : all;
+  return { kept: chosen.filter((s) => !isScene(s)), scenes: chosen.filter(isScene) };
+}
+
+const sceneLine = (scenes) => (scenes.length
+  ? [`scene se ne generišu u Flow-u (${scenes.length}): ${scenes.map((s) => `${s.shot_id} ${s.scene}`).join(', ')}` +
+    ' — pravi ih tools/scene.mjs']
+  : []);
+
+/**
  * @param {object} storyboard već proveren sa `assertDisplayable`
  * @param {{only?: Set<string>|null}} [opts]
  * @returns {string} ceo izlaz, sa završnim prelomom reda
  */
 export function renderShotlist(storyboard, { only = null } = {}) {
   const all = storyboard.beats.flatMap((b) => b.shots);
-  const kept = only ? all.filter((s) => only.has(s.shot_id)) : all;
+  const { kept, scenes } = flowShots(all, only);
 
-  const lens = kept.filter((s) => !isStill(s)).map(clipGenLen);
+  const lens = kept.filter(isClip).map(clipGenLen);
   const L = [
     `shotlist — ${storyboard.episode} · ${countLabel(kept.length, all.length, only)}` +
       ' · redosled generisanja',
+    ...sceneLine(scenes),
     'Promptovi se kopiraju doslovno, red po red, bez izmena i bez prelamanja.',
-    ...creditLines(lens, kept.length - lens.length),
+    ...creditLines(lens, kept.filter(isStill).length),
   ];
 
   for (const b of storyboard.beats) {
@@ -340,18 +356,19 @@ export function renderShotlist(storyboard, { only = null } = {}) {
  */
 export function renderBoard(storyboard, { only = null, now = new Date() } = {}) {
   const all = storyboard.beats.flatMap((b) => b.shots);
-  const kept = only ? all.filter((s) => only.has(s.shot_id)) : all;
-  const lens = kept.filter((s) => !isStill(s)).map(clipGenLen);
+  const { kept, scenes } = flowShots(all, only);
+  const lens = kept.filter(isClip).map(clipGenLen);
 
   const L = [
     `# ${storyboard.episode} — Flow tabla`,
     '',
     `storyboard od ${storyboard.generated_at} · tabla štampana ${now.toISOString().slice(0, 10)}` +
       ` · ${countLabel(kept.length, all.length, only)} · redosled generisanja`,
+    ...sceneLine(scenes),
     'Promptovi se kopiraju doslovno, red po red, bez izmena i bez prelamanja.',
     'Na poslu se samo generiše: fajl ostaje u Flow biblioteci, ime dobija kod kuće, pri skidanju.',
     'LAST DONE: ___ — precrtaj shot čim je gotov; sledeći je prvi neprecrtan.',
-    ...creditLines(lens, kept.length - lens.length),
+    ...creditLines(lens, kept.filter(isStill).length),
     shiftLine(lens.length),
   ];
 

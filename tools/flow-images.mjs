@@ -58,7 +58,7 @@ import { fileURLToPath } from 'node:url';
 import {
   CDP, DEFAULT_PORT, defaultProfileDir, ensureChrome, ensureWindowShown, openPage, sleep, targetUrl,
 } from './cdp.mjs';
-import { countWords, isStill, loadStoryboard, plural } from './contract.mjs';
+import { countWords, isScene, isStill, loadStoryboard, plural } from './contract.mjs';
 import { run } from './ffmpeg.mjs';
 import { resolveOnly } from './shotlist.mjs';
 
@@ -257,7 +257,9 @@ export function planShots(shots, state, { only = null, redo = new Set() } = {}) 
   for (const s of shots) {
     if (only && !only.has(s.shot_id)) continue;
     const st = state.shots?.[s.shot_id];
-    if (typeof s.image_prompt !== 'string' || !s.image_prompt.trim()) skip.push({ shot: s, why: 'nema image_prompt' });
+    // Scenu crta tools/scene.mjs (schemas.md §3.3.3); razlog se piše da preskok ne liči na grešku.
+    if (isScene(s)) skip.push({ shot: s, why: 'scena' });
+    else if (typeof s.image_prompt !== 'string' || !s.image_prompt.trim()) skip.push({ shot: s, why: 'nema image_prompt' });
     else if (redo.has(s.shot_id)) todo.push({ shot: s, why: 'redo' });
     else if (!st) todo.push({ shot: s, why: 'nov' });
     else if (st.status !== 'done') todo.push({ shot: s, why: 'prošli put nije uspeo' });
@@ -313,7 +315,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
  * @param {{now?: Date}} [opts]
  */
 export function renderIndex(storyboard, state, { now = new Date() } = {}) {
-  const shots = storyboard.beats.flatMap((b) => b.shots);
+  // Scena nema sliku iz Flow-a, pa nema ni karticu sa kandidatima.
+  const shots = storyboard.beats.flatMap((b) => b.shots).filter((s) => !isScene(s));
   const proj = state.project_url;
   const done = shots.filter((s) => state.shots[s.shot_id]?.status === 'done').length;
 

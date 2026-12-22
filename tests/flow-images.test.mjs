@@ -24,6 +24,7 @@ import {
   pAuth, pFind, pImageReady, sameFile, thumbItems, toYoutubeJpeg, unfinished, YT_THUMB,
 } from '../tools/flow-images.mjs';
 import { probe, run } from '../tools/ffmpeg.mjs';
+import { loadStoryboard } from '../tools/contract.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIX = path.join(HERE, 'fixtures');
@@ -737,4 +738,16 @@ test('createProject: kad „New project" nije na strani, prvo otvara karticu „
   flow.renameProject = async () => {};
   await flow.createProject('X');
   assert.deepEqual(clicked, ['tab', 'new']);
+});
+
+// ---------------------------------------------------------------- scena (schemas.md §3.3.3)
+
+const SCENE = path.join(FIX, 'scene-episode');
+
+test('flow-images: scena se preskače sa razlogom i nema karticu u pregledu', () => {
+  const sb = loadStoryboard(SCENE).storyboard;
+  const { todo, skip } = planShots(sb.beats.flatMap((b) => b.shots), { shots: {} });
+  assert.ok(!todo.some((t) => t.shot.shot_id === '03'));
+  assert.equal(skip.find((s) => s.shot.shot_id === '03').why, 'scena');
+  assert.doesNotMatch(renderIndex(sb, { shots: {}, project_url: null }, { now: new Date('2026-12-21T00:00:00Z') }), /id="shot03"/);
 });
