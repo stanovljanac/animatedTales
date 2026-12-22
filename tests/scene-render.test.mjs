@@ -177,3 +177,38 @@ test('vox: strane se menjaju na reč, figura ulazi, pocrveni i pomeri se, crtež
     assert.equal(await page.evaluate("AT.alphaAt('fig', 100, 100)"), 255);
   });
 });
+
+// ---------------------------------------------------------------- Task 11: satelitska mapa
+
+/** Jednobojna slika 400×300 (umesto satelitskog isečka). */
+async function makeImage(dir, rel, color) {
+  fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+  await run(['-y', '-f', 'lavfi', '-i', `color=c=${color}:s=400x300`, '-frames:v', '1', path.join(dir, rel)]);
+}
+
+test('map: let kamere u logaritmu, oznaka na reč, ruta prava i redom, citat reč po reč', { skip: noChrome || noBinary }, async () => {
+  const dir = tmpEpisode({});
+  await makeImage(dir, 'scenes/media/sat.jpg', '0x0F1E38');
+  const doc = { schema_version: 1,
+    media: { sat: { file: 'scenes/media/sat.jpg', url: 'https://tiles.maps.eox.at/wms', license: 'CC BY 4.0', credit: 'Sentinel-2 cloudless by EOX', on_screen: true } },
+    scenes: { s1: { kind: 'map',
+      layers: [{ src: 'sat', bounds: [13.9, 40.6, 14.7, 40.94] }],
+      camera: [{ start: 0, center: [14.3, 40.77], width: 20 }, { cue: 'two', center: [14.3, 40.77], width: 0.7, dur: 2 }],
+      labels: [{ text: 'POMPEII', at: [14.485, 40.751], offset: [90, -10], cue: 'three' }],
+      routes: [{ points: [[14.086, 40.787], [14.33, 40.778], [14.468, 40.704]], cue: 'four', to_cue: 'six', ship: true }],
+      quotes: [{ text: 'seven eight', at: [0.08, 0.2] }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, dir));
+    const cam = async (t) => (await stateAt(page, t)).find((e) => e.id === 'camera');
+    const mid = await cam(0.3 + 1.0);   // pola leta: kamera kreće 0.3 s (= 0.6 − 0.3)
+    assert.ok(Math.abs(mid.width - Math.sqrt(20 * 0.7)) < 0.5, `width ${mid.width}`);
+    const at = async (t) => Object.fromEntries((await stateAt(page, t)).map((e) => [`${e.id}/${e.what}`, e.p]));
+    assert.equal((await at(0.9))['label:0/enter'] ?? 0, 0);
+    assert.equal((await at(1.0 + 0.45))['label:0/enter'], 1);
+    const r = (await at(1.4 + 0.4))['route:0/draw'];
+    assert.ok(r > 0.3 && r < 0.7, String(r));    // ruta traje do "six" (0.8 s)
+    const q = await at(2.6 + 0.2);
+    assert.ok(q['quote:0.0/word'] > 0);
+    assert.equal(q['quote:0.1/word'] ?? 0, 0);
+  });
+});

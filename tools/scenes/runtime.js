@@ -181,13 +181,16 @@
   /** Kadar nikad ne stoji mrtav (spec §3.2 pravilo 5): +2% zuma tokom cele scene, do samog reza. */
   AT.drift = (t, len) => 1 + 0.02 * AT.clamp(t / len);
 
-  /** Potpisi scene (`captions`): dole levo, Courier Prime 22 px, novi iznad starog. */
-  AT.captions = (g, t, scene) => {
+  /**
+   * Potpisi scene (`captions`): dole levo, Courier Prime 22 px, novi iznad starog. `bottom` je razmak
+   * poslednjeg reda od dna; mapa ga podiže iznad potpisa medija.
+   */
+  AT.captions = (g, t, scene, { bottom = 46 } = {}) => {
     const list = (scene.captions || []).filter((c) => t >= c.t - 1e-9);
     list.forEach((c, i) => {
       const p = AT.progress(t, c.t, c.dur);
       AT.log(`caption:${(scene.captions || []).indexOf(c)}`, 'enter', p);
-      const y = H - 46 - (list.length - 1 - i) * 34;
+      const y = H - bottom - (list.length - 1 - i) * 34;
       AT.text(g, { text: c.text, x: 64, y, size: 22, font: 'Courier P', color: AT.COLORS.cream, alpha: AT.out(p),
         shadow: { color: 'rgba(0,0,0,.85)', blur: 6, x: 0, y: 2 } });
     });
