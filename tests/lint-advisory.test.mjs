@@ -603,6 +603,70 @@ test('R10: statua i „the dead" su neživi subjekti; signal je ADVISORY i ne di
   assert.ok(ADVISORY.includes('R10'));
 });
 
+// ---------------------------------------------------------------- R11 (pogled preko dubine)
+
+/** Image prompt sa zadatim FRAME LAYOUT i FACING linijama; ostali blokovi su nebitni za R11. */
+const mkView = (layout, facing) => [
+  'SUBJECT: Ashoka on the throne', 'CAMERA: camera stands in the hall, eye level, medium shot.',
+  layout == null ? null : `FRAME LAYOUT: ${layout}`, facing == null ? null : `FACING: ${facing}`,
+  'NOT IN FRAME: any readable text.',
+].filter((l) => l != null).join('\n');
+
+// ashoka-kalinga 02 pre prepisa (22. dec 2026): kralj krupno blizu kamere, službenici dublje u dvorani.
+const OLD_02 = mkView(
+  'left third — Ashoka on the throne, near-camera and large, cropped at the knee; right third — the officials and the fan-bearer, medium; center — the mats and a pillar; far right — the carved screen, hazy.',
+  'we see Ashoka from the front in three-quarter view, his eyes toward screen-right and the court; the officials face screen-left toward the throne.');
+const NEW_02 = mkView(
+  'left third — Ashoka on the throne and the dais, full figure from turban to feet, the same size as the officials; right third — the six officials and the fan-bearer in one row, full figures from turbans to feet, the same size as Ashoka; center — the open strip of red mats between them; nobody near-camera.',
+  'we see Ashoka and the throne in side view from his left side, his face in profile turned toward screen-right and the officials; the officials stand in side view from their right side, faces in profile toward screen-left and the throne.');
+
+test('R11: ashoka 02 pre prepisa — near-camera levo, medium desno, gledaju se', () => {
+  const s = run([mkShot('02', { image_prompt: OLD_02 }), mkShot('03')]);
+  assert.deepEqual(of(s, 'R11').map((x) => [x.where, x.measured]), [['shot 02', '1×']]);
+  assert.match(of(s, 'R11')[0].message, /„left third — Ashoka on the throne, near-camera.*" ↔ „right third — the officials and the fan-bearer, medium"/);
+});
+
+test('R11: ashoka 02 posle prepisa ćuti — ista dubina, profil, niko blizu kamere', () => {
+  assert.deepEqual(of(run([mkShot('02', { image_prompt: NEW_02 }), mkShot('03')]), 'R11'), []);
+});
+
+test('R11: preko ramena i pejzaž ćute', () => {
+  const s = run([
+    mkShot('01', { image_prompt: mkView(
+      'left third — Ashoka, near-camera and large, cropped at the shoulder; right third — the messenger, medium.',
+      'we see Ashoka from behind, his face in profile toward screen-right; the messenger faces screen-left toward him.') }),
+    mkShot('02', { image_prompt: mkView(
+      'left third — the runner, near-camera and large; right third — the grazing herd, small and hazy.',
+      'we see the runner in profile, turned toward screen-right and the herd; the cows face screen-left.') }),
+    mkShot('03'),
+  ]);
+  assert.deepEqual(of(s, 'R11'), []);
+});
+
+test('R11: ista strana, bez strana i bez linija ćute; prompt bez blokova ne baca', () => {
+  const s = run([
+    mkShot('01', { image_prompt: mkView(
+      'left third — the king, near-camera and large; left edge — a guard, medium; right third — a pillar.',
+      'the king looks toward screen-right; the guard faces screen-left.') }),
+    mkShot('02', { image_prompt: mkView(
+      'center — the king, near-camera and large; upper third — the court, medium.',
+      'the king looks toward screen-right; the court faces screen-left.') }),
+    mkShot('03', { image_prompt: mkView(null, 'the king looks toward screen-right; the court faces screen-left.') }),
+    mkShot('04', { image_prompt: 'image 04' }),
+    mkShot('05'),
+  ]);
+  assert.deepEqual(of(s, 'R11'), []);
+});
+
+test('R11: still shot se meri, end kartica ne; signal je ADVISORY', () => {
+  const s = run([
+    mkShot('01', { render_mode: 'still', still_motion: 'hold', motion_budget: null, animation_prompt: null, image_prompt: OLD_02 }),
+    mkShot('02', { image_prompt: OLD_02 }),
+  ]);
+  assert.deepEqual(of(s, 'R11').map((x) => x.where), ['shot 01']);
+  assert.ok(ADVISORY.includes('R11'));
+});
+
 // ---------------------------------------------------------------- R8 (Omni 1.2: cena generisanja)
 
 /** Clip shot sa zadatim `use_len` i `gen_len`; ostalo je beznačajno za R8. */

@@ -40,6 +40,7 @@
 //   R8  cena generisanja: klip duži od 10s (6 kr/s umesto 3) ili gen_len veći od potrebnog
 //   R9  dvosmislene reči u promptu i locku: or, either, kosa crta
 //   R10 glagol pokreta koji model čita doslovno: gomila ili telo sa glagolom živog bića, climb za hod
+//   R11 pogled preko dubine: near-camera lik gleda sagovornika srednje veličine na drugoj strani
 //   C2  broj multi-visual klipova
 //
 // Nalaz uvek nosi izmerenu i očekivanu vrednost. Bez izmerene vrednosti izveštaj je
@@ -53,6 +54,7 @@ import { probe } from './ffmpeg.mjs';
 import {
   EPS, animLimits, genCost, genLen, GEN_TIERS, LIMITS, MULTI_VISUAL_MARKERS, R1_AXES, R1_ESCALATION_AXES, R1_MAX_DIFFERING,
   R4_MIN_WORDS, R10_AGENCY, R10_ALONG, R10_CLAUSE_BREAKS, R10_CLIMB, R10_INERT, R10_LIGHT,
+  R11_BEHIND, R11_FAR, R11_LEFT, R11_RIGHT,
   RENDER_MODES, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, STILL_MOTIONS,
   STILL_MOTION_CAMERA, TAGS,
   countWords, isStill, loadCameraLanguage, loadFixedPromptLines, loadStyleString,
@@ -67,7 +69,7 @@ import {
 export const CHECKS = ['M1', 'T1', 'T2', 'T3', 'T4', 'S1', 'S2', 'S3', 'S4', 'S5', 'P1', 'P2', 'C1', 'F1'];
 
 /** ADVISORY kodovi, redosledom ADVISORY tabele. Nikad ne ulaze u exit code. */
-export const ADVISORY = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'C2'];
+export const ADVISORY = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'C2'];
 
 const near = (a, b) => Math.abs(a - b) < EPS;
 const fmt = (t) => Number(t).toFixed(3).replace(/\.?0+$/, '');
@@ -1055,6 +1057,63 @@ function checkR10(storyboard) {
   return out;
 }
 
+// ---------------------------------------------------------------- R11
+
+const R11_LEFT_RE = new RegExp(`^(?:${alt(R11_LEFT)})\\b`, 'i');
+const R11_RIGHT_RE = new RegExp(`^(?:${alt(R11_RIGHT)})\\b`, 'i');
+const R11_FAR_RE = new RegExp(`\\b(?:${alt(R11_FAR)})\\b`, 'i');
+const R11_BEHIND_RE = new RegExp(`\\b(?:${alt(R11_BEHIND)})\\b`, 'i');
+const NEAR_RE = /\bnear-camera\b/i;
+
+/** Sadržaj jedne blok-linije image prompta (`FRAME LAYOUT:`, `FACING:`), ili null kad je nema. */
+const blockLine = (text, block) => String(text).match(new RegExp(`^${block}:(.*)$`, 'm'))?.[1] ?? null;
+
+/**
+ * Pogodak R11 u jednom image promptu: segment `FRAME LAYOUT`-a sa likom `near-camera` na jednoj
+ * strani i segment sa `medium` na suprotnoj, dok ih `FACING` okreće jedno prema drugom
+ * (`screen-left` i `screen-right`) i niko nije viđen otpozadi.
+ * @returns {{near: string, far: string} | null}
+ */
+export function r11Hit(imagePrompt) {
+  const layout = blockLine(imagePrompt, 'FRAME LAYOUT');
+  const facing = blockLine(imagePrompt, 'FACING');
+  if (!layout || !facing) return null;
+  if (!/\bscreen-left\b/i.test(facing) || !/\bscreen-right\b/i.test(facing)) return null;
+  if (R11_BEHIND_RE.test(facing)) return null;
+  const segs = layout.split(';').map((x) => x.trim().replace(/\.$/, '')).filter(Boolean);
+  const side = (seg) => (R11_LEFT_RE.test(seg) ? 'L' : R11_RIGHT_RE.test(seg) ? 'R' : null);
+  for (const near of segs) {
+    if (!side(near) || !NEAR_RE.test(near)) continue;
+    const far = segs.find((x) => side(x) && side(x) !== side(near) && R11_FAR_RE.test(x) && !NEAR_RE.test(x));
+    if (far) return { near, far };
+  }
+  return null;
+}
+
+/**
+ * Pogled preko dubine (vlasnik, 2026-12-22; ashoka-kalinga 02). Kralj krupno blizu kamere gleda
+ * udesno, a službenici `medium` stoje duboko u dvorani: bočni pogled prolazi ispred njih. Recept
+ * je u `camera-language.md`, tvrdo pravilo 4 (kamera uz bočni zid, obe strane cele i iste veličine
+ * na jednoj liniji poda, profil, niko blizu kamere), ili kadar preko ramena.
+ *
+ * Signal, ne nalaz: da li je to razgovor na par koraka ili pogled na nešto daleko nije jednoznačno
+ * merljivo. Still shot se meri (slika je ista); end kartica ne, jer poster namerno nosi dva velika
+ * lika na ivicama.
+ */
+function checkR11(storyboard) {
+  const out = [];
+  const shots = flatShots(storyboard);
+  const cut = (t) => (t.length > 60 ? `${t.slice(0, 57)}…` : t);
+  shots.forEach((s, i) => {
+    if (i === shots.length - 1 || !s.image_prompt) return;
+    const hit = r11Hit(s.image_prompt);
+    if (!hit) return;
+    out.push(signal('R11', `shot ${s.shot_id}`,
+      `FRAME LAYOUT: „${cut(hit.near)}" ↔ „${cut(hit.far)}"`, '1×'));
+  });
+  return out;
+}
+
 // ---------------------------------------------------------------- R8
 
 /**
@@ -1115,6 +1174,7 @@ export function advise(storyboard, episode, opts = {}) {
     ...checkR8(storyboard),
     ...checkR9(storyboard, episode),
     ...checkR10(storyboard),
+    ...checkR11(storyboard),
     ...checkC2(storyboard),
   ]);
 }
@@ -1182,6 +1242,7 @@ const ADVISORY_TITLES = {
   R8: 'cena generisanja — klip duži od 10s ili sekunde viška',
   R9: 'dvosmislene reči u promptu — or, either, kosa crta',
   R10: 'glagol pokreta koji model čita doslovno — gomila ili telo sa glagolom živog bića, climb za hod',
+  R11: 'pogled preko dubine — lik blizu kamere gleda sagovornika srednje veličine na drugoj strani',
   C2: 'multi-visual klipovi',
 };
 
@@ -1204,6 +1265,12 @@ const ADVISORY_NOTES = {
     'uz zid umesto duž njega: hod po tlu je `walks along the level path`. Meri se samo animation ' +
     'prompt. Rečnik zamena: `prompt-templates.md`, „Glagol pokreta". Na shotu koji se piše ili ' +
     'prepisuje ovo je nalaz (at-qa).',
+  R11: 'Legenda: razlika u veličini u `FRAME LAYOUT`-u je dubina, pa lik `near-camera` i sagovornik ' +
+    '`medium` na suprotnoj strani stoje na dve dubine; bočni pogled bližeg prolazi ispred daljeg. ' +
+    'Ispravno je ili ista dubina (kamera uz bočni zid, obe strane cele i iste veličine na jednoj ' +
+    'liniji poda, profil, niko blizu kamere) ili kadar preko ramena, sa bližim viđenim otpozadi ' +
+    '(`camera-language.md`, tvrdo pravilo 4). Pogled na nešto daleko (krdo `small and hazy`) nije ' +
+    'pogodak. Na shotu koji se piše ili prepisuje ovo je nalaz (at-qa).',
   C2: 'Legenda: meri se deklaracija u `animation_prompt`-u (`OPENING VISUAL`, `MIDDLE VISUAL`, …), ' +
     'ne posebno polje u `storyboard.json`.',
 };
