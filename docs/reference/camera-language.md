@@ -91,9 +91,14 @@ daleko (krdo `small and hazy`, grad na horizontu) nije ovaj slučaj: daljina či
   fan-bearer in one row, full figures from turbans to feet, the same size as Ashoka; … lower third —
   … every official's feet on one floor line across the frame; … across the whole frame — the far wall
   with its pillars and lattice windows, parallel to the frame; nobody near-camera. FACING: we see
-  Ashoka and the throne in side view from his left side, his face in profile … toward screen-right and
+  Ashoka and the throne in side view, his face in profile … toward screen-right and
   the officials; the officials stand in side view …, faces in profile toward screen-left and the
   throne; the raised dais lifts Ashoka's eyes level with the officials' eyes`
+
+Bok koji kamera vidi sledi iz pravca: lik okrenut ka `screen-right` pokazuje desni bok. Ne piši
+`from his left side` uz `toward screen-right`; proba 02 i 21 je nosila tu protivrečnost i prošla jer
+je model pratio pravac, ali prompt kaže tačno jedno (AGENTS pravilo 28). Najsigurnije je bez boka:
+`in side view, his face in profile turned toward screen-right`.
 
 **R11** (ADVISORY) meri ovo pravilo: `near-camera` na jednoj strani, `medium` na suprotnoj, `FACING`
 sa `screen-left` i `screen-right`, a niko viđen otpozadi. Ne meri end karticu.
