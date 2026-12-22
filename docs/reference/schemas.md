@@ -1727,7 +1727,8 @@ najvažnije događaje, godine i mesta; šesta zaustavlja montažu, a vrsta koja 
 koju nešto zaklanja (berlin-wall 08, kalem žice) su dva efekta sa iste prave. Kriva linija se uzima iz mape (`geo`).
 
 **`quote`** nema ni `cue` ni `start`: svaka reč izlazi kad je izgovorena. `text` zato mora da bude neprekinut niz reči iz naracije
-tog shota (veličina slova i interpunkcija ne smetaju), a red se prelama samo na `\n`. `marks: false` skida navodnike, za natpis koji
+tog shota (veličina slova i interpunkcija ne smetaju), a red se prelama samo na `\n`. Znak bez slova između reči (crtica, tri tačke)
+nije izgovoren: izlazi zajedno sa prethodnom rečju (prvi znak sa sledećom). Isto važi za `quotes` na mapi (§10.2). `marks: false` skida navodnike, za natpis koji
 nije ničiji citat (naslov vesti, „THE DEATH STRIP").
 
 **`to_cue`** drži početni broj brojača do druge reči: „eighty-one … only twelve" je `from: 81`, `cue: "eighty-one"`, `to: 12`,
@@ -1819,7 +1820,8 @@ iz `ACTION_DUR`, inače ulazak 0,45 s). `to_cue` je kraj glavne radnje (`dur = t
 `at` na tabli i u Vox sceni su udeli kadra 0–1, kao u `fx.json` (i `rx`/`ry` kruga su udeli širine i visine kadra, a `rotate` je u stepenima); na mapi su `[lon, lat]`, osim `quotes` i `callouts` (udeli ekrana).
 
 **`on`** na oznaci table pokazuje na `<id>` (cela stavka), `<id>.title`, `<id>.text`, `<id>.write` ili `<id>.<ime>` za raspon
-`{ime|tekst}` iz teksta te stavke. Raspon se crta kao običan tekst, a pamti se njegov pravougaonik.
+`{ime|tekst}` iz teksta te stavke. Raspon se crta kao običan tekst, a pamti se njegov pravougaonik. Pečat crta samo svoj tekst, pa
+oznaka na pečatu ide na `<id>`, `<id>.text` ili raspon; `<id>.title` i `<id>.write` na pečatu su greška u `--check`.
 
 ### 10.3 Vreme (spec §3.2)
 

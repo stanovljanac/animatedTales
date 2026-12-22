@@ -5,7 +5,8 @@
 // (`drawings`, `episodes/<slug>/scenes/<ime>.js`). Izgled iz probe `episodes/pompeii/proba/vox.html`.
 //
 // Redosled slojeva: papir → figure → crveno polje → redovi → crteži epizode → krugovi → pločice →
-// potpisi → zrno. Pločice i krugovi su iznad polja, da ih polje ne pokrije kad stoje levo.
+// potpisi → zrno. Pločice i krugovi su iznad polja, da ih polje ne pokrije kad stoje levo. Sve do pločica
+// ide kroz blagi zum (`AT.drift`), potpisi i zrno ne.
 // `at` je udeo kadra; `rx`/`ry` kruga su udeli širine i visine kadra; `rotate` je u stepenima.
 (function () {
   'use strict';
@@ -213,6 +214,12 @@
     },
 
     draw(g, t, scene, prep) {
+      // Kadar nikad ne stoji mrtav (spec §3.2 pravilo 5): isti zum od 2% do reza kao tabla i mapa, oko sredine kadra.
+      // Vox nema drugu kameru, pa dnevnik nosi baš taj zum (vlasnik, 22. dec 2026). Potpisi i zrno stoje van zuma.
+      const z = AT.drift(t, scene.len);
+      AT.log('camera', 'view', 1, { zoom: z });
+      g.save();
+      g.setTransform(z, 0, 0, z, (W / 2) * (1 - z), (H / 2) * (1 - z));
       g.drawImage(prep.bg, 0, 0);
       (scene.figures || []).forEach((fig, i) => drawFigure(g, t, fig, i, prep));
       drawField(g, t);
@@ -228,6 +235,7 @@
       }
       (scene.circles || []).forEach((c, i) => drawCircle(g, t, c, i));
       (scene.tags || []).forEach((tag, i) => drawTag(g, t, tag, i));
+      g.restore();
       AT.captions(g, t, scene);
       AT.grain(g, AT.frameOf(t));
     },

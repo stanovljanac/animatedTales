@@ -103,6 +103,25 @@ test('resolveScene: citat dobija vreme svake reči, a citat sa cue je greška', 
   assert.match(resolveScene(doc, 's1', SHOT, { words, fps: 24, dir: '.', strokes: loadStrokes() }).problems[0], /citat nema cue ni start/);
 });
 
+test('resolveScene: crtica u citatu ima vreme prethodne reči, a poslednja reč svoje', () => {
+  // Review faze 1, 22. dec 2026: `word_t` je bio kraći od reči na ekranu, pa poslednja reč nije izašla.
+  const doc = { schema_version: 1, media: {}, scenes: { s1: { kind: 'map', quotes: [{ text: 'the sixteenth — day', at: [0.1, 0.2] }] } } };
+  const { scene, problems } = resolveScene(doc, 's1', SHOT, { words, fps: 24, dir: '.', strokes: loadStrokes() });
+  assert.deepEqual(problems, []);
+  assert.deepEqual(scene.quotes[0].word_t, [2.6, 3, 3, 3.4]);
+  assert.equal(scene.quotes[0].dur, 1.15);
+});
+
+test('resolveScene: oznaka na pečatu ide na ceo pečat, njegov tekst ili raspon, ne na naslov ni ugalj', () => {
+  const stamp = (on, extra = {}) => res(board({ items: [{ id: 's', type: 'stamp', at: [0.5, 0.5], start: 0, text: '= {day|17} OCTOBER', ...extra }],
+    marks: [{ type: 'circle', on, cue: 'wall' }] })).problems;
+  assert.deepEqual(stamp('s'), []);
+  assert.deepEqual(stamp('s.text'), []);
+  assert.deepEqual(stamp('s.day'), []);
+  assert.match(stamp('s.title', { title: 'X' }).join('\n'), /pečat s nema title/);
+  assert.match(stamp('s.write', { write: 'XVI' }).join('\n'), /pečat s nema write/);
+});
+
 test('checkScenes: nema scenes.json, scena koje nema, ista scena u dva shota, nekorišćena scena', () => {
   const sb = (shots) => ({ fps: 24, beats: [{ beat_id: 'B01', shots }] });
   const dir = tmpEpisode({});

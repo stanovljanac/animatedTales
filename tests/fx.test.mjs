@@ -8,7 +8,7 @@ import path from 'node:path';
 
 import {
   FX_KINDS, MAX_UNDERLINES, assTime, attachFx, cueTime, cutLine, easeDrop, filterPath, fxHash, loadFont, loadFx,
-  polyLength, renderShotFx, textWidth, writeFx,
+  polyLength, renderShotFx, textWidth, tokenTimes, writeFx,
 } from '../tools/fx.mjs';
 
 const SHOT = { shot_id: '01', t_in: 10, t_out: 15 };
@@ -225,6 +225,19 @@ test('quote: svaka reč se pojavi kad je izgovorena, a tekst nosi navodnike', ()
   assert.equal(first('“On'), assTime(0, 24));
   assert.equal(first('November'), assTime(22, 24));
   assert.equal(first('9,'), assTime(29, 24));
+  assert.equal(first('1989”'), assTime(48, 24));
+});
+
+test('tokenTimes: znak bez slova ide sa prethodnom rečju (prvi sa sledećom), poslednja reč nosi svoje vreme', () => {
+  // Review faze 1, 22. dec 2026: crtica je bila „reč" bez vremena, pa je odnela vreme poslednje reči.
+  assert.deepEqual(tokenTimes(SHOT, WORDS, 'November 9 — 1989').map((t) => Number(t.toFixed(3))), [0.9, 1.2, 1.2, 2]);
+  assert.deepEqual(tokenTimes(SHOT, WORDS, '— November').map((t) => Number(t.toFixed(3))), [0.9, 0.9]);
+});
+
+test('quote: crtica u citatu ulazi sa prethodnom rečju, a poslednja reč se pojavi na svoju reč', () => {
+  const { screen } = renderShotFx([{ kind: 'quote', text: 'November 9 — 1989' }], SHOT, OPT);
+  const first = (w) => startOf(dialogues(screen).find((l) => l.endsWith(`}${w}`)));
+  assert.equal(first('—'), assTime(29, 24));
   assert.equal(first('1989”'), assTime(48, 24));
 });
 

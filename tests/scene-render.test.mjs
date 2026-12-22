@@ -4,8 +4,9 @@
 //
 // Crtač scena (spec `docs/superpowers/specs/2026-12-20-scene-i-naracija.md` §5 „Crtanje", §8): Chrome bez
 // prozora, stranica `tools/scenes/page.html` kao čista funkcija vremena, ffmpeg na kraju. Testovi mere
-// **dnevnik frejma** (`AT.log`): šta je na ekranu i koliko je odmaklo, ne izgled. Izgled se gleda na
-// frejmu iz gotovog klipa.
+// **dnevnik frejma** (`AT.log`): šta je na ekranu i koliko je odmaklo. Dnevnik ne zna da li je nešto zaista
+// nacrtano, pa svaka vrsta ima i proveru piksela (`countPixels`, review faze 1, 22. dec 2026). Izgled se i
+// dalje gleda na frejmu iz gotovog klipa.
 //
 // Bez Chrome-a se Chrome testovi preskaču; test pucanja rendera ide i bez njega (lažna stranica).
 // Folder epizode ima razmak u imenu, kao pravi repo.
@@ -143,6 +144,38 @@ test('board: kartica, ispisivanje, krunjenje, konac i oznake idu redom reči', {
   });
 });
 
+/**
+ * Broj piksela platna u trenutku `t` koji zadovoljavaju `pred` (izraz nad `r`, `g`, `b`), u pravougaoniku
+ * `[x, y, w, h]` (podrazumevano ceo kadar). Dnevnik kaže da je oznaka „gotova" i kad se ne nacrta;
+ * piksel to hvata (review faze 1, 22. dec 2026).
+ */
+const countPixels = (page, t, pred, [x, y, w, h] = [0, 0, 1920, 1080]) => page.evaluate(`(() => {
+  window.renderAt(${t});
+  const d = document.getElementById('c').getContext('2d').getImageData(${Math.round(x)}, ${Math.round(y)}, ${Math.round(w)}, ${Math.round(h)}).data;
+  let n = 0;
+  for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2]; if (${pred}) n += 1; }
+  return n;
+})()`);
+const RED = 'r > 140 && g < 90 && b < 80';
+
+test('board: oznaka na celu stavku, na ceo pečat i na tekst pečata se nacrta', { skip: noChrome }, async () => {
+  // Review faze 1: `on: "<id>"` i oznaka na pečatu su prolazile proveru, a crtač ih je tiho preskakao.
+  const doc = { schema_version: 1, media: {}, scenes: { s1: { kind: 'board',
+    items: [
+      { id: 'st', type: 'stamp', at: [0.35, 0.4], text: '= 17 OCTOBER', start: 0 },
+      { id: 'note', type: 'card', paper: 'paper', at: [0.65, 0.6], start: 0, title: 'THE LETTER', text: 'On the 24th of August' } ],
+    marks: [
+      { type: 'circle', on: 'st', cue: 'two' },        // 0.6 → 1.3
+      { type: 'strike', on: 'note', cue: 'four' },     // 1.4 → 1.9
+      { type: 'circle', on: 'st.text', cue: 'six' } ] } } };  // 2.2 → 2.9
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, tmpEpisode({})));
+    const counts = [];
+    for (const t of [0.5, 1.35, 1.95, 2.95]) counts.push(await countPixels(page, t, RED));
+    for (let i = 1; i < counts.length; i += 1) assert.ok(counts[i] - counts[i - 1] > 1500, `crvenih piksela po koraku: ${counts.join(' → ')}`);
+  });
+});
+
 // ---------------------------------------------------------------- Task 10: Vox
 
 /** Zelena slika 200×200 sa crvenim kvadratom u sredini (50–150), kao figura sa Flow-a na zelenoj podlozi. */
@@ -187,13 +220,32 @@ test('vox: krug je mastilom, ne crven, da se vidi preko pocrvenele figure i crve
     circles: [{ at: [0.7, 0.5], rx: 0.08, ry: 0.2, cue: 'three' }] } } };
   await withChrome(async (page) => {
     await loadInPage(page, payloadOf(doc, dir));
+    // Tačka poteza ide kroz zum kadra (oko sredine), koji dnevnik nosi kao `camera`.
     const rgb = await page.evaluate(`(() => {
-      window.renderAt(2.5);
+      const z = window.renderAt(2.5).find((e) => e.id === 'camera').zoom;
       const [x, y] = AT.handCirclePoints(0.7 * AT.W, 0.5 * AT.H, 0.08 * AT.W, 0.2 * AT.H)[20];
-      return Array.from(document.getElementById('c').getContext('2d').getImageData(Math.round(x), Math.round(y), 1, 1).data.slice(0, 3));
+      const [sx, sy] = [AT.W / 2 + (x - AT.W / 2) * z, AT.H / 2 + (y - AT.H / 2) * z];
+      return Array.from(document.getElementById('c').getContext('2d').getImageData(Math.round(sx), Math.round(sy), 1, 1).data.slice(0, 3));
     })()`);
     // mastilo #2B2018 = (43, 32, 24); crvena #C8291F = (200, 41, 31); zrno pomera par jedinica
     assert.ok(rgb.every((v) => v < 90), `piksel poteza ${rgb}`);
+  });
+});
+
+test('vox: kadar ne stoji mrtav — blagi zum od 1 do 1.02 do reza, kao tabla i mapa', { skip: noChrome }, async () => {
+  const doc = { schema_version: 1, media: {}, scenes: { s1: { kind: 'vox', pages: [{ start: 0, lines: [{ text: 'A MOTHER', start: 0 }] }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, tmpEpisode({})));
+    const zoom = async (t) => (await stateAt(page, t)).find((e) => e.id === 'camera')?.zoom;
+    assert.equal(await zoom(0), 1);
+    const mid = await zoom(2.5);
+    const end = await zoom(4.95);
+    assert.ok(mid > 1.005 && mid < end, `zum ${mid} → ${end}`);
+    assert.ok(end > 1.018 && end <= 1.02, `zum na kraju ${end}`);
+    // Zum se vidi: red teksta (krem na crvenom) na kraju je širi nego na početku.
+    const CREAM = 'r > 200 && g > 190 && b > 160';
+    const band = [0, 250, 800, 160]; // levo od pocepane ivice polja, da papir ne ulazi u broj
+    assert.ok(await countPixels(page, 4.95, CREAM, band) > (await countPixels(page, 0.5, CREAM, band)) * 1.01);
   });
 });
 
@@ -229,5 +281,28 @@ test('map: let kamere u logaritmu, oznaka na reč, ruta prava i redom, citat re�
     const q = await at(2.6 + 0.2);
     assert.ok(q['quote:0.0/word'] > 0);
     assert.equal(q['quote:0.1/word'] ?? 0, 0);
+  });
+});
+
+test('map: crtica u citatu ulazi sa prethodnom rečju, a poslednja reč se nacrta', { skip: noChrome || noBinary }, async () => {
+  // Review faze 1, 22. dec 2026: crtica je uzela vreme reči „eight", a „eight" nije dobila nijedno.
+  const dir = tmpEpisode({});
+  await makeImage(dir, 'scenes/media/sat.jpg', '0x0F1E38');
+  const doc = { schema_version: 1, media: { sat: { file: 'scenes/media/sat.jpg', origin: 'flow' } },
+    scenes: { s1: { kind: 'map', layers: [{ src: 'sat', bounds: [13.9, 40.6, 14.7, 40.94] }],
+      camera: [{ start: 0, center: [14.3, 40.77], width: 0.9 }],
+      quotes: [{ text: 'seven — eight', at: [0.08, 0.2] }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, dir));
+    const at = async (t) => Object.fromEntries((await stateAt(page, t)).map((e) => [`${e.id}/${e.what}`, e.p]));
+    assert.ok((await at(2.6 + 0.2))['quote:0.1/word'] > 0, 'crtica ulazi sa „seven"');
+    // Pravougaonik reči „eight": posle „seven — " na traci citata (64 px, red 1.3).
+    const box = await page.evaluate(`(() => {
+      const x = 0.08 * AT.W + AT.measure('seven — ', { size: 64 });
+      return [x, 0.2 * AT.H, AT.measure('eight', { size: 64 }), 64 * 1.3];
+    })()`);
+    const CREAM = 'r > 200 && g > 190 && b > 160';
+    assert.equal(await countPixels(page, 2.9, CREAM, box), 0, 'pre svoje reči „eight" nije na ekranu');
+    assert.ok(await countPixels(page, 3.5, CREAM, box) > 300, '„eight" je na ekranu posle svoje reči');
   });
 });

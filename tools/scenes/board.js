@@ -3,7 +3,7 @@
 // Svet je tabla 1920×1080 (plutana podloga se proteže i van nje, da kamera na ivici ne vidi crno).
 // `at` stavke je njen centar u udelima table. Stavke su pečati (`stamp`) i kartice (`card`: pismo
 // `paper`, zid `plaster` sa ugljem `write`, beleška `note`); konci (`strings`) idu od čiode do čiode,
-// oznake (`marks`) precrtavaju ili zaokružuju deo kartice ili raspon `{ime|…}` iz njenog teksta. Kamera (`camera`) prilazi stavci tako da njena kutija
+// oznake (`marks`) precrtavaju ili zaokružuju celu stavku, deo kartice, tekst pečata ili raspon `{ime|…}` iz teksta. Kamera (`camera`) prilazi stavci tako da njena kutija
 // zauzme oko 60% visine kadra, najviše zum 1.8; `all` je cela tabla. Izgled iz probe
 // `episodes/pompeii/proba/tabla.html`, preveden sa DOM-a na platno (determinizam, `AT.hash`).
 (function () {
@@ -37,6 +37,7 @@
   // ------------------------------------------------------------ stavke
 
   const STAMP = { size: 78, padX: 44, h: 118, bg: '#f4ecd8' };
+  const STAMP_TEXT = { size: STAMP.size, spacing: 3 };
 
   // Kartice (proba: pismo, zid, presuda). Boje i fontovi iz probe; visina po sadržaju.
   const CARD = {
@@ -136,12 +137,33 @@
     // Podrazumevan ugao je mali i stalan za isti id: tabla bez ijedne nakrivljene kartice izgleda kao slajd.
     const rot = item.rotate ?? ((AT.rng(AT.seedOf(item.id))() - 0.5) * 5);
     if (item.type === 'stamp') {
-      const w = AT.measure(item.text_plain ?? item.text ?? '', { size: STAMP.size, spacing: 3 }) + 2 * STAMP.padX;
-      return { cx, cy, w, h: STAMP.h, rot };
+      const plain = item.text_plain ?? item.text ?? '';
+      const tw = AT.measure(plain, STAMP_TEXT);
+      const w = tw + 2 * STAMP.padX;
+      return { cx, cy, w, h: STAMP.h, rot, rects: stampRects(item, plain, tw, w) };
     }
     const card = cardLayout(item);
-    return { cx, cy, w: card.w, h: card.h, rot, card };
+    return { cx, cy, w: card.w, h: card.h, rot, card, rects: card.rects };
   }
+
+
+  /** Pravougaonici pečata u njegovim koordinatama: tekst (jedan red u sredini) i svaki raspon `{ime|…}`. */
+  function stampRects(item, plain, tw, w) {
+    const x0 = (w - tw) / 2;
+    const y = (STAMP.h - STAMP.size) / 2;
+    const rects = { text: { x: x0, y, w: tw, h: STAMP.size } };
+    for (const sp of item.text_spans || []) {
+      const a = x0 + AT.measure(plain.slice(0, sp.from), STAMP_TEXT);
+      rects[sp.name] = { x: a, y, w: AT.measure(plain.slice(sp.from, sp.to), STAMP_TEXT), h: STAMP.size };
+    }
+    return rects;
+  }
+
+  /**
+   * Meta oznake u koordinatama stavke: `<id>` je cela stavka (kartica ili pečat), inače deo po imenu.
+   * Provera u `scene.mjs` pušta samo delove koji se crtaju; `null` ovde znači grešku u toj proveri.
+   */
+  const markRect = (box, part) => (part === undefined ? { x: 0, y: 0, w: box.w, h: box.h } : box.rects[part] ?? null);
 
   /** Položaj stavke u padu (proba `drops`): spušta se 46 px, ispravi ugao, smanji se sa 1.2 na 1. */
   function fall(box, p) {
@@ -444,7 +466,7 @@
         AT.log(`mark:${m.on}`, m.type, p);
         const [id, part] = m.on.split('.');
         const box = prep.boxes.get(id);
-        const rect = box.card ? box.card.rects[part] : null;
+        const rect = markRect(box, part);
         if (!rect) continue;
         g.save();
         g.translate(box.cx, box.cy);

@@ -144,6 +144,23 @@ export function cueTimes(shot, words, cue) {
   throw new Error(`shot ${shot.shot_id}: cue "${cue}" nije u naraciji tog shota ("${inShot.map((w) => w.word).join(' ')}")`);
 }
 
+/**
+ * Sekunda svake reči teksta, istim redom kao `text.split(/\s+/)` (tako ga citat deli na ekranu).
+ *
+ * Znak bez slova i broja (crtica, tri tačke) nije izgovoren, pa ga `cueTimes` preskače; ovde ide sa
+ * prethodnom rečju, a kad je prvi, sa sledećom. Bez toga je niz vremena kraći od reči na ekranu:
+ * crtica uzme vreme sledeće reči, a poslednja reč ne dobije nijedno i nikad ne izađe (review faze 1
+ * scena, 22. dec 2026).
+ */
+export function tokenTimes(shot, words, text) {
+  const spoken = cueTimes(shot, words, text);
+  let k = -1;
+  return String(text).split(/\s+/).filter(Boolean).map((tok) => {
+    if (normWord(tok)) k += 1;
+    return spoken[Math.max(0, k)];
+  });
+}
+
 // ---------------------------------------------------------------- krive
 
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -685,7 +702,7 @@ export function renderShotFx(list, shot, { words, fps, frames, dir = '.' }) {
     const frameOf = (cue) => Math.round(cueTime(shot, words, cue) * fps);
     let times = null;
     if (quote) {
-      try { times = cueTimes(shot, words, fx.text); } catch (err) { throw new Error(`${where} (quote): ${err.message}`); }
+      try { times = tokenTimes(shot, words, fx.text); } catch (err) { throw new Error(`${where} (quote): ${err.message}`); }
     }
     const at = quote ? Math.round(times[0] * fps) : Math.round((fx.cue !== undefined ? cueTime(shot, words, fx.cue) : fx.start) * fps + (fx.delay ?? 0) * fps);
     if (at >= frames - 4) throw new Error(`${where}: počinje na samom kraju shota (${(at / fps).toFixed(2)}s)`);

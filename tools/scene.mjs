@@ -38,7 +38,7 @@ import { ENCODE } from './assemble.mjs';
 import { CDP, Page, findChrome, sleep } from './cdp.mjs';
 import { EPS, LIMITS, SLUG, isScene, loadStoryboard, round3, sceneSource } from './contract.mjs';
 import { ffmpegPath } from './ffmpeg.mjs';
-import { cueTime, cueTimes } from './fx.mjs';
+import { cueTime, tokenTimes } from './fx.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -262,7 +262,7 @@ function resolveRecord(rec, spec, where, ctx) {
   // Citat: svaka reč na ekran kad je izgovorena.
   if (spec.timed === 'words' && typeof rec.text === 'string') {
     try {
-      out.word_t = cueTimes(ctx.shot, ctx.words, rec.text).map(round3);
+      out.word_t = tokenTimes(ctx.shot, ctx.words, rec.text).map(round3); // jedno vreme po reči na ekranu, i za crticu
       out.t = out.word_t[0];
       out.dur = round3(out.word_t.at(-1) + ACTION_DUR.word - out.t);
       end(out.word_t.at(-1) + ACTION_DUR.word, ' (poslednja reč citata)');
@@ -352,12 +352,17 @@ function checkRefs(scene, doc, at, problems) {
     if (!isObj(m) || typeof m.on !== 'string') continue;
     const [id, part] = m.on.split('.');
     const item = items.get(id);
+    // Pečat crta samo svoj tekst: naslov i ugalj na njemu se ne vide, pa ni oznaka na njima (review faze 1, 22. dec 2026).
+    const stamp = item?.type === 'stamp';
+    const parts = stamp ? ['text'] : ['title', 'text', 'write'];
     const ok = item && (part === undefined
-      || (['title', 'text', 'write'].includes(part) && item[part] !== undefined)
+      || (parts.includes(part) && item[part] !== undefined)
       || (item.text_spans ?? []).some((sp) => sp.name === part));
     if (!ok) {
       problems.push(`${at}, marks[${i}]: on "${m.on}" ne pokazuje ni na šta — ` +
-        (item ? `stavka ${id} nema ${part} (title, text, write ili raspon {ime|…} iz teksta)` : `nema stavke ${id} (ima: ${ids})`));
+        (!item ? `nema stavke ${id} (ima: ${ids})`
+          : stamp ? `pečat ${id} nema ${part} (cela stavka, text ili raspon {ime|…} iz teksta)`
+            : `stavka ${id} nema ${part} (title, text, write ili raspon {ime|…} iz teksta)`));
     }
   }
   for (const [i, c] of (scene.camera ?? []).entries()) {
