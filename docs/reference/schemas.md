@@ -1815,7 +1815,7 @@ iz `ACTION_DUR`, inače ulazak 0,45 s). `to_cue` je kraj glavne radnje (`dur = t
 `ACTION_DUR` (s): `enter` 0.45 · `text` 0.45 · `write` 1.1 · `crumble` 1.2 · `circle` 0.7 · `strike` 0.5 · `marker` 0.45 ·
 `string` 0.8 · `route` 1.2 · `ash` 4.0 · `tint` 0.4 · `move` 0.7 · `off` 0.3 · `camera` 1.0 · `word` 0.35.
 
-`at` na tabli i u Vox sceni su udeli kadra 0–1, kao u `fx.json`; na mapi su `[lon, lat]`, osim `quotes` i `callouts` (udeli ekrana).
+`at` na tabli i u Vox sceni su udeli kadra 0–1, kao u `fx.json` (i `rx`/`ry` kruga su udeli širine i visine kadra, a `rotate` je u stepenima); na mapi su `[lon, lat]`, osim `quotes` i `callouts` (udeli ekrana).
 
 **`on`** na oznaci table pokazuje na `<id>` (cela stavka), `<id>.title`, `<id>.text`, `<id>.write` ili `<id>.<ime>` za raspon
 `{ime|tekst}` iz teksta te stavke. Raspon se crta kao običan tekst, a pamti se njegov pravougaonik.

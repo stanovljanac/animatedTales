@@ -142,3 +142,38 @@ test('board: kartica, ispisivanje, krunjenje, konac i oznake idu redom reči', {
     assert.equal((await at(2.55))['mark:letter.date/strike'] ?? 0, 0);
   });
 });
+
+// ---------------------------------------------------------------- Task 10: Vox
+
+/** Zelena slika 200×200 sa crvenim kvadratom u sredini (50–150), kao figura sa Flow-a na zelenoj podlozi. */
+async function makeGreenFigure(dir) {
+  fs.mkdirSync(path.join(dir, 'scenes', 'media'), { recursive: true });
+  await run(['-y', '-f', 'lavfi', '-i', 'color=c=0x00FF00:s=200x200', '-vf', 'drawbox=x=50:y=50:w=100:h=100:color=0xC8291F:t=fill',
+    '-frames:v', '1', path.join(dir, 'scenes', 'media', 'fig.png')]);
+}
+
+test('vox: strane se menjaju na reč, figura ulazi, pocrveni i pomeri se, crtež epizode dobija svoje vreme', { skip: noChrome || noBinary }, async () => {
+  const dir = tmpEpisode({ 'scenes/probe.js': "AT.drawings.probe = (g, t, item, api) => api.log('drawing:probe', 'run', api.progress(t, item.go_t, item.go_dur));" });
+  await makeGreenFigure(dir);
+  const doc = { schema_version: 1, media: { fig: { file: 'scenes/media/fig.png', origin: 'flow', key: 'green' } }, scenes: { s1: { kind: 'vox',
+    pages: [{ start: 0, lines: [{ text: 'A MOTHER', start: 0, strike_cue: 'three' }] }, { cue: 'five', lines: [{ text: 'IT WAS A MAN.', cue: 'five', marker_cue: 'six' }] }],
+    figures: [{ id: 'adult', src: 'fig', at: [0.7, 0.85], h: 0.6, cue: 'two', tint_cue: 'six', moves: [{ cue: 'seven', to: [0.6, 0.85] }] }],
+    tags: [{ text: 'MOTHER?', at: [0.7, 0.1], cue: 'three', off_cue: 'five' }],
+    drawings: [{ name: 'probe', start: 0, go_cue: 'four', go_dur: 1 }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, dir));
+    const at = async (t) => Object.fromEntries((await stateAt(page, t)).map((e) => [`${e.id}/${e.what}`, e.p]));
+    let s = await at(1.7);
+    assert.equal(s['line:0.0/strike'], 1);
+    assert.equal(s['page:1/show'] ?? 0, 0);
+    assert.ok(s['drawing:probe/run'] > 0.2 && s['drawing:probe/run'] < 0.4);
+    s = await at(3.4);
+    assert.equal(s['page:0/show'] ?? 0, 0);
+    assert.equal(s['line:1.0/marker'], 1);
+    assert.equal(s['adult/tint'], 1);
+    assert.equal(s['adult/move'], 1);
+    assert.equal(s['tag:0/off'], 1);
+    assert.equal(await page.evaluate("AT.alphaAt('fig', 5, 5)"), 0);
+    assert.equal(await page.evaluate("AT.alphaAt('fig', 100, 100)"), 255);
+  });
+});

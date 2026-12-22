@@ -221,6 +221,55 @@
   let state = null;
   AT.frameOf = (t) => Math.round(t * (state ? state.payload.fps : 24));
 
+  // Zelena podloga (figure sa Flow-a, `key: 'green'`): piksel je providan koliko je zeleniji od crvene i
+  // plave; ostatak zelene se skida sa ivica (despill). Oko figure ide bela ivica isečenog papira (proba Vox).
+  const KEY_EDGE = 12;
+  AT.keyed = (img) => {
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const src = document.createElement('canvas');
+    src.width = w; src.height = h;
+    const sg = src.getContext('2d', { willReadFrequently: true });
+    sg.drawImage(img, 0, 0);
+    const data = sg.getImageData(0, 0, w, h);
+    const d = data.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const [r, gr, b] = [d[i], d[i + 1], d[i + 2]];
+      const spill = gr - Math.max(r, b);
+      if (spill <= 20) continue;
+      d[i + 3] = Math.round(d[i + 3] * AT.clamp(1 - (spill - 20) / 60));
+      d[i + 1] = Math.max(r, b);
+    }
+    sg.putImageData(data, 0, 0);
+    const out = document.createElement('canvas');
+    out.width = w + 2 * KEY_EDGE; out.height = h + 2 * KEY_EDGE;
+    const og = out.getContext('2d', { willReadFrequently: true });
+    for (let i = 0; i < 24; i += 1) {
+      const a = (i / 24) * Math.PI * 2;
+      og.drawImage(src, KEY_EDGE + Math.cos(a) * KEY_EDGE, KEY_EDGE + Math.sin(a) * KEY_EDGE);
+    }
+    og.globalCompositeOperation = 'source-in';
+    og.fillStyle = '#fffaf0';
+    og.fillRect(0, 0, out.width, out.height);
+    og.globalCompositeOperation = 'source-over';
+    og.drawImage(src, KEY_EDGE, KEY_EDGE);
+    out.keyEdge = KEY_EDGE;
+    out.keySource = src;
+    return out;
+  };
+
+  /** Neprozirnost (0–255) medija u tački izvorne slike, posle ključa; za test i za crteže epizode. */
+  AT.alphaAt = (id, x, y) => {
+    const img = state && state.assets.images[id];
+    if (!img) throw new Error(`nema medija ${id}`);
+    const src = img.keySource || img;
+    const c = document.createElement('canvas');
+    c.width = 1; c.height = 1;
+    const g = c.getContext('2d');
+    g.drawImage(src, -x, -y);
+    return g.getImageData(0, 0, 1, 1).data[3];
+  };
+
   window.loadScene = async (payload) => {
     await Promise.all(["36px 'Barlow C'", "36px 'Barlow M'", "22px 'Courier P'", "bold 22px 'Courier P'"].map((f) => document.fonts.load(f)));
     for (const url of Object.values(payload.drawings || {})) await loadScript(url);
@@ -228,7 +277,7 @@
     for (const [id, m] of Object.entries(payload.media || {})) {
       const img = await loadImage(id, m.url);
       assets.raw[id] = img;
-      assets.images[id] = m.key === 'green' && AT.keyed ? AT.keyed(img) : img;
+      assets.images[id] = m.key === 'green' ? AT.keyed(img) : img;
     }
     const kind = AT.kinds[payload.kind];
     if (!kind) throw new Error(`vrsta ${payload.kind} nema crtač na stranici`);
