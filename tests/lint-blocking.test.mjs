@@ -809,7 +809,7 @@ const mkScene = (over = {}) => ({ ...mkShot({ render_mode: 'scene', scene: 'prob
   animation_prompt: null, gen_len: null, motion_budget: null, ingredient_image: null, source_file: 'shots/scene-proba.mp4',
   use_in: 0, use_len: 12, use_out: 12, t_out: 12 }), ...over });
 const runScene = (over) => lintStatic(mkSb([mkScene(over)]), mkEp(), { lists: LISTS });
-const PROMPT_CODES = ['S1', 'S2', 'S3', 'P1', 'P2', 'T4', 'C1', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'C2'];
+const PROMPT_CODES = ['S1', 'S2', 'S3', 'P1', 'P2', 'T4', 'C1', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'C2'];
 
 test('scena: bez prompta i kredita nema nalaza; T2 je 3–30 s', () => {
   assert.deepEqual(codes(runScene({})).filter((c) => PROMPT_CODES.includes(c) || ['M1', 'T2', 'T3'].includes(c)), []);

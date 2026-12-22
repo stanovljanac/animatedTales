@@ -183,6 +183,23 @@ export const R10_ALONG = ['along', 'across', 'sideways'];
 /** Svetlo, senka i dim smeju da „climb along": nemaju telo koje bi se penjalo. */
 export const R10_LIGHT = ['light', 'sunlight', 'moonlight', 'glow', 'shadow', 'shadows', 'sun', 'moon', 'flame', 'flames', 'fire', 'smoke', 'mist', 'haze'];
 
+/**
+ * R11: pogled preko dubine (vlasnik, 2026-12-22; ashoka-kalinga 02). Razlika u veličini je u
+ * `FRAME LAYOUT`-u instrukcija za dubinu (`camera-language.md`): lik `near-camera` na jednoj strani
+ * i sagovornik `medium` na drugoj stoje na dve dubine, pa bočni pogled bližeg prolazi ispred
+ * daljeg — kralj „gleda" službenike koji su duboko iza njega u sceni. Ispravno je ili ista dubina
+ * (profil, ista veličina, niko blizu kamere) ili kadar preko ramena, gde je bliži viđen otpozadi.
+ *
+ * Strana je prefiks segmenta `FRAME LAYOUT`-a. Dalja strana je namerno samo `medium`: `small and
+ * hazy` je skoro uvek pejzaž (krdo, grad na horizontu), gde bočni pogled u daljinu čita ispravno;
+ * sa njim je signal na repou dao 60 pogodaka, a sa `medium` 24, svi razgovori na par koraka.
+ */
+export const R11_LEFT = ['left third', 'far left', 'left edge', 'lower-left', 'upper-left', 'lower left', 'upper left'];
+export const R11_RIGHT = ['right third', 'far right', 'right edge', 'lower-right', 'upper-right', 'lower right', 'upper right'];
+export const R11_FAR = ['medium'];
+/** Kadar preko ramena: bliži lik viđen otpozadi gleda u dubinu, pa razlika u dubini nije greška. */
+export const R11_BEHIND = ['from behind', 'back', 'backs', 'over the shoulder', 'over his shoulder', 'over her shoulder', 'over their shoulders'];
+
 /** Pragovi iz BLOCKING tabele (docs/plan/C06-lint-blocking.md). */
 export const LIMITS = {
   // T2, clip. Od Omni 1.2 Flash (2026-11-21) Flow generise 3-15s, pa je tvrdi plafon 15.
