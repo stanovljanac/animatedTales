@@ -439,3 +439,37 @@ test('parseArgs: --still je zastava i podrazumevano je isključena', () => {
   assert.equal(parseArgs(['x', '--beats', 'b.json']).still, false);
   assert.equal(parseArgs(['x', '--beats', 'b.json', '--still']).still, true);
 });
+
+// ---------------------------------------------------------------- beat sa scenom (spec scena §3.1)
+
+const SCENE_MAP = MAP.map((b, i) => (i === 1 ? { ...b, scene: 'proba' } : b));
+
+test('loadBeatMap: scene je slug i ne ponavlja se', () => {
+  const dir = tmpdir();
+  const write = (beats) => { const f = path.join(dir, 'beats.json'); fs.writeFileSync(f, JSON.stringify(beats)); return f; };
+  assert.equal(loadBeatMap(write([{ sentences: ['S01'], scene: 'date-1' }]))[0].scene, 'date-1');
+  assert.equal(loadBeatMap(write([{ sentences: ['S01'] }]))[0].scene, null);
+  assert.throws(() => loadBeatMap(write([{ sentences: ['S01'], scene: 'Date 1' }])), /scene "Date 1"/);
+  assert.throws(() => loadBeatMap(write([{ sentences: ['S01'], scene: 'a' }, { sentences: ['S02'], scene: 'a' }])),
+    /beat B02.*scena "a" je već u beatu B01/);
+});
+
+test('buildStoryboard: beat sa scenom daje shot režima scene, bez prompta, i prolazi assertDisplayable', () => {
+  const { storyboard } = build(SCENE_MAP);
+  const s = storyboard.beats[1].shots;
+  assert.equal(s.length, 1);
+  const pick = ({ render_mode, scene, source_file, image_prompt, animation_prompt, gen_len, motion_budget }) =>
+    ({ render_mode, scene, source_file, image_prompt, animation_prompt, gen_len, motion_budget });
+  assert.deepEqual(pick(s[0]), { render_mode: 'scene', scene: 'proba', source_file: 'shots/scene-proba.mp4',
+    image_prompt: null, animation_prompt: null, gen_len: null, motion_budget: null });
+  assert.ok(!('still_motion' in s[0]));
+  assert.doesNotThrow(() => assertDisplayable(storyboard));
+});
+
+test('checkpoint: beat sa scenom piše ime scene, a zbir nosi udeo scena', () => {
+  const { storyboard, warnings } = build(SCENE_MAP);
+  const out = checkpoint(storyboard, warnings);
+  assert.match(out, /^B02 .*→ scena proba$/m);
+  assert.match(out, /^scene: 1 · \d+\.\ds · \d+% narracije$/m);
+  assert.doesNotMatch(checkpoint(build().storyboard), /^scene:/m);
+});

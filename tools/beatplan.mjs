@@ -43,7 +43,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  DEVICES, LIMITS, R1_AXES, SLUG, TAGS, assertDisplayable, genLen, isStill, plural, round3,
+  DEVICES, LIMITS, R1_AXES, SLUG, TAGS, assertDisplayable, genLen, isClip, isScene, isStill, plural, round3,
+  sceneSource,
 } from './contract.mjs';
 import { DEFAULTS, planTimeline } from './timeline.mjs';
 
@@ -119,6 +120,7 @@ export function loadBeatMap(file) {
     throw new Error(`beat mapa mora da bude niz beatova ili { "beats": [...] } sa bar jednim beatom: ${slash(file)}`);
   }
 
+  const sceneAt = new Map();
   return list.map((b, i) => {
     const want = `B${String(i + 1).padStart(2, '0')}`;
     const id = b?.beat_id ?? want;
@@ -133,6 +135,17 @@ export function loadBeatMap(file) {
       throw new Error(`${where}: nepoznat device "${device}" — katalog je ${DEVICES.join(' · ')} ili null`);
     }
 
+    // Scena (spec scena §3.1): ime je ključ u `scenes.json` i deo imena fajla, a jedna scena je
+    // jedan klip — dva beata sa istom scenom bi dva rendera upisala u isti fajl.
+    const scene = b.scene ?? null;
+    if (scene !== null) {
+      if (typeof scene !== 'string' || !SLUG.test(scene)) {
+        throw new Error(`${where}: scene "${scene}" nije ime scene (mala slova, cifre, crtica)`);
+      }
+      if (sceneAt.has(scene)) throw new Error(`${where}: scena "${scene}" je već u beatu ${sceneAt.get(scene)}`);
+      sceneAt.set(scene, id);
+    }
+
     const tags = { ...PLACEHOLDER_TAGS };
     for (const [k, v] of Object.entries(b.tags ?? {})) {
       if (!R1_AXES.includes(k)) throw new Error(`${where}: tags.${k} nije jedna od šest osa (${R1_AXES.join(', ')})`);
@@ -141,7 +154,7 @@ export function loadBeatMap(file) {
       tags[k] = v;
     }
 
-    return { beat_id: id, sentences: b.sentences, device, viewer_sees: b.viewer_sees ?? '', tags };
+    return { beat_id: id, sentences: b.sentences, device, viewer_sees: b.viewer_sees ?? '', tags, scene };
   });
 }
 
@@ -162,7 +175,8 @@ export function buildStoryboard(timing, beatMap, opts = {}) {
   // koja odlučuje da li niz slika čita kao film ili kao slajdšou (schemas.md §3.3.2).
   const still = opts.still === true;
   const cut = still ? { fps, ...STILL_DEFAULTS } : { fps };
-  const plan = planTimeline(timing, beatMap.map((b) => ({ beat_id: b.beat_id, sentences: b.sentences })), cut);
+  const plan = planTimeline(timing, beatMap.map((b) => ({ beat_id: b.beat_id, sentences: b.sentences,
+    ...(b.scene ? { scene: b.scene } : {}) })), cut);
   const meta = new Map(beatMap.map((b) => [b.beat_id, b]));
   const text = new Map(timing.sentences.map((s) => [s.id, s.text ?? '']));
 
@@ -186,7 +200,7 @@ export function buildStoryboard(timing, beatMap, opts = {}) {
       // Izvedeno iz timing.json, nikad iz mape — vidi zaglavlje fajla.
       narration_says: b.sentences.map((id) => text.get(id) ?? '').join(' ').trim(),
       viewer_sees: m.viewer_sees,
-      shots: b.shots.map((s) => ({
+      shots: b.shots.map((s) => (s.scene ? sceneShot(s, b.beat_id, m.tags) : {
         shot_id: s.shot_id,
         beat_id: b.beat_id,
         link_group: null,
@@ -224,6 +238,35 @@ export function buildStoryboard(timing, beatMap, opts = {}) {
   };
 
   return { storyboard, warnings: plan.warnings };
+}
+
+/**
+ * Skelet shota scene (schemas.md §3.3.3): nema prompta, Flow-a ni pokreta montaže, pa su ta polja
+ * `null`, a izvor nosi ime scene. Redosled polja je kanonski; `render_mode` i `scene` stoje tamo gde
+ * still piše `render_mode` i `still_motion`.
+ */
+function sceneShot(s, beatId, tags) {
+  return {
+    shot_id: s.shot_id,
+    beat_id: beatId,
+    link_group: null,
+    t_in: s.t_in,
+    t_out: s.t_out,
+    use_in: s.use_in,
+    use_out: s.use_out,
+    use_len: s.use_len,
+    motion_budget: null,
+    gen_len: null,
+    render_mode: 'scene',
+    scene: s.scene,
+    source_file: sceneSource(s.scene),
+    ingredient_image: null,
+    characters: [],
+    visual_priority: [],
+    image_prompt: null,
+    animation_prompt: null,
+    tags: { ...tags },
+  };
 }
 
 // ---------------------------------------------------------------- checkpoint
@@ -274,8 +317,9 @@ export function checkpoint(storyboard, warnings = []) {
 
   for (const b of storyboard.beats) {
     const n = b.shots.length;
+    const scene = b.shots.find(isScene)?.scene;
     L.push(`${b.beat_id}  [${clock(b.start)}–${clock(b.end)}]  ${b.dur.toFixed(1)}s  ` +
-      `→ ${n} ${plural(n, 'shot', 'shota', 'shotova')}`);
+      (scene ? `→ scena ${scene}` : `→ ${n} ${plural(n, 'shot', 'shota', 'shotova')}`));
     L.push(`     NARRATION SAYS: "${ellipsize(b.narration_says, BODY)}"`);
     const sees = b.viewer_sees.trim() || '— nije popunjeno —';
     L.push(...wrap(sees, BODY, 5 + LABEL).map((l, i) => (i === 0 ? `     VIEWER SEES:    ${l}` : l)));
@@ -297,8 +341,18 @@ export function checkpoint(storyboard, warnings = []) {
     `prosek ${(lens.reduce((a, v) => a + v, 0) / lens.length).toFixed(2)}s · ` +
     `${inTarget}/${shots} u ciljnom opsegu ${lo}–${hi}s`);
   if (stills) {
-    L.push(`režim: ${stills} still · ${shots - stills} ` +
-      `${plural(shots - stills, 'klip', 'klipa', 'klipova')} — slike su besplatne`);
+    // Klipovi se broje kao klipovi, ne kao „sve što nije still": scena nije Flow klip.
+    const clips = all.filter(isClip).length;
+    L.push(`režim: ${stills} still · ${clips} ` +
+      `${plural(clips, 'klip', 'klipa', 'klipova')} — slike su besplatne`);
+  }
+  // Udeo scena u videu (spec scena §5): vlasnik odobrava plan kadrova i vidi koliko video liči na
+  // prezentaciju pre nego što se ijedna scena nacrta.
+  const scenes = all.filter(isScene);
+  if (scenes.length) {
+    const sum = scenes.reduce((a, s) => a + s.use_len, 0);
+    L.push(`scene: ${scenes.length} · ${sum.toFixed(1)}s · ` +
+      `${Math.round((100 * sum) / storyboard.narration_duration)}% narracije`);
   }
   L.push(`uređaji: ${tally.length ? tally.join(' · ') : 'nijedan'} · ` +
     `${storyboard.beats.length - used.length} od ${storyboard.beats.length} bez uređaja (device: null)`);

@@ -62,6 +62,15 @@
 //     `timing.json` neizmenjene — `start` sledeće rečenice to jeste, sredina pauze nije;
 //   · invarijanta 7 traži tajmlajn bez rupa, pa pauza mora da pripadne nekom shotu.
 // Ista konvencija važi i unutar beata i na granici između beatova (`planTimeline`).
+//
+// ---------------------------------------------------------------------------
+// Beat sa scenom (21. dec 2026, spec `docs/superpowers/specs/2026-12-20-scene-i-naracija.md` §3.1)
+// ---------------------------------------------------------------------------
+// Beat koji u mapi nosi `scene` je **jedan shot i nikad se ne seče**: scena je jedan crtež čiji
+// pokreti padaju na reči kroz sve njene rečenice, pa bi rez usred nje prekinuo pokret. Zato takav
+// beat ide kroz `sliceBeat` bez granica (`minShot` 0, `maxShot` beskonačno, bez `motion_budget`), a
+// dužina izvan `LIMITS.sceneUseLen` (3–30s) je upozorenje `scene-length`, ne sečenje: druga dužina
+// znači drugo grupisanje rečenica u beat mapi, nikad ubrzavanje ni rez.
 
 import { EPS, LIMITS, isFrameAligned, q, round3 } from './contract.mjs';
 
@@ -394,7 +403,7 @@ export function planTimeline(timing, beats, opts = {}) {
       return s;
     });
     if (ss.length === 0) throw new TypeError(`planTimeline: beat ${b.beat_id} nema nijednu rečenicu`);
-    return { beat_id: b.beat_id, sentences: ss };
+    return { beat_id: b.beat_id, sentences: ss, scene: b.scene ?? null };
   });
 
   const warnings = [];
@@ -425,12 +434,22 @@ export function planTimeline(timing, beats, opts = {}) {
 
     const { shots, warnings: w } = sliceBeat(g.sentences, {
       ...o,
+      ...(g.scene ? { minShot: 0, maxShot: Infinity, motionBelow: 0 } : {}),
       words: opts.words ?? timing.words,
       beatId: g.beat_id,
       beatStart: start,
       beatEnd: end,
     });
     warnings.push(...w);
+    if (g.scene) {
+      const len = shots[0].use_len;
+      const { min, max } = LIMITS.sceneUseLen;
+      if (len < min - EPS || len > max + EPS) {
+        warnings.push(warn('scene-length', `beat ${g.beat_id}: scena "${g.scene}" traje ${len}s, a scena mora ` +
+          `${min}–${max}s — pregrupiši rečenice u beat mapi`, { beat_id: g.beat_id }));
+      }
+      shots[0].scene = g.scene;
+    }
 
     for (const s of shots) {
       s.shot_id = String(outShots.length + 1).padStart(2, '0');

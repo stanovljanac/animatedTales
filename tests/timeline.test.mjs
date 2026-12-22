@@ -327,3 +327,33 @@ test('planTimeline: nepoznata rečenica u beat mapi baca', () => {
   const timing = { duration: 8, sentences, words: [] };
   assert.throws(() => planTimeline(timing, [{ beat_id: 'B01', sentences: ['S01', 'S99'] }]), TypeError);
 });
+
+// ---------------------------------------------------------------- beat sa scenom (spec scena §3.1)
+
+const S = (id, start, end) => ({ id, start, end, text: id });
+const T21 = () => ({ duration: 21, sentences: [S('S01', 0, 7), S('S02', 7, 14), S('S03', 14, 21)], words: [] });
+
+test('planTimeline: beat sa scenom je jedan shot i kad traje 21 s', () => {
+  const plan = planTimeline(T21(), [{ beat_id: 'B01', sentences: ['S01', 'S02', 'S03'], scene: 'date-2' }]);
+  assert.equal(plan.shots.length, 1);
+  assert.equal(plan.shots[0].use_len, 21);
+  assert.equal(plan.shots[0].scene, 'date-2');
+  assert.equal(plan.shots[0].motion_budget, null);
+  assert.deepEqual(plan.warnings.map((w) => w.code), []);
+});
+
+test('planTimeline: scena izvan 3–30 s je upozorenje scene-length, nikad sečenje', () => {
+  const long = { duration: 32, sentences: [S('S01', 0, 16), S('S02', 16, 32)], words: [] };
+  const a = planTimeline(long, [{ beat_id: 'B01', sentences: ['S01', 'S02'], scene: 'x' }]);
+  assert.equal(a.shots.length, 1);
+  assert.deepEqual(a.warnings.map((w) => w.code), ['scene-length']);
+  assert.match(a.warnings[0].message, /scena "x" traje 32s, a scena mora 3–30s/);
+  const short = { duration: 2.5, sentences: [S('S01', 0, 2.5)], words: [] };
+  assert.deepEqual(planTimeline(short, [{ beat_id: 'B01', sentences: ['S01'], scene: 'x' }]).warnings.map((w) => w.code), ['scene-length']);
+});
+
+test('planTimeline: beat bez scene se seče kao i pre i ne nosi polje scene', () => {
+  const plan = planTimeline(T21(), [{ beat_id: 'B01', sentences: ['S01', 'S02', 'S03'] }]);
+  assert.ok(plan.shots.length > 1);
+  assert.ok(plan.shots.every((s) => !('scene' in s)));
+});
