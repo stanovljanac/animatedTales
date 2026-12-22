@@ -138,17 +138,28 @@
     prepisuje. Rečnik zamena: „Glagol pokreta" u `prompt-templates.md`; R10 meri gomilu sa glagolom živog bića i
     `climbs along` (vlasnik, 8. dec 2026; buffalo-jump 44: mrtvi bizoni su ustali, 43: mladić se popeo uz zid).
 
+30. **Pogled stiže do onoga koga gleda.** Bočni pogled sreće samo onoga ko je jednako daleko od kamere. Razlika u
+    veličini u `FRAME LAYOUT`-u je dubina: lik `near-camera and large` na jednoj strani i sagovornik `medium` na drugoj
+    stoje na dve dubine, pa kralj „gleda" službenike koji su duboko iza njega u sceni. Kadar sa strane (audijencija,
+    glasnik, pult, razgovor na par koraka) ima jedno od dva rešenja. **Ista dubina:** kamera uz bočni zid, objektiv pod
+    pravim uglom na liniju između njih; obe strane cele i iste veličine (`the same size as`), stopala na jednoj liniji
+    poda, zadnji zid paralelan kadru, profil jedno prema drugom, oči na istoj visini, `nobody near-camera`, a u
+    `NOT IN FRAME` niko i ništa blizu kamere i pogled niz dužinu prostorije. **Preko ramena:** bliži lik viđen otpozadi
+    (`from behind`), dalji spreda. Nikad bliži krupno spreda ili iz profila ka nekome dublje u prostoriji. Recept i primer:
+    tvrdo pravilo 4 u `camera-language.md`; R11 meri `near-camera` ↔ `medium` (vlasnik, 22. dec 2026; ashoka-kalinga 02
+    i 21, proba 8 od 8 slika bez izmene u Flow-u).
+
 ### Ponašanje
 
-30. **Zatvori svaki prozor/tab koji otvoriš** (Playwright, CDP, Chrome) na kraju posla; proveri `Get-Process chrome` i port 9333.
-31. **Ne objavljuj ništa spolja** (YouTube, community post, Medium, sajt) i ne troši kredite bez izričitog zahteva; Medium se objavljuje ručno na zahtev vlasnika (`--post`), bez Task Schedulera.
+31. **Zatvori svaki prozor/tab koji otvoriš** (Playwright, CDP, Chrome) na kraju posla; proveri `Get-Process chrome` i port 9333.
+32. **Ne objavljuj ništa spolja** (YouTube, community post, Medium, sajt) i ne troši kredite bez izričitog zahteva; Medium se objavljuje ručno na zahtev vlasnika (`--post`), bez Task Schedulera.
     YouTube upload (`yt-publish.mjs`) pokreće vlasnik, ili agent na izričit zahtev za tu epizodu, i to tek posle `--dry-run`
     koji je vlasnik video; naslov (`--title N`) i thumbnail bira vlasnik; video se otprema privatan, a **javnim ga čini samo
     vlasnik** (7. dec 2026). Izuzetak: odgovori bota na komentare po §2 (noćni posao `yt-bot`, vlasnik, 9. dec 2026).
-32. **Slike u Flow-u moraju imati ime `shotNN-k`** (k = 1–4): vlasnik filtrira `shotN` i animira redom. `imena 0/4` u logu `flow-images`
+33. **Slike u Flow-u moraju imati ime `shotNN-k`** (k = 1–4): vlasnik filtrira `shotN` i animira redom. `imena 0/4` u logu `flow-images`
     je kvar — prekini, popravi, proveri `flow/flow.json` (sve `renamed`) pre nego što javiš „gotovo". Ne gasi ni jedan prolaz lančano
     (`a; b`): kad prekineš prvi, drugi krene sam.
-33. **Izveštaj iskreno**: pad testa, preskočen korak ili nepotvrđena činjenica se navode, ne glade.
+34. **Izveštaj iskreno**: pad testa, preskočen korak ili nepotvrđena činjenica se navode, ne glade.
 
 ## 4. Radni postupak za tipične zadatke
 

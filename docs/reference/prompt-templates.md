@@ -399,6 +399,10 @@ pravilo 1 na delu.
 7. Svaki glagol pokreta ima nosioca, silu i podlogu; neživo i mrtvo dobija samo glagole
    gravitacije i spoljne sile, rast ima uzrok u kadru, a lik ide kuda su mu okrenuti telo i
    stopala („Glagol pokreta", R10).
+8. Dva lika koji se gledaju stoje na istoj dubini (kamera uz bočni zid, obe strane cele i iste
+   veličine na jednoj liniji poda, profil, niko blizu kamere) ili je kadar preko ramena, sa bližim
+   viđenim otpozadi; nikad `near-camera` ka nekome `medium` na drugoj strani (`camera-language.md`,
+   tvrdo pravilo 4, R11).
 
 ---
 
@@ -557,3 +561,6 @@ lockovi (najviše tri); mesta u dubini idu kratkim opisom u `FRAME LAYOUT`. Prim
    `walks`, `reaches` (R10); rast ima uzrok u kadru; mrtvo telo je mlitavo već na slici; lik ide
    kuda su mu okrenuti telo i stopala, po podlozi koja je nacrtana; kamera `locked` kad je
    geometrija poenta.
+10. Kadar sa strane po „Pogled stiže do onoga koga gleda" (`camera-language.md`, tvrdo pravilo 4):
+   ista dubina iz profila (kamera uz bočni zid, `the same size as`, jedna linija poda, zadnji zid
+   paralelan kadru, `nobody near-camera`) ili preko ramena sa bližim `from behind` (R11).

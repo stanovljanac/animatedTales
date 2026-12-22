@@ -529,7 +529,7 @@ const exited = (child, ms) => new Promise((resolve) => {
 
 /**
  * Chrome bez prozora, sa privremenim profilom i portom koji sam izabere; sve se gasi u `finally`, i
- * kad render pukne (AGENTS pravilo 30). Ne dira Flow profil ni port 9333.
+ * kad render pukne (AGENTS pravilo 31). Ne dira Flow profil ni port 9333.
  * @template T
  * @param {(page: Page) => Promise<T>} fn
  * @returns {Promise<T>}

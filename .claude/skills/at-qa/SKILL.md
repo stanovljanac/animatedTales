@@ -102,6 +102,11 @@ Linter meri oblik. Ovo meri smisao, i radi se **na svakom prolazu**, i kad je BL
   (`some`, `a few`, `a disguise`, `various`). Na shotu koji pišeš ili prepisuješ to je nalaz i kad
   BLOCKING prolazi; prepiši u tačno jedno, sa više reči ako treba („Jednoznačan prompt" u
   `prompt-templates.md`).
+- **pogled preko dubine** — dva lika se gledaju, a jedan je krupno blizu kamere, spreda ili iz
+  profila, dok je drugi srednje veličine na suprotnoj strani: na slici prvi gleda pored drugog,
+  koji stoji duboko iza njega (ashoka-kalinga 02, 22. dec 2026). R11 meri `near-camera` ↔
+  `medium`; čitanjem nađi i ostale oblike (`large` ↔ `small` u istoj prostoriji). Popravka je
+  slika: ista dubina iz profila ili preko ramena, po `camera-language.md`, tvrdo pravilo 4.
 - **still montage na pogrešnom mestu** — niz statičnih slika tamo gde je narracija aktivna
 - **end kartica koja nije kartica** — poslednji shot (nad `## OUTRO`) mora da ima `TITLE:` i
   `BUTTON:` blok po odeljku „End kartica" u `prompt-templates.md`, i da rekapitulira **celu**
@@ -136,6 +141,7 @@ ne mehanički.
 | **R7** — `still_motion` protiv `camera_motion` | pokret koji montaža izvodi ne slaže se sa tim šta tag kaže da kamera radi. **Nije nalaz**: `reveal` izveden kao spor zum je legitiman. Ali proveri i smer — `pan-left` uz `SCREEN DIRECTION` koji vodi udesno je greška koju niko drugi neće videti. |
 | **R9** — dvosmislena reč (`or`, `either`, kosa crta) | **Na shotu koji pišeš ili prepisuješ je nalaz**: odluči šta je u kadru i napiši samo to (`any text, any letters`, ne `any text or letters`). Na shotovima koje niko nije prijavio ne diraj (AGENTS pravilo 4). Red `lock <id>` znači da je dvosmislen sam lock; lock se ne menja usred epizode sa gotovim klipovima, nego se javi vlasniku. |
 | **R10** — glagol pokreta koji model čita doslovno (gomila, tela, statua sa `rises`/`climbs`/`shifts`/`walks`/`reaches`…; `climbs along`, `boulder to boulder`) | **Na shotu koji pišeš ili prepisuješ je nalaz**: neživo dobija glagol gravitacije ili spoljne sile, rast dobija uzrok u kadru, hod po tlu je `walks along the level path` (rečnik u „Glagol pokreta"). Meri se samo animation prompt. Na shotovima koje niko nije prijavio ne diraj (AGENTS pravilo 4); signal na završenoj epizodi je kalibracija, ne posao. |
+| **R11** — pogled preko dubine (`near-camera` na jednoj strani, `medium` na suprotnoj, `FACING` ih okreće jedno prema drugom, niko otpozadi) | **Na shotu koji pišeš ili prepisuješ je nalaz**: ista dubina iz profila (kamera uz bočni zid, `the same size as`, jedna linija poda, zadnji zid paralelan kadru, `nobody near-camera`) ili preko ramena sa bližim `from behind` (`camera-language.md`, tvrdo pravilo 4). Pogled na nešto daleko (`small and hazy`) R11 ne meri. Na shotovima koje niko nije prijavio ne diraj (AGENTS pravilo 4). |
 | **R8** — cena generisanja | klip preko 10s košta 6 kr po sekundi iznad desete (15s = 60 kr = dva klipa od 10s), a `gen_len` veći od najmanjeg koji pokriva `use_len` baca 3 kr po sekundi viška. **Nije nalaz.** Za klip preko 10s pitaj da li kadar traži jedan neprekinut pokret; ako ne, predloži podelu na dva klipa ≤10s (signal ispisuje cenu) — ali podela menja beat mapu, pa je to odluka `at-storyboard`-a. Za sekunde viška samo spusti `gen_len` i prepiši broj u `MOTION BUDGET`. |
 | **C2** — multi-visual klipovi | meri deklaraciju u `animation_prompt`-u (`OPENING VISUAL`, …), ne posebno polje. Imenilac su **samo klipovi** — still kadar nema animation prompt. |
 
