@@ -557,7 +557,7 @@ ID ide u `bot/videos.json` kao izuzetak. Neprepoznat video dobija samo b, c ili 
 
 `R1` pravilo razlike (6 osa) · `R2` miks tipova · `R3` uređaji · `R4` n-gram > 12 reči (uz tri izuzeća: `locked_description`,
 style string, fiksne `PRESERVE`/`FORBID`) · `R5` prekratak prompt (image < 360, anim < 150/200) · `R6` `SCREEN DIRECTION`
-negacijom · `R7` `still_motion` ≠ `camera_motion` · `R8` **cena** (klip > 10 s, višak `gen_len`) · `R9` dvosmislena reč (`or`, `either`, `/`) · `R10` glagol pokreta koji model čita doslovno (gomila koja `rises`, `climbs along`) · `C2` multi-visual klipovi
+negacijom · `R7` `still_motion` ≠ `camera_motion` · `R8` **cena** (klip > 10 s, višak `gen_len`) · `R9` dvosmislena reč (`or`, `either`, `/`) · `R10` glagol pokreta koji model čita doslovno (gomila koja `rises`, `climbs along`) · `R11` pogled preko dubine (`near-camera` ↔ `medium`) · `C2` multi-visual klipovi
 (danas uvek 0 — šablon nema multi-visual oblik).
 
 ## 7. Konfiguracija

@@ -346,6 +346,23 @@ na noge, a „climbs on along the foot of the cliff" je mladića popelo uz zid l
 - **Glagol iz naracije se ne prepisuje u prompt** („reached his hiding place" → `the top of the
   heap is level with the mouth of the ledge`).
 
+## Kadar sa strane — pogled stiže do onoga koga gleda
+
+**Važi za clip i still shotove.** Pravilo 30 u AGENTS, recept u `camera-language.md`, tvrdo
+pravilo 4. Kralj i službenici, car i glasnik, pult i seljaci: bočni pogled sreće samo onoga ko je
+jednako daleko od kamere, a veličina u `FRAME LAYOUT`-u je dubina. Lik `near-camera and large`
+levo i sagovornik `medium` desno daju kralja koji gleda pored službenika duboko u dvorani
+(ashoka-kalinga 02, 22. dec 2026).
+
+- **Ista dubina** (podrazumevano), sva četiri bloka: `CAMERA` uz bočni zid, objektiv pod pravim
+  uglom na liniju između njih; `FRAME LAYOUT` obe strane cele, `the same size as`, stopala na
+  jednoj liniji poda, zadnji zid paralelan kadru, `nobody near-camera`; `FACING` obe strane iz
+  profila jedna prema drugoj, oči na istoj visini; `NOT IN FRAME` `any person near-camera, any
+  object near-camera, a view down the length of the hall`.
+- **Preko ramena**: bliži lik `near-camera`, ali `from behind`; dalji spreda.
+- Animation prompt drži istu geometriju: prilazak ide **preko kadra** (`toward screen-left`), ne
+  ka kameri ni u dubinu. R11 meri obrazac; na shotu koji pišeš to je nalaz.
+
 ## Dužina klipa i cena (Omni 1.2)
 
 Flow generiše svaku celu sekundu od 3 do 15. Cena je **3 kr/s do 10s, 6 kr/s iznad** — klip od

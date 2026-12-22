@@ -22,7 +22,7 @@ tačno ovako.
 
 ---
 
-## Tri tvrda pravila
+## Četiri tvrda pravila
 
 ### 1. Dubinski jezik nije poziciona instrukcija
 
@@ -55,6 +55,48 @@ Nikad ne prepuštaj modelu redosled dubine.
 - **Dobro:** `FRAME LAYOUT: right third — the Lydian gate, seen at three-quarter angle; center — the
   soldiers, near-camera and large. FACING: their backs are turned to the gate, their faces toward
   camera.`
+
+### 4. Pogled stiže do onoga koga gleda
+
+Bočni pogled sreće samo onoga ko je jednako daleko od kamere. Kako je veličina u `FRAME LAYOUT`-u
+dubina (pravilo 1), lik `near-camera and large` levo i sagovornik `medium` desno stoje na dve
+dubine: lik gleda udesno, popreko kroz kadar na svojoj dubini, i pogled mu prolazi **ispred**
+sagovornika. Kralj „gleda" službenike koji su duboko iza njega u sceni. Isto važi za cara i
+glasnika, službenika za pultom i seljake, i svaki razgovor na par koraka.
+
+Kadar sa strane ima tačno dva rešenja:
+
+- **(a) Ista dubina** (podrazumevano). Četiri bloka, sva zajedno:
+  - `CAMERA`: kamera stoji uz bočni zid, objektiv pravo preko prostorije, **pod pravim uglom na
+    liniju od jednog do drugog**;
+  - `FRAME LAYOUT`: obe strane cele (od glave do stopala), **iste veličine** (`the same size as`),
+    stopala na jednoj liniji poda preko kadra, zadnji zid paralelan kadru, `nobody near-camera`;
+  - `FACING`: obe strane iz profila (`in side view`, `face in profile`), jedna prema drugoj, oči na
+    istoj visini (podijum diže sedećeg kralja do očiju onih koji stoje);
+  - `NOT IN FRAME`: `any person near-camera, any object near-camera, a view down the length of the hall`.
+- **(b) Preko ramena.** Bliži lik je `near-camera`, ali **viđen otpozadi** (`from behind`, rame i
+  potiljak), a dalji spreda, licem ka kameri. Pogled tada ide u dubinu i stiže.
+
+Nikad bliži krupno spreda ili iz profila, a sagovornik `medium` na suprotnoj strani. Pogled na nešto
+daleko (krdo `small and hazy`, grad na horizontu) nije ovaj slučaj: daljina čita ispravno.
+
+- **Loše** (ashoka-kalinga 02, 22. dec 2026): `CAMERA: camera stands at the end of the hall … FRAME
+  LAYOUT: left third — Ashoka on the throne, near-camera and large, cropped at the knee; right third —
+  the officials and the fan-bearer, medium … FACING: we see Ashoka from the front in three-quarter
+  view, his eyes toward screen-right and the court`
+- **Dobro** (isti shot, 4 od 4 slike ispravno; 21 isto): `CAMERA: camera stands against the side wall
+  of the hall … the lens pointing straight across the hall at a right angle to the line from the
+  throne to the officials. FRAME LAYOUT: left third — Ashoka on the throne and the dais, full figure
+  from turban to feet, the same size as the officials; right third — the six officials and the
+  fan-bearer in one row, full figures from turbans to feet, the same size as Ashoka; … lower third —
+  … every official's feet on one floor line across the frame; … across the whole frame — the far wall
+  with its pillars and lattice windows, parallel to the frame; nobody near-camera. FACING: we see
+  Ashoka and the throne in side view from his left side, his face in profile … toward screen-right and
+  the officials; the officials stand in side view …, faces in profile toward screen-left and the
+  throne; the raised dais lifts Ashoka's eyes level with the officials' eyes`
+
+**R11** (ADVISORY) meri ovo pravilo: `near-camera` na jednoj strani, `medium` na suprotnoj, `FACING`
+sa `screen-left` i `screen-right`, a niko viđen otpozadi. Ne meri end karticu.
 
 ---
 
