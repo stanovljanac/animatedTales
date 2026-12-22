@@ -1,0 +1,19 @@
+{
+  "slug": "thors-hammer",
+  "title": "Thor's Hammer Exists Because Loki Bet His Head",
+  "status": "draft",
+  "voice": null,
+  "narration_file": "narration.mp3",
+  "final_file": null,
+  "endcard_file": null,
+  "intro_file": null,
+  "intro_volume": 0.2,
+  "protagonists": [
+    "Thor",
+    "Loki"
+  ],
+  "characters": [],
+  "locations": [],
+  "key_props": [],
+  "notes": "Samostalna epizoda, ideja #43 u docs/ideas.md (izabrana 2026-12-22: vlasnik hoce mitologiju sa smenom kultura; Meduza #25 je sledeca grcka, uz nju dva Thora, #43 pa #41). Drugi nordijski video na kanalu posle tyr-and-fenrir (region Sever, epoha Mit i legenda). Izvor price: Snorri Sturluson, Proza Edda, Skaldskaparmal (Island, oko 1220). Faza 03-04 kroz skil at-script; lockovi, timing i storyboard cekaju narraciju. Rezim shota (still, klip ili mesano) bira se tek iz slike, ne iz kredita. Thor i Loki treba da nose isti locked_description i u #41 (kradja cekica), kao Greek Gods serija; tyr-and-fenrir ima lock za patuljke kovace koji moze da posluzi kao polazna tacka za Brokka i njegovog brata. Protagonists za publish.md: naslov imenuje Thora i Lokija (ili nijednog), nikad jednog + deo price."
+}

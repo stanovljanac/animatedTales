@@ -148,7 +148,7 @@ Legenda kolona: **M1** snaga hooka (×3) · **M2** naslov + tambnejl (×3) · **
 | 42 | The Only Thing in the World That Could Kill Baldr | 5 | 4 | 4 | 5 | 5 | 5 | 2 | 3 | 4 | 3 | **83.7** | radi odmah | `scored` |
 | 32 | The Man Crowned to Die in the King's Place | 5 | 4 | 4 | 5 | 4 | 4 | 4 | 3 | 4 | 4 | **83.7** | radi odmah | `done` |
 | 30 | The Giant Who Tried to Steal the Sun | 5 | 5 | 4 | 4 | 3 | 4 | 5 | 3 | 3 | 4 | **83.2** | radi odmah | `scored` |
-| 43 | Thor's Hammer Exists Because Loki Bet His Head | 5 | 4 | 4 | 5 | 4 | 5 | 3 | 3 | 4 | 3 | **83.2** | radi odmah | `scored` |
+| 43 | Thor's Hammer Exists Because Loki Bet His Head | 5 | 4 | 4 | 5 | 4 | 5 | 3 | 3 | 4 | 3 | **83.2** | radi odmah | `done` |
 | 45 | China's First Emperor Wanted to Live Forever | 5 | 4 | 4 | 5 | 4 | 5 | 3 | 4 | 3 | 2 | **82.6** | radi odmah | `scored` |
 | 47 | How Ganesha Got His Elephant Head | 5 | 4 | 5 | 4 | 5 | 3 | 3 | 4 | 3 | 4 | **82.6** | radi odmah | `scored` |
 | 10 | The War Against Birds | 5 | 5 | 5 | 5 | 2 | 3 | 2 | 5 | 4 | 3 | **81.6** | radi odmah | `done` |
@@ -794,7 +794,7 @@ Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran 
 
 #### #43 — Thor's Hammer Exists Because Loki Bet His Head
 
-`status: scored` · **83.2** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30
+`status: done` · **83.2** · radi odmah · izvorna oznaka: dodata 2026-11-28, van originalnih 30 · `episodes/thors-hammer`
 
 Ocene M1–M10: 5 / 4 / 4 / 5 / 4 / 5 / 3 / 3 / 4 / 3 — sirovo 79 / 95.
 
@@ -807,6 +807,8 @@ Zašto ovaj skor: Poreklo najpoznatijeg oružja iz šale i opklade daje hook, a 
 Dodata 2026-11-28 na zahtev vlasnika (azijske i nordijske ideje). Ugao je biran prema prvom snimku kanala (`tools/yt-stats.mjs`, `analytics/report.md`): pregledi iz pretrage dolaze kad naslov nosi ime koje ljudi već traže („zeus poseidon and hades", „athena", „aphrodite"), a najjači su mitovi sa poznatim imenom. Komentari nisu korišćeni kao signal (mnogi su vlasnikovi). Činjenice su iz Claudeovog znanja; izvor **nije otvaran** u ovoj sesiji — faza 03 ga čita. **Popularnost ove teme nije izmerena brojkama.**
 
 M7 pri planu sledećih epizoda (2026-12-22): Pretraga YouTube-a 2026-12-22 („how thor got his hammer", top 25 po relevantnosti, `analytics/idea-scan/2026-12-22T203143-how-thor-got-his-hammer.json`): 12/25 videa > 100k pregleda · medijana top 10 203k · najnoviji u top 10 star 1 d · kanali > 1M 4/23. Pola top 10 je Marvel (film, Hemsworth); mit drže TED-Ed (14M) i Mythology in Comics (310k). Fraza se traži mnogo, M7 = 3 stoji.
+
+Faza 01→04 (2026-12-22, skil `at-script`): izabrana kad je vlasnik tražio smenu kultura u mitologiji (Meduza je sledeća grčka, uz nju dva Thora, ova prva). Čitana su dva cela prevoda poglavlja (Anderson 1880, Brodeur 1916) i Wikipedia (Prose Edda, Mjölnir, Brokkr, Sif, Skáldskaparmál); Faulkesov prevod i staronordijski tekst nisu otvoreni. Skripta ~906 reči, oko 5,5–6 minuta, `factcheck.mjs` BLOCKING 0. Tekst nigde ne kaže da je muva Loki ni da je muva skratila dršku: skripta oba daje kao ono što kažu kasnija prepričavanja.
 
 #### #44 — Thor Lost Every Contest in the Giant King's Hall
 

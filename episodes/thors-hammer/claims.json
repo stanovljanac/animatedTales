@@ -1,0 +1,754 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Snorri Sturluson, The Younger Edda (Prose Edda), tr. Rasmus B. Anderson (1880), Project Gutenberg #18947; Brage's Talk / Skáldskaparmál, Loke and Brok",
+      "url": "https://www.gutenberg.org/cache/epub/18947/pg18947.txt",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S1.txt"
+    },
+    {
+      "id": "S2",
+      "title": "Snorri Sturluson, The Prose Edda, tr. Arthur Gilchrist Brodeur (1916), archive.org OCR; Skáldskaparmál XXXV ('Why is gold called Sif's hair?')",
+      "url": "https://archive.org/download/proseedda00snor/proseedda00snor_djvu.txt",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S2.txt"
+    },
+    {
+      "id": "S3",
+      "title": "Prose Edda - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Prose_Edda",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S3.txt"
+    },
+    {
+      "id": "S4",
+      "title": "Mjölnir - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mj%C3%B6lnir",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S4.txt"
+    },
+    {
+      "id": "S5",
+      "title": "Brokkr - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brokkr",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S5.txt"
+    },
+    {
+      "id": "S6",
+      "title": "Sif - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sif",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S6.txt"
+    },
+    {
+      "id": "S7",
+      "title": "Skáldskaparmál - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sk%C3%A1ldskaparm%C3%A1l",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S7.txt"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Thor's hammer is Mjölnir, and in Snorri the gods judge it the greatest protection against the frost giants (the hook: it guarded the gods against the giants)",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "is the war hammer of the thunder god Thor in Norse mythology"
+        },
+        {
+          "source": "S1",
+          "quote": "the greatest protection against the frost-giants"
+        },
+        {
+          "source": "S2",
+          "quote": "the hammer was best of all the precious works"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Thor's hammer, Mjölnir, the weapon that guarded the Norse gods against the giants"
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Loki cut off all of Sif's hair for mischief, and later wagered his head (the hook: the hammer exists because of the haircut and the bet)",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "for mischiefs sake, cut off all SiPs hair"
+        },
+        {
+          "source": "S1",
+          "quote": "had once craftily cut all the hair off Sif"
+        },
+        {
+          "source": "S1",
+          "quote": "Thereupon Loke wagered his head with the dwarf, who hight Brok"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "exists because of a haircut",
+        "Loki cut off a goddess's hair for mischief, and then he bet his own head",
+        "The story says that Loki",
+        "cut off all her hair"
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Sif is the wife of Thor; Thor is the thunder god",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "By calling her Wife of Thor"
+        },
+        {
+          "source": "S6",
+          "quote": "Norse goddess, wife of Thor"
+        },
+        {
+          "source": "S4",
+          "quote": "the thunder god Thor"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The goddess was Sif, the wife of Thor, the god of thunder"
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "TRADITION",
+      "weight": "S",
+      "text": "Loki is the trickster god",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "the trickster god Loki"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Loki, the trickster among the gods"
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "When Thor learned of it he seized Loki and would have broken every bone in him, had Loki not sworn to have hair of gold made for Sif that would grow like other hair",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "he seized Loke, and would have broken every bone in him, had he not pledged himself with an oath to get the swarthy elves to make for Sif a hair of gold that should grow like other hair"
+        },
+        {
+          "source": "S2",
+          "quote": "he seized Loki, and would have broken every bone in him, had he not sworn to get the Black Elves to make Sif hair of gold, such that it would grow like other hair"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "When Thor found out, he seized Loki, and would have broken every bone in his body",
+        "Loki saved himself with a promise",
+        "He swore to have the dwarves make Sif new hair out of gold, hair that would grow like any other"
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Loki went to the dwarves called the sons of Ivaldi; they made the hair, the ship Skidbladnir and Odin's spear",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Then went Loke to the dwarfs that are called Ivald’s sons, and they made the hair and Skidbladner, and the spear"
+        },
+        {
+          "source": "S2",
+          "quote": "Loki went to those dwarves who are called Ivaldi's Sons; and they made the hair"
+        },
+        {
+          "source": "S4",
+          "quote": "Freyr's ship Skíðblaðnir, and Odin's spear Gungnir"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "So Loki went to the sons of Ivaldi, a family of dwarf smiths",
+        "They made the golden hair, and two more treasures besides: a ship and a spear"
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Loki wagered his head with the dwarf Brokk (anglicized; Brokkr, Brok) that Brokk's brother could not make three other treasures as good; neither translation gives a reason for the bet",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Thereupon Loke wagered his head with the dwarf, who hight Brok, that his brother Sindre would not be able to make three other treasures equally as good as these were"
+        },
+        {
+          "source": "S2",
+          "quote": "Then Loki wagered his head with the dwarf called Brokkr that Brokkr's brother Sindri could not make three other precious things equal in virtue to these"
+        },
+        {
+          "source": "S5",
+          "quote": "anglicized Brokk"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Instead, for a reason the story never gives, Loki made a bet",
+        "He wagered his head with a dwarf named Brokk that Brokk's brother could not make three other treasures as good as these",
+        "If the brother could, Loki's head was forfeit"
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "In the smithy the brother laid a pigskin in the fire, told Brokk to blow and not stop until he took it out, went out; a fly stung Brokk on the hand; he kept blowing; out came a boar with bristles of gold",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "But when they came to the smithy, Sindre laid a pig-skin in the furnace and requested Brok to blow the bellows, and not to stop blowing before he (Sindre) had taken out of the furnace what he had put into it"
+        },
+        {
+          "source": "S1",
+          "quote": "a fly lighted on his hand and stung him; but he kept on blowing as before until the smith had taken the work out of the furnace. That was now a boar, and its bristles were of gold"
+        },
+        {
+          "source": "S2",
+          "quote": "Sindri laid a pigskin in the hearth and bade Brokkr blow"
+        },
+        {
+          "source": "S2",
+          "quote": "a fly settled upon his hand and stung"
+        },
+        {
+          "source": "S2",
+          "quote": "and it was a boar, with mane and bristles of gold"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "They went to the smithy",
+        "The brother laid a pigskin in the fire, and told Brokk to work the bellows and not to stop until he came back",
+        "Then he went out",
+        "A fly landed on Brokk's hand and stung him",
+        "Brokk kept blowing",
+        "When the smith returned, he drew out of the fire a boar with bristles of gold"
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Next he laid gold in the fire and went out; the fly settled on Brokk's neck and bit harder (Anderson: still worse; Brodeur: half again as hard); Brokk kept blowing; out came the gold ring",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Thereupon he laid gold in the furnace"
+        },
+        {
+          "source": "S1",
+          "quote": "He went out; but then came the fly and lighted on his neck and stung him still worse; but he continued to work the bellows until the smith took out of the furnace the gold ring called Draupner"
+        },
+        {
+          "source": "S2",
+          "quote": "but again the fly came and settled on Brokkr's neck, and bit now half again as hard as before"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Next he laid gold in the fire, and went out again",
+        "The fly came back, settled on Brokk's neck, and bit harder than before",
+        "Brokk kept blowing, and out of the fire came a gold ring"
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Last, iron in the fire, with the warning that all would be spoiled if the blowing failed; the fly stung Brokk's eyelids between the eyes, blood blinded him, he let go of the bellows for a moment to drive it away; the smith said all in the fire had nearly been spoiled; then he took out a hammer",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Then Sindre placed iron in the furnace, and requested Brok to work the bellows, adding that otherwise all would be worthless"
+        },
+        {
+          "source": "S1",
+          "quote": "Now the fly lighted between his eyes and stung his eye-lids, and as the blood ran down into his eyes so that he could not see, he let go of the bellows just for a moment and drove the fly away with his hands"
+        },
+        {
+          "source": "S1",
+          "quote": "Then the smith came back and said that all that lay in the furnace came near being entirely spoiled. Thereupon he took a hammer out of the furnace"
+        },
+        {
+          "source": "S2",
+          "quote": "Then Sindri laid iron in the hearth and bade him blow, saying that it would be spoiled if the blast failed"
+        },
+        {
+          "source": "S2",
+          "quote": "Straightway the fly settled between Brokkr's eyes and stung his eyelid"
+        },
+        {
+          "source": "S2",
+          "quote": "said that it had come near to spoiling all that was in the hearth"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Last, the smith laid iron in the fire, and warned that if the blowing stopped, all of it would be spoiled",
+        "This time the fly landed between Brokk's eyes and stung his eyelids",
+        "Blood ran into his eyes until he could not see",
+        "Brokk let go of the bellows for a moment, just long enough to drive the fly away",
+        "When the smith came back, he said that everything in the fire had nearly been spoiled",
+        "Then he took out a hammer"
+      ]
+    },
+    {
+      "id": "C11",
+      "category": "INTERPRETATION",
+      "weight": "E",
+      "text": "The text says only \"a fly\"; the fly is often thought to be Loki himself. Loki is the only one in the story who loses if the smith succeeds",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "a fly lighted on his hand"
+        },
+        {
+          "source": "S2",
+          "quote": "a fly settled upon his hand"
+        },
+        {
+          "source": "S5",
+          "quote": "a gadfly, often thought to be Loki himself"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The story calls it only a fly",
+        "It is often believed to have been Loki himself",
+        "Only one person in the story needed the bellows to stop"
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Brokk and Loki took the treasures to Asgard; the gods sat in judgment, and the verdict was to be given by Odin, Thor and Freyr",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "bade him go with Loke to Asgard to fetch the wager. When Loke and Brok brought forth the treasures, the gods seated themselves upon their doom-steads"
+        },
+        {
+          "source": "S1",
+          "quote": "It was agreed to abide by the decision which should be pronounced by Odin, Thor and Frey"
+        },
+        {
+          "source": "S2",
+          "quote": "sat down in the seats of judgment"
+        },
+        {
+          "source": "S2",
+          "quote": "that verdict was to prevail which Odin, Thor, and Freyr should render"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Brokk and Loki carried the treasures to Asgard, and the gods sat down to judge them",
+        "The verdict belonged to three of them: Odin, Thor and Freyr"
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "TRADITION",
+      "weight": "S",
+      "text": "Loki presented first: the spear for Odin (never misses its mark, Anderson; never stops in its thrust, Brodeur), the hair for Thor to give Sif (grows as soon as it is placed on her head), the ship for Freyr (fair wind wherever it goes; folds like a napkin into a pocket)",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Loke gave to Odin the spear Gungner, to Thor the hair, which Sif was to have, and to Frey, Skidbladner"
+        },
+        {
+          "source": "S1",
+          "quote": "stating that the spear never would miss its mark, that the hair would grow as soon as it was placed on Sif s head, and that Skidbladner would always have fair wind as soon as the sails were hoisted, no matter where its owner desired to go; besides, the ship could be folded together like a napkin and be carried in his pocket if he desired"
+        },
+        {
+          "source": "S2",
+          "quote": "that the spear would never stop in its thrust"
+        },
+        {
+          "source": "S2",
+          "quote": "could be folded together like a napkin"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Loki went first",
+        "To Odin he gave the spear, which would never miss its mark",
+        "To Thor, the golden hair, which would grow as soon as it was placed on Sif's head",
+        "And to Freyr, the ship, which always had a fair wind wherever it sailed, and could be folded together like a napkin and carried in a pocket"
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "TRADITION",
+      "weight": "S",
+      "text": "Then Brokk: the ring for Odin (every ninth night eight rings as heavy drop from it), the boar for Freyr (runs through the air and over the sea faster than any horse; its bristles light the darkness)",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Then Brok produced his treasures. He gave to Odin the ring, saying that every ninth night eight other rings as heavy as it would drop from it; to Frey he gave the boar, stating that it would run through the air and over seas, by night or by day, faster than any horse; and never could it become so dark in the night, or in the worlds of darkness, but that it would be light where this boar was present, so bright shone his bristles"
+        },
+        {
+          "source": "S2",
+          "quote": "rings of the same weight would drop from it every ninth night"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Then came Brokk",
+        "To Odin, the ring: every ninth night, eight more rings just as heavy would drop from it",
+        "To Freyr, the boar, which could run through the air and over the sea faster than any horse, and whose bristles shone so bright that no night was dark around it"
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "The hammer for Thor: he could strike as hard as he pleased and it would take no harm; thrown, it would never miss and always return to his hand; if he wished, it was small enough to keep in his shirt (Anderson: it would become so small; Brodeur and Faulkes: it was so small)",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Then he gave to Thor the hammer, and said that he might strike with it as hard as he pleased; no matter what was before him, the hammer would take no scathe"
+        },
+        {
+          "source": "S1",
+          "quote": "it would never fly so far that it did not return to his hand; and if he desired, it would become so small that he might conceal it in his bosom"
+        },
+        {
+          "source": "S2",
+          "quote": "if he threw it at anything, it would never miss, and never fly so far as not to return to his hand"
+        },
+        {
+          "source": "S4",
+          "quote": "it was so small that it could be kept inside his shirt"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "And to Thor, the hammer",
+        "He could strike with it as hard as he pleased, and it would take no harm",
+        "If he threw it, it would never miss, and it would always return to his hand",
+        "And if he wished, it was small enough to keep inside his shirt"
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "The hammer had one flaw: the handle was rather short",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "but it had one fault, which was, that the handle was rather short"
+        },
+        {
+          "source": "S2",
+          "quote": "it was a flaw in the hammer that the fore-haft was somewhat short"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "It had one flaw",
+        "The handle was a little short"
+      ]
+    },
+    {
+      "id": "C17",
+      "category": "INTERPRETATION",
+      "weight": "E",
+      "text": "Snorri does not say the stopped bellows caused the short handle (he tells the smith said all nearly spoiled, and later names the flaw); retellings join the two and blame Loki",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "said that it had come near to spoiling all that was in the hearth"
+        },
+        {
+          "source": "S4",
+          "quote": "In the lore, it features a short handle due to the trickster god Loki tampering with its creation"
+        },
+        {
+          "source": "S5",
+          "quote": "That brief stoppage of blowing into the fire caused Mjölnir's handle to become shorter than it should have been"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The story never says the stopped bellows caused it",
+        "Later retellings say they did, and blame Loki"
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "The gods judged the hammer the best of all the treasures and the greatest protection against the frost giants; the dwarf won the wager",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "The decision of the gods was, that the hammer was the best of all these treasures and the greatest protection against the frost-giants, and they declared that the dwarf had fairly won the wager"
+        },
+        {
+          "source": "S2",
+          "quote": "that the dwarf should have his wager"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The hammer was the best of all the treasures, the greatest protection the gods had against the frost giants",
+        "Brokk had won the bet, and he wanted Loki's head"
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "Loki offered to ransom his head; the dwarf said there was no hope; \"Take me, then,\" said Loki, and was far away in shoes that ran through the air and over the sea; at the dwarf's request Thor caught him",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Then Loke offered to ransom his head. The dwarf answered saying there was no hope for him on that score. Take me, then! said Loke; but when the dwarf was to seize him Loke was far away, for he had the shoes with which he could run through the air and over the sea. Then the dwarf requested Thor to seize him, and he did so"
+        },
+        {
+          "source": "S2",
+          "quote": "Take me, then,' quoth Loki"
+        },
+        {
+          "source": "S2",
+          "quote": "Then the dwarf prayed Thor to catch him, and Thor did so"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Loki offered to pay a ransom for it",
+        "Brokk said there was no hope of that",
+        "Take me, then",
+        "said Loki",
+        "But by the time the dwarf reached for him, Loki was far away",
+        "He had shoes that could run through the air and over the sea",
+        "So Brokk asked Thor to catch him, and Thor did"
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "The dwarf wanted to cut off Loki's head, but Loki said the head was his but not the neck; the neck was not in the wager (S5)",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Now the dwarf wanted to cut the head off Loke, but Loke said that the head was his, but not the neck"
+        },
+        {
+          "source": "S2",
+          "quote": "but Loki said that he might have the head, but not the neck"
+        },
+        {
+          "source": "S5",
+          "quote": "doing so would have damaged his neck which was not included in the bet"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Brokk moved to cut off Loki's head",
+        "And Loki said that the head was his, but not the neck",
+        "The neck had never been part of the bet",
+        "Loki kept his neck"
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "TRADITION",
+      "weight": "E",
+      "text": "The dwarf took a thong (thread) and a knife to sew Loki's mouth; the knife would not cut; his brother's awl appeared the moment he named it and pierced the lips; Brokk sewed the mouth",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Then the dwarf took thread and a knife and wanted to pierce holes in Loke’s lips, so as to sew his mouth together, but the knife would not cut. Then said he, it would be better if he had his brother’s awl, and as soon as he named it the awl was there and it pierced Loke’s lips. Now Brok sewed Loke’s mouth together"
+        },
+        {
+          "source": "S2",
+          "quote": "So the dwarf took a thong and a knife, and would have bored a hole in Loki's lips and stitched his mouth together, but the knife did not cut"
+        },
+        {
+          "source": "S2",
+          "quote": "and even as he named it, the awl was there, and pierced the lips"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "So Brokk took a thong and a knife, to bore holes through Loki's lips and sew his mouth shut",
+        "The knife would not cut",
+        "Brokk said it would be better if he had his brother's awl, and the moment he named it, the awl was there",
+        "It pierced Loki's lips, and Brokk sewed shut the mouth that had made the bet"
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "TRADITION",
+      "weight": "O",
+      "text": "In Brodeur, Loki ripped the thong out; in Anderson, Brok broke off the thread at the end of the sewing",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "He stitched the lips together, and Loki ripped the thong out of the edges"
+        },
+        {
+          "source": "S1",
+          "quote": "Now Brok sewed Loke’s mouth together, and broke off the thread at the end of the sewing"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "One translation says Loki simply tore the stitches out"
+      ]
+    },
+    {
+      "id": "C23",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The Prose Edda, which keeps the story, is a textbook written in Iceland in the early 13th century to help poets with kennings, generally credited to Snorri Sturluson, c. 1220 (Anderson dates this part to about 1230)",
+      "support": [
+        {
+          "source": "S3",
+          "quote": "is an Old Norse textbook written in Iceland during the early 13th century"
+        },
+        {
+          "source": "S3",
+          "quote": "written, or at least compiled, by the Icelandic scholar, lawspeaker, and historian Snorri Sturluson c. 1220"
+        },
+        {
+          "source": "S3",
+          "quote": "with the goal of assisting Icelandic poets and readers in understanding the subtleties of alliterative verse"
+        },
+        {
+          "source": "S7",
+          "quote": "is the second part of the Prose Edda, compiled by Snorri Sturluson"
+        },
+        {
+          "source": "S1",
+          "quote": "This part of the Younger Edda may thus be said to date back to the year 1230"
+        }
+      ],
+      "variants": [
+        {
+          "value": "c. 1220",
+          "source": "S3"
+        },
+        {
+          "value": "1230",
+          "source": "S1"
+        }
+      ],
+      "script_says": [
+        "The story survives in a handbook for poets, written in Iceland around 1220 and credited to Snorri Sturluson"
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Snorri tells the story to answer the question why gold is called Sif's hair (a kenning)",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Why is gold called Sif’s hair?"
+        },
+        {
+          "source": "S2",
+          "quote": "Why is gold called SiPs Hair?"
+        },
+        {
+          "source": "S3",
+          "quote": "to grasp the meaning behind the many kennings used in skaldic poetry"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He tells it to answer one small question: why do poets call gold",
+        "Sif's hair"
+      ]
+    },
+    {
+      "id": "C25",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Around 1,000 Thor's hammer pendants have been found in the Nordic countries, England, northern Germany, the Baltic countries and Russia; they were worn in the Viking Age, centuries before the Eddas were written down",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "Around 1,000 pendants in distinctive shapes representing the hammer of Thor have been unearthed in what are today the Nordic countries, England, northern Germany, the Baltic countries and Russia"
+        },
+        {
+          "source": "S4",
+          "quote": "It was commonly worn as a pendant during the Viking Age in the Scandinavian cultural sphere"
+        },
+        {
+          "source": "S4",
+          "quote": "The amulet inscription references narratives recorded hundreds of years later in both the Poetic Edda and Prose Edda"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Long before he wrote it down, people of the Viking Age wore little copies of Thor's hammer as pendants, from the Nordic countries to England and Russia",
+        "Around a thousand of them have been found",
+        "And people wore Thor's hammer around theirs"
+      ]
+    }
+  ],
+  "terms": {
+    "Mjölnir": "C01",
+    "Norse": "C01",
+    "Thor's": "C01",
+    "Loki": "C02",
+    "Loki's": "C07",
+    "Sif": "C03",
+    "Sif's": "C03",
+    "Thor": "C03",
+    "Ivaldi": "C06",
+    "Brokk": "C07",
+    "Brokk's": "C07",
+    "Odin": "C12",
+    "Freyr": "C12",
+    "Asgard": "C12",
+    "Iceland": "C23",
+    "Snorri Sturluson": "C23",
+    "Viking Age": "C25",
+    "Nordic": "C25",
+    "England": "C25",
+    "Russia": "C25"
+  }
+}
