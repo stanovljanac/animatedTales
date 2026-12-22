@@ -1,0 +1,13 @@
+{
+  "unit": 100,
+  "note": "Velika rimska kapitala ugljem, potez po potez, redom kojim se piše. Kutija je visoka 100 jedinica (0 = vrh); w je širina slova. Ovo nije font: slovo koje ovde ne postoji je greška u scene.mjs --check, ne tiha zamena (spec scena §6). Za Pompeju: I, V, X, K, N, O i srednja tačka.",
+  "glyphs": {
+    "I": { "w": 30, "strokes": [[[15, 0], [15, 100]]] },
+    "V": { "w": 70, "strokes": [[[0, 0], [35, 100], [70, 0]]] },
+    "X": { "w": 70, "strokes": [[[0, 0], [70, 100]], [[70, 0], [0, 100]]] },
+    "K": { "w": 64, "strokes": [[[6, 0], [6, 100]], [[62, 0], [8, 56]], [[26, 40], [64, 100]]] },
+    "N": { "w": 70, "strokes": [[[4, 100], [4, 0], [66, 100], [66, 0]]] },
+    "O": { "w": 80, "strokes": [[[40, 0], [25.5, 3.8], [13.1, 14.6], [4.9, 30.9], [2, 50], [4.9, 69.1], [13.1, 85.4], [25.5, 96.2], [40, 100], [54.5, 96.2], [66.9, 85.4], [75.1, 69.1], [78, 50], [75.1, 30.9], [66.9, 14.6], [54.5, 3.8], [40, 0]]] },
+    "·": { "w": 20, "strokes": [[[8, 47], [12, 53]]] }
+  }
+}

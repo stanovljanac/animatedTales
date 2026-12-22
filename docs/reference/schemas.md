@@ -1,11 +1,11 @@
-# Data ugovori — `episode.json`, `timing.json`, `storyboard.json`, `claims.json`, `youtube.json`, `localize/`
+# Data ugovori — `episode.json`, `timing.json`, `storyboard.json`, `claims.json`, `youtube.json`, `localize/`, `scenes.json`
 
 **Status:** zaključano u C01. Svaka izmena ovog fajla je izmena ugovora između alata i mora
 da prođe kroz sve potrošače.
 
 **Potrošači:** `tools/lint.mjs`, `tools/render.mjs`, `tools/shotlist.mjs`, `tools/assemble.mjs`,
 `tools/timeline.mjs`, `tools/align.mjs`, `tools/factcheck.mjs`, `tools/sources.mjs`, `tools/localize.mjs`,
-`tools/yt-publish.mjs`, i skilovi `at-storyboard`, `at-qa`,
+`tools/yt-publish.mjs`, `tools/scene.mjs`, i skilovi `at-storyboard`, `at-qa`,
 `at-assemble`, `at-script`.
 
 Ovaj fajl je **jedini izvor istine za oblik podataka**. `docs/reference/*.md` (C02) su izvor istine
@@ -522,6 +522,7 @@ sceni je greška: scena sama crta svoj tekst.
 
 Klip ima tačno onoliko frejmova koliko shot (±1 frejm, `lint` F1 i montaža), i nije stariji od
 `scenes.json` ni od `timing.json` (montaža). Obe provere hvataju scenu koja je ostala od stare naracije.
+Sadržaj scene (vrste, kolekcije, vreme, mediji) je u §10.
 
 ### 3.4 `link_group`
 
@@ -1748,3 +1749,97 @@ koordinate tog shota se mere ponovo.
 
 Izvor ulazi u `maps.json` samo sa licencom koja dozvoljava komercijalnu upotrebu. Slojevi (redom kojim su napisani): `sea`,
 `outline`, `groups`, `water`, `rivers`, `lines`, `text`. `view.km` je **visina** kadra u kilometrima.
+
+## 10. `scenes.json`: scene preko slika (od 2026-12-21)
+
+Opciono. Epizoda bez scena radi kao i pre. Dizajn i razlozi: `docs/superpowers/specs/2026-12-20-scene-i-naracija.md`
+(faza 1). Shot koji nosi scenu je u 3.3.3; crta je `tools/scene.mjs`.
+
+### 10.1 `episodes/<slug>/scenes.json`
+
+Piše agent, ručno, posle `align`-a i odobrenog plana kadrova. Komituje se.
+
+```json
+{
+  "schema_version": 1,
+  "media": {
+    "sat-bay": { "file": "scenes/media/sat-bay.jpg", "url": "https://tiles.maps.eox.at/wms?…", "license": "CC BY 4.0",
+      "credit": "Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 & 2017)", "on_screen": true },
+    "adult": { "file": "scenes/media/adult.png", "origin": "flow", "key": "green" }
+  },
+  "scenes": {
+    "date-2": { "kind": "board", "items": [ { "id": "letter", "type": "card", "at": [0.22, 0.30], "start": 0,
+      "title": "THE LETTER", "text": "On the {date|24th of August}" } ],
+      "marks": [ { "type": "strike", "on": "letter.date", "cue": "wrong by two months" } ] }
+  }
+}
+```
+
+**`media`** — svaka slika koju scena koristi (`src`). `file` je relativna putanja sa `/` i fajl mora da postoji (medij se ne
+komituje). Tuđa slika nosi `url` (`https://`), `license` i `credit`; naša slika iz Flow-a umesto toga nosi `"origin": "flow"`.
+`"key": "green"` znači ravnu zelenu pozadinu koju stranica skida pri učitavanju (isečena figura, bela ivica). `"on_screen": true`
+ispisuje `credit` u sceni (traži `credit`). Spisak izvora za opis videa agent piše ručno u `publish.md`.
+
+**`scenes`** — ključ je ime scene (`SLUG`, isto kao `shot.scene`), vrednost `{ "kind": …, <kolekcije> }`. Jedna scena je u
+tačno jednom shotu; nastavak (`date-2` posle `date-1`) je nova scena koja ponavlja elemente prve sa `start: 0`.
+
+### 10.2 Vrste i kolekcije (`KIND_SPEC` u `tools/scene.mjs`)
+
+Zatvoren spisak: nepoznata vrsta, kolekcija, ključ ili `type` je greška u `--check`. „Vremenska" znači tačno jedno od `cue` i
+`start`. Ključ `<x>_cue` je pod-radnja istog elementa: alat upiše `<x>_t` i `<x>_dur` (trajanje `<x>_dur` ako je zadato, inače
+iz `ACTION_DUR`, inače ulazak 0,45 s). `to_cue` je kraj glavne radnje (`dur = to_t − t`).
+
+| Vrsta | Kolekcija | Vremenska | Obavezno | Dozvoljeno još | Radnja za `dur` |
+|---|---|---|---|---|---|
+| sve | `captions` | da | `text` | — | `enter` |
+| `board` | `items` (`type`: `card`, `stamp`) | da | `id`, `type`, `at` | `w`, `rotate`, `paper` (`paper`, `plaster`, `note`), `title`, `text` (raspon `{ime\|tekst}`), `text_cue`, `caption`, `write`, `write_cue`, `crumble_cue` | `enter` |
+| | `strings` | da | `from`, `to` (id stavke) | — | `string` |
+| | `marks` (`type`: `strike`, `circle`) | da | `type`, `on` | — | po `type` |
+| | `camera` | da | `to` (id ili `all`) | `zoom`, `dur` | `camera` |
+| `vox` | `pages` | da | `lines` | — | `enter` |
+| | `pages[].lines` | da | `text` | `size` (`big`, `normal`), `marker_cue`, `strike_cue` | `enter` |
+| | `figures` | da | `id`, `src`, `at`, `h` | `flip`, `tint_cue`, `off_cue`, `moves` | `enter` |
+| | `figures[].moves` | da | `to` | `dur` | `move` |
+| | `tags` | da | `text`, `at` | `style` (`cream`, `red`), `size` (`big`, `normal`), `rotate`, `off_cue` | `enter` |
+| | `circles` | da | `at`, `rx`, `ry` | `off_cue` | `circle` |
+| | `drawings` | da | `name` (fajl `scenes/<name>.js`) | bilo šta; svaki `<x>_cue` se rešava | `enter` |
+| `map` | `layers` | ne | `src`, `bounds` (`[w, s, e, n]`) | `flat_sea` | — |
+| | `camera` | da | `center` (`[lon, lat]`), `width` (stepeni) | `dur` | `camera` |
+| | `labels` | da | `text`, `at` (`[lon, lat]`) | `offset` (px), `size` | `enter` |
+| | `routes` | da | `points` (≥ 2 `[lon, lat]`) | `to_cue`, `dur`, `ship`, `dashed` | `route` |
+| | `arrows` | da | `from`, `to` (`[lon, lat]`) | `dur` | `route` |
+| | `ash` | da | `vent`, `toward` | `dur` | `ash` |
+| | `quotes` | ne; reči nose vreme | `text`, `at` (udeli ekrana) | — | `word` po reči |
+| | `callouts` | da | `text`, `at` (udeli ekrana) | `sub` | `enter` |
+
+`ACTION_DUR` (s): `enter` 0.45 · `text` 0.45 · `write` 1.1 · `crumble` 1.2 · `circle` 0.7 · `strike` 0.5 · `marker` 0.45 ·
+`string` 0.8 · `route` 1.2 · `ash` 4.0 · `tint` 0.4 · `move` 0.7 · `off` 0.3 · `camera` 1.0 · `word` 0.35.
+
+`at` na tabli i u Vox sceni su udeli kadra 0–1, kao u `fx.json`; na mapi su `[lon, lat]`, osim `quotes` i `callouts` (udeli ekrana).
+
+**`on`** na oznaci table pokazuje na `<id>` (cela stavka), `<id>.title`, `<id>.text`, `<id>.write` ili `<id>.<ime>` za raspon
+`{ime|tekst}` iz teksta te stavke. Raspon se crta kao običan tekst, a pamti se njegov pravougaonik.
+
+### 10.3 Vreme (spec §3.2)
+
+- `cue` su reči iz naracije **tog shota** i moraju da postoje **tačno jednom**; ponovljen ili nepostojeći `cue` je greška, a rešenje
+  je duži `cue` (isto pravilo važi i u `fx.json`). Vreme je sekunda od početka shota (`cueTime` iz `fx.mjs`).
+- `start: 0` bez `dur` znači „stoji od prvog frejma" (`dur: 0`); sa `dur` se animira od nule.
+- Kamera kreće 0,3 s **pre** reči (`CAMERA_LEAD`), da stigne dok se element spušta.
+- Svaki pokret (glavna radnja, pod-radnja, kamera, poslednja reč citata) se završava bar **0,25 s pre reza** (`END_GAP`);
+  inače greška nosi kraj pokreta i rez. Spori pomak kamere do samog reza (drift) ne potpada pod ovo pravilo.
+- Scena traje 3–30 s (dužina shota, 3.3.3).
+
+### 10.4 `tools/scenes/strokes.json`
+
+Rukopis ugljem se crta potezima, ne fontom: `{ "unit": 100, "glyphs": { "<slovo>": { "w": <širina>, "strokes": [[[x, y], …], …] } } }`,
+kutija visine 100 (0 = vrh), potezi redom kojim se pišu. Za Pompeju: I, V, X, K, N, O i `·`. Slovo iz `write` kojeg nema u tabeli
+je greška u `--check`, ne tiha zamena; razmak je dozvoljen.
+
+### 10.5 Fajlovi
+
+| Fajl | Git |
+|---|---|
+| `tools/scene.mjs`, `tools/scenes/` (stranica, zajednički deo, tri vrste, `strokes.json`) | da |
+| `episodes/<slug>/scenes.json`, `scenes/*.js` (crteži samo te epizode), `scenes/cutouts.md` | da |
+| `episodes/<slug>/scenes/media/`, `shots/scene-*.mp4` | ne (medij) |
