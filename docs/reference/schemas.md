@@ -456,6 +456,8 @@ koliko epizoda mesečno može da postoji (`docs/reference/google-ai-plus.md`). S
 odgovor na to: jedna slika kojoj **montaža** daje pokret kamere, umesto klipa koji pokret nosi
 u sebi. Epizoda sme da bude cela od slika, cela od klipova, ili mešana — režim je po shotu.
 
+Od 21. dec 2026 postoje **tri režima**: `clip`, `still` i `scene` (3.3.3).
+
 **`schema_version` ostaje 2.** Režim rendera i oblik prompta su dve nezavisne ose: shema
 opisuje kako prompt izgleda, `render_mode` šta se renderuje. Oba nova polja su opciona sa
 podrazumevanom vrednošću koja opisuje zatečeno stanje, pa svaki postojeći `storyboard.json`
@@ -496,6 +498,30 @@ splittera: rez kraći od toga ne može da padne na granicu rečenice u prosečno
 **Pokret je konstanta, ne polje.** Iznos zuma (`STILL_ZOOM`, 1.15) živi u `assemble.mjs` iz
 istog razloga iz kog je `still_motion` enum: jedna konstanta daje jedan prepoznatljiv izgled
 epizode, a per-shot brojka daje 45 malo različitih. Izvođenje pokreta je u 5.13.
+
+### 3.3.3 Scena — klip koji crta `scene.mjs` (od 2026-12-21)
+
+Scena je tabla sa dokazima, Vox objašnjenje ili satelitska mapa, nacrtana iz `scenes.json` (§10) alatom
+`tools/scene.mjs`, sa svakim pokretom vezanim za izgovorenu reč. U montažu ulazi kao nem klip tačne
+dužine. Dizajn: `docs/superpowers/specs/2026-12-20-scene-i-naracija.md`.
+
+| Polje | Vrednost | Zašto |
+|---|---|---|
+| `render_mode` | `"scene"` | Treći režim. Kao Flow klip scena bi tražila prompt, `gen_len` i kredite; preko still kadra, sliku koju niko ne vidi. |
+| `scene` | ime scene, `SLUG` | Ključ u `scenes.json.scenes` i deo imena fajla. |
+| `source_file` | `shots/scene-<scene>.mp4` | Fajl nosi ime scene, ne broj shota, pa ga prenumerisanje ne kvari. |
+| `image_prompt`, `animation_prompt`, `gen_len`, `motion_budget`, `ingredient_image` | `null` | Nema Flow-a ni modela. |
+| `still_motion` | odsutno ili `null` | Scenu ne pomera montaža; kamera je u samoj sceni. |
+| `use_in` | `0.0` | Klip scene počinje sa shotom. |
+| `use_len` | **3.0–30.0s** | Scena pokriva cele rečenice jednog beata i nikad se ne seče (`LIMITS.sceneUseLen`). |
+| `link_group` | `null` | Scena ima sopstveni beat, pa nema s kim da se pretapa. |
+
+Šest osa `tags` ostaje (R1–R3 ih čitaju kao i za svaki kadar). **`schema_version` ostaje 2**, iz istog
+razloga kao kod still kadra: polje je opciono, a zatečeni storyboard ostaje validan. `fx.json` na
+sceni je greška: scena sama crta svoj tekst.
+
+Klip ima tačno onoliko frejmova koliko shot (±1 frejm, `lint` F1 i montaža), i nije stariji od
+`scenes.json` ni od `timing.json` (montaža). Obe provere hvataju scenu koja je ostala od stare naracije.
 
 ### 3.4 `link_group`
 
@@ -582,13 +608,15 @@ Referencijalno:
 
 Režim rendera (3.3.2):
 
-15. `render_mode` je odsutno, `null`, `"clip"` ili `"still"`. Nepoznata vrednost je razlog da
+15. `render_mode` je odsutno, `null`, `"clip"`, `"still"` ili `"scene"`. Nepoznata vrednost je razlog da
     alat stane, ne nalaz — prikaz bi tiho svrstao shot u `clip`.
 16. Na still shotu: `still_motion` je jedna od pet vrednosti; `animation_prompt`,
     `motion_budget` i `ingredient_image` su `null`; `use_in` je `0.0`; `source_file` je
     `shots/shot<shot_id>.jpeg`; `2.5 <= use_len <= 9.0`.
 17. Na clip shotu: `still_motion` je odsutno ili `null`; ostalo kao u 13 i 9.
 18. Mešanje režima unutar epizode je dozvoljeno; beat sme da nosi i still i clip shotove.
+19. Scena (3.3.3) ima sopstveni beat sa tačno jednim shotom i nikad nije u `link_group`-u;
+    `3.0 <= use_len <= 30.0`, `use_in` je `0.0`, `source_file` je `shots/scene-<scene>.mp4`.
 
 ### 3.8 Primer
 

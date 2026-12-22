@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   GEN_COST, GEN_TIERS, LIMITS, RENDER_MODES, STILL_MOTIONS, STILL_MOTION_CAMERA,
-  animLimits, assertDisplayable, genCost, genLen, isStill, renderMode,
+  animLimits, assertDisplayable, genCost, genLen, isClip, isScene, isStill, renderMode, sceneSource,
   YT_LANGS, YT_LIMITS, YT_SNIPPET_WRITABLE, YT_CAPTION_NAMES, ytTagsLength, ytTextErrors,
   youtubeStateErrors, localizeMetaErrors,
   BOT_CATEGORIES, BOT_DONE_CAP, botVideosErrors, botInboxErrors, botOutboxErrors, botStateErrors,
@@ -59,13 +59,37 @@ test('renderMode: "still" se prepoznaje', () => {
   assert.equal(isStill({ render_mode: 'still' }), true);
 });
 
-test('rečnici: dva režima, pet pokreta, i svaki pokret ima parnjak u camera_motion', () => {
-  assert.deepEqual(RENDER_MODES, ['clip', 'still']);
+test('rečnici: tri režima, pet pokreta, i svaki pokret ima parnjak u camera_motion', () => {
+  assert.deepEqual(RENDER_MODES, ['clip', 'still', 'scene']);
   assert.deepEqual(STILL_MOTIONS, ['push', 'pull', 'pan-left', 'pan-right', 'hold']);
   for (const m of STILL_MOTIONS) {
     assert.equal(typeof STILL_MOTION_CAMERA[m], 'string', `${m} nema očekivan camera_motion`);
   }
   assert.equal(Object.keys(STILL_MOTION_CAMERA).length, STILL_MOTIONS.length);
+});
+
+test('isClip / isStill / isScene: za svaki režim je tačan tačno jedan', () => {
+  const cases = [[{}, 'clip'], [{ render_mode: null }, 'clip'], [{ render_mode: 'still' }, 'still'], [{ render_mode: 'scene' }, 'scene']];
+  for (const [shot, want] of cases) {
+    assert.deepEqual([isClip(shot), isStill(shot), isScene(shot)], ['clip', 'still', 'scene'].map((m) => m === want));
+  }
+});
+
+test('scena: 3–30 s, a izvor nosi ime scene, ne broj shota', () => {
+  assert.deepEqual(LIMITS.sceneUseLen, { min: 3.0, max: 30.0 });
+  assert.equal(sceneSource('date-2'), 'shots/scene-date-2.mp4');
+});
+
+test('assertDisplayable: scena traži ime u obliku sluga i nema still_motion', () => {
+  const sb = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'still-episode', 'storyboard.json'), 'utf8'));
+  const s = sb.beats[0].shots[2];
+  Object.assign(s, { render_mode: 'scene', scene: 'date-2', still_motion: null, image_prompt: null,
+    animation_prompt: null, gen_len: null, source_file: sceneSource('date-2') });
+  assert.doesNotThrow(() => assertDisplayable(sb));
+  s.scene = 'Date 2';
+  assert.throws(() => assertDisplayable(sb), /shot 03: scene "Date 2"/);
+  s.scene = 'date-2'; s.still_motion = 'push';
+  assert.throws(() => assertDisplayable(sb), /shot 03: still_motion "push" na sceni/);
 });
 
 test('granice trajanja: still je uži raspon od klipa, sa nižim podom', () => {

@@ -82,8 +82,13 @@ export const TAGS = {
  * **Odsutno polje znači `clip`.** Da je polje obavezno, svaki zatečeni `storyboard.json` bi u
  * trenutku uvođenja postao nevažeći i `schema_version` bi morao na 3 — a režim rendera i oblik
  * prompta su dve nezavisne ose. Shema opisuje oblik prompta; ovo opisuje šta se renderuje.
+ *
+ * `scene` (21. dec 2026, spec `docs/superpowers/specs/2026-12-20-scene-i-naracija.md` §2) je klip
+ * koji crta `tools/scene.mjs` iz `scenes.json`: tabla, Vox ili satelitska mapa, svaki pokret na
+ * izgovorenu reč. Treći režim, a ne „klip bez prompta": predstavljena kao Flow klip, scena bi
+ * tražila prompt, `gen_len` i kredite kojih nema; preko still kadra, sliku koju niko ne vidi.
  */
-export const RENDER_MODES = ['clip', 'still'];
+export const RENDER_MODES = ['clip', 'still', 'scene'];
 
 /** Pet pokreta koje montaža ume da izvede nad jednom slikom (assemble.mjs, `stillFilter`). */
 export const STILL_MOTIONS = ['push', 'pull', 'pan-left', 'pan-right', 'hold'];
@@ -108,6 +113,23 @@ export function renderMode(shot) {
 
 /** @param {{render_mode?: string|null}} shot */
 export const isStill = (shot) => renderMode(shot) === 'still';
+
+/** @param {{render_mode?: string|null}} shot */
+export const isScene = (shot) => renderMode(shot) === 'scene';
+
+/**
+ * Flow klip: odsutno, `null` i `'clip'`. Postoji uz `isStill` jer „sve što nije still" od
+ * uvođenja scene više nije klip, a provere prompta i kredita važe samo za klip.
+ * @param {{render_mode?: string|null}} shot
+ */
+export const isClip = (shot) => renderMode(shot) === 'clip';
+
+/**
+ * Izvor scene nosi ime scene, ne broj shota (spec §4.2): prenumerisanje shotova ga ne kvari,
+ * a ista scena se ne može tiho preimenovati u tuđ klip.
+ * @param {string} id ime scene (SLUG)
+ */
+export const sceneSource = (id) => `shots/scene-${id}.mp4`;
 
 /** Katalog vizuelnih uređaja (schemas.md §3.6). */
 export const DEVICES = ['animated-map', 'ledger-accumulation', 'process-cutaway', 'before-after',
@@ -177,6 +199,12 @@ export const LIMITS = {
    * rez kraći od toga ne može da padne na granicu rečenice u prosečnoj naraciji.
    */
   stillUseLen: { min: 2.5, max: 9.0 },
+  /**
+   * T2, scena (21. dec 2026, spec §3.1). Scena pokriva cele rečenice jednog beata i nikad se ne
+   * seče, pa je raspon širi od klipa: ispod 3 s se pokret ne stigne pročitati, preko 30 s scena
+   * liči na prezentaciju. Druga dužina znači drugo grupisanje rečenica, nikad ubrzavanje.
+   */
+  sceneUseLen: { min: 3.0, max: 30.0 },
   motionBelow: 9.0,                  // T3
   imageWords: { min: 90, max: 160 }, // P1, shema 1
   // P2. Plafon je podignut sa 100 na 110 kad je `MOTION BUDGET` linija dobila drugu
@@ -501,6 +529,15 @@ export function assertDisplayable(storyboard) {
         if (!STILL_MOTIONS.includes(s.still_motion)) {
           bad.push(`shot ${sid}: still_motion "${s.still_motion}" nije jedan od ` +
             STILL_MOTIONS.join(', '));
+        }
+      } else if (mode === 'scene') {
+        // Ime scene je i ime fajla (`sceneSource`) i ključ u `scenes.json`; razmak ili veliko
+        // slovo bi dali putanju koju montaža ne nađe na drugom računaru.
+        if (typeof s.scene !== 'string' || !SLUG.test(s.scene)) {
+          bad.push(`shot ${sid}: scene "${s.scene}" nije ime scene (mala slova, cifre, crtica)`);
+        }
+        if (s.still_motion !== null && s.still_motion !== undefined) {
+          bad.push(`shot ${sid}: still_motion "${s.still_motion}" na sceni — scenu ne pomera montaža`);
         }
       } else if (s.animation_prompt === null || s.animation_prompt === undefined) {
         // Na clip shotu animation prompt je sadržaj, ne opciono polje; `null` bi kroz
