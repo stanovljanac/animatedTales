@@ -22,7 +22,7 @@ import {
   AUDIO_RATE, CLIP_VOLUME, ENCODE, INTRO_VOLUME, RES, STILL_SUPERSAMPLE, STILL_ZOOM, TAIL, ambientArgs, applyFreeze,
   assertAssemblable, build, canWrite, clipVolume, freezeSplit, freezeTail,
   concatArgs, concatText, cutStoryboard, endcardArgs, endcardStart, introClip, mediaNames, muxArgs, parseArgs, planCuts, qcReport,
-  readOutroStart, recipe, shotArgs, stillArgs, stillFilter, timeProblems, validate, videoFilter, filterToScript,
+  readOutroStart, recipe, sceneStale, shotArgs, stillArgs, stillFilter, timeProblems, validate, videoFilter, filterToScript,
 } from '../tools/assemble.mjs';
 
 // ---------------------------------------------------------------- pomoćno
@@ -1240,4 +1240,52 @@ test('filterToScript: predugačak filter graf ide u fajl, a ostali argumenti ost
   assert.deepEqual(out, ['-y', '-i', 'a.mp4', '-filter_complex_script', file, '-map', '[amb]', 'out.wav']);
   assert.ok(!out.includes('-filter_complex'));
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+// ---------------------------------------------------------------- scena (schemas.md §3.3.3)
+
+const sceneShot = (n, tIn, len, id = 'proba') => shot(n, tIn, len, { render_mode: 'scene', scene: id,
+  source_file: `shots/scene-${id}.mp4`, motion_budget: null, image_prompt: null, animation_prompt: null, gen_len: null });
+const sceneSb = (len = 5) => { const sb = storyboardOf([len]); sb.beats[0].shots = [sceneShot(1, 0, len)]; return sb; };
+const sceneSrc = (available) => { const m = clipSource(available, 'shots/scene-proba.mp4');
+  m.get('shots/scene-proba.mp4').hasAudio = false; return m; };
+const MEDIA = { narration: 'narration.mp3', endcard: 'endcard.jpeg' };
+
+test('planCuts: scena je segment režima scene, sa imenom i punom dužinom; ostali segmenti nemaju ta polja', () => {
+  const seg = segOf(sceneSb(5));
+  assert.deepEqual([seg.mode, seg.scene, seg.scene_len], ['scene', 'proba', 5]);
+  assert.ok(!('scene' in segOf(storyboardOf([5]))));
+});
+
+test('validate: scena tačne dužine prolazi; razlika veća od frejma zaustavlja montažu uz komandu', async () => {
+  const dir = tmpEpisode({ 'narration.mp3': 'x', 'endcard.jpeg': 'x', 'shots/scene-proba.mp4': 'x' });
+  const plan = planCuts(sceneSb(5), { outroStart: null });
+  assert.deepEqual(await validate(plan, dir, MEDIA, { sources: sceneSrc(5) }), []);
+  assert.deepEqual(await validate(plan, dir, MEDIA, { sources: sceneSrc(5.04) }), []);
+  const p = await validate(plan, dir, MEDIA, { sources: sceneSrc(5.5) });
+  assert.match(p.join('\n'), /shot 01: scena proba traje 5\.5s, a shot 5s — pusti node tools\/scene\.mjs .+ --only proba/);
+  rm(dir);
+});
+
+test('validate: scena starija od scenes.json ili timing.json zaustavlja montažu', async () => {
+  const dir = tmpEpisode({ 'narration.mp3': 'x', 'endcard.jpeg': 'x', 'shots/scene-proba.mp4': 'x', 'scenes.json': '{}', 'timing.json': '{}' });
+  const at = (f, iso) => fs.utimesSync(path.join(dir, f), new Date(iso), new Date(iso));
+  at('shots/scene-proba.mp4', '2026-12-01T00:00:00Z'); at('timing.json', '2026-12-01T00:00:00Z'); at('scenes.json', '2026-12-02T00:00:00Z');
+  const plan = planCuts(sceneSb(5), { outroStart: null });
+  assert.match((await validate(plan, dir, MEDIA, { sources: sceneSrc(5) })).join('\n'), /scena proba je starija od scenes\.json/);
+  assert.equal(sceneStale(dir, 'shots/scene-proba.mp4'), 'scenes.json');
+  at('shots/scene-proba.mp4', '2026-12-03T00:00:00Z');
+  assert.deepEqual(await validate(plan, dir, MEDIA, { sources: sceneSrc(5) }), []);
+  rm(dir);
+});
+
+test('ambientArgs: scena je nema i bez mape izvora', () => {
+  const args = ambientArgs(planCuts(sceneSb(5), { outroStart: null }), { dir: 'ep', fps: 24, volume: CLIP_VOLUME, out: 'a.wav' });
+  assert.ok(!args.includes(path.join('ep', 'shots/scene-proba.mp4')));
+});
+
+test('applyFreeze: scena se ne zamrzava ni uz odobrenje', () => {
+  const plan = planCuts(sceneSb(5), { outroStart: null });
+  assert.deepEqual(applyFreeze(plan, sceneSrc(4), new Set(['01'])), []);
+  assert.equal(plan.segments[0].freeze, undefined);
 });

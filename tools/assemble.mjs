@@ -17,6 +17,11 @@
 // grane umesto dve (klip, slika, end card), a validacija i QC mere sliku rezolucijom umesto
 // trajanjem. Sve ostalo — plan rezova, dissolve, konkatenacija, mux — ne zna za razliku.
 //
+// Scena (schemas.md §3.3.3, 21. dec 2026) je treća grana validacije: nem klip koji je nacrtao
+// `tools/scene.mjs`, pa se seče kao klip, ali mora da traje tačno koliko shot (±1 frejm) i ne sme
+// da bude stariji od `scenes.json` ni `timing.json`. Obe provere hvataju scenu ostalu od stare
+// naracije; tada montaža staje uz komandu koja je pravi ponovo (spec scena §3.4), bez zamene.
+//
 // Dopune iz docs/plan/C10-assemble-dissolve-qc.md:
 //   6. `--dissolve N` — cross-dissolve od N frejmova između linked shotova **istog beata**.
 //      Između beatova ostaje hard cut: rez na granici beata prati rez u priči.
@@ -42,7 +47,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { EPS, STILL_MOTIONS, isStill, linkChains, plural, renderMode, round3 } from './contract.mjs';
+import { EPS, STILL_MOTIONS, isClip, isScene, isStill, linkChains, plural, renderMode, round3 } from './contract.mjs';
 import { probe, run } from './ffmpeg.mjs';
 import { assFilter, attachFx, fxHash, loadFx, writeFx } from './fx.mjs';
 
@@ -437,6 +442,8 @@ export function planCuts(storyboard, opts = {}) {
       len: round3(n / fps),
       frames: n,
       t_in: s.t_in,
+      // Samo na sceni: keš segmenata starih epizoda se računa iz istih polja i ostaje važeći.
+      ...(isScene(s) ? { scene: s.scene, scene_len: s.use_len } : {}),
     });
     survivors.push(s);
   }
@@ -617,7 +624,8 @@ export function applyFreeze(plan, sources, approved, split = new Set()) {
   const tol = 1 / plan.fps;
   const frozen = [];
   for (const u of renderUnits(plan)) {
-    if (u.kind === 'endcard' || u.mode === 'still' || u.intro) continue;
+    // Scena se ne zamrzava ni uz odobrenje: kratka scena je stara scena, pa se crta ponovo.
+    if (u.kind === 'endcard' || u.mode === 'still' || u.mode === 'scene' || u.intro) continue;
     if (!approved.has(u.id) && !split.has(u.id)) continue;
     const info = sources.get(u.source);
     if (!info?.exists || info.available === null) continue;
@@ -674,6 +682,19 @@ export async function validate(plan, dir, media, { probe: probeFn = probe, sourc
       continue;
     }
     const info = src.get(seg.source);
+    if (seg.mode === 'scene') {
+      const redo = `pusti node tools/scene.mjs ${dir.replace(/\\/g, '/')} --only ${seg.scene}`;
+      if (!info || !info.exists) { problems.push(`shot ${seg.id}: nema scene ${seg.source} — ${redo}`); continue; }
+      if (info.error) { problems.push(`shot ${seg.id}: ${seg.source} se ne može pročitati: ${info.error}`); continue; }
+      if (info.available === null) { problems.push(`shot ${seg.id}: ${seg.source} — ffmpeg ne prijavljuje trajanje`); continue; }
+      if (Math.abs(info.available - seg.scene_len) > tol + 1e-6) {
+        problems.push(`shot ${seg.id}: scena ${seg.scene} traje ${info.available}s, a shot ${seg.scene_len}s — ${redo}`);
+        continue;
+      }
+      const stale = sceneStale(dir, seg.source);
+      if (stale) problems.push(`shot ${seg.id}: scena ${seg.scene} je starija od ${stale} — ${redo}`);
+      continue;
+    }
     if (!info || !info.exists) {
       problems.push(`shot ${seg.id}: nema klipa ${seg.source}`);
       continue;
@@ -694,6 +715,25 @@ export async function validate(plan, dir, media, { probe: probeFn = probe, sourc
   }
 
   return problems;
+}
+
+/**
+ * Koji je ulaz scene noviji od njenog klipa (spec scena §3.4): `scenes.json`, pa `timing.json`.
+ * Isti obrazac kao `storyboard.md` naspram `storyboard.json` (AGENTS §5). Fajl koji ne postoji se
+ * preskače. Ne hvata promenjenu sliku, crtež ni kod vrste bez izmene `scenes.json`; to je faza 2.
+ * @param {string} dir folder epizode
+ * @param {string} source `shots/scene-<id>.mp4`
+ * @returns {string|null}
+ */
+export function sceneStale(dir, source) {
+  const clip = path.join(dir, source);
+  if (!fs.existsSync(clip)) return null;
+  const at = fs.statSync(clip).mtimeMs;
+  for (const name of ['scenes.json', 'timing.json']) {
+    const f = path.join(dir, name);
+    if (fs.existsSync(f) && fs.statSync(f).mtimeMs > at) return name;
+  }
+  return null;
 }
 
 /**
@@ -1029,10 +1069,12 @@ export function ambientArgs(plan, { dir, fps, volume, sources = null, intro = nu
     n += 1;
     const samples = samplesOf(seg.frames, fps);
     const vol = seg.intro && intro ? intro.volume : volume;
-    const isClip = seg.kind !== 'endcard' && seg.mode !== 'still';
+    // Zvuk ima samo Flow klip (i uvodni klip): scena je nema po dizajnu, pa ni bez mape izvora
+    // ne ulazi kao ulaz sa zvukom koji ne postoji.
+    const clip = seg.kind !== 'endcard' && (seg.intro || isClip({ render_mode: seg.mode }));
     // Bez mape izvora pretpostavlja se da klip ima zvuk; sa mapom se veruje probe-u.
     const info = sources ? sources.get(seg.source) : null;
-    const audible = isClip && vol > 0 && (!sources || info?.hasAudio === true);
+    const audible = clip && vol > 0 && (!sources || info?.hasAudio === true);
     if (!audible) {
       filters.push(`anullsrc=r=${AUDIO_RATE}:cl=stereo,atrim=end_sample=${samples}[${label}]`);
       return label;
