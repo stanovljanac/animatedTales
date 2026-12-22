@@ -26,6 +26,7 @@
 | Flow odbija klip | `reference/flow-filter.md`, `tools/flow-risk.mjs` |
 | Krediti / budžet | `reference/google-ai-plus.md` |
 | Statistika kanala / šta publika gleda | `analytics/report.md` (posle `yt-stats.mjs`), `TECH.md` §5.8 |
+| Scene u dokumentarcu (tabla, Vox, satelit) | spec `superpowers/specs/2026-12-20-scene-i-naracija.md`, `reference/schemas.md` §3.3.3 i §10, `TECH.md` §5.3b, skil `at-storyboard` |
 | Upload, prevodi, backup | `TECH.md` §5.10–5.12, `reference/schemas.md` §7 |
 | Bot za komentare | `TECH.md` §5.13, `bot/rules.md`, `bot/faq.md`, `reference/schemas.md` §8 |
 
@@ -40,6 +41,7 @@
 | 05 align | alat | pokrenuti, pročitati signale | ručno menjati `timing.json` |
 | 06 beat plan | agent + alat | grupisati rečenice, birati uređaje, `beatplan --write` | računati vremena; menjati `script.md` |
 | 07 promptovi + QA | agent + alat | pisati promptove, popravljati **pale** shotove | „usput doterati" shotove koji prolaze |
+| scene (dokumentarac, od 22. dec 2026) | agent + alat; plan kadrova sa udelom scena odobrava **vlasnik**, isečene figure generiše **vlasnik** ručno u Flow-u | pisati `scenes.json` i `scenes/cutouts.md`; `scene.mjs --check` pa render; izvaditi frejmove iz gotovog klipa i pogledati ih pre montaže | menjati tekst na ekranu mimo skripte i `claims.json` (svaki podatak na ekranu je u jednom od njih); nacrtano predstaviti kao fotografiju (potpis „redrawn", „drawing, not the actual cast"); generisati figure u Flow-u; puštati montažu na zastareloj sceni |
 | 07+ slike | alat (agent pokreće posle QA) | `flow-images.mjs` | birati najbolju sliku (to je vlasnik) |
 | klipovi | **vlasnik** u Flow-u | pripremiti čeklistu, `--board`, Plan B/C | generisati klipove, trošiti kredite |
 | 08 montaža | alat | `assemble.mjs`, čitati `qc-report.md`, imenovati shotove za regeneraciju | renderovati kad nešto fali |
@@ -161,6 +163,7 @@
 | **Upload i prevodi** | vlasnik izabrao naslov N i thumbnail → prevod: `localize.mjs episodes/<slug> --title N --prepare` → `text.json` → `--prepare` → tri subagenta (`task-<lang>.md`) → `--import` → `yt-publish.mjs … --title N --thumb <putanja> --dry-run` (pokaži plan i povratni prevod) → OK vlasnika → `yt-publish.mjs` (agent samo na izričit zahtev, §3 „Ne objavljuj ništa spolja") → `disk.mjs --backup <slug>`. Postojeći video: `--video <ID>` (dopuna titlova, lokalizacija, plejlista; naslov, opis i status se ne diraju). TECH §5.10–5.12 |
 | **Neprepoznat video** | bot sam prepoznaje nov video i Short (od 11. dec 2026); kad noćni log javi `neprepoznat video <ID> „<naslov>"`, upiši izuzetak u `bot/videos.json` (ID → slug epizode; video koji nije epizoda → `null`; schemas §8.1); `node --test tests/contract.test.mjs` |
 | **Short** | odmah posle thumbnailova: `shorts.md` + `shorts.json` u `short/`; `short.mjs --sheet`; renderuje se samo montaža (el-dorado i mansa-musa su ostali bez Shortova jer je publish stao na thumbnailovima, 27. nov 2026) |
+| **Scene (dokumentarac)** | `beats.json` sa `scene` (ceo beat, 3–30 s) → checkpoint sa udelom scena, vlasnik odobrava → `beatplan --write` → `scenes.json` (+ `scenes/cutouts.md`; figure vlasnik čuva u `scenes/media/`) → `scene.mjs --check` → `scene.mjs` → frejmovi iz gotovog klipa za pogled (ffmpeg `-ss`) → `lint` → `assemble --to NN` za uzorak vlasniku. Promena `scenes/media/`, crteža epizode ili koda vrste bez izmene `scenes.json`: `scene.mjs --only <id>` ručno (TECH §5.3b) |
 | **Compilation** | `compile.json` → `compile --dry-run` → `compile` → `assemble` (nula kredita) |
 | **Statistika kanala** | `yt-stats.mjs --comments` (jednom nedeljno, ručno) → `analytics/report.md` → nepovezane videe upiši u `analytics/map.json` → `--report` → kratak nalaz vlasniku (šta raste, šta stoji, šta traže komentari); snimak se komituje, izveštaj ne |
 | **Izmena ugovora** | `schemas.md` + `contract.mjs` + fixture + test u istoj izmeni; sve potrošače proveri |

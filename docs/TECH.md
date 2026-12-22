@@ -71,8 +71,8 @@ OS je Windows (putanje u JSON-u su ipak uvek `/`, relativne na folder epizode).
 
 ```
 CLAUDE.md     pokazivač: učitava docs/AGENTS.md u svaku Claude Code sesiju
-tools/        alati (.mjs, tabela u §4) + whisper_words.py + config.json
-tests/        po jedan <alat>.test.mjs + check-fixtures.mjs + fixtures/ (good, bad, linked, still, repetitive, factcheck-ok, factcheck-broken)
+tools/        alati (.mjs, tabela u §4) + whisper_words.py + config.json; scenes/ (stranica crtača scena, tri vrste, strokes.json)
+tests/        po jedan <alat>.test.mjs + check-fixtures.mjs + fixtures/ (good, bad, linked, still, repetitive, factcheck-ok, factcheck-broken, scene-episode)
 docs/
   reference/  UGOVORI: schemas.md (izvor istine), prompt-templates, style-string, camera-language,
               visual-devices, scoring-rubric, channel-bible, flow-filter, flow-images, flow-board,
@@ -114,6 +114,7 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `flow-images.mjs` | `storyboard.json` → Flow → `flow/index.html`, `flow/flow.json`; `--thumbnails`: `thumbnails.md` → `flow/thumbnails.html`, `flow/thumbnails.json` | `planShots`, hash prompta, `parseThumbnails` |
 | `map.mjs` | `map/maps.json` + geopodaci → `shots/shot<id>.jpeg` (3840×2160, Chrome headless) i `map/<id>.geo.json` za efekte (schemas §9.2) | `projector`, `buildGroups`, `renderMap` |
 | `fx.mjs` | `fx.json` + `timing.json` → efekti preko still kadra kao ASS slojevi; zove ga `assemble.mjs`, nema svoj CLI (§5.3a, schemas §9.1) | ceo osim `writeFx` |
+| `scene.mjs` | `scenes.json` + `timing.json` + `storyboard.json` (+ `scenes/media/`, `scenes/*.js`) → `shots/scene-<id>.mp4` (Chrome bez prozora + ffmpeg); `--check` bez Chrome-a (§5.3b, schemas §3.3.3 i §10) | `resolveScene`, `checkScenes`, `scenePayload`, `parseSpans`, `sceneEncodeArgs` |
 | `assemble.mjs` | storyboard + klipovi + narracija + end kartica (+ `fx.json`) → `final.mp4`, `qc-report.md`; `--to NN` → `sample.mp4` | `planCuts`, filteri, recepti |
 | `compile.mjs` | `compile.json` (rečenice i kadrovi delova) → montažni storyboard/timing/titlovi | planiranje prozora |
 | `publish.mjs` | `timing.json` → `subtitles.srt`; provera chaptera, naslova, `medium.md`, `community.md` | da |
@@ -142,6 +143,7 @@ node tools/shotlist.mjs   episodes/<slug> [--only 07,12] [--board]
 node tools/flow-risk.mjs  episodes/<slug> [--only 23,26]
 node tools/flow-images.mjs episodes/<slug> [--only 07,12] [--count 4] [--login] [--download] [--thumbnails]
 node tools/map.mjs        episodes/<slug> [--only 13,15]
+node tools/scene.mjs      episodes/<slug> --check | [--only proba,date-2]     # scene: --check bez Chrome-a, inače render
 node tools/assemble.mjs   episodes/<slug> [--dissolve 8] [--res 1080p] [--out f.mp4] [--force] [--to 16]
 node tools/compile.mjs    episodes/<slug> [--dry-run] [--no-audio] [--no-link]
 node tools/publish.mjs    episodes/<slug>
@@ -195,6 +197,9 @@ sa upozorenjima `intra-sentence-cut`, `blind-cut`, `forced-split`. Rep tišine s
    `clip_volume`, `intro_file`, `intro_volume`, `endcard_file`.
 8. **`qc-report.md`**: prekratki izvori, zamrznuti repovi, shotovi odsečeni outro-m, iskorišćenost (`REGEN_SHARE 0.5`),
    drift protiv `DRIFT_TOL 0.2`.
+9. **Scena** (`render_mode: "scene"`, §5.3b) je nem klip tačne dužine: bez zuma, bez freeze-a, bez zvuka klipa. Montaža staje kad
+   `shots/scene-<id>.mp4` fali, ima drugi broj frejmova (±1) ili je stariji od `scenes.json` / `timing.json`, uz komandu
+   `node tools/scene.mjs <dir> --only <id>`; zamene nema (pravilo 5).
 
 ### 5.3a Efekti i mape (`fx.mjs`, `map.mjs`, 13. dec 2026)
 
@@ -212,6 +217,37 @@ svaki frejm pokreta je izračunat u `fx.mjs`, pa nema nove zavisnosti i isti ula
 5. **Prava linija je prava.** Podrhtavanje i šetnja debljine su izbačeni 13. dec 2026, jer su u videu izgledali kao krzava linija.
    `underline` je deblja crta ispod najvažnijih natpisa, najviše 5 po epizodi.
 6. **`--to NN`** pravi uzorak: naracija i slike do tog shota, bez end kartice. Ne dira pečat `final.mp4` ni `qc-report.md`.
+
+### 5.3b Scene (`scene.mjs`, `tools/scenes/`, 22. dec 2026)
+
+Treći režim kadra pored klipa i stilla, za dokumentarce: tabla sa dokazima (`board`), Vox strana (`vox`) i satelitska mapa
+(`map`). Ceo beat je jedna scena od 3 do 30 s; svaki pokret kreće na izgovorenu reč. Spec:
+`docs/superpowers/specs/2026-12-20-scene-i-naracija.md`; ugovor: schemas §3.3.3 (shot) i §10 (`scenes.json`).
+
+1. **Tok podataka.** `beats.json` sa `scene` → `beatplan --write` (shot `render_mode: "scene"`, bez prompta) → agent piše
+   `scenes.json` → `resolveScene` pretvara svaki `cue`/`<x>_cue` u sekundu od početka shota (`cueTime` iz `fx.mjs`) → payload
+   (scena sa vremenima + samo mediji i crteži koje scena koristi, kao `file://` URL) → `tools/scenes/page.html` u Chrome-u →
+   `renderAt(t)` za svaki frejm → `Page.captureScreenshot` (JPEG 95) → ffmpeg `image2pipe` → `shots/scene-<id>.mp4`.
+2. **Vrste.** `board.js` (plutana tabla, kartice papir/malter/beleška, pečati, ugalj iz `strokes.json`, konac od čiode do čiode,
+   precrt i krug, kamera koja prilazi stavci), `vox.js` (crveno polje sa stranama reči, marker i precrt, isečene figure sa
+   zelenom pozadinom koja se skida pri učitavanju, pločice, krugovi, crteži epizode `episodes/<slug>/scenes/<ime>.js`), `map.js`
+   (ekvidistantna projekcija, let kamere sa širinom u logaritmu, slojevi od grubog ka finom, oznake, prave rute i strelice, pepeo,
+   citat reč po reč, okvir, potpis medija sa `on_screen`). Zajednički deo je `runtime.js` (`window.AT`: paleta, krive, tekst, linije,
+   zrno, vinjeta, potpisi, `keyed`, `hash`).
+3. **Provere.** `scene.mjs --check` (bez Chrome-a) staje kad shot traži scenu koje nema, scena nije 3–30 s, `cue` fali ili se
+   ponavlja (isto pravilo važi od sada i u `fx.json`), element nema ni `cue` ni `start` ili ima oba, pokret se ne završi 0,25 s pre
+   reza (`END_GAP`), medij nema fajl ili poreklo i licencu, crtež ne postoji, ugalj traži slovo kojeg nema u `strokes.json`. `lint`
+   preskače prompt, kredite i animaciju za scenu (M1, T2 3–30 s, F1 klip tačne dužine); montaža staje na zastareloj sceni (§5.3/9).
+   Ne meri se da li natpis pokriva glavu ili drugu karticu: to se gleda na frejmu izvađenom iz gotovog klipa.
+4. **Zašto platno i Chrome.** Scena je čista funkcija vremena: `renderAt(t)` briše platno i crta sve iz `t`, pa isti trenutak daje
+   isti frejm bez obzira na redosled (test meri `AT.hash()`). DOM animacije bi zavisile od toka vremena u pregledaču. Stranica
+   nosi dnevnik `AT.log` (šta je na ekranu i koliko je odmaklo), pa testovi mere vreme, ne izgled. Chrome se pali sa privremenim
+   profilom (`at-scene-*` u TEMP) i `--remote-debugging-port=0`, a port čita iz `DevToolsActivePort` u profilu: nema sudara sa
+   Flow profilom ni portom 9333, i sve se gasi u `finally`, i kad render pukne (AGENTS pravilo 30). Klip se piše u `.part.mp4` i
+   preimenuje tek na uspehu; izlaz je `yuv420p`, ograničen opseg bt709 (probe su izašle u punom opsegu, schemas §5.13).
+5. **Šta faza 1 svesno ne hvata** (spec §3.4): promenjenu sliku u `scenes/media/`, crtež epizode ili kod vrste bez izmene
+   `scenes.json`. Tada agent sam pušta `scene.mjs --only <id>`. Pun otisak zavisnosti, `continues` između scena, `flow-images
+   --cutouts` i zrno/izranjanje fotografije su faza 2.
 
 ### 5.4 Compilation (`compile.mjs`)
 

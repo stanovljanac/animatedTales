@@ -4,6 +4,7 @@
 > planira dok Pompeja ne izađe. Prva primena: Pompeja (`episodes/pompeii`, #51).
 > Probe izgleda: `episodes/pompeii/proba/` (`tabla.mp4`, `mapa.mp4`, `vox.mp4`).
 > Plan izrade: `docs/superpowers/plans/2026-12-21-scene-faza-1.md`.
+> **Faza 1 izrađena 22. dec 2026, grana `feat/scene-faza-1`** (čeka pregled i spajanje u `main`).
 
 ## 1. Namera
 

@@ -97,6 +97,11 @@ Zapiši mapu u `episodes/<slug>/beats.json`:
   imenica iz narracije.
 - `tags` je opcion i gazi samo navedene ose. `location` i `time_light` su po pravilu
   osobine beata, ne pojedinačnog shota, pa ih je najjeftinije postaviti ovde.
+- `scene` (dokumentarac, od 22. dec 2026) je ime scene (`mala-slova-crtice`) koju crta
+  `tools/scene.mjs`. **Scena = ceo beat**: beat sa `scene` postaje tačno jedan shot koji se ne
+  seče, a traje od 3 do 30 s. Druga dužina znači drugo grupisanje rečenica, nikad ubrzavanje
+  (`scene-length` u checkpointu). Ime se ne ponavlja u dva beata. Checkpoint ispisuje
+  `→ scena <ime>` i red `scene: <n> · <zbir>s · <udeo>% narracije` — udeo vidi i vlasnik.
 
 `narration_says` **ne pišeš** — izvodi se iz `timing.json`-a.
 
@@ -173,6 +178,11 @@ To je namerno vidljivo nedovršeno stanje — `lint.mjs` nad ovakvim skeletom pr
 na svakom shotu. Skelet ne sme da izgleda gotovo.
 
 Ponovni upis traži `--force`, jer gazi promptove.
+
+Shot iz beata sa `scene` izlazi kao `render_mode: "scene"`, `scene: <ime>`,
+`source_file: shots/scene-<ime>.mp4`, a `image_prompt`, `animation_prompt`, `gen_len` i
+`motion_budget` su `null`: **scena nema prompt**. Ono što se vidi piše se u
+`episodes/<slug>/scenes.json` (schemas.md §10), ne u storyboardu.
 
 ### 5. Promptovi
 
@@ -295,6 +305,29 @@ se ne bira — konstanta je u rendereru, da bi cela epizoda imala jedan izgled.
 
 `hold` je pun izbor, ne izostanak izbora: postoji da bi rez imao gde da stane. Niz od pet
 identičnih zumova je isto tako umoran kao slajdšou.
+
+### Scena — mašinski oblik
+
+Treći režim za dokumentarac: tabla sa dokazima (`board`), Vox strana (`vox`) i satelitska mapa
+(`map`), crtane iz `scenes.json` alatom `node tools/scene.mjs episodes/<slug>` (`--check` bez
+Chrome-a). Shot je opisan u `schemas.md` §3.3.3, a scena u §10; tok i provere su u `TECH.md`
+§5.3b. Spec: `docs/superpowers/specs/2026-12-20-scene-i-naracija.md`.
+
+- **Slika ne otkriva pre glasa.** Svaki element nosi `cue` — reči iz naracije tog shota, tačno
+  jednom (ponovljen `cue` je greška; rešenje je duži `cue`). Zaključak (precrt, marker, krug,
+  „A MAN") vezuje se za reč koja ga izgovara, ne za početak rečenice.
+- **Šta nema reč, ne ulazi u scenu.** Ono što je na ekranu od prvog frejma nosi `start: 0` umesto
+  `cue`; svaki element ima tačno jedno od njih.
+- Svaki podatak na ekranu je u skripti ili u `claims.json`; nacrtano se potpisuje kao nacrtano
+  („redrawn", „drawing, not the actual cast").
+- Poslednji pokret se završava bar 0,25 s pre reza; kamera kreće 0,3 s pre reči.
+- Posle rendera izvadi frejm iz gotovog klipa (ffmpeg `-ss`) i pogledaj ga: alat ne meri da li
+  natpis pokriva glavu ili drugu karticu.
+
+**Arhivska fotografija i papirna mapa nisu scena**: to je still kadar sa `fx.json` (`date`,
+`typed`, `label`; mapa iz `map.mjs` sa `pin`, `line`, `label`). Still traje najviše 9 s, pa se
+mesto duže od toga pri planu kadrova deli na **dva kadra sa dve različite slike**, jer isti zum
+koji krene ispočetka nad istom slikom izgleda kao trzaj.
 
 ## Early motion
 
