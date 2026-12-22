@@ -122,13 +122,25 @@ export function cueTime(shot, words, cue) {
   return cueTimes(shot, words, cue)[0];
 }
 
-/** Sekunda svake reči iz `cue`, istim redom. Citat ih pušta na ekran jednu po jednu. */
+/**
+ * Sekunda svake reči iz `cue`, istim redom. Citat ih pušta na ekran jednu po jednu.
+ *
+ * `cue` mora da postoji **tačno jednom** u naraciji shota (21. dec 2026, spec scena §3.2 pravilo 3).
+ * Prvo poklapanje od dva je tiha greška: efekat padne na reč koju autor nije mislio, a ništa ne
+ * pukne. Rešenje je duži `cue`. Na berlin-wall je svih 149 `cue`-ova bilo jedinstveno, pa pravilo
+ * ne lomi nijednu gotovu epizodu.
+ */
 export function cueTimes(shot, words, cue) {
   const inShot = words.filter((w) => w.start >= shot.t_in - 0.06 && w.start < shot.t_out - 0.02);
   const want = String(cue).split(/\s+/).map(normWord).filter(Boolean);
+  const hits = [];
   for (let i = 0; i + want.length <= inShot.length; i += 1) {
-    if (want.every((w, j) => normWord(inShot[i + j].word) === w)) return want.map((_, j) => Math.max(0, inShot[i + j].start - shot.t_in));
+    if (want.every((w, j) => normWord(inShot[i + j].word) === w)) hits.push(i);
   }
+  if (hits.length > 1) {
+    throw new Error(`shot ${shot.shot_id}: cue "${cue}" se javlja ${hits.length} puta u naraciji tog shota — produži cue da bude jedinstven`);
+  }
+  if (hits.length === 1) return want.map((_, j) => Math.max(0, inShot[hits[0] + j].start - shot.t_in));
   throw new Error(`shot ${shot.shot_id}: cue "${cue}" nije u naraciji tog shota ("${inShot.map((w) => w.word).join(' ')}")`);
 }
 

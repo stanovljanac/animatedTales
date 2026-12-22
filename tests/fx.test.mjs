@@ -36,6 +36,12 @@ test('cueTime: reč van shota i pogrešna reč su greška koja citira naraciju',
   assert.throws(() => cueTime(SHOT, WORDS, 'November 1989'), /nije u naraciji/);
 });
 
+test('cueTime: cue koji se u shotu javlja dvaput je greška, duži cue prolazi', () => {
+  const words = [{ word: 'the', start: 10.1 }, { word: 'date', start: 10.4 }, { word: 'the', start: 11 }, { word: 'date,', start: 11.3 }];
+  assert.throws(() => cueTime(SHOT, words, 'the date'), /shot 01: cue "the date" se javlja 2 puta/);
+  assert.equal(Number(cueTime(SHOT, words, 'date the').toFixed(3)), 0.4);
+});
+
 test('assTime: pola frejma ranije, nikad ispod nule', () => {
   assert.equal(assTime(0, 24), '0:00:00.00');
   assert.equal(assTime(24, 24), '0:00:00.98');
