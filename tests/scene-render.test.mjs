@@ -178,6 +178,25 @@ test('vox: strane se menjaju na reč, figura ulazi, pocrveni i pomeri se, crtež
   });
 });
 
+test('vox: krug je mastilom, ne crven, da se vidi preko pocrvenele figure i crvenog polja', { skip: noChrome || noBinary }, async () => {
+  // Vlasnik, 22. dec 2026 (frejm dna): crven krug preko pocrvenele figure se gubi. Proverava se piksel na sredini poteza.
+  const dir = tmpEpisode({});
+  await makeGreenFigure(dir);
+  const doc = { schema_version: 1, media: { fig: { file: 'scenes/media/fig.png', origin: 'flow', key: 'green' } }, scenes: { s1: { kind: 'vox',
+    figures: [{ id: 'adult', src: 'fig', at: [0.7, 0.9], h: 0.8, start: 0, tint_cue: 'two' }],
+    circles: [{ at: [0.7, 0.5], rx: 0.08, ry: 0.2, cue: 'three' }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, dir));
+    const rgb = await page.evaluate(`(() => {
+      window.renderAt(2.5);
+      const [x, y] = AT.handCirclePoints(0.7 * AT.W, 0.5 * AT.H, 0.08 * AT.W, 0.2 * AT.H)[20];
+      return Array.from(document.getElementById('c').getContext('2d').getImageData(Math.round(x), Math.round(y), 1, 1).data.slice(0, 3));
+    })()`);
+    // mastilo #2B2018 = (43, 32, 24); crvena #C8291F = (200, 41, 31); zrno pomera par jedinica
+    assert.ok(rgb.every((v) => v < 90), `piksel poteza ${rgb}`);
+  });
+});
+
 // ---------------------------------------------------------------- Task 11: satelitska mapa
 
 /** Jednobojna slika 400×300 (umesto satelitskog isečka). */

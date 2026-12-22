@@ -1,7 +1,7 @@
 // tools/scenes/vox.js — Vox scena (vrsta `vox`, schemas.md §10.2).
 //
 // Leva strana je crveno polje sa pocepanom ivicom i stranama velikih reči (`pages`); desna su figure
-// (`figures`, isečene slike iz `media`), pločice (`tags`), krugovi (`circles`) i crteži epizode
+// (`figures`, isečene slike iz `media`), pločice (`tags`), krugovi mastilom (`circles`) i crteži epizode
 // (`drawings`, `episodes/<slug>/scenes/<ime>.js`). Izgled iz probe `episodes/pompeii/proba/vox.html`.
 //
 // Redosled slojeva: papir → figure → crveno polje → redovi → crteži epizode → krugovi → pločice →
@@ -187,8 +187,9 @@
     const off = c.off_t === undefined ? 0 : AT.progress(t, c.off_t, c.off_dur);
     if (c.off_t !== undefined) AT.log(id, 'off', off);
     if (!(p > 0) || off >= 1) return;
-    // Gašenje uvlači krug unazad, kao marker koji se briše (proba `ring`).
-    AT.handCircle(g, c.at[0] * W, c.at[1] * H, c.rx * W, c.ry * H, AT.ease(p) * (1 - AT.ease(off)), { width: 11 });
+    // Gašenje uvlači krug unazad, kao marker koji se briše (proba `ring`). Krug je mastilom, ne crven: u Vox sceni su
+    // crveni polje, pocrvenele figure i crvene pločice, pa se crven krug preko njih gubi (vlasnik, 22. dec 2026, frejm dna).
+    AT.handCircle(g, c.at[0] * W, c.at[1] * H, c.rx * W, c.ry * H, AT.ease(p) * (1 - AT.ease(off)), { width: 11, color: COLORS.ink });
   }
 
   AT.kinds.vox = {
