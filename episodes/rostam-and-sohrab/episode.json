@@ -1,19 +1,129 @@
 {
   "slug": "rostam-and-sohrab",
   "title": "The Hero Who Killed His Own Son Without Knowing It",
-  "status": "draft",
+  "status": "in-progress",
   "voice": null,
   "narration_file": "narration.mp3",
   "final_file": null,
-  "endcard_file": null,
+  "endcard_file": "shots/shot63.jpeg",
   "intro_file": null,
   "intro_volume": 0.2,
   "protagonists": [
     "Rostam",
     "Sohrab"
   ],
-  "characters": [],
-  "locations": [],
-  "key_props": [],
+  "characters": [
+    {
+      "id": "rostam",
+      "name": "Rostam",
+      "scale_critical": true,
+      "locked_description": "Rostam, the champion of Iran, a huge man in his late forties, massive shoulders, a full black beard streaked with grey, thick black brows, deep-set dark eyes, a weathered bronze face, long black hair tied at the nape"
+    },
+    {
+      "id": "sohrab",
+      "name": "Sohrab",
+      "locked_description": "Sohrab, a beardless young warrior of about twenty, as tall and broad as a grown champion, a smooth strong face with dark eyes and thick black brows like his father, black hair in a short braid at the nape"
+    },
+    {
+      "id": "rakhsh",
+      "name": "Rakhsh",
+      "scale_critical": true,
+      "locked_description": "Rakhsh, Rostam's colossal war stallion, a rose-red coat dappled with pale spots, a thick black mane and tail, a deep chest and heavy legs, a red leather saddle with bronze fittings"
+    },
+    {
+      "id": "tahmineh",
+      "name": "Tahmineh",
+      "locked_description": "Tahmineh, a princess of Samangan, tall and graceful, a pale oval face with dark almond eyes and arched brows, a deep crimson silk robe to the ankles, a sheer gold-edged veil over black hair, gold earrings"
+    },
+    {
+      "id": "afrasiab",
+      "name": "Afrasiab",
+      "locked_description": "Afrasiab, the king of Turan, a lean hard-faced man in his fifties, a narrow grey-black beard, hooded eyes, a tall cap of black fur with a gold band, a long black felt coat trimmed with wolf fur and gold plaques"
+    },
+    {
+      "id": "kay-kavus",
+      "name": "Kay Kavus",
+      "locked_description": "Kay Kavus, the old king of Iran, thin and white-bearded, sharp suspicious eyes under heavy lids, a tall three-pointed gold crown, a long purple robe embroidered with gold, a broad gold collar over his shoulders"
+    },
+    {
+      "id": "hujir",
+      "name": "Hujir",
+      "locked_description": "Hujir, a Persian officer in his thirties, a short brown beard, close-cropped brown hair, a lean watchful face, a bronze scale coat over a green wool tunic, a wide leather belt, brown leather riding boots"
+    },
+    {
+      "id": "gordafarid",
+      "name": "Gordafarid",
+      "locked_description": "Gordafarid, a Persian woman warrior in her twenties, a strong proud face with dark fierce eyes, long dark-brown hair, a coat of bronze scale armor over a sky-blue tunic, a wide red leather belt, brown riding boots"
+    },
+    {
+      "id": "samangan-king",
+      "name": "king of Samangan",
+      "locked_description": "the king of Samangan, a stout kindly king in his sixties, a round face and a short grey beard, a round cap trimmed with fox fur and a gold band, a long saffron robe, a broad gold belt"
+    },
+    {
+      "id": "messenger",
+      "name": "messenger",
+      "locked_description": "a Persian royal messenger, a slim young man with a short black beard, a dusty white riding coat to the knee with a blue sash, a round red felt cap, a leather letter case on a strap across his chest"
+    },
+    {
+      "id": "nobles",
+      "name": "Persian nobles",
+      "locked_description": "Persian nobles of the court, bearded men of middle age in long embroidered wool coats of green, ochre and dark red, tall felt caps with gold bands, gold-hilted swords hanging from their belts"
+    },
+    {
+      "id": "turan-riders",
+      "name": "riders of Turan",
+      "locked_description": "riders of Turan, steppe horsemen in long quilted felt coats of brown and grey, tall felt caps trimmed with fox fur, curved bows in leather cases and coiled lassos, small shaggy bay horses with red saddle blankets"
+    },
+    {
+      "id": "persian-army",
+      "name": "Persian army",
+      "locked_description": "Persian soldiers of the epic age, foot soldiers and horsemen in bronze scale coats over green tunics, conical bronze helmets, tall spears and round wicker shields painted with a gold sun"
+    }
+  ],
+  "locations": [
+    {
+      "id": "samangan-palace",
+      "name": "Palace of Samangan",
+      "locked_description": "a palace of Samangan built of baked yellow brick, tall pointed arches, carved cedar doors, walls hung with red and blue woven carpets, brass oil lamps on chains, a courtyard with a square pool"
+    },
+    {
+      "id": "white-castle",
+      "name": "The White Castle",
+      "locked_description": "the White Castle, a fortress of whitewashed stone on a steep rock above a dry plain, square crenellated towers, one great iron-bound wooden gate at the top of a stone ramp"
+    },
+    {
+      "id": "kavus-court",
+      "name": "Court of Kay Kavus",
+      "locked_description": "the court of Kay Kavus, a high hall of carved grey stone, painted columns topped with paired bulls, a gold throne on a dais of seven steps, red and gold hangings, rows of hanging brass lamps"
+    },
+    {
+      "id": "persian-camp",
+      "name": "Persian camp",
+      "locked_description": "the Persian camp, rows of tall pale canvas tents with green and gold banners on poles, one large green tent at its heart, racks of spears, tethered horses and smoking cooking fires"
+    },
+    {
+      "id": "turan-camp",
+      "name": "Camp of Turan",
+      "locked_description": "the camp of Turan, round domed felt tents of grey and brown, horsetail standards on tall poles, low campfires, piles of saddles and tethered shaggy horses between the tents"
+    },
+    {
+      "id": "afrasiab-hall",
+      "name": "Hall of Afrasiab",
+      "locked_description": "the hall of Afrasiab, a dark timber hall with smoke-blackened beams, wolf and bear hides on the walls, a bronze brazier on three legs, a carved wooden throne with wolf-head arms"
+    },
+    {
+      "id": "rostam-house",
+      "name": "Rostam's house",
+      "locked_description": "Rostam's house, a broad mud-brick hall with a flat roof and a deep wooden porch, a walled garden of red and pink rose bushes, a long pool and dark cypress trees along the wall"
+    }
+  ],
+  "key_props": [
+    {
+      "id": "armband",
+      "name": "The armband",
+      "locked_description": "a broad gold armband set with three oval red carnelians in a row, edged with small white pearls, engraved with a running lion, closed by a clasp shaped like two lion heads"
+    }
+  ],
   "notes": "Samostalna epizoda, ideja #39 u docs/ideas.md (dodata 2026-11-16 na korisnikov zahtev: jedna basna/mit/izmisljena prica), prva iz Irana na kanalu (region Middle East / Persia, epoha Myth & Legend; Sahnama, Ferdowsi oko 1010). Faza 04 zavrsena: research.md i script.md; provera kroz skil at-script 2026-12-08 (claims.json, factcheck BLOCKING 0, pregled smisla, Warner pored Zimmern): ~1118 reci, oko 7 min pri 151-164 reci/min (plafon 8 min od 2026-11-21, duzinu bira tema); lockovi, timing i storyboard cekaju narraciju. Rezim shota (still, klip ili mesano) bira se tek iz slike, ne iz kredita. Izvori: Helen Zimmern, The Epic of Kings (1883, prepricavanje) i Warner, The Shahnama vol. II (1906, prevod u stihu); gde se razilaze, skripta prati Warnera za Hujira (prezivi; Rostam ga kasnije umalo zakolje bodezom, plemici ga spasu) i smrtni udarac (mac odmah posle prvog pada, bez lomljenja ledja), a Zimmern za Gordafaridino koplje, molitvu kod potoka i spaljenu kucu (research.md, Sources compared). FLOW RIZIK: kod Warnera Sohrab ima 'najvise dvaput sedam' godina; crtati ga kao golobradog mladog diva, nikad kao dete (AGENTS 15). Mit je isprican kao mit, u glasu predanja; skripta jednom na kraju kaze 'almost everyone hides something'. MITSKI REGISTAR: Rostam i Sohrab su junaci veci od ljudi: Rostam sa leopardovom kozom, Rakhsh kao ogroman konj, dvoboj na prostoru izmedju dva logora gde zemlja pukne pod njima; ali bez anahronog dizajna: epsko doba nema datum, pa se crta 'drevni Iran' u neutralnom, ranom stilu (duge tunike, pojasevi, kape, leopardova koza, buzdovan sa glavom bika, koplje, luk, stit), bez srednjovekovnih turbana i bez grcko-rimskog oklopa; Turan: stepska odeca, kape od krzna; Samangan: palata od opeke sa lukovima, svetiljke, ukrasni tepisi. Jeweled armband (bazuband) na nadlaktici je kljucni rekvizit i vraca se u kadar: poklon, na Sohrabovoj ruci, pod oklopom. Ne crtati krv; smrt je tisina i pad, ne anatomija. Rostam i Sohrab su slicni (otac i sin), ali Sohrab mlad i bez brade. Tahmineh: kraljevska odeća, veo. Kay Kavus: star, sedi, sumnjicav kralj na tronu. Hujir: stariji komandant. Zena u kadru (Tahmineh) bez golog tela. Protagonists za publish.md: naslov imenuje oba (Rostam, Sohrab) ili nijednog, nikad jednog + deo."
 }

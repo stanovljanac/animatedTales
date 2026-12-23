@@ -1,0 +1,282 @@
+[
+  {
+    "beat_id": "B01",
+    "sentences": ["S01", "S02"],
+    "device": null,
+    "viewer_sees": "Hook: two champions face each other on the open ground between two camps, the grey-bearded giant in a leopard-skin coat on a huge rose-red horse, and a beardless young giant; the young one leans forward with a question, the old one's face stays shut under his helmet",
+    "tags": { "location": "duel-ground", "time_light": "day-dust-haze" }
+  },
+  {
+    "beat_id": "B02",
+    "sentences": ["S03", "S04"],
+    "device": null,
+    "viewer_sees": "Rakhsh, a horse larger than any horse, grazing by a hunter's dying fire; Rostam asleep under a tree, his bull-headed mace beside him; riders of Turan loop ropes over Rakhsh and lead him away into the dark",
+    "tags": { "location": "turan-border-hunt", "time_light": "dusk-campfire" }
+  },
+  {
+    "beat_id": "B03",
+    "sentences": ["S05", "S06"],
+    "device": null,
+    "viewer_sees": "Rostam on foot, following a trail of huge hoofprints to the brick gate of Samangan at the edge of the frame; the king of Samangan comes out from the town ahead with torchbearers and opens his hands in welcome",
+    "tags": { "location": "samangan-gate", "time_light": "dusk-torchlit" }
+  },
+  {
+    "beat_id": "B04",
+    "sentences": ["S07", "S08", "S09"],
+    "device": null,
+    "viewer_sees": "A palace chamber at night: Rostam in bed, the cover up to his shoulders, only his head showing; Tahmineh, veiled and fully robed, stands at the door with a lamp and a maid behind her; then a wedding before the king, and Rakhsh led back into the palace courtyard",
+    "tags": { "location": "samangan-palace", "time_light": "night-lamplit" }
+  },
+  {
+    "beat_id": "B05",
+    "sentences": ["S10"],
+    "device": null,
+    "viewer_sees": "Rostam lays a jeweled armband into Tahmineh's open palms; the armband is large and bright in the lamplight, the key object of the story",
+    "tags": { "location": "samangan-palace", "time_light": "night-lamplit" }
+  },
+  {
+    "beat_id": "B06",
+    "sentences": ["S11"],
+    "device": null,
+    "viewer_sees": "Rostam rides Rakhsh out through the gate of Samangan at dawn and away down the road; behind him the palace wall, one small lit window",
+    "tags": { "location": "samangan-gate", "time_light": "dawn-pale" }
+  },
+  {
+    "beat_id": "B07",
+    "sentences": ["S12", "S13"],
+    "device": "timeline-seasons",
+    "viewer_sees": "TIMELINE — one locked framing of a palace doorway; height marks cut into the plaster climb from knee height past the lintel while the light runs from spring to snow; at the end a tall young man's shadow falls across the top mark (no child is shown)",
+    "tags": { "location": "samangan-palace", "time_light": "seasons-shifting" }
+  },
+  {
+    "beat_id": "B08",
+    "sentences": ["S14"],
+    "device": null,
+    "viewer_sees": "Tahmineh, veiled, speaks low and urgent to Sohrab, who is seen from behind, already as tall and broad as a grown man, the armband on his upper arm; her hand is raised for silence",
+    "tags": { "location": "samangan-palace", "time_light": "day-soft" }
+  },
+  {
+    "beat_id": "B09",
+    "sentences": ["S15", "S16"],
+    "device": "animated-map",
+    "viewer_sees": "ANIMATED MAP — painted parchment of Turan and Iran; an army line draws itself from Samangan westward across the border to a small throne icon at the heart of Iran",
+    "tags": { "location": "map-turan-iran", "time_light": "parchment-lamplit" }
+  },
+  {
+    "beat_id": "B10",
+    "sentences": ["S17", "S18"],
+    "device": null,
+    "viewer_sees": "Afrasiab, king of Turan, in his dark hall by a brazier, leans toward two armored warriors and gives them the secret order; one finger raised to his lips",
+    "tags": { "location": "afrasiab-hall", "time_light": "night-brazier" }
+  },
+  {
+    "beat_id": "B11",
+    "sentences": ["S19", "S20"],
+    "device": "macro-object",
+    "viewer_sees": "MACRO OBJECT — two carved horseman figures face each other on Afrasiab's table, one large and grey-bearded, one smaller and beardless; one hand pushes them together in the brazier light",
+    "tags": { "location": "afrasiab-hall", "time_light": "night-brazier" }
+  },
+  {
+    "beat_id": "B12",
+    "sentences": ["S21", "S22"],
+    "device": null,
+    "viewer_sees": "Sohrab's army spread out before the White Castle on its rock; Hujir rides out of the castle gate alone toward Sohrab and is thrown from his saddle into the dust",
+    "tags": { "location": "white-castle", "time_light": "midday-hard-sun" }
+  },
+  {
+    "beat_id": "B13",
+    "sentences": ["S23", "S24", "S25"],
+    "device": null,
+    "viewer_sees": "An armored rider shoots arrows and charges Sohrab with a lance, nearly unseating him; Sohrab rides the rider down and pulls off the helmet, and long dark hair falls loose: Gordafarid",
+    "tags": { "location": "white-castle", "time_light": "midday-hard-sun" }
+  },
+  {
+    "beat_id": "B14",
+    "sentences": ["S26", "S27", "S28"],
+    "device": null,
+    "viewer_sees": "Gordafarid, bound with Sohrab's cord, talks to him and nods toward the watching army; he follows her to the castle gate, she slips inside and the heavy door shuts in his face",
+    "tags": { "location": "white-castle", "time_light": "afternoon-gold" }
+  },
+  {
+    "beat_id": "B15",
+    "sentences": ["S29", "S30"],
+    "device": null,
+    "viewer_sees": "Kay Kavus on his throne seals a letter and hands it down to a messenger; the messenger reaches Rostam's rose garden and holds out the letter to Rostam, who has a rose in his hand",
+    "tags": { "location": "rostam-house", "time_light": "day-bright" }
+  },
+  {
+    "beat_id": "B16",
+    "sentences": ["S31", "S32", "S33"],
+    "device": null,
+    "viewer_sees": "Rostam reads the letter and questions the messenger; then he looks away eastward, toward Samangan, and shakes his head",
+    "tags": { "location": "rostam-house", "time_light": "day-bright" }
+  },
+  {
+    "beat_id": "B17",
+    "sentences": ["S34"],
+    "device": null,
+    "viewer_sees": "A long feast in Rostam's hall: wine poured, musicians, the messenger seated as an honored guest while the lamps burn down",
+    "tags": { "location": "rostam-house", "time_light": "night-feast-lamplit" }
+  },
+  {
+    "beat_id": "B18",
+    "sentences": ["S35", "S36", "S37", "S38"],
+    "device": null,
+    "viewer_sees": "The court of Kay Kavus: the old king on his feet, pointing, guards stepping forward; Rostam faces him unafraid, then turns his back and walks out; the nobles gather around him, and the king comes down the steps of his throne",
+    "tags": { "location": "kavus-court", "time_light": "day-interior-gold" }
+  },
+  {
+    "beat_id": "B19",
+    "sentences": ["S39", "S40"],
+    "device": null,
+    "viewer_sees": "Night in the Turan camp: Rostam in a Turanian disguise moves between the tents; a big warrior steps out of the firelight to challenge him, and Rostam's fist is already rising (the blow is not shown)",
+    "tags": { "location": "turan-camp", "time_light": "night-campfire" }
+  },
+  {
+    "beat_id": "B20",
+    "sentences": ["S41", "S42", "S43", "S44"],
+    "device": null,
+    "viewer_sees": "On a hill above the Persian camp at dawn, Sohrab points down at the tents and their banners, a large green tent among them; Hujir, his prisoner, shakes his head; Sohrab knocks him to the ground and rides down the slope",
+    "tags": { "location": "persian-camp-hill", "time_light": "dawn-cold" }
+  },
+  {
+    "beat_id": "B21",
+    "sentences": ["S45", "S46", "S47", "S48"],
+    "device": null,
+    "viewer_sees": "The two champions ride out and meet on the empty ground between the armies; Rostam looks at the young man with pity and speaks, one hand opening toward the earth",
+    "tags": { "location": "duel-ground", "time_light": "day-dust-haze" }
+  },
+  {
+    "beat_id": "B22",
+    "sentences": ["S49", "S50", "S51", "S52"],
+    "device": null,
+    "viewer_sees": "Close two-shot: Sohrab lifts his face and asks; Rostam answers with a closed, hard face",
+    "tags": { "location": "duel-ground", "time_light": "day-dust-haze" }
+  },
+  {
+    "beat_id": "B23",
+    "sentences": ["S53", "S54"],
+    "device": null,
+    "viewer_sees": "Wide: the ranks of the Persian army stand behind Rostam like a wall; the two champions crash together, and broken spears, notched swords and a bent mace lie in the dust around them",
+    "tags": { "location": "duel-ground", "time_light": "day-dust-haze" }
+  },
+  {
+    "beat_id": "B24",
+    "sentences": ["S55", "S56", "S57"],
+    "device": null,
+    "viewer_sees": "The second morning: Sohrab rides up smiling, his hand open, offering peace and wine; Rostam shakes his head and grips his mace",
+    "tags": { "location": "duel-ground", "time_light": "morning-clear" }
+  },
+  {
+    "beat_id": "B25",
+    "sentences": ["S58", "S59", "S60", "S61"],
+    "device": null,
+    "viewer_sees": "At sunset Sohrab has Rostam on his back in the dust and kneels over him with a drawn sword; Rostam speaks; Sohrab lowers the sword and lets him rise",
+    "tags": { "location": "duel-ground", "time_light": "dusk-red" }
+  },
+  {
+    "beat_id": "B26",
+    "sentences": ["S62", "S63"],
+    "device": null,
+    "viewer_sees": "Rostam kneels by a stream and prays; the rock under his feet cracks and sinks under his weight; he raises his hands and asks for part of the strength back",
+    "tags": { "location": "prayer-stream", "time_light": "dawn-cold" }
+  },
+  {
+    "beat_id": "B27",
+    "sentences": ["S64", "S65", "S66"],
+    "device": null,
+    "viewer_sees": "Rostam rises from the stream as Sohrab rides toward him across the plain; then the last fall: Rostam throws Sohrab to the ground and raises his sword (no blood, no wound shown)",
+    "tags": { "location": "duel-ground", "time_light": "late-day-dust" }
+  },
+  {
+    "beat_id": "B28",
+    "sentences": ["S67", "S68", "S69"],
+    "device": null,
+    "viewer_sees": "Sohrab lies on his back in the dust and speaks up to the old champion standing over him; then Rostam's face goes still as the words reach him, the first star in the sky behind his helmet",
+    "tags": { "location": "duel-ground", "time_light": "late-day-dust" }
+  },
+  {
+    "beat_id": "B29",
+    "sentences": ["S70"],
+    "device": "macro-object",
+    "viewer_sees": "MACRO OBJECT — Rostam's hand pulls the mail apart on the young man's upper arm, and the jeweled armband shines underneath, the same armband from Samangan",
+    "tags": { "location": "duel-ground", "time_light": "late-day-dust" }
+  },
+  {
+    "beat_id": "B30",
+    "sentences": ["S71", "S72"],
+    "device": null,
+    "viewer_sees": "Rostam holds the dying Sohrab across his knees while Sohrab speaks his last requests; then a herald rides toward the Turan camp",
+    "tags": { "location": "duel-ground", "time_light": "late-day-dust" }
+  },
+  {
+    "beat_id": "B31",
+    "sentences": ["S73", "S74"],
+    "device": null,
+    "viewer_sees": "In the Persian camp Rostam seizes Hujir by the collar with a dagger raised high; the nobles grab Rostam's arm and pull Hujir away",
+    "tags": { "location": "persian-camp", "time_light": "late-day-dust" }
+  },
+  {
+    "beat_id": "B32",
+    "sentences": ["S75"],
+    "device": null,
+    "viewer_sees": "Rostam raises the dagger high above his head, point to the sky; three nobles hold his wrist and arm (the blade never touches his body)",
+    "tags": { "location": "persian-camp", "time_light": "late-day-dust" }
+  },
+  {
+    "beat_id": "B33",
+    "sentences": ["S76", "S77"],
+    "device": null,
+    "viewer_sees": "Kay Kavus in his tent, a small jar of healing balm on a cushion beside him; a messenger kneels; the king turns his face away and does not touch the jar",
+    "tags": { "location": "kavus-tent", "time_light": "dusk-lamplit" }
+  },
+  {
+    "beat_id": "B34",
+    "sentences": ["S78", "S79"],
+    "device": null,
+    "viewer_sees": "Rostam's tent burns at nightfall, his saddle and leopard-skin armor thrown into the flames; Rostam kneels small before the fire",
+    "tags": { "location": "persian-camp", "time_light": "night-firelit" }
+  },
+  {
+    "beat_id": "B35",
+    "sentences": ["S80"],
+    "device": null,
+    "viewer_sees": "A tomb on a bare plain, built in the shape of a horse's hoof, in grey morning light",
+    "tags": { "location": "hoof-tomb", "time_light": "dawn-grey" }
+  },
+  {
+    "beat_id": "B36",
+    "sentences": ["S81"],
+    "device": null,
+    "viewer_sees": "In Samangan, Tahmineh in mourning holds a torch to her son's house; servants carry away chests of his gold",
+    "tags": { "location": "samangan-palace", "time_light": "night-firelit" }
+  },
+  {
+    "beat_id": "B37",
+    "sentences": ["S82", "S83"],
+    "device": null,
+    "viewer_sees": "A poet writes by lamplight in Tus, an illuminated page with a painted duel on the desk; then a nineteenth-century English study with gaslight and a printed book of verse open on the desk",
+    "tags": { "location": "tus-study", "time_light": "night-lamplit" }
+  },
+  {
+    "beat_id": "B38",
+    "sentences": ["S84", "S85"],
+    "device": "empty-aftermath",
+    "viewer_sees": "EMPTY AFTERMATH — the ground between the two camps at dusk, empty: two lines of hoofprints that meet in the middle, a broken lance, the earth split where they wrestled, the green tent far behind; NOT IN FRAME: people, bodies",
+    "tags": { "location": "duel-ground", "time_light": "dusk-violet" }
+  },
+  {
+    "beat_id": "B39",
+    "sentences": ["S86"],
+    "device": null,
+    "viewer_sees": "Rostam alone at dusk on the empty plain, the armband in his open palm",
+    "tags": { "location": "duel-ground", "time_light": "dusk-violet" }
+  },
+  {
+    "beat_id": "B40",
+    "sentences": ["S87", "S88"],
+    "device": null,
+    "viewer_sees": "End card: a poster of the whole story with the title, Rostam and Sohrab, the armband, and the SUBSCRIBE button at the center",
+    "tags": { "location": "end-card", "time_light": "warm-gold" }
+  }
+]
