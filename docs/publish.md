@@ -443,10 +443,11 @@ YouTube Studio accepts SRT, VTT, SBV and similar caption formats. It does NOT ac
 Do not write or edit subtitles by hand. If the text is wrong, the script or timing.json is wrong: fix it there and run the tool again.
 
 Upload: `node tools/yt-publish.mjs` uploads `subtitles.srt` as the English track, together with the Spanish, Portuguese and
-Hindi tracks that `node tools/localize.mjs episodes/<slug> --title N --import` writes to `localize/` after Claude agents
-translate them (`--prepare` makes the tasks; docs/TECH.md §5.11–5.12).
-Because the translations are made from this file and from the chosen title and description, any later change to
-`publish.md` or `subtitles.srt` makes them stale, and `yt-publish` refuses to upload until the translation is redone.
+Hindi tracks in `localize/`. The translations are part of the publish package: as soon as `publish.mjs` passes, translate the
+description, the subtitles and all title options with `node tools/localize.mjs episodes/<slug> --title all` (`--prepare`, Claude
+agents, `--import`; docs/TECH.md §5.11). When the owner picks title N, `--title N --pick` prepares it for `yt-publish`.
+Changing the description or `subtitles.srt` makes the translations stale. After any other change to `publish.md`, run `--pick`
+again: `yt-publish` refuses to upload until then.
 
 By hand, only when the tool is not used: YouTube Studio → the video → Subtitles → Add language (English) → Add → Upload file →
 With timing → `subtitles.srt`.

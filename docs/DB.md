@@ -82,6 +82,7 @@ Ključne veze:
 | `thumbnails.md` | MD | A | L | da | 5 koncepata |
 | `medium.md` | MD | A | `medium`, `publish` | da | front matter `tags:` + placeholderi |
 | `medium.json` | JSON | T (`medium`) | `medium`, `disk` | da | stanje objave |
+| `localize/pack.json` | JSON | T (`localize --title all`) | `localize --pick`, L | da | prevod opisa i svih naslova uz publish paket, pre izbora (`schemas.md` §7.2) |
 | `localize/meta.json`, `localize/subtitles.<lang>.srt` | JSON, SRT | T (`localize`) | `yt-publish`, L | da | prevod izabranog naslova, opisa i titlova na es/pt/hi (§4.12, `schemas.md` §7.2) |
 | `youtube.json` | JSON | T (`yt-publish`) | `yt-publish`, L | da | stanje upload-a i dopune (§4.12, `schemas.md` §7.1); `video_id` tu **ne** znači „javno" (to znači `medium.json`) |
 | `.cache/upload.json` | JSON | T (`yt-publish`) | `yt-publish` | ne | sesija resumable upload-a; briše se posle upisa `youtube.json` |
@@ -282,8 +283,8 @@ montaža zato uzima putanju iz `source_file`, a imena medija iz `episode.json`.
 | **Storyboard** | + popunjeni promptovi, `storyboard.md`, `qa-report.md` | BLOCKING = 0 |
 | **Mediji** | + `flow/`, `shots/` | svi klipovi/slike prisutni (nema montaže bez delova) |
 | **Montirano** | + `final.mp4`, `qc-report.md`, `.cache/` | `assemble.mjs` |
-| **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md`, `community.md`, `viewer-notes.md` | `publish.mjs` prolazi |
-| **Otpremljeno** | + `localize/`, `youtube.json` (video privatan ili zakazan) | `localize.mjs --prepare` → Claude agenti → `--import` → `yt-publish --dry-run` → OK vlasnika → `yt-publish` |
+| **Za objavu** | + `publish.md`, `subtitles.srt`, `thumbnails.md`, `medium.md`, `community.md`, `viewer-notes.md`, `localize/pack.json` + titlovi | `publish.mjs` prolazi; `localize.mjs --title all --import` |
+| **Otpremljeno** | + `localize/meta.json`, `youtube.json` (video privatan ili zakazan) | `localize.mjs --title N --pick` → `yt-publish --dry-run` → OK vlasnika → `yt-publish` |
 | **Javno** | + `medium.json`, `short/`, `posted:` u `community.md` | video u feedu → Medium; community post objavljuje vlasnik; `status: "done"`; `disk.published` |
 
 ## 7. Integritet i migracije

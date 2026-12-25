@@ -1,0 +1,68 @@
+{
+  "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "model": "claude-opus-5-6",
+  "prompt_version": 3,
+  "glossary": {
+    "Emu War": {
+      "es": "Guerra del Emú",
+      "pt": "Guerra dos Emus",
+      "hi": "एमु युद्ध"
+    },
+    "Meredith": {
+      "es": "Meredith",
+      "pt": "Meredith",
+      "hi": "मेरेडिथ"
+    }
+  },
+  "titles_en": {
+    "1": "The Emu War: Australia Sent Machine Guns Against Birds. Who Won?",
+    "2": "Second Title"
+  },
+  "langs": {
+    "es": {
+      "titles": {
+        "1": {
+          "title": "La Guerra del Emú: Australia envió ametralladoras contra aves. ¿Quién ganó?",
+          "back": "The Emu War: Australia sent machine guns against birds. Who won?"
+        },
+        "2": {
+          "title": "Segundo título",
+          "back": "Second title"
+        }
+      },
+      "description": "En 1932, Australia envió soldados con ametralladoras para derrotar a un ave.\n\nChapters:\n0:00 Ametralladoras contra un ave\n0:24 Y entonces llegaron los emús",
+      "back_description": "In 1932, Australia sent soldiers with machine guns to defeat a bird.",
+      "cues": 57
+    },
+    "pt": {
+      "titles": {
+        "1": {
+          "title": "A Guerra dos Emus: a Austrália mandou metralhadoras contra aves. Quem venceu?",
+          "back": "The Emu War: Australia sent machine guns against birds. Who won?"
+        },
+        "2": {
+          "title": "Segundo título",
+          "back": "Second title"
+        }
+      },
+      "description": "Em 1932, a Austrália enviou soldados com metralhadoras para derrotar uma ave.\n\nChapters:\n0:00 Metralhadoras contra uma ave\n0:24 E então vieram os emus",
+      "back_description": "In 1932, Australia sent soldiers with machine guns to defeat a bird.",
+      "cues": 57
+    },
+    "hi": {
+      "titles": {
+        "1": {
+          "title": "एमु युद्ध: ऑस्ट्रेलिया ने पक्षियों के खिलाफ मशीन गन भेजीं। कौन जीता?",
+          "back": "The Emu War: Australia sent machine guns against birds. Who won?"
+        },
+        "2": {
+          "title": "दूसरा शीर्षक",
+          "back": "Second title"
+        }
+      },
+      "description": "1932 में, ऑस्ट्रेलिया ने एक पक्षी को हराने के लिए मशीन गन के साथ सैनिक भेजे।\n\nChapters:\n0:00 एक पक्षी के खिलाफ मशीन गन\n0:24 और फिर आए एमु",
+      "back_description": "In 1932, Australia sent soldiers with machine guns to defeat a bird.",
+      "cues": 57
+    }
+  }
+}

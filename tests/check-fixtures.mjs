@@ -21,7 +21,7 @@ const FIX = path.join(HERE, 'fixtures');
 import {
   DEVICES, EPS, LIMITS, S2_BLOCKS, S2_BLOCKS_V2, S3_WORDS, SLUG, TAGS,
   claimsErrors, countWords, isFrameAligned, loadCameraLanguage, normalize, q, s1Violations,
-  youtubeStateErrors, localizeMetaErrors,
+  youtubeStateErrors, localizeMetaErrors, localizePackErrors,
   botVideosErrors, botInboxErrors, botOutboxErrors, botStateErrors,
 } from '../tools/contract.mjs';
 
@@ -217,6 +217,8 @@ const ytState = JSON.parse(fs.readFileSync(path.join(FIX, 'youtube.sample.json')
 for (const e of youtubeStateErrors(ytState)) errs.push('youtube.json: ' + e);
 const locMeta = JSON.parse(fs.readFileSync(path.join(FIX, 'localize-meta.sample.json'), 'utf8'));
 for (const e of localizeMetaErrors(locMeta)) errs.push('localize/meta.json: ' + e);
+const locPack = JSON.parse(fs.readFileSync(path.join(FIX, 'localize-pack.sample.json'), 'utf8'));
+for (const e of localizePackErrors(locPack)) errs.push('localize/pack.json: ' + e);
 
 // ---- bot/ — odgovori na komentare (schemas.md 8) ----
 // Iste funkcije koje zove tools/yt-reply.mjs na granici svakog koraka (--fetch, Claude, --post).

@@ -228,14 +228,16 @@ export function prepare(dir, { titleN = null } = {}) {
   const pubText = fs.readFileSync(pubFile, 'utf8').replace(/\r\n/g, '\n');
   const meta = readJson(path.join(dir, 'localize', 'meta.json'));
   const rel = relDir(dir);
-  if (!meta) throw new Error(`nema localize/meta.json — prevedi: node tools/localize.mjs ${rel} --title N --prepare (TECH §5.11)`);
+  // Prevod svih naslova već postoji (publish paket, 25. dec 2026) → dovoljan je izbor, ne nov prevod.
+  const redo = (n) => `node tools/localize.mjs ${rel} --title ${n} ${fs.existsSync(path.join(dir, 'localize', 'pack.json')) ? '--pick' : '--prepare'}`;
+  if (!meta) throw new Error(`nema localize/meta.json — prevedi: ${redo(titleN ?? 'N')} (TECH §5.11)`);
   const metaErrs = localizeMetaErrors(meta);
   if (metaErrs.length) throw new Error(`localize/meta.json ne prolazi ugovor: ${metaErrs.join('; ')}`);
   if (titleN !== null && meta.title_n !== titleN) {
-    throw new Error(`prevod je za naslov ${meta.title_n}, a upload traži naslov ${titleN} — prevedi ponovo: node tools/localize.mjs ${rel} --title ${titleN} --prepare`);
+    throw new Error(`prevod je za naslov ${meta.title_n}, a upload traži naslov ${titleN} — prevedi ponovo: ${redo(titleN)}`);
   }
   if (!isFresh(dir, meta, meta.title_n)) {
-    throw new Error(`prevod je zastareo (publish.md ili subtitles.srt su menjani posle prevoda) — prevedi ponovo: node tools/localize.mjs ${rel} --title ${meta.title_n} --prepare`);
+    throw new Error(`prevod je zastareo (publish.md ili subtitles.srt su menjani posle prevoda) — prevedi ponovo: ${redo(meta.title_n)}`);
   }
   const title = parseTitles(pubText).find((t) => t.n === meta.title_n)?.title;
   if (title !== meta.title_en) throw new Error(`naslov ${meta.title_n} u publish.md nije onaj iz localize/meta.json — prevedi ponovo (localize.mjs --prepare)`);

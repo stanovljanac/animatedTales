@@ -152,7 +152,8 @@ node tools/medium.mjs     episodes/<slug> --check | --post | --watch      ·  --
 node tools/disk.mjs       --report | --clean [slug] [--yes] | --backup [slug ...] [--dry-run]
 node tools/yt-stats.mjs   [--comments] [--no-analytics] | --report | --check-key | --login [--client f.json]
 node tools/idea-scan.mjs  --query "<upit>" [--query …] [--idea N]
-node tools/localize.mjs   episodes/<slug> --title N --prepare [--force] | --check [text|es|pt|hi] | --import
+node tools/localize.mjs   episodes/<slug> --title all|N --prepare [--force] | --check [text|es|pt|hi] | --import
+node tools/localize.mjs   episodes/<slug> --title N --pick
 node tools/yt-publish.mjs episodes/<slug> --title N --thumb <putanja> [--at <ISO>] [--dry-run] [--new-upload]
 node tools/yt-publish.mjs episodes/<slug> --video <ID> [--thumb <putanja>] [--dry-run] | --inspect <ID> | --login
 node tools/yt-reply.mjs   --fetch [--window-hours N] | --post [--dry-run]   [--state bot/state.json]
@@ -421,7 +422,19 @@ ponekad i neispravan JSON, a rečnik imena mu je odlutao od sopstvenog prevoda. 
 ne koristi. Na pretplati prevod ne košta novac, troši samo limit: procena je ~10–15 hiljada izlaznih tokena za epizodu
 od 5–8 minuta i ~25–35 hiljada za compilation od 16 minuta, plus hladan start svakog subagenta.
 
-**Tok** (agent ga vodi sam, bez posebnog zahteva, kad vlasnik izabere naslov N):
+**Tok uz publish paket** (od 25. dec 2026; agent ga vodi sam, bez posebnog zahteva). Opis i titlovi ne zavise od
+izbora naslova, pa se prevode odmah, zajedno sa svim naslovima iz TITLE OPTIONS. Koraci su isti kao niže, sa
+`--title all` umesto `--title N`; nacrti su u `.cache/localize-all/`, a `--import` piše `localize/pack.json` i titlove.
+Kad vlasnik izabere naslov, `--title N --pick` iz paketa pravi `localize/meta.json`, koji čita `yt-publish`; novog prevoda
+nema, i izbor sme da se promeni.
+
+- Paket zastareva samo kad se promeni opis ili `subtitles.srt`. Pin komentar, plejliste i redosled naslova ga ne diraju,
+  ali posle svake izmene `publish.md` treba ponoviti `--pick`, jer `meta.json` pamti otisak celog fajla.
+- Vlasnik izmenio tekst naslova (la-navidad: dodato „- La Navidad"): upiši ga u `publish.md`, pa `--title all --prepare`.
+  Nacrti ostaju, pada samo taj naslov: dopuni `titles_en` i prevode u `text.json`, a `back.titles.N` u tri
+  `cues.<lang>.json` neka upiše jedan subagent koji nije prevodio; zatim `--import` i `--pick`.
+
+**Tok za jedan naslov** (epizode bez paketa, kad je naslov već izabran):
 
 1. `node tools/localize.mjs episodes/<slug> --title N --prepare` → `episodes/<slug>/.cache/localize/task-text.md`.
 2. Glavni agent napravi **rečnik imena** i prevede naslov i opis na sva tri jezika → `text.json`
@@ -448,7 +461,7 @@ glavni zgoditak).
 **Šta zadaci nose:** samo izabrani naslov, opis (bez hashtagova) i tekst titlova. Prevodiocu ne trebaju skripta ni
 research, jer tekst titlova već nosi sve što se kaže.
 
-**Izlaz:** `localize/meta.json` (`source_hash`, `model`, `prompt_version` (2 = Claude agenti), `title_n`, `title_en`,
+**Izlaz:** `localize/pack.json` (svi naslovi, samo uz `--title all`; schemas §7.2) i `localize/meta.json` (`source_hash`, `model`, `prompt_version` (2 = Claude agenti), `title_n`, `title_en`,
 `glossary`, `langs`) + `localize/subtitles.<lang>.srt` (najviše 42 znaka u redu), komituju se. Nacrti i zadaci u
 `.cache/localize/` se ne komituju. `source_hash` je sha256 nad naslovom N, `publish.md` i `subtitles.srt` (CRLF → LF):
 kad se ijedno promeni, prevod je zastareo i `yt-publish` odbija upis. `--prepare` posle promene izvora briše stare

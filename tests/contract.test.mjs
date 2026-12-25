@@ -21,7 +21,7 @@ import {
   GEN_COST, GEN_TIERS, LIMITS, RENDER_MODES, STILL_MOTIONS, STILL_MOTION_CAMERA,
   animLimits, assertDisplayable, genCost, genLen, isClip, isScene, isStill, renderMode, sceneSource,
   YT_LANGS, YT_LIMITS, YT_SNIPPET_WRITABLE, YT_CAPTION_NAMES, ytTagsLength, ytTextErrors,
-  youtubeStateErrors, localizeMetaErrors,
+  youtubeStateErrors, localizeMetaErrors, localizePackErrors,
   BOT_CATEGORIES, BOT_DONE_CAP, botVideosErrors, botInboxErrors, botOutboxErrors, botStateErrors,
   titleKey,
 } from '../tools/contract.mjs';
@@ -309,6 +309,22 @@ test('localize/meta.json: fali jezik, pogrešan hash, rečnik bez jezika i predu
   assert.match(errs, /langs\.es:.*naslov/);
   assert.match(errs, /prompt_version/);
   assert.match(localizeMetaErrors(null).join('\n'), /koren/);
+});
+
+test('localize/pack.json: fixture prolazi; fali naslov, povratni prevod ili jezik pada', () => {
+  assert.deepEqual(localizePackErrors(fixture('localize-pack.sample.json')), []);
+  const d = fixture('localize-pack.sample.json');
+  delete d.langs.hi;
+  delete d.langs.es.titles['2'];
+  d.langs.pt.titles['1'].back = '';
+  d.content_hash = 'abc';
+  const errs = localizePackErrors(d).join('\n');
+  assert.match(errs, /langs\.hi/);
+  assert.match(errs, /langs\.es\.titles\.2: naslov je prazan/);
+  assert.match(errs, /langs\.pt\.titles\.1: nema povratnog/);
+  assert.match(errs, /content_hash/);
+  assert.match(localizePackErrors({ ...fixture('localize-pack.sample.json'), titles_en: {} }).join('\n'), /titles_en/);
+  assert.match(localizePackErrors(null).join('\n'), /koren/);
 });
 
 // ---- bot/ — odgovori na komentare (schemas.md §8, 9. dec 2026) ----

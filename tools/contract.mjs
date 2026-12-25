@@ -931,6 +931,52 @@ export function localizeSourceHash({ publishText, srt, titleN }) {
 }
 
 /**
+ * Otisak onoga što ne zavisi od izbora naslova (schemas.md §7.2): opis + titlovi. Naslovi i ostatak publish.md
+ * (pin komentar, plejliste) nisu unutra, da izmena jednog naslova ne obori prevod svega ostalog (25. dec 2026).
+ */
+export function localizeContentHash({ description, srt }) {
+  const lf = (s) => String(s).replace(/\r\n/g, '\n');
+  return crypto.createHash('sha256').update(`description\0${lf(description)}\0subtitles.srt\0${lf(srt)}`).digest('hex');
+}
+
+/** Prekršaji ugovora `episodes/<slug>/localize/pack.json` (schemas.md §7.2): svi naslovi pre izbora. */
+export function localizePackErrors(doc) {
+  if (!isObj(doc)) return ['localize/pack.json: koren nije objekat'];
+  const errs = [];
+  if (!SHA256_RE.test(String(doc.content_hash))) errs.push('content_hash je sha256 (hex)');
+  if (!isStr(doc.model)) errs.push('model je obavezan');
+  if (!isPosInt(doc.prompt_version)) errs.push(`prompt_version "${doc.prompt_version}" nije ceo broj ≥ 1`);
+  if (!isObj(doc.glossary)) errs.push('glossary je objekat (prazan je {})');
+  else {
+    for (const [name, tr] of Object.entries(doc.glossary)) {
+      for (const l of YT_LANGS) if (!isObj(tr) || !isStr(tr[l])) errs.push(`glossary["${name}"].${l}: nema prevoda`);
+    }
+  }
+  const nums = isObj(doc.titles_en) ? Object.keys(doc.titles_en) : [];
+  if (!nums.length) errs.push('titles_en je objekat { broj naslova: engleski naslov }');
+  for (const n of nums) {
+    if (!isPosInt(Number(n))) errs.push(`titles_en: "${n}" nije broj naslova (1…)`);
+    for (const e of ytTextErrors({ title: doc.titles_en[n] })) errs.push(`titles_en.${n}: ${e}`);
+  }
+  if (!isObj(doc.langs)) return [...errs, 'langs je objekat sa jezicima'];
+  for (const l of Object.keys(doc.langs)) if (!YT_LANGS.includes(l)) errs.push(`langs.${l}: jezik van ${YT_LANGS.join('|')}`);
+  for (const l of YT_LANGS) {
+    const x = doc.langs[l];
+    if (!isObj(x)) { errs.push(`langs.${l}: nema prevoda`); continue; }
+    for (const n of nums) {
+      const t = x.titles?.[n];
+      for (const e of ytTextErrors({ title: t?.title })) errs.push(`langs.${l}.titles.${n}: ${e}`);
+      if (!isStr(t?.back)) errs.push(`langs.${l}.titles.${n}: nema povratnog prevoda (back)`);
+    }
+    if (!isStr(x.description)) errs.push(`langs.${l}: description je tekst`);
+    else for (const e of ytTextErrors({ title: 'x', description: x.description })) errs.push(`langs.${l}: ${e}`);
+    if (!isStr(x.back_description)) errs.push(`langs.${l}: back_description je tekst`);
+    if (!Number.isInteger(x.cues) || x.cues < 0) errs.push(`langs.${l}: cues je broj titlova`);
+  }
+  return errs;
+}
+
+/**
  * Tuđ tekst za ispis u terminalu (naslovi iz pretrage, živi naslov sa YouTube-a): bez
  * kontrolnih znakova (ANSI, novi red), bez backtickova, jedan red, najviše `max` znakova. Ispis čita i
  * agent, pa tuđ tekst ne sme da izgleda kao nov red ili markdown (7. dec 2026). Fajlovi čuvaju doslovan tekst.

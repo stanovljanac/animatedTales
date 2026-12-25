@@ -18,6 +18,7 @@ import {
   PROMPT_VERSION, WORK_DIR, parseSrt, buildSrt, numberValues, missingNumbers, chapterTimes, glossaryErrors,
   textErrors, cueErrors, textTask, cuesTask, textDraftErrors, cueDraftErrors, prepareLocalize, checkLocalize,
   importLocalize, loadSource, isFresh, parseArgs,
+  PACK_WORK_DIR, preparePack, checkPack, importPack, pickTitle, isPackFresh,
 } from '../tools/localize.mjs';
 import { buildDescription, descriptionBytesFor, localizeMetaErrors, localizeSourceHash, YT_LANGS, YT_LIMITS } from '../tools/contract.mjs';
 
@@ -350,4 +351,108 @@ test('parseArgs: epizoda, --title N i tačno jedan od --prepare/--check/--import
   assert.match(parseArgs(['episodes/emu-war', '--title', '1', '--prepare', '--import']).error, /tačno jedno/);
   assert.match(parseArgs(['episodes/emu-war', '--title', '1', '--import', '--force']).error, /--force/);
   assert.match(parseArgs(['--check-key']).error, /nepoznat/, 'Gemini ključ više ne postoji');
+});
+
+// ------------------------------------------------------------------ svi naslovi uz publish paket (25. dec 2026)
+
+const T2 = { es: 'Segundo título', pt: 'Segundo título', hi: 'दूसरा शीर्षक' };
+const packWork = (dir) => path.join(dir, PACK_WORK_DIR);
+const putPack = (dir, name, obj) => fs.writeFileSync(path.join(packWork(dir), name), JSON.stringify(obj));
+const packText = (over = {}) => ({
+  model: 'claude-opus-5-6',
+  glossary: G,
+  titles_en: { 1: 'The Emu War of 1932', 2: 'Second Title' },
+  ...Object.fromEntries(YT_LANGS.map((l) => [l, { titles: { 1: TR[l].title, 2: T2[l] }, description: TR[l].description }])),
+  ...over,
+});
+const packCues = (l) => ({
+  cues: cueDraft(l).cues,
+  back: { titles: { 1: { of: TR[l].title, back: `back 1 ${l}` }, 2: { of: T2[l], back: `back 2 ${l}` } }, description: 'back d' },
+});
+function packed() {
+  const dir = episode();
+  preparePack(dir);
+  putPack(dir, 'text.json', packText());
+  for (const l of YT_LANGS) putPack(dir, `cues.${l}.json`, packCues(l));
+  importPack(dir);
+  return dir;
+}
+
+test('paket: zadaci nose sve naslove; posle uvoza je svež, a meta.json nastaje tek izborom', () => {
+  const dir = episode();
+  assert.equal(preparePack(dir, { dirRel: 'episodes/x' }).status, 'text');
+  const task = fs.readFileSync(path.join(packWork(dir), 'task-text.md'), 'utf8');
+  assert.match(task, /The Emu War of 1932[\s\S]*Second Title/);
+  assert.match(task, /localize-all\/text\.json/);
+  assert.match(task, /--title all --check text/);
+  assert.doesNotMatch(task, /#AnimatedTales|SECRET/);
+  putPack(dir, 'text.json', packText());
+  assert.equal(preparePack(dir, { dirRel: 'episodes/x' }).status, 'cues');
+  const hi = fs.readFileSync(path.join(packWork(dir), 'task-hi.md'), 'utf8');
+  assert.match(hi, /दूसरा शीर्षक/);
+  assert.doesNotMatch(hi, /Second Title|The Emu War of 1932/, 'povratni prevod ne vidi engleski original');
+  assert.throws(() => importPack(dir), /ništa nije upisano/);
+  assert.ok(!fs.existsSync(path.join(dir, 'localize')));
+  for (const l of YT_LANGS) putPack(dir, `cues.${l}.json`, packCues(l));
+  assert.equal(isPackFresh(dir, importPack(dir)), true);
+  assert.ok(!fs.existsSync(path.join(dir, 'localize', 'meta.json')));
+  assert.equal(preparePack(dir).status, 'fresh');
+});
+
+test('pick: izabrani naslov daje meta.json po ugovoru, svež za yt-publish; drugi izbor bez novog prevoda', () => {
+  const dir = packed();
+  for (const n of [2, 1]) {
+    const meta = pickTitle(dir, n);
+    assert.deepEqual(localizeMetaErrors(meta), []);
+    assert.equal(isFresh(dir, meta, n), true);
+    assert.equal(meta.langs.es.title, n === 2 ? T2.es : TR.es.title);
+    assert.equal(meta.langs.es.back.title, `back ${n} es`);
+  }
+});
+
+test('pick: izmena pin komentara i redosleda naslova ne traži nov prevod; opis ili titlovi traže', () => {
+  const dir = packed();
+  const pub = path.join(dir, 'publish.md');
+  fs.writeFileSync(pub, `${PUBLISH.replace('1. The Emu War of 1932 — a\n2. Second Title — b', '1. Second Title — b\n2. The Emu War of 1932 — a')}\nPINNED COMMENT:\nNew\n`);
+  assert.equal(pickTitle(dir, 2).langs.pt.title, TR.pt.title);
+  fs.writeFileSync(pub, PUBLISH.replace('six days', 'six long days'));
+  assert.throws(() => pickTitle(dir, 1), /menjani posle prevoda/);
+  fs.writeFileSync(pub, PUBLISH);
+  fs.appendFileSync(path.join(dir, 'subtitles.srt'), '\n4\n00:00:12,000 --> 00:00:13,000\nMore.\n');
+  assert.throws(() => pickTitle(dir, 1), /menjani posle prevoda/);
+  assert.throws(() => pickTitle(episode(), 1), /pack\.json/);
+});
+
+// la-navidad: vlasnik je u Studiju dodao „- La Navidad" na naslov 1. Ostalo mora da ostane prevedeno.
+test('izmenjen naslov: pick staje, nacrti ostaju, pada samo taj naslov i njegov povratni prevod', () => {
+  const dir = packed();
+  fs.writeFileSync(path.join(dir, 'publish.md'), PUBLISH.replace('2. Second Title', '2. Second Title - Extra'));
+  assert.throws(() => pickTitle(dir, 2), /nije preveden/);
+  assert.equal(pickTitle(dir, 1).title_n, 1);
+  const r = preparePack(dir);
+  assert.equal(r.cleared, false);
+  assert.equal(r.textErrors.length, 1);
+  assert.match(r.textErrors[0], /titles_en\.2/);
+  const es = { titles: { 1: TR.es.title, 2: 'Segundo título - Extra' }, description: TR.es.description };
+  putPack(dir, 'text.json', packText({ titles_en: { 1: 'The Emu War of 1932', 2: 'Second Title - Extra' }, es }));
+  const { parts } = checkPack(dir);
+  assert.deepEqual(parts.text, []);
+  assert.match(parts.es.join('\n'), /^back\.titles\.2: povratni prevod je za drugi tekst/);
+});
+
+test('paket: greške nose broj naslova, a greška opisa se ne ponavlja po naslovu', () => {
+  const dir = episode();
+  preparePack(dir);
+  putPack(dir, 'text.json', packText({ es: { titles: { 1: 'La Guerra del Emú', 2: 'x'.repeat(101) }, description: 'Guerra del Emú.\n\nChapters:\n0:00 A\n0:24 B' } }));
+  const errs = checkPack(dir).parts.text;
+  assert.ok(errs.includes('es: naslov 1: fali broj 1932'), errs.join('\n'));
+  assert.match(errs.join('\n'), /es: naslov 2 ima 101/);
+  assert.equal(errs.filter((e) => /es: opis: fali broj 1932/.test(e)).length, 1);
+});
+
+test('parseArgs: --title all i --pick', () => {
+  assert.equal(parseArgs(['e', '--title', 'all', '--prepare']).titleN, 'all');
+  assert.equal(parseArgs(['e', '--title', '3', '--pick']).mode, 'pick');
+  assert.match(parseArgs(['e', '--title', 'all', '--pick']).error, /broj izabranog/);
+  assert.match(parseArgs(['e', '--title', '3', '--pick', '--force']).error, /--force/);
 });
