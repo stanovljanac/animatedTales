@@ -1,0 +1,118 @@
+{
+  "source_hash": "1d2417e5b71ec341981606a2f37d1ee4c6d1008ba163a8d1de4a0339d66e7c1d",
+  "title_n": 1,
+  "title_en": "Columbus Wrecked His Ship on Christmas and Built a Fort From It. Then It Vanished - La Navidad",
+  "model": "claude-opus-5-6",
+  "prompt_version": 2,
+  "glossary": {
+    "Columbus": {
+      "es": "Colón",
+      "pt": "Colombo",
+      "hi": "कोलंबस"
+    },
+    "La Navidad": {
+      "es": "La Navidad",
+      "pt": "La Navidad",
+      "hi": "ला नाविदाद"
+    },
+    "Santa María": {
+      "es": "Santa María",
+      "pt": "Santa Maria",
+      "hi": "सांता मारिया"
+    },
+    "Niña": {
+      "es": "Niña",
+      "pt": "Niña",
+      "hi": "नीन्या"
+    },
+    "Pinta": {
+      "es": "Pinta",
+      "pt": "Pinta",
+      "hi": "पिंटा"
+    },
+    "Hispaniola": {
+      "es": "La Española",
+      "pt": "Hispaniola",
+      "hi": "हिस्पानियोला"
+    },
+    "Guacanagarí": {
+      "es": "Guacanagarí",
+      "pt": "Guacanagarí",
+      "hi": "गुआकानागारी"
+    },
+    "Taíno": {
+      "es": "taíno",
+      "pt": "taíno",
+      "hi": "ताइनो"
+    },
+    "Caribs": {
+      "es": "caribes",
+      "pt": "caraíbas",
+      "hi": "कैरिब"
+    },
+    "Caribbean": {
+      "es": "Caribe",
+      "pt": "Caribe",
+      "hi": "कैरिबियन"
+    },
+    "Juan de la Cosa": {
+      "es": "Juan de la Cosa",
+      "pt": "Juan de la Cosa",
+      "hi": "हुआन दे ला कोसा"
+    },
+    "Cibao": {
+      "es": "Cibao",
+      "pt": "Cibao",
+      "hi": "सिबाओ"
+    },
+    "Castile": {
+      "es": "Castilla",
+      "pt": "Castela",
+      "hi": "कास्तील"
+    },
+    "Caonabó": {
+      "es": "Caonabó",
+      "pt": "Caonabó",
+      "hi": "काओनाबो"
+    },
+    "En Bas Saline": {
+      "es": "En Bas Saline",
+      "pt": "En Bas Saline",
+      "hi": "आँ बा सालीन"
+    },
+    "Florida Museum": {
+      "es": "Museo de Florida",
+      "pt": "Museu da Flórida",
+      "hi": "फ़्लोरिडा म्यूज़ियम"
+    }
+  },
+  "langs": {
+    "es": {
+      "title": "Colón naufragó en Navidad e hizo un fuerte con su barco. Luego el fuerte desapareció - La Navidad",
+      "description": "El primer asentamiento español en América se construyó con los restos de un naufragio. En menos de un año, no quedaba vivo nadie de los que vivían en él.\n\nEn la Nochebuena de 1492, con el mar en calma total frente a La Española, la nave capitana de Colón, la Santa María, encalló suavemente en un banco de arena. Con la ayuda del jefe taíno Guacanagarí se salvó la carga, y con las maderas del barco Colón mandó construir un fuerte. Lo llamó La Navidad y dejó allí a 39 hombres.\n\nCuando volvió 11 meses después, mandó disparar cañones y esperó una respuesta. Hasta hoy, no se ha demostrado dónde estaba el fuerte.\n\nSuscríbete a Animated Tales para ver más historias animadas de la historia, la mitología, las leyendas y el mundo antiguo.\n\nChapters:\n0:00 Construido con los restos de un naufragio\n0:16 Dos barcos y una invitación\n0:53 Nochebuena, calma total\n1:22 Se pierde la Santa María\n1:41 Canoas al rescate\n2:32 Un golpe de buena fortuna\n3:09 Un cañonazo de despedida\n3:42 Los hombres que se quedaron\n4:10 El regreso a La Navidad\n4:32 Lo que contó el jefe\n5:31 ¿Dónde estaba el fuerte?",
+      "cues": 102,
+      "back": {
+        "title": "Columbus was shipwrecked at Christmas and made a fort with his ship. Then the fort disappeared - La Navidad",
+        "description": "The first Spanish settlement in the Americas was built with the remains of a shipwreck. In less than a year, no one was left alive of those who lived in it.\n\nOn Christmas Eve of 1492, with the sea in total calm off Hispaniola, Columbus's flagship, the Santa María, ran gently aground on a sandbank. With the help of the Taíno chief Guacanagarí the cargo was saved, and with the ship's timbers Columbus ordered a fort to be built. He called it La Navidad and left 39 men there.\n\nWhen he returned 11 months later, he ordered cannons to be fired and waited for a reply. To this day, it has not been proven where the fort was.\n\nSubscribe to Animated Tales to see more animated stories from history, mythology, legends and the ancient world.\n\nChapters:\n0:00 Built with a shipwreck\n0:16 Two ships and an invitation\n0:53 Christmas Eve, total calm\n1:22 The Santa María is lost\n1:41 Canoes to the rescue\n2:32 A stroke of good fortune\n3:09 A farewell cannon shot\n3:42 The men who stayed\n4:10 The return to La Navidad\n4:32 What the chief told\n5:31 Where was the fort?"
+      }
+    },
+    "pt": {
+      "title": "Colombo naufragou no Natal e fez um forte com o navio. Depois o forte desapareceu - La Navidad",
+      "description": "O primeiro assentamento espanhol nas Américas foi construído com os restos de um naufrágio. Em menos de um ano, ninguém que morava nele estava vivo.\n\nNa véspera de Natal de 1492, com o mar em calmaria total perto de Hispaniola, a nau capitânia de Colombo, a Santa Maria, encalhou suavemente em um banco de areia. Com a ajuda do chefe taíno Guacanagarí, a carga foi salva, e com as madeiras do navio Colombo mandou construir um forte. Deu a ele o nome de La Navidad e deixou ali 39 homens.\n\nQuando voltou, 11 meses depois, mandou disparar canhões e esperou uma resposta. Até hoje, não se provou onde ficava o forte.\n\nInscreva-se no Animated Tales para ver mais histórias animadas da história, da mitologia, das lendas e do mundo antigo.\n\nChapters:\n0:00 Construído com os restos de um naufrágio\n0:16 Dois navios e um convite\n0:53 Véspera de Natal, calmaria total\n1:22 A Santa Maria está perdida\n1:41 Canoas ao resgate\n2:32 Um golpe de boa sorte\n3:09 Um tiro de canhão na despedida\n3:42 Os homens que ficaram\n4:10 A volta a La Navidad\n4:32 O que o chefe contou\n5:31 Onde ficava o forte?",
+      "cues": 102,
+      "back": {
+        "title": "Columbus was shipwrecked at Christmas and made a fort with the ship. Then the fort disappeared - La Navidad",
+        "description": "The first Spanish settlement in the Americas was built with the remains of a shipwreck. In less than a year, nobody who lived in it was alive.\n\nOn Christmas Eve of 1492, with the sea in total calm near Hispaniola, Columbus's flagship, the Santa Maria, gently ran aground on a sandbank. With the help of the Taíno chief Guacanagarí, the cargo was saved, and with the ship's timbers Columbus ordered a fort built. He gave it the name La Navidad and left 39 men there.\n\nWhen he returned, 11 months later, he ordered cannons fired and waited for an answer. To this day, it has not been proven where the fort was.\n\nSubscribe to Animated Tales to see more animated stories from history, mythology, legends and the ancient world.\n\nChapters:\n0:00 Built with a shipwreck\n0:16 Two ships and an invitation\n0:53 Christmas Eve, total calm\n1:22 The Santa Maria is lost\n1:41 Canoes to the rescue\n2:32 A stroke of good luck\n3:09 A cannon shot at the farewell\n3:42 The men who stayed\n4:10 The return to La Navidad\n4:32 What the chief told\n5:31 Where was the fort?"
+      }
+    },
+    "hi": {
+      "title": "क्रिसमस पर कोलंबस का जहाज़ टूटा, उसी से किला बना। फिर किला गायब हो गया - ला नाविदाद",
+      "description": "अमेरिका में पहली स्पेनी बस्ती एक टूटे हुए जहाज़ से बनाई गई थी। एक साल के भीतर, उसमें रहने वाला कोई भी ज़िंदा नहीं बचा था।\n\n1492 में क्रिसमस से पहले की रात, हिस्पानियोला के पास समुद्र एकदम शांत था, और कोलंबस का मुख्य जहाज़ सांता मारिया धीरे से रेत के उथले तल पर चढ़कर फँस गया। ताइनो मुखिया गुआकानागारी की मदद से जहाज़ का सामान बचा लिया गया, और उसकी लकड़ियों से कोलंबस ने एक किला बनाने का आदेश दिया। उसने इसका नाम ला नाविदाद रखा और वहाँ 39 आदमी छोड़ दिए।\n\nजब वह 11 महीने बाद लौटा, तो उसने तोपें चलवाईं और जवाब का इंतज़ार किया। आज तक यह साबित नहीं हुआ है कि किला किस जगह था।\n\nइतिहास, पौराणिक कथाओं, दंतकथाओं और प्राचीन दुनिया की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nChapters:\n0:00 टूटे जहाज़ से बना किला\n0:16 दो जहाज़ और एक न्योता\n0:53 क्रिसमस से पहले की रात, शांत समुद्र\n1:22 सांता मारिया का अंत\n1:41 मदद के लिए आईं डोंगियाँ\n2:32 अच्छी किस्मत की बात\n3:09 विदाई पर तोप का गोला\n3:42 पीछे छूटे आदमी\n4:10 ला नाविदाद में वापसी\n4:32 मुखिया ने क्या बताया\n5:31 किला कहाँ था?",
+      "cues": 102,
+      "back": {
+        "title": "On Christmas Columbus's ship broke, from that very ship a fort was built. Then the fort disappeared - La Navidad",
+        "description": "In the Americas continents, the first Spanish settlement was made from a broken ship. Within a year, no one living in it was left alive.\n\nIn 1492, on the night before Christmas, the sea near Hispaniola was completely calm, and Columbus's main ship, the Santa María, gently rode up onto a mound of sand and got stuck. With the help of the Taíno chief Guacanagarí the ship's goods were saved, and from its timbers Columbus ordered a fort to be built. He named it La Navidad and left 39 men there.\n\nWhen he returned 11 months later, he had cannons fired and waited for an answer. To this day it has not been proven at what place the fort was.\n\nFor more animated stories of history, mythological tales, legends and the ancient world, subscribe to Animated Tales.\n\nChapters:\n0:00 The fort made from a broken ship\n0:16 Two ships and an invitation\n0:53 The night before Christmas, a calm sea\n1:22 The Santa María is lost (literally: went out of hand)\n1:41 The canoes that came to help\n2:32 A matter of good luck\n3:09 A cannonball at the farewell\n3:42 The men left behind\n4:10 Return to La Navidad\n4:32 What the chief told\n5:31 Where was the fort?"
+      }
+    }
+  }
+}

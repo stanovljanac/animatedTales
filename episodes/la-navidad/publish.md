@@ -5,7 +5,7 @@ Video: `final.mp4` (6:28, 6:30 sa repom end kartice) · titlovi: `subtitles.srt`
 Glavni su **Columbus** i **naselje** (La Navidad / Spanish Settlement / Spanish Town / Fort), pa svaki naslov imenuje oba. Guacanagarí je važan lik, ali nije u naslovima.
 
 TITLE OPTIONS:
-1. Columbus Wrecked His Ship on Christmas and Built a Fort From It. Then It Vanished — the whole arc
+1. Columbus Wrecked His Ship on Christmas and Built a Fort From It. Then It Vanished - La Navidad — the whole arc
 2. The First Spanish Settlement in the Americas Was Built From Columbus's Shipwreck — the premise
 3. What Happened to the 39 Men Columbus Left in His Fort in the Caribbean? — the question
 4. Columbus Called the Wreck Good Fortune. Within a Year His Fort Was Ashes — the irony
