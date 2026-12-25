@@ -1,5 +1,5 @@
 ---
-tags: History, Exploration, Columbus, Caribbean, Storytelling
+tags: History, Archaeology, Columbus, Caribbean, Storytelling
 ---
 # Columbus, La Navidad and the Timbers Nobody Can Find
 
