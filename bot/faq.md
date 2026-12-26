@@ -7,7 +7,8 @@ lines word for word. Which full episodes the channel has is not listed here: the
 on every run from the channel's public videos (bot/run/episodes.md). Everything in this file is public: the repository is public and the bot posts
 in public. Never add private details (the creator's name, finances, subscriptions, other accounts,
 unpublished plans), and never promise anything on the creator's behalf.
-Written 2026-12-09 from the channel's own documents; edited by hand.
+Written 2026-12-09 from the channel's own documents; edited by hand. Last check against the channel: 2026-12-26
+(length, still pictures, Greek Gods saga, playlists).
 -->
 
 ## About the channel
@@ -22,7 +23,7 @@ Animated Tales is made by a single creator working with AI tools. There is no st
 The first video, "How Humans Learned to Cross Entire Oceans Without a Compass", went up on 10 August 2026.
 
 ### How long are the videos?
-Full episodes usually run about three to five minutes, and a single episode runs at most eight minutes. A compilation that joins several parts of a series runs longer. A shorter strong story is better than a long padded one.
+Most full episodes run about three to seven minutes, and a regular episode runs at most eight minutes. History documentaries told in still pictures run longer, about ten to fifteen minutes, and so does a compilation that joins several parts of a series. A shorter strong story is better than a long padded one.
 
 ### What are the Shorts?
 Every Short is cut from a full episode of the channel. The full story is always in the long video the Short comes from.
@@ -40,6 +41,9 @@ The tools behind the channel are Google Flow, ElevenLabs, Claude, ChatGPT, ffmpe
 
 ### What is each tool used for?
 Google Flow creates the illustrations and turns them into short animated clips. ElevenLabs creates the narration voice. Claude helps with research, writing the script, checking the facts and writing the picture prompts, and translates titles, descriptions and subtitles into Spanish, Portuguese and Hindi.
+
+### Are all the videos animated?
+No. Many episodes mix short animated clips with still pictures, and the longer history documentaries are told in still pictures, with a slow camera zoom, maps and text on the screen. The maps are drawn by the creator's own scripts.
 
 ### What do you use for editing the video and the sound?
 The editing is done with ffmpeg, driven by the creator's own scripts: it cuts each clip to its sentence, adds the slow camera zoom and the transitions, and mixes the narration with the quieter sound of the clips. Whisper listens to the narration and marks when every word is spoken, so the pictures and the subtitles change at the right moment.
@@ -97,13 +101,13 @@ Please point it out in the comments, and add the source if you have one.
 ## Series and playlists
 
 ### Is there a Greek Gods series?
-Yes. The Greek Gods series has four parts so far. Part 1: Zeus, Poseidon and Hades draw lots for the universe. Part 2: Hera, Demeter and Hestia. Part 3: Athena, Apollo and Artemis. Part 4: Hephaestus, Aphrodite and Ares.
+Yes. The Greek Gods series has four parts so far. Part 1: Zeus, Poseidon and Hades draw lots for the universe. Part 2: Hera, Demeter and Hestia. Part 3: Athena, Apollo and Artemis. Part 4: Hephaestus, Aphrodite and Ares. All four parts are also joined into one longer video about the twelve gods, The Complete Saga of the 12 Greek Gods.
 
 ### In what order should I watch the Greek Gods series?
-Start with Part 1, where Zeus, Poseidon and Hades divide the sky, the sea and the underworld, and then watch Parts 2, 3 and 4 in order.
+Start with Part 1, where Zeus, Poseidon and Hades divide the sky, the sea and the underworld, and then watch Parts 2, 3 and 4 in order. The Complete Saga of the 12 Greek Gods tells the same four parts in one video.
 
 ### What playlists does the channel have?
-The channel's playlists are Greek Mythology, Norse Mythology, Greek History, Rome History, Egypt Stories, China History, Ancient Mysteries & Discoveries, History Battles, Ancient Americas, Underworld, Ancient Mesopotamia, and Kings, Crowns & Conspiracies.
+The channel's playlists are Greek Mythology, Norse Mythology, Greek History, Rome History, Egypt Stories, Egypt History, China History, Ancient Mysteries & Discoveries, History Battles, Australia History, Ancient Americas, Underworld, Ancient Mesopotamia, Kings, Crowns & Conspiracies, Historical Events, and Documentaries.
 
 ## Requests
 
