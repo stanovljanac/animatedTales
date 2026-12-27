@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "media": {
+    "sat-wide": {
+      "file": "scenes/media/sat-wide.jpg",
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&bbox=0.30,34.82,28.30,46.72&width=3840&height=2160",
+      "license": "CC BY 4.0",
+      "credit": "Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 & 2017)",
+      "on_screen": true
+    },
+    "sat-mid": {
+      "file": "scenes/media/sat-mid.jpg",
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&bbox=11.90,39.75,16.70,41.79&width=3840&height=2160",
+      "license": "CC BY 4.0",
+      "credit": "Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 & 2017)"
+    },
+    "sat-bay": {
+      "file": "scenes/media/sat-bay.jpg",
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&bbox=13.90,40.60,14.70,40.94&width=3840&height=2160",
+      "license": "CC BY 4.0",
+      "credit": "Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 & 2017)"
+    },
+    "casts-photo": {
+      "file": "scenes/media/casts-photo.jpg",
+      "url": "https://www.metmuseum.org/art/collection/search/299472",
+      "license": "Public domain (The Met Open Access)",
+      "credit": "Giorgio Sommer, Plaster Casts of Bodies, Pompeii, c. 1875. The Metropolitan Museum of Art"
+    },
+    "adult-child": { "file": "scenes/media/adult-child.png", "origin": "flow", "key": "green" },
+    "sister": { "file": "scenes/media/sister.png", "origin": "flow", "key": "green" },
+    "townsman": { "file": "scenes/media/townsman.png", "origin": "flow", "key": "green" },
+    "lying": { "file": "scenes/media/lying.png", "origin": "flow", "key": "green" }
+  },
+  "scenes": {
+    "bay": {
+      "kind": "map",
+      "layers": [
+        { "src": "sat-wide", "bounds": [0.30, 34.82, 28.30, 46.72], "flat_sea": true },
+        { "src": "sat-mid", "bounds": [11.90, 39.75, 16.70, 41.79], "flat_sea": true },
+        { "src": "sat-bay", "bounds": [13.90, 40.60, 14.70, 40.94], "flat_sea": true }
+      ],
+      "camera": [
+        { "start": 0, "center": [12.9, 41.2], "width": 14.5 },
+        { "cue": "with the town", "center": [14.40, 40.775], "width": 0.42, "dur": 3.0 }
+      ],
+      "callouts": [
+        { "text": "11,500 – 20,000", "sub": "PEOPLE, BY THE ESTIMATES", "at": [0.05, 0.10], "cue": "11,500" }
+      ],
+      "labels": [
+        { "text": "POMPEII", "at": [14.487, 40.750], "offset": [70, -60], "cue": "people lived" }
+      ]
+    },
+    "voyage-1": {
+      "kind": "map",
+      "layers": [
+        { "src": "sat-mid", "bounds": [11.90, 39.75, 16.70, 41.79], "flat_sea": true },
+        { "src": "sat-bay", "bounds": [13.90, 40.60, 14.70, 40.94], "flat_sea": true }
+      ],
+      "camera": [
+        { "start": 0, "center": [14.29, 40.768], "width": 0.45 }
+      ],
+      "ash": [
+        { "vent": [14.426, 40.8214], "toward": [14.58, 40.70], "start": 0, "dur": 6.0 }
+      ],
+      "labels": [
+        { "text": "MISENUM", "at": [14.086, 40.787], "offset": [60, -70], "start": 0 },
+        { "text": "VESUVIUS", "at": [14.426, 40.8214], "offset": [-70, -60], "start": 0 }
+      ],
+      "routes": [
+        { "points": [[14.086, 40.787], [14.335, 40.785]], "cue": "launched the galleys", "to_cue": "place everyone", "ship": true }
+      ],
+      "arrows": [
+        { "from": [14.365, 40.802], "to": [14.255, 40.838], "cue": "everyone else" },
+        { "from": [14.405, 40.772], "to": [14.315, 40.738], "cue": "everyone else" }
+      ],
+      "captions": [
+        { "text": "Route approximate", "cue": "launched the galleys" }
+      ]
+    },
+    "voyage-2": {
+      "kind": "map",
+      "layers": [
+        { "src": "sat-mid", "bounds": [11.90, 39.75, 16.70, 41.79], "flat_sea": true },
+        { "src": "sat-bay", "bounds": [13.90, 40.60, 14.70, 40.94], "flat_sea": true }
+      ],
+      "camera": [
+        { "start": 0, "center": [14.29, 40.768], "width": 0.45 },
+        { "cue": "town farther down", "center": [14.38, 40.758], "width": 0.40, "dur": 1.6 }
+      ],
+      "ash": [
+        { "vent": [14.426, 40.8214], "toward": [14.58, 40.70], "start": 0 }
+      ],
+      "labels": [
+        { "text": "MISENUM", "at": [14.086, 40.787], "offset": [60, -70], "start": 0 },
+        { "text": "VESUVIUS", "at": [14.426, 40.8214], "offset": [-70, -60], "start": 0 },
+        { "text": "STABIAE", "at": [14.487, 40.701], "offset": [-70, 60], "cue": "Stabiae" }
+      ],
+      "routes": [
+        { "points": [[14.086, 40.787], [14.335, 40.785]], "start": 0 },
+        { "points": [[14.335, 40.785], [14.468, 40.706]], "cue": "turned for", "ship": true }
+      ],
+      "quotes": [
+        { "text": "“Fortune favours the bold.”", "at": [0.05, 0.13] }
+      ],
+      "callouts": [
+        { "text": "POMPONIANUS", "sub": "HIS FRIEND AT STABIAE", "at": [0.05, 0.74], "cue": "friend Pomponianus" }
+      ],
+      "captions": [
+        { "text": "Route approximate", "start": 0 }
+      ]
+    },
+    "date-1": {
+      "kind": "board",
+      "items": [
+        { "id": "letter", "type": "card", "paper": "paper", "at": [0.25, 0.22], "rotate": -2.4, "cue": "the date",
+          "title": "THE LETTER", "text": "“On the {date|24th of August}, about the seventh hour…”",
+          "caption": "Pliny the Younger, Letters 6.16" },
+        { "id": "copy2", "type": "card", "paper": "paper", "w": 0.22, "at": [0.17, 0.62], "rotate": 2.0, "cue": "many copies",
+          "title": "A COPY", "text": "“On the {date2|24th of August}…”" },
+        { "id": "copy3", "type": "card", "paper": "paper", "w": 0.22, "at": [0.40, 0.79], "rotate": -1.4, "cue": "Pliny's letter",
+          "title": "A COPY", "text": "“On the {q|… ?}”", "text_cue": "not all copies" }
+      ],
+      "marks": [
+        { "type": "circle", "on": "copy3.q", "cue": "all copies agree" }
+      ],
+      "camera": [
+        { "start": 0, "to": [0.285, 0.486], "zoom": 1.1 },
+        { "cue": "August 24th", "to": "letter" },
+        { "cue": "many copies", "to": [0.285, 0.486], "zoom": 1.1 }
+      ]
+    },
+    "date-2": {
+      "kind": "board",
+      "items": [
+        { "id": "letter", "type": "card", "paper": "paper", "at": [0.25, 0.22], "rotate": -2.4, "start": 0,
+          "title": "THE LETTER", "text": "“On the {date|24th of August}, about the seventh hour…”",
+          "caption": "Pliny the Younger, Letters 6.16" },
+        { "id": "copy2", "type": "card", "paper": "paper", "w": 0.22, "at": [0.17, 0.62], "rotate": 2.0, "start": 0,
+          "title": "A COPY", "text": "“On the {date2|24th of August}…”" },
+        { "id": "copy3", "type": "card", "paper": "paper", "w": 0.22, "at": [0.40, 0.79], "rotate": -1.4, "start": 0,
+          "title": "A COPY", "text": "“On the {q|… ?}”" },
+        { "id": "wall", "type": "card", "paper": "plaster", "w": 0.30, "at": [0.73, 0.20], "rotate": 1.8, "cue": "writing carried",
+          "caption": "Charcoal on a wall, found 2018 (redrawn)", "write": "XVI K NOV", "write_cue": "sixteenth day",
+          "crumble_cue": "does not last" },
+        { "id": "oct17", "type": "stamp", "text": "= 17 OCTOBER", "at": [0.73, 0.415], "rotate": -2.0, "cue": "October 17th" },
+        { "id": "verdict", "type": "card", "paper": "note", "w": 0.33, "at": [0.78, 0.76], "rotate": 2.2, "cue": "many experts",
+          "title": "PROBABLY", "text": "24 OCTOBER", "text_cue": "October 24th", "caption": "inferred from the charcoal, not written" }
+      ],
+      "strings": [
+        { "from": "oct17", "to": "verdict", "cue": "many experts" }
+      ],
+      "marks": [
+        { "type": "circle", "on": "copy3.q", "start": 0 },
+        { "type": "circle", "on": "verdict.text", "cue": "October 24th" },
+        { "type": "strike", "on": "letter.date", "cue": "wrong by two months" },
+        { "type": "strike", "on": "copy2.date2", "cue": "wrong by two months" }
+      ],
+      "camera": [
+        { "start": 0, "to": "all" },
+        { "cue": "carried a date", "to": [0.73, 0.285], "zoom": 1.55 },
+        { "cue": "many experts", "to": "all" },
+        { "cue": "October 24th", "to": [0.765, 0.66], "zoom": 1.55 },
+        { "cue": "wrong by two months", "to": "all" }
+      ]
+    },
+    "pumice": {
+      "kind": "vox",
+      "pages": [
+        { "cue": "They were pumice", "lines": [
+          { "text": "PUMICE", "size": "big", "cue": "They were pumice" },
+          { "text": "LIGHT VOLCANIC ROCK", "cue": "light volcanic" },
+          { "text": "FULL OF HOLES", "cue": "full of holes", "marker_cue": "holes" }
+        ] },
+        { "cue": "first pieces", "lines": [
+          { "text": "THE FIRST PIECES:", "cue": "first pieces" },
+          { "text": "JUST OVER AN INCH", "cue": "an inch", "marker_cue": "inch across" }
+        ] },
+        { "cue": "did not stop", "lines": [
+          { "text": "THEY DID NOT STOP.", "cue": "did not stop" },
+          { "text": "IN THE END:", "cue": "In the end" },
+          { "text": "ALMOST 9 FEET", "size": "big", "cue": "nine feet", "marker_cue": "feet deep" }
+        ] }
+      ],
+      "figures": [
+        { "id": "man", "src": "townsman", "at": [0.70, 0.93], "h": 0.47, "cue": "But they did" }
+      ],
+      "drawings": [
+        { "name": "pumice", "cue": "They were pumice", "holes_cue": "full of holes", "ruler_cue": "an inch",
+          "away_cue": "But they did", "rise_cue": "did not stop", "rise_dur": 3.3, "measure_cue": "nine feet" }
+      ],
+      "tags": [
+        { "text": "ENLARGED", "at": [0.86, 0.17], "size": "normal", "cue": "light volcanic", "off_cue": "But they did" },
+        { "text": "9 FT", "at": [0.88, 0.12], "style": "red", "size": "big", "cue": "nine feet" }
+      ]
+    },
+    "who-stayed": {
+      "kind": "vox",
+      "pages": [
+        { "start": 0, "lines": [
+          { "text": "MORE THAN", "cue": "More than" },
+          { "text": "A THIRD", "size": "big", "cue": "a third", "marker_cue": "third of the" },
+          { "text": "FOUND IN THE", "cue": "found in" },
+          { "text": "FALLEN STONE.", "cue": "fallen stone" },
+          { "text": "MOST INDOORS.", "cue": "inside buildings" }
+        ] }
+      ],
+      "drawings": [
+        { "name": "who-stayed", "start": 0, "red_cue": "a third", "red_to_cue": "recovered", "stone_cue": "fallen stone", "stone_dur": 0.8,
+          "roof_cue": "inside buildings", "roof_dur": 0.6 }
+      ],
+      "captions": [
+        { "text": "Each figure = 1 in 100 recovered: 38 in the pumice layer", "cue": "a third" }
+      ]
+    },
+    "hollows": {
+      "kind": "vox",
+      "pages": [
+        { "start": 0, "lines": [
+          { "text": "SEALED IN ASH", "cue": "Bodies had been sealed" },
+          { "text": "ROTTED AWAY", "cue": "rotted away" },
+          { "text": "PLASTER", "size": "big", "cue": "plaster poured", "marker_cue": "empty spaces" },
+          { "text": "POURED IN", "cue": "poured into" }
+        ] }
+      ],
+      "drawings": [
+        { "name": "hollows", "start": 0, "src": "lying", "rot_cue": "had slowly", "rot_dur": 0.8, "pour_cue": "So he", "pour_dur": 0.8,
+          "reveal_cue": "poured into", "reveal_dur": 0.35 }
+      ],
+      "captions": [
+        { "text": "Drawing, not an actual cast", "start": 0 }
+      ]
+    },
+    "dna": {
+      "kind": "vox",
+      "pages": [
+        { "start": 0, "lines": [
+          { "text": "NATURALLY,", "cue": "Naturally we" },
+          { "text": "WE GAVE THEM", "cue": "gave them" },
+          { "text": "STORIES.", "cue": "stories", "marker_cue": "them stories" }
+        ] },
+        { "cue": "An adult with", "lines": [
+          { "text": "AN ADULT,", "cue": "An adult with" },
+          { "text": "A GOLD BRACELET,", "cue": "a golden bracelet" },
+          { "text": "A CHILD.", "cue": "holding a child" },
+          { "text": "LONG BELIEVED", "cue": "long believed" },
+          { "text": "TO BE A MOTHER.", "cue": "be a mother", "marker_cue": "mother" }
+        ] },
+        { "cue": "In 2024", "lines": [
+          { "text": "A MOTHER?", "cue": "In 2024", "strike_cue": "a man" },
+          { "text": "2024: ANCIENT DNA", "cue": "ancient DNA" },
+          { "text": "IT WAS A MAN.", "size": "big", "cue": "was a man", "marker_cue": "man" }
+        ] },
+        { "cue": "He and the child", "lines": [
+          { "text": "HE AND THE CHILD", "cue": "He and the child" },
+          { "text": "WERE NOT RELATED", "cue": "were not related", "marker_cue": "related at all" },
+          { "text": "AT ALL.", "cue": "at all" }
+        ] },
+        { "cue": "And in a pair", "lines": [
+          { "text": "AND THE", "cue": "And in a pair" },
+          { "text": "“TWO SISTERS”?", "cue": "two sisters" },
+          { "text": "AT LEAST ONE", "size": "big", "cue": "at least one" },
+          { "text": "WAS MALE.", "size": "big", "cue": "was male", "marker_cue": "male" }
+        ] }
+      ],
+      "figures": [
+        { "id": "photo", "src": "casts-photo", "at": [0.71, 0.86], "h": 0.55, "start": 0, "off_cue": "An adult with" },
+        { "id": "adult-child", "src": "adult-child", "at": [0.71, 0.88], "h": 0.60, "cue": "An adult with", "off_cue": "And in a pair" },
+        { "id": "sister-a", "src": "sister", "at": [0.62, 0.90], "h": 0.48, "cue": "pair often" },
+        { "id": "sister-b", "src": "sister", "at": [0.84, 0.90], "h": 0.48, "flip": true, "cue": "often called", "tint_cue": "male" }
+      ],
+      "drawings": [
+        { "name": "helix", "cue": "ancient DNA", "x": 90, "y": 900, "len": 640 }
+      ],
+      "circles": [
+        { "at": [0.712, 0.538], "rx": 0.032, "ry": 0.07, "cue": "a golden bracelet", "off_cue": "In 2024" }
+      ],
+      "tags": [
+        { "text": "PLASTER CASTS, PHOTOGRAPHED c. 1875", "at": [0.71, 0.93], "start": 0, "off_cue": "An adult with" },
+        { "text": "MOTHER?", "at": [0.70, 0.12], "size": "big", "cue": "mother", "off_cue": "was a man" },
+        { "text": "A MAN", "at": [0.70, 0.12], "size": "big", "style": "red", "rotate": 1.5, "cue": "a man", "off_cue": "He and the child" },
+        { "text": "NOT RELATED", "at": [0.72, 0.12], "size": "big", "style": "red", "cue": "not related", "off_cue": "And in a pair" },
+        { "text": "?", "at": [0.62, 0.36], "size": "big", "cue": "sisters at least" },
+        { "text": "?", "at": [0.84, 0.36], "size": "big", "cue": "at least one", "off_cue": "was male" },
+        { "text": "MALE", "at": [0.84, 0.36], "size": "big", "style": "red", "cue": "male" }
+      ],
+      "captions": [
+        { "text": "Drawings, not the actual casts · Current Biology, 2024", "cue": "An adult with" }
+      ]
+    }
+  }
+}
