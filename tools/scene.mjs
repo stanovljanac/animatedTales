@@ -365,8 +365,13 @@ function checkRefs(scene, doc, at, problems) {
             : `stavka ${id} nema ${part} (title, text, write ili raspon {ime|…} iz teksta)`));
     }
   }
+  // Tačka table `[x, y]` (udeli kadra) je kadar na grupu kartica: kamera na `all` ostavlja pola table prazno
+  // dok je na njoj samo jedna grupa, a na stavku uokviruje samo nju (pompeii date-1, 23. dec 2026).
+  const isPoint = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1);
   for (const [i, c] of (scene.camera ?? []).entries()) {
-    if (isObj(c) && c.to !== undefined && c.to !== 'all' && !items.has(c.to)) problems.push(`${at}, camera[${i}]: to "${c.to}" nije id stavke ni all (ima: ${ids})`);
+    if (!isObj(c) || c.to === undefined || c.to === 'all' || isPoint(c.to)) continue;
+    if (Array.isArray(c.to)) problems.push(`${at}, camera[${i}]: to ${JSON.stringify(c.to)} nije tačka table [x, y] sa udelima 0–1`);
+    else if (!items.has(c.to)) problems.push(`${at}, camera[${i}]: to "${c.to}" nije id stavke, all ni tačka [x, y] (ima: ${ids})`);
   }
 }
 

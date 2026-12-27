@@ -229,7 +229,7 @@ Treći režim kadra pored klipa i stilla, za dokumentarce: tabla sa dokazima (`b
    `scenes.json` → `resolveScene` pretvara svaki `cue`/`<x>_cue` u sekundu od početka shota (`cueTime` iz `fx.mjs`) → payload
    (scena sa vremenima + samo mediji i crteži koje scena koristi, kao `file://` URL) → `tools/scenes/page.html` u Chrome-u →
    `renderAt(t)` za svaki frejm → `Page.captureScreenshot` (JPEG 95) → ffmpeg `image2pipe` → `shots/scene-<id>.mp4`.
-2. **Vrste.** `board.js` (plutana tabla, kartice papir/malter/beleška, pečati, ugalj iz `strokes.json`, konac od čiode do čiode,
+2. **Vrste.** `board.js` (plutana tabla, kartice papir/malter/beleška, pečati, ugalj iz `strokes.json`, konac od čiode do čiode (sa pečata: sa ivice okrenute ka drugom kraju),
    precrt i krug, kamera koja prilazi stavci), `vox.js` (crveno polje sa stranama reči, marker i precrt, isečene figure sa
    zelenom pozadinom koja se skida pri učitavanju, pločice, krugovi mastilom jer je crveno sve ostalo, crteži epizode `episodes/<slug>/scenes/<ime>.js`, blagi zum 2% do reza
    kao na tabli i mapi), `map.js`

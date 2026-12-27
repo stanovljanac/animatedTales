@@ -1807,7 +1807,7 @@ iz `ACTION_DUR`, inače ulazak 0,45 s). `to_cue` je kraj glavne radnje (`dur = t
 | `board` | `items` (`type`: `card`, `stamp`) | da | `id`, `type`, `at` | `w`, `rotate`, `paper` (`paper`, `plaster`, `note`), `title`, `text` (raspon `{ime\|tekst}`), `text_cue`, `caption`, `write`, `write_cue`, `crumble_cue` | `enter` |
 | | `strings` | da | `from`, `to` (id stavke) | — | `string` |
 | | `marks` (`type`: `strike`, `circle`) | da | `type`, `on` | — | po `type` |
-| | `camera` | da | `to` (id ili `all`) | `zoom`, `dur` | `camera` |
+| | `camera` | da | `to` (id, `all` ili tačka table `[x, y]` u udelima kadra; od 23. dec 2026) | `zoom` (za tačku podrazumevano 1), `dur` | `camera` |
 | `vox` | `pages` | da | `lines` | — | `enter` |
 | | `pages[].lines` | da | `text` | `size` (`big`, `normal`), `marker_cue`, `strike_cue` | `enter` |
 | | `figures` | da | `id`, `src`, `at`, `h` | `flip`, `tint_cue`, `off_cue`, `moves` | `enter` |

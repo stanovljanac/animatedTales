@@ -112,6 +112,18 @@ test('resolveScene: crtica u citatu ima vreme prethodne reči, a poslednja reč 
   assert.equal(scene.quotes[0].dur, 1.15);
 });
 
+test('resolveScene: kamera table ide na id, all ili tačku [x, y] sa udelima 0–1', () => {
+  // pompeii date-1, 23. dec 2026: grupa kartica na levoj polovini, kadar na tačku umesto na celu tablu.
+  const cam = (to) => res(board({ items: [{ id: 'a', type: 'stamp', at: [0.3, 0.5], text: 'x', start: 0 }],
+    camera: [{ start: 0, to, zoom: 1.25 }] })).problems.join('\n');
+  assert.equal(cam('a'), '');
+  assert.equal(cam('all'), '');
+  assert.equal(cam([0.33, 0.52]), '');
+  assert.match(cam([0.3, 1.4]), /camera\[0\]: to \[0\.3,1\.4\] nije tačka table/);
+  assert.match(cam([0.3]), /nije tačka table/);
+  assert.match(cam('nema'), /to "nema" nije id stavke, all ni tačka/);
+});
+
 test('resolveScene: oznaka na pečatu ide na ceo pečat, njegov tekst ili raspon, ne na naslov ni ugalj', () => {
   const stamp = (on, extra = {}) => res(board({ items: [{ id: 's', type: 'stamp', at: [0.5, 0.5], start: 0, text: '= {day|17} OCTOBER', ...extra }],
     marks: [{ type: 'circle', on, cue: 'wall' }] })).problems;

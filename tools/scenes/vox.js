@@ -31,9 +31,6 @@
     return c;
   }
 
-  /** Trzaj 12 puta u sekundi (proba `jit`): isečci trepere kao u stop-animaciji. */
-  const jit = (t, s) => Math.sin(Math.floor(t * 12) * 12.9898 + s * 78.233) * 2.2;
-
   /** Trenutna strana: poslednja čije je vreme stiglo; nova menja staru u trenutku svog `t`. */
   function currentPage(pages, t) {
     let cur = -1;
@@ -121,7 +118,7 @@
     return c;
   }
 
-  function drawFigure(g, t, fig, i, prep) {
+  function drawFigure(g, t, fig, prep) {
     const p = AT.progress(t, fig.t, fig.dur);
     AT.log(fig.id, 'enter', p);
     const tint = fig.tint_t === undefined ? 0 : AT.progress(t, fig.tint_t, fig.tint_dur);
@@ -137,8 +134,9 @@
     const srcH = img.height - 2 * edge;
     const scale = (fig.h * H) / srcH;
     const k = AT.back(p);
-    const x = pos.x * W + jit(t, 2 * i + 1);
-    const y = pos.y * H + (1 - k) * 800 + jit(t, 2 * i + 2);
+    // Figura posle ulaska miruje. Trzaj iz probe (stop-animacija) je ukinut na zahtev vlasnika, 26. dec 2026.
+    const x = pos.x * W;
+    const y = pos.y * H + (1 - k) * 800;
     g.save();
     g.globalAlpha *= 1 - off;
     g.translate(x, y);
@@ -221,7 +219,7 @@
       g.save();
       g.setTransform(z, 0, 0, z, (W / 2) * (1 - z), (H / 2) * (1 - z));
       g.drawImage(prep.bg, 0, 0);
-      (scene.figures || []).forEach((fig, i) => drawFigure(g, t, fig, i, prep));
+      (scene.figures || []).forEach((fig) => drawFigure(g, t, fig, prep));
       drawField(g, t);
       const pages = scene.pages || [];
       const cur = currentPage(pages, t);

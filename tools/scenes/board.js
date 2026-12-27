@@ -44,7 +44,7 @@
     w: 0.32,
     shadow2: { color: 'rgba(0,0,0,.5)', blur: 8, y: 3 },
     title: { size: 36, font: 'Barlow C', spacing: 4, color: COLORS.darkRed, gap: 14 },
-    caption: { size: 24, font: 'Courier P', h: 46 },
+    caption: { size: 24, font: 'Courier P', h: 46, x: 30 },
     write: { h: 88, width: 9, color: COLORS.charcoal, gap: 26 },
     pin: { r: 13, top: 21 },
     paper: { bg: '#efe6d0', pad: [44, 46], align: 'left', text: { size: 36, font: 'Courier P', lh: 56, color: COLORS.ink } },
@@ -74,7 +74,10 @@
     const look = CARD[item.paper] || CARD.paper;
     const [padY, padX] = look.pad;
     const writeW = item.write_glyphs ? (item.write_w * CARD.write.h) / 100 : 0;
-    const w = Math.max((item.w ?? CARD.w) * W, writeW + 2 * padX);
+    // Potpis je jedan red bez preloma, pa kartica uža od njega ostavlja rep potpisa van papira
+    // (pompeii date-2, 23. dec 2026: „inferred from the charcoal, no…"). Kartica se širi kao i za ugalj.
+    const capW = item.caption ? AT.measure(item.caption, CARD.caption) + 2 * CARD.caption.x : 0;
+    const w = Math.max((item.w ?? CARD.w) * W, writeW + 2 * padX, capW);
     const inner = w - 2 * padX;
     const rects = {};
     const xOf = (width) => (look.align === 'center' ? (w - width) / 2 : padX);
@@ -182,9 +185,11 @@
 
   /**
    * Čioda kartice tamo gde je kartica u tom trenutku, pa konac koji krene dok kartica pada ide sa njom.
-   * Pečat nema čiodu: konac ide na sredinu njegove gornje ivice.
+   * Pečat nema čiodu: konac ide na sredinu ivice okrenute ka drugom kraju (`other`, centar druge stavke),
+   * inače konac ka kartici ispod pečata precrta njegov tekst (pompeii date-2, 26. dec 2026: 17 → 24. oktobar).
    */
-  const pinOf = (item, box, p) => toWorld(box, p, box.w / 2, item.type === 'stamp' ? 0 : CARD.pin.top);
+  const pinOf = (item, box, p, other) =>
+    toWorld(box, p, box.w / 2, item.type !== 'stamp' ? CARD.pin.top : other.cy > box.cy ? box.h : 0);
 
   /** Stavka u padu sa ulaskom; pojavi se za prvih 0.12 s od 0.45 (proba). */
   function dropped(g, box, p, draw) {
@@ -349,7 +354,7 @@
       }
     }
     if (item.caption) {
-      AT.text(g, { text: item.caption, x: 30, y: box.h - 22, size: CARD.caption.size, font: CARD.caption.font, color: COLORS.ink });
+      AT.text(g, { text: item.caption, x: CARD.caption.x, y: box.h - 22, size: CARD.caption.size, font: CARD.caption.font, color: COLORS.ink });
     }
     drawPin(g, box.w / 2, CARD.pin.top);
     g.restore();
@@ -379,6 +384,7 @@
 
   function viewOf(entry, boxes) {
     if (entry.to === 'all') return { x: W / 2, y: H / 2, zoom: entry.zoom ?? 1 };
+    if (Array.isArray(entry.to)) return clampView({ x: entry.to[0] * W, y: entry.to[1] * H, zoom: entry.zoom ?? 1 });
     const b = boxes.get(entry.to);
     const fit = Math.min(MAX_ZOOM, (0.6 * H) / b.h, (0.85 * W) / b.w);
     return clampView({ x: b.cx, y: b.cy, zoom: entry.zoom ?? Math.max(1, fit) });
@@ -453,8 +459,9 @@
       for (const s of scene.strings || []) {
         const p = AT.progress(t, s.t, s.dur);
         AT.log(`string:${s.from}-${s.to}`, 'draw', p);
-        const a = pinOf(items.get(s.from), prep.boxes.get(s.from), fallOf(s.from));
-        const b = pinOf(items.get(s.to), prep.boxes.get(s.to), fallOf(s.to));
+        const [from, to] = [prep.boxes.get(s.from), prep.boxes.get(s.to)];
+        const a = pinOf(items.get(s.from), from, fallOf(s.from), to);
+        const b = pinOf(items.get(s.to), to, fallOf(s.to), from);
         AT.line(g, [a, b], AT.ease(p), { color: COLORS.string, width: 4, shadow: { color: 'rgba(0,0,0,.55)', blur: 4, x: 3, y: 6 } });
         // Čiode preko konca, da konac izgleda zakačen, a ne položen preko kartice.
         if (p > 0) {

@@ -176,6 +176,53 @@ test('board: oznaka na celu stavku, na ceo pečat i na tekst pečata se nacrta',
   });
 });
 
+test('board: kartica uža od potpisa se proširi, da potpis ne izađe sa papira', { skip: noChrome }, async () => {
+  // pompeii date-2, 23. dec 2026: potpis presude je izlazio preko desne ivice kartice od 0.24.
+  // Kartica 0.2 (384 px) u sredini; potpis od 60 znakova Courier 24 je ~860 px, pa papir mora da ide
+  // bar ~430 px desno od centra. Traka 260–420 px desno od centra je bez ispravke tamna tabla.
+  const caption = 'inferred from the charcoal on the wall, not written anywhere';
+  const doc = { schema_version: 1, media: {}, scenes: { s1: { kind: 'board',
+    items: [{ id: 'v', type: 'card', paper: 'note', w: 0.2, at: [0.5, 0.5], start: 0, title: 'PROBABLY', caption }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, tmpEpisode({})));
+    const strip = [960 + 260, 540 - 4, 160, 8];
+    const light = await countPixels(page, 0.5, 'r > 200 && g > 190 && b > 160', strip);
+    assert.ok(light > 0.9 * 160 * 8, `papir u traci: ${light} od ${160 * 8}`);
+  });
+});
+
+test('board: kamera na tačku [x, y] stiže tamo sa zadatim zumom', { skip: noChrome }, async () => {
+  const doc = { schema_version: 1, media: {}, scenes: { s1: { kind: 'board',
+    items: [{ id: 'a', type: 'stamp', at: [0.3, 0.5], text: 'x', start: 0 }],
+    camera: [{ start: 0, to: 'all' }, { cue: 'two', to: [0.33, 0.52], zoom: 1.25 }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, tmpEpisode({})));
+    const cam = (await stateAt(page, 2.0)).find((e) => e.id === 'camera'); // "two" 0.6 → kreće 0.3, traje 1.0
+    assert.ok(Math.abs(cam.x - 0.33 * 1920) < 1 && Math.abs(cam.y - 0.52 * 1080) < 1, JSON.stringify(cam));
+    assert.equal(cam.zoom, 1.25);
+  });
+});
+
+test('board: konac sa pečata ka kartici ispod kreće sa donje ivice i ne seče tekst pečata', { skip: noChrome }, async () => {
+  // pompeii date-2, 26. dec 2026: konac od „= 17 OCTOBER" ka presudi ispod njega. Sa gornje ivice bi prešao preko slova.
+  const scene = (strings) => ({ schema_version: 1, media: {}, scenes: { s1: { kind: 'board',
+    items: [
+      { id: 'st', type: 'stamp', at: [0.5, 0.3], rotate: 0, text: '= 17 OCTOBER', start: 0 },
+      { id: 'v', type: 'card', paper: 'note', at: [0.5, 0.75], rotate: 0, start: 0, title: 'PROBABLY', text: '24 OCTOBER' } ],
+    strings } } });
+  const count = [];
+  await withChrome(async (page) => {
+    for (const strings of [[], [{ from: 'st', to: 'v', start: 0.5 }]]) {
+      await loadInPage(page, payloadOf(scene(strings), tmpEpisode({})));
+      const red = (rect) => countPixels(page, 2.0, RED, rect);
+      count.push({ stamp: await red([700, 270, 520, 108]), below: await red([900, 400, 120, 200]) });
+    }
+  });
+  // Pečat ispod teksta je prazan; bez pravila konac bi na njemu dodao bar 4 px × ~100 px.
+  assert.ok(Math.abs(count[1].stamp - count[0].stamp) < 60, JSON.stringify(count));
+  assert.ok(count[1].below - count[0].below > 300, JSON.stringify(count));
+});
+
 // ---------------------------------------------------------------- Task 10: Vox
 
 /** Zelena slika 200×200 sa crvenim kvadratom u sredini (50–150), kao figura sa Flow-a na zelenoj podlozi. */
@@ -208,6 +255,26 @@ test('vox: strane se menjaju na reč, figura ulazi, pocrveni i pomeri se, crtež
     assert.equal(s['tag:0/off'], 1);
     assert.equal(await page.evaluate("AT.alphaAt('fig', 5, 5)"), 0);
     assert.equal(await page.evaluate("AT.alphaAt('fig', 100, 100)"), 255);
+  });
+});
+
+test('vox: figura posle ulaska miruje, bez trzaja', { skip: noChrome || noBinary }, async () => {
+  // Vlasnik, 26. dec 2026: „ukini pomeranje figura i slika". Meri se leva ivica crvenog kvadrata bez zuma kadra.
+  const dir = tmpEpisode({});
+  await makeGreenFigure(dir);
+  const doc = { schema_version: 1, media: { fig: { file: 'scenes/media/fig.png', origin: 'flow', key: 'green' } }, scenes: { s1: { kind: 'vox',
+    figures: [{ id: 'adult', src: 'fig', at: [0.7, 0.9], h: 0.8, start: 0 }] } } };
+  await withChrome(async (page) => {
+    await loadInPage(page, payloadOf(doc, dir));
+    const left = await page.evaluate(`[1, 1.09, 1.17, 1.25, 1.34, 1.42, 1.5].map((t) => {
+      const z = window.renderAt(t).find((e) => e.id === 'camera').zoom;
+      const d = document.getElementById('c').getContext('2d').getImageData(960, 640, 700, 1).data;
+      let x = 0;
+      while (x < 700 && !(d[4 * x] > 150 && d[4 * x + 1] < 90)) x += 1;
+      return x / z;
+    })`);
+    assert.ok(left[0] > 0 && left[0] < 690, String(left));
+    assert.ok(Math.max(...left) - Math.min(...left) <= 1.5, `leva ivica: ${left.join(' ')}`);
   });
 });
 
