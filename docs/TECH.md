@@ -461,7 +461,7 @@ i nisu izmerene na nalogu (7. dec 2026).
 **Šta radi.** Dva puta dnevno (02:17 i 14:17 UTC, GitHub Actions; GitHub ume da zakasni satima ili da ispusti termin, pa je drugi
 dodat 12. dec 2026) odgovara na nove komentare glavnog kanala sa naloga „Animated
 Tales Bot", samo kad zna: **a** pitanje o priči iz epizode, **b** opšte pitanje iz FAQ-a, **c** zahtev za temu, **d**
-pohvala. Sve ostalo je tišina. Spec: `docs/superpowers/specs/2026-12-09-yt-comment-bot.md`; ugovor: `schemas.md` §8.
+pohvala ili prijateljska reakcija na priču („nisam znao za ovo"; bez činjenica u odgovoru; vlasnik, 27. dec 2026). Sve ostalo je tišina. Spec: `docs/superpowers/specs/2026-12-09-yt-comment-bot.md`; ugovor: `schemas.md` §8.
 
 **Tok posla:**
 1. Stanje `bot/state.json` sa grane `bot-state` (kad grane nema, prazno stanje).

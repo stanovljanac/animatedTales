@@ -127,3 +127,11 @@ test('rules.md: bot nikad ne tvrdi da kanal nema video o temi; tema koje nema na
   assert.match(RULES, /Never say that the channel has no video, episode or Short about something/);
   assert.match(RULES, /When no line names it, the comment is a request for a topic: `c`\./);
 });
+
+// Vlasnik, 27. dec 2026: „I did not know about this…" na Berlinskom zidu je 25. dec završio kao `other`, pa je bot ćutao.
+test('rules.md: prijateljska reakcija na priču je d, bez činjenica; rasprava i optužba ostaju other', () => {
+  assert.match(RULES, /\| `d` \| Praise, thanks, or a friendly reaction to the story/);
+  assert.match(RULES, /A loose date or detail inside a friendly reaction does not make it `other`/);
+  assert.match(RULES, /state no historical fact, and neither confirm nor correct/);
+  assert.match(RULES, /blames or insults a people, a country, a religion or a political side is `other`/);
+});

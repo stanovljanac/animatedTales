@@ -911,7 +911,7 @@ export const safeLine = (s, max = 100) => {
 // ugovori zatvoreni (nepoznato polje je greška): autor komentara i razlog preskakanja ne smeju da
 // procure ni u Claude-ov ulaz ni na javnu granu, pa ih ne propušta ni oblik fajla.
 
-/** Kategorije odluke: a epizoda, b FAQ, c zahtev za temu, d pohvala; `other` je tišina. */
+/** Kategorije odluke: a epizoda, b FAQ, c zahtev za temu, d pohvala ili prijateljska reakcija; `other` je tišina. */
 export const BOT_CATEGORIES = ['a', 'b', 'c', 'd', 'other'];
 
 /** Koliko ID-jeva obrađenih komentara stanje pamti (dovoljno za mesece komentara ovog kanala). */
