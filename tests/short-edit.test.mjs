@@ -75,6 +75,15 @@ test('planLines: from seče rečenicu na reč', () => {
   assert.throws(() => planLines({ lines: [{ id: 'S9' }] }, TIMING, GAPS), /S9/);
 });
 
+test('planLines: caption menja samo ispis reči u titlu, vremena i marker ostaju', () => {
+  const plain = planLines({ lines: [{ id: 'S2', from: 'six' }] }, TIMING, GAPS).lines[0];
+  const { lines } = planLines({ lines: [{ id: 'S2', from: 'six', caption: { 'seven.': 'seven' } }] }, TIMING, GAPS);
+  assert.deepEqual(lines[0].tokens.map((t) => t.text), ['six', 'seven']);
+  assert.deepEqual(lines[0].tokens.map((t) => t.start), plain.tokens.map((t) => t.start));
+  assert.throws(() => planLines({ lines: [{ id: 'S2', caption: { nine: '9' } }] }, TIMING, GAPS), /nine/);
+  assert.throws(() => planLines({ lines: [{ id: 'S2', caption: { 'seven.': 'eight' } }] }, TIMING, GAPS), /interpunkcij/);
+});
+
 test('mapSrc prevodi vreme izvora kroz komade i skraćene pauze', () => {
   const pieces = [{ srcA: 3.3, srcB: 4.05, outA: 1 }, { srcA: 4.35, srcB: 5.1, outA: 1.75 }];
   assert.equal(mapSrc(pieces, 3.3), 1);

@@ -18,6 +18,9 @@
 //
 //   lines    rečenice u redosledu Shorta (ne u redosledu videa). `from` / `to` seku rečenicu na reč,
 //            `before` je razmak ispred rečenice u sekundama (predah pred poentom, npr. „This was Athena.").
+//            `caption` menja interpunkciju u titlu isečene rečenice, npr. { "Elder,": "Elder" }: kad `from` skloni
+//            početak umetnute rečenice, njen drugi zarez ostaje da visi (pompeii short2, 27. dec 2026). Reč se
+//            ne sme promeniti, jer titl mora da kaže ono što se čuje.
 //   visuals  kadrovi u redosledu Shorta. `at` je gde kadar počinje: id rečenice ("S28") ili reč u njoj
 //            ("S28:none"). Kadar traje do početka sledećeg. `frame` su ključni prozori [cx, cy, z]:
 //            središte 9:16 prozora kao deo kadra (0..1) i zum (1 = cela visina). Jedan = statično,
@@ -187,10 +190,15 @@ export function planLines(spec, timing, gaps, cfg = EDIT) {
     pieces.push({ srcA: cur, srcB, outA: out });
     out += srcB - cur;
 
+    const caption = ln.caption ?? {};
+    for (const [was, now] of Object.entries(caption)) {
+      if (!toks.slice(fromIdx, toIdx + 1).some((tk) => tk.text === was)) throw new Error(`caption: „${was}" nije u delu rečenice ${ln.id} koji se čuje`);
+      if (norm(was) !== norm(now)) throw new Error(`caption: „${was}" → „${now}" menja reč; dozvoljena je samo interpunkcija`);
+    }
     const tokens = toks.slice(fromIdx, toIdx + 1).map((tk) => {
       const start = Math.max(t, Math.min(out, mapSrc(pieces, tk.start)));
       const end = Math.max(start + 0.05, Math.min(out, mapSrc(pieces, tk.end)));
-      return { text: tk.text, start, end };
+      return { text: caption[tk.text] ?? tk.text, start, end };
     });
     lines.push({ id: ln.id, index: k, srcA, srcB, pieces, outStart: t, outEnd: out, tokens });
   });

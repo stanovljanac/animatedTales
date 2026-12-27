@@ -261,7 +261,7 @@ template bez obzira kad su prvi put sklopljeni. Rekap nastavaka i outro/end kart
 ### 5.5 Shortovi (`short.mjs`, `short-edit.mjs`)
 
 Dva tipa u `short/shorts.json`: **rez** (neprekinut komad `final.mp4`, `from`/`to` na granici kadra, `crops` po `shot_id`
-kao središte 9:16 prozora, smoothstep klizanje) i **montaža** (`"type": "edit"`: `lines` iz rečenica sa `from`/`before`,
+kao središte 9:16 prozora, smoothstep klizanje) i **montaža** (`"type": "edit"`: `lines` iz rečenica sa `from`/`before` i `caption` (samo interpunkcija u titlu),
 `visuals` sa prozorima `[cx, cy, z]` i opcionim `file`, slikom umesto izvora shota). Samo montaža se renderuje; rez ostaje na vlasniku (YouTube editor). Izlaz 1080×1920, 24 fps,
 ugrađeni titlovi, zvuk klipova 10,5%, rez slike 0.08 s pre glasa. Kadrovi se čitaju po ugovoru **montaže**
 (`assertAssemblable`: `shot_id`, `source_file`, vremena), ne prikaza: Short je rez iz istih izvora iz kojih `assemble.mjs`
