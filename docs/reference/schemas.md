@@ -1664,7 +1664,7 @@ Niz, po jedna stavka za svaki komentar iz inbox-a, `comment_id` jedinstven:
 |---|---|---|
 | `comment_id` | string | iz inbox-a |
 | `decision` | `reply` · `skip` | |
-| `category` | `a` · `b` · `c` · `d` · `other` | a epizoda, b FAQ, c zahtev za temu, d pohvala; `other` je tišina |
+| `category` | `a` · `b` · `c` · `d` · `other` | a epizoda, b FAQ, c zahtev za temu, d pohvala ili prijateljska reakcija na priču; `other` je tišina |
 | `reply` | string | tekst bez potpisa (potpis dodaje kod); prazan tačno kad je `skip` |
 | `evidence` | `{file, quote}[]` | za a doslovan citat iz `kb/<slug>.md`, za b iz `faq.md` ili `bot/run/episodes.md`; inače `[]` |
 | `reason` | string | kratko obrazloženje; ostaje u `bot/run/`, nikad u logu ni na grani stanja |
