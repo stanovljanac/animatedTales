@@ -1,0 +1,222 @@
+{
+  "content_hash": "2c14a6d89abd8ede43bd721e6afa4bcb427d896bd2b12b63eede613cf677d77f",
+  "model": "claude-opus-5-6",
+  "prompt_version": 3,
+  "glossary": {
+    "Pompeii": {
+      "es": "Pompeya",
+      "pt": "Pompeia",
+      "hi": "पोम्पेई"
+    },
+    "Vesuvius": {
+      "es": "Vesubio",
+      "pt": "Vesúvio",
+      "hi": "वेसुवियस"
+    },
+    "Pliny the Elder": {
+      "es": "Plinio el Viejo",
+      "pt": "Plínio, o Velho",
+      "hi": "प्लिनी द एल्डर"
+    },
+    "Pliny": {
+      "es": "Plinio",
+      "pt": "Plínio",
+      "hi": "प्लिनी"
+    },
+    "Animated Tales": {
+      "es": "Animated Tales",
+      "pt": "Animated Tales",
+      "hi": "Animated Tales"
+    },
+    "Herculaneum": {
+      "es": "Herculano",
+      "pt": "Herculano",
+      "hi": "हरकुलेनियम"
+    },
+    "Bay of Naples": {
+      "es": "bahía de Nápoles",
+      "pt": "baía de Nápoles",
+      "hi": "नेपल्स की खाड़ी"
+    },
+    "Naples": {
+      "es": "Nápoles",
+      "pt": "Nápoles",
+      "hi": "नेपल्स"
+    },
+    "Nuceria": {
+      "es": "Nuceria",
+      "pt": "Nucéria",
+      "hi": "नुसेरिया"
+    },
+    "Rome": {
+      "es": "Roma",
+      "pt": "Roma",
+      "hi": "रोम"
+    },
+    "Seneca": {
+      "es": "Séneca",
+      "pt": "Sêneca",
+      "hi": "सेनेका"
+    },
+    "Misenum": {
+      "es": "Miseno",
+      "pt": "Miseno",
+      "hi": "मिसेनम"
+    },
+    "Rectina": {
+      "es": "Rectina",
+      "pt": "Rectina",
+      "hi": "रेक्टिना"
+    },
+    "Stabiae": {
+      "es": "Estabia",
+      "pt": "Estábia",
+      "hi": "स्टैबिए"
+    },
+    "Pomponianus": {
+      "es": "Pomponiano",
+      "pt": "Pomponiano",
+      "hi": "पोम्पोनियानस"
+    },
+    "Steven Tuck": {
+      "es": "Steven Tuck",
+      "pt": "Steven Tuck",
+      "hi": "स्टीवन टक"
+    },
+    "Cassius Dio": {
+      "es": "Dion Casio",
+      "pt": "Dião Cássio",
+      "hi": "कैसियस डियो"
+    },
+    "Nocera Gate": {
+      "es": "Puerta de Nocera",
+      "pt": "Porta de Nocera",
+      "hi": "नोचेरा गेट"
+    },
+    "Cumae": {
+      "es": "Cumas",
+      "pt": "Cumas",
+      "hi": "क्यूमे"
+    },
+    "Ostia": {
+      "es": "Ostia",
+      "pt": "Óstia",
+      "hi": "ओस्टिया"
+    },
+    "Titus": {
+      "es": "Tito",
+      "pt": "Tito",
+      "hi": "टाइटस"
+    },
+    "Giuseppe Fiorelli": {
+      "es": "Giuseppe Fiorelli",
+      "pt": "Giuseppe Fiorelli",
+      "hi": "जुसेप्पे फियोरेली"
+    },
+    "Sentinel-2": {
+      "es": "Sentinel-2",
+      "pt": "Sentinel-2",
+      "hi": "Sentinel-2"
+    },
+    "Copernicus": {
+      "es": "Copernicus",
+      "pt": "Copernicus",
+      "hi": "Copernicus"
+    },
+    "The Met": {
+      "es": "The Met",
+      "pt": "The Met",
+      "hi": "The Met"
+    }
+  },
+  "titles_en": {
+    "1": "Pompeii Had Hours to Run. Why Did People Stay?",
+    "2": "Stones Fell on Pompeii for 18 Hours. Many Got Out. Who Were the Bodies Found Later?",
+    "3": "The Eruption of Vesuvius, 79 AD: Who Escaped Pompeii, Who Stayed, and What DNA Revealed",
+    "4": "What Really Happened to the People of Pompeii in Their Last Two Days?",
+    "5": "What We Got Wrong About Pompeii: The Date, the Victims and the Plaster Casts"
+  },
+  "langs": {
+    "es": {
+      "titles": {
+        "1": {
+          "title": "Pompeya tuvo horas para huir. ¿Por qué se quedó la gente?",
+          "back": "Pompeii had hours to flee. Why did the people stay?"
+        },
+        "2": {
+          "title": "Llovieron piedras sobre Pompeya 18 horas. Muchos huyeron. ¿De quién eran los cuerpos hallados?",
+          "back": "Stones rained on Pompeii for 18 hours. Many fled. Whose were the bodies that were found?"
+        },
+        "3": {
+          "title": "La erupción del Vesubio, 79 d. C.: quién huyó de Pompeya, quién se quedó y qué reveló el ADN",
+          "back": "The eruption of Vesuvius, AD 79: who fled Pompeii, who stayed and what the DNA revealed"
+        },
+        "4": {
+          "title": "¿Qué les pasó realmente a los habitantes de Pompeya en sus últimos 2 días?",
+          "back": "What really happened to the inhabitants of Pompeii in their last 2 days?"
+        },
+        "5": {
+          "title": "Lo que entendimos mal sobre Pompeya: la fecha, las víctimas y los moldes de yeso",
+          "back": "What we misunderstood about Pompeii: the date, the victims and the plaster casts"
+        }
+      },
+      "description": "El Vesubio no sepultó Pompeya en un solo momento. Durante unas 18 horas llovieron piedras sobre la ciudad, y durante gran parte de ese tiempo todavía se podía salir caminando. Muchos lo hicieron. Unos 1.150 cuerpos muestran que otros seguían allí cuando todo terminó.\n\nEsta es la historia de la erupción del año 79 d. C., desde los temblores que nadie temía hasta los moldes de yeso: una familia que dejó su caja fuerte tirada junto al camino, personas que confiaron en un techo y Plinio el Viejo, el comandante de la flota romana que navegó hacia el volcán para salvar a una mujer atrapada al pie de la montaña.\n\n¿Era errónea la famosa fecha? ¿Quiénes lograron escapar? ¿Y qué dijo el ADN antiguo sobre la \"madre\" del brazalete de oro?\n\nSuscríbete a Animated Tales para ver más historias animadas de la historia, la mitología, las leyendas y el mundo antiguo.\n\nImágenes de satélite: Sentinel-2 cloudless de EOX (datos de Copernicus Sentinel 2016 y 2017), CC BY 4.0. Fotografías antiguas: The Met, dominio público.\n\nChapters:\n0:00 18 horas de piedras cayendo\n0:26 Una ciudad acostumbrada a los temblores\n1:40 ¿Era errónea la fecha?\n2:21 La nube sobre el Vesubio\n3:20 ¿Quedarse en Pompeya o irse?\n4:28 La fortuna favorece a los audaces\n5:56 La segunda mañana\n7:26 Plinio y su madre\n8:28 ¿Quién sobrevivió?\n9:02 La ciudad sin nombre\n9:38 Lo que cambió el ADN\n10:08 Entonces, ¿por qué se quedaron?",
+      "back_description": "Vesuvius did not bury Pompeii in a single moment. For about 18 hours stones rained on the city, and for a large part of that time it was still possible to leave on foot. Many did so. Some 1,150 bodies show that others were still there when everything ended.\n\nThis is the story of the eruption of the year AD 79, from the tremors that nobody feared to the plaster casts: a family that left its strongbox dumped beside the road, people who trusted in a roof, and Pliny the Elder, the commander of the Roman fleet who sailed toward the volcano to save a woman trapped at the foot of the mountain.\n\nWas the famous date wrong? Who managed to escape? And what did the ancient DNA say about the \"mother\" with the gold bracelet?\n\nSubscribe to Animated Tales to see more animated stories from history, mythology, legends and the ancient world.\n\nSatellite images: Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 and 2017), CC BY 4.0. Old photographs: The Met, public domain.\n\nChapters:\n0:00 18 hours of falling stones\n0:26 A city accustomed to tremors\n1:40 Was the date wrong?\n2:21 The cloud over Vesuvius\n3:20 Stay in Pompeii or leave?\n4:28 Fortune favors the bold\n5:56 The second morning\n7:26 Pliny and his mother\n8:28 Who survived?\n9:02 The city without a name\n9:38 What the DNA changed\n10:08 So, why did they stay?",
+      "cues": 188
+    },
+    "pt": {
+      "titles": {
+        "1": {
+          "title": "Pompeia teve horas para fugir. Por que as pessoas ficaram?",
+          "back": "Pompeii had hours to flee. Why did the people stay?"
+        },
+        "2": {
+          "title": "Choveram pedras sobre Pompeia por 18 horas. Muitos escaparam. De quem eram os corpos achados?",
+          "back": "Stones rained on Pompeii for 18 hours. Many escaped. Whose were the bodies that were found?"
+        },
+        "3": {
+          "title": "A erupção do Vesúvio, 79 d.C.: quem escapou de Pompeia, quem ficou e o que o DNA revelou",
+          "back": "The eruption of Vesuvius, 79 AD: who escaped from Pompeii, who stayed and what the DNA revealed"
+        },
+        "4": {
+          "title": "O que realmente aconteceu com o povo de Pompeia em seus últimos 2 dias?",
+          "back": "What really happened to the people of Pompeii in their last 2 days?"
+        },
+        "5": {
+          "title": "O que entendemos errado sobre Pompeia: a data, as vítimas e os moldes de gesso",
+          "back": "What we understood wrongly about Pompeii: the date, the victims and the plaster casts"
+        }
+      },
+      "description": "O Vesúvio não soterrou Pompeia em um único momento. Durante cerca de 18 horas choveram pedras sobre a cidade, e durante boa parte desse tempo ainda era possível ir embora a pé. Muitos foram. Cerca de 1.150 corpos mostram que outros ainda estavam lá quando tudo acabou.\n\nEsta é a história da erupção do ano 79 d.C., dos tremores que ninguém temia aos moldes de gesso: uma família que largou seu cofre à beira da estrada, pessoas que confiaram em um teto e Plínio, o Velho, o comandante da frota romana que navegou em direção ao vulcão para salvar uma mulher presa ao pé da montanha.\n\nA famosa data estava errada? Quem conseguiu escapar? E o que o DNA antigo disse sobre a \"mãe\" com a pulseira de ouro?\n\nInscreva-se no Animated Tales para ver mais histórias animadas sobre história, mitologia, lendas e o mundo antigo.\n\nImagens de satélite: Sentinel-2 cloudless da EOX (dados do Copernicus Sentinel 2016 e 2017), CC BY 4.0. Fotografias antigas: The Met, domínio público.\n\nChapters:\n0:00 18 horas de pedras caindo\n0:26 Uma cidade acostumada a tremores\n1:40 A data estava errada?\n2:21 A nuvem sobre o Vesúvio\n3:20 Ficar em Pompeia ou partir?\n4:28 A fortuna favorece os audazes\n5:56 A segunda manhã\n7:26 Plínio e sua mãe\n8:28 Quem sobreviveu?\n9:02 A cidade sem nome\n9:38 O que o DNA mudou\n10:08 Então, por que eles ficaram?",
+      "back_description": "Vesuvius did not bury Pompeii in a single moment. For about 18 hours stones rained on the city, and for a good part of that time it was still possible to leave on foot. Many did leave. About 1,150 bodies show that others were still there when everything ended.\n\nThis is the story of the eruption of the year 79 AD, from the tremors that nobody feared to the plaster casts: a family that dropped its strongbox at the side of the road, people who trusted in a roof, and Pliny the Elder, the commander of the Roman fleet who sailed toward the volcano to save a woman trapped at the foot of the mountain.\n\nWas the famous date wrong? Who managed to escape? And what did the ancient DNA say about the \"mother\" with the gold bracelet?\n\nSubscribe to Animated Tales to see more animated stories about history, mythology, legends and the ancient world.\n\nSatellite images: Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 and 2017), CC BY 4.0. Old photographs: The Met, public domain.\n\nChapters:\n0:00 18 hours of stones falling\n0:26 A city used to tremors\n1:40 Was the date wrong?\n2:21 The cloud over Vesuvius\n3:20 Stay in Pompeii or leave?\n4:28 Fortune favors the bold\n5:56 The second morning\n7:26 Pliny and his mother\n8:28 Who survived?\n9:02 The city without a name\n9:38 What the DNA changed\n10:08 So, why did they stay?",
+      "cues": 188
+    },
+    "hi": {
+      "titles": {
+        "1": {
+          "title": "पोम्पेई के पास भागने के लिए कई घंटे थे। फिर लोग क्यों रुके रहे?",
+          "back": "Pompeii had many hours to flee. Then why did people stay put?"
+        },
+        "2": {
+          "title": "पोम्पेई पर 18 घंटे तक पत्थर बरसे। कई लोग बच निकले। बाद में मिले शव किनके थे?",
+          "back": "Stones rained on Pompeii for 18 hours. Many people escaped. Whose were the bodies found later?"
+        },
+        "3": {
+          "title": "वेसुवियस का विस्फोट, 79 ईस्वी: पोम्पेई से कौन निकला, कौन रुका और DNA ने क्या बताया",
+          "back": "The eruption of Vesuvius, 79 AD: who got out of Pompeii, who stayed and what DNA told"
+        },
+        "4": {
+          "title": "पोम्पेई के लोगों के साथ उनके आखिरी 2 दिनों में असल में क्या हुआ था?",
+          "back": "What actually happened to the people of Pompeii in their last 2 days?"
+        },
+        "5": {
+          "title": "पोम्पेई के बारे में हमने क्या गलत समझा: तारीख, पीड़ित और प्लास्टर की आकृतियाँ",
+          "back": "What we misunderstood about Pompeii: the date, the victims and the plaster figures"
+        }
+      },
+      "description": "वेसुवियस ने पोम्पेई को एक ही पल में नहीं दबाया। करीब 18 घंटे तक शहर पर पत्थर बरसते रहे, और उस समय के बड़े हिस्से में कोई भी पैदल निकल सकता था। कई लोग निकल गए। करीब 1,150 शव बताते हैं कि जब सब खत्म हुआ, तब दूसरे लोग वहीं थे।\n\nयह 79 ईस्वी के विस्फोट की कहानी है, उन झटकों से लेकर जिनसे कोई नहीं डरता था, प्लास्टर की आकृतियों तक: एक परिवार जिसने अपनी तिजोरी सड़क के किनारे छोड़ दी, वे लोग जिन्होंने छत पर भरोसा किया, और प्लिनी द एल्डर, रोमन बेड़े का कमांडर, जो पहाड़ के नीचे फँसी एक महिला को बचाने के लिए ज्वालामुखी की ओर जहाज़ लेकर गया।\n\nक्या मशहूर तारीख गलत थी? कौन बच निकला? और प्राचीन DNA ने सोने के कंगन वाली \"माँ\" के बारे में क्या बताया?\n\nइतिहास, पौराणिक कथाओं, किंवदंतियों और प्राचीन दुनिया की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nसैटेलाइट तस्वीरें: Sentinel-2 cloudless, EOX (Copernicus Sentinel डेटा 2016 और 2017), CC BY 4.0. पुरानी तस्वीरें: The Met, पब्लिक डोमेन।\n\nChapters:\n0:00 18 घंटे तक गिरते पत्थर\n0:26 झटकों का आदी शहर\n1:40 क्या तारीख गलत थी?\n2:21 वेसुवियस के ऊपर बादल\n3:20 पोम्पेई में रुकें या निकलें?\n4:28 भाग्य साहसी लोगों का साथ देता है\n5:56 दूसरी सुबह\n7:26 प्लिनी और उसकी माँ\n8:28 कौन बचा?\n9:02 बिना नाम का शहर\n9:38 DNA ने क्या बदला\n10:08 तो वे क्यों रुके?",
+      "back_description": "Vesuvius did not bury Pompeii in a single moment. For about 18 hours stones kept raining on the city, and for a large part of that time anyone could get out on foot. Many people got out. About 1,150 bodies tell us that when everything ended, other people were right there.\n\nThis is the story of the eruption of 79 AD, from the tremors that nobody was afraid of, to the plaster figures: a family that left its strongbox by the side of the road, the people who trusted the roof, and Pliny the Elder, commander of the Roman fleet, who took a ship towards the volcano to save a woman trapped below the mountain.\n\nWas the famous date wrong? Who escaped? And what did ancient DNA tell about the \"mother\" with the gold bracelet?\n\nFor more animated stories of history, mythology, legends and the ancient world, subscribe to Animated Tales.\n\nSatellite pictures: Sentinel-2 cloudless, EOX (Copernicus Sentinel data 2016 and 2017), CC BY 4.0. Old pictures: The Met, public domain.\n\nChapters:\n0:00 Stones falling for 18 hours\n0:26 A city used to tremors\n1:40 Was the date wrong?\n2:21 The cloud above Vesuvius\n3:20 Stay in Pompeii or get out?\n4:28 Fortune supports brave people\n5:56 The second morning\n7:26 Pliny and his mother\n8:28 Who survived?\n9:02 A city without a name\n9:38 What DNA changed\n10:08 So why did they stay?",
+      "cues": 188
+    }
+  }
+}
