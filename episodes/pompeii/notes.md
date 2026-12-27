@@ -110,3 +110,12 @@ linije iz Pompeje i Herkulaneuma na toj razmeri skoro poklapaju.
 - **97 (`dna`):** odrasla figura i dete su jedna slika (`adult-child`), bez pomeranja; trzaj figura je ukinut u `vox.js` za sve Vox scene.
 - **99 i 103:** nove slike, izbor agenta `99-5` i `103-8`. Ista porodica kao na 39: na 99 stoji na pragu dok susedi odlaze, na 103 je u
   istoj sobi kad popuste i vrata i krov. Ranije: prazna vrata (99) i sunčani sat (103), oba nejasna. Zamenjuje izbor 99-3 i 103-1.
+
+## Publish paket (27. dec 2026)
+
+- Preporuka: naslov 1 uz thumbnail `2B-2`. Bira vlasnik (`publish.md`, `thumbnails.md` „Preporučeni test").
+- Članak, community post i beleška za bota koriste i nekoliko podataka iz sačuvanih izvora epizode kojih nema u skripti.
+- Prevodi es/pt/hi su u `localize/`. Portugalski titlovi pretvaraju stope u metre, a natpis na slici ostaje „ABOUT 12 FEET".
+- Hindi za „plaster casts" je „प्लास्टर की आकृतियाँ" (figure), jer „साँचे" znači kalupe.
+- Short 2: rečenica o kormilaru (S69) je vraćena, bez nje se ne zna šta zapovednik odbija; zarez iza „Elder" je sklonjen iz titla
+  (`caption` u `shorts.json`). Short 3: okvir je pomeren da se natpisi „NOT RELATED" i „MALE" ne seku.
