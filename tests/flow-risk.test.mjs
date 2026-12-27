@@ -59,6 +59,16 @@ test('„kicking up dust" nije nasilje, „kicks the ball" jeste', () => {
   assert.ok(codes(scanShot(shot('1', '', '0–1s: a lord kicks the ball'))).includes('violence'));
 });
 
+test('„Stabiae", „stable", „several" i „severe" nisu nasilje, oblici „stab" i „sever" jesu', () => {
+  // pompeii, 23. dec 2026: ime mesta i „several" su davali lažan signal na 15 shotova
+  for (const w of ['Stabiae', 'a stable', 'stables', 'stability', 'several men', 'severe', 'severely']) {
+    assert.deepEqual(codes(scanShot(shot('1', prompt({ ACTION: `a road near ${w}` })))), [], w);
+  }
+  for (const w of ['stab', 'stabs', 'stabbed', 'stabbing', 'sever', 'severs', 'severed', 'severing']) {
+    assert.ok(codes(scanShot(shot('1', prompt({ ACTION: `he ${w} the rope` })))).includes('violence'), w);
+  }
+});
+
 test('prvi frejm: sredina scene u ACTION i FRAME LAYOUT je uhvaćena, poza spremnosti nije', () => {
   const mid = scanShot(shot('23', prompt({ ACTION: 'the pale ball sails across the court', 'FRAME LAYOUT': 'the ball in the air at center' })));
   assert.equal(mid.mid.length, 2);

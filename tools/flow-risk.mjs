@@ -27,7 +27,8 @@ const RISK_BLOCKS = ['SUBJECT', 'SUBJECT 2', 'SUBJECT 3', 'ACTION', 'FRAME LAYOU
 
 /**
  * Kategorije filtera. `re` hvata reč ili frazu, `swap` je predlog zamene (flow-filter.md §5).
- * Uzorci su namerno široki: bolje signal koji se odbaci nego klip koji pada.
+ * Uzorci su namerno široki: bolje signal koji se odbaci nego klip koji pada. Izuzetak su „stab" i „sever":
+ * nabrojani su samo glagolski oblici, jer je `\w*` hvatao „Stabiae", „stable", „several" i „severe" (24. dec 2026).
  */
 export const RISK = [
   {
@@ -45,7 +46,7 @@ export const RISK = [
   {
     code: 'violence',
     label: 'nasilje / telo',
-    re: /\b(blood\w*|gore|gory|wounds?|wounded|stab\w*|slay\w*|slain|kill\w*|behead\w*|decapitat\w*|sever\w*|dismember\w*|skulls?|corpses?|dead bod(?:y|ies)|sacrific\w*|strik(?:e|es|ing)|struck|kick\w*(?! up)|knock\w*|smash\w*|crush\w*|slash\w*|torture\w*|gnaw\w*)\b/gi,
+    re: /\b(blood\w*|gore|gory|wounds?|wounded|stab(?:s|bed|bing)?|slay\w*|slain|kill\w*|behead\w*|decapitat\w*|sever(?:s|ed|ing)?|dismember\w*|skulls?|corpses?|dead bod(?:y|ies)|sacrific\w*|strik(?:e|es|ing)|struck|kick\w*(?! up)|knock\w*|smash\w*|crush\w*|slash\w*|torture\w*|gnaw\w*)\b/gi,
     swap: 'putanja umesto udarca (sails, bounces, arcs); posledica umesto čina; „red light", „dark stain", „torn cloth"',
   },
   {
