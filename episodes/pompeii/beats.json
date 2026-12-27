@@ -1,0 +1,1026 @@
+[
+  {
+    "sentences": [
+      "S01"
+    ],
+    "device": null,
+    "viewer_sees": "Vesuvius from the vineyards outside the walls, a grey column standing over the town",
+    "tags": {
+      "location": "vesuvius-slopes",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S02"
+    ],
+    "device": null,
+    "viewer_sees": "A paved street, light grey pumice pebbles bouncing off the stepping stones [FX TYPED: ABOUT EIGHTEEN HOURS]",
+    "tags": {
+      "location": "pompeii-street",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S03",
+      "S04"
+    ],
+    "device": null,
+    "viewer_sees": "A family walks out through a town gate with bundles and a handcart, backs to camera, pebbles falling around them",
+    "tags": {
+      "location": "pompeii-gate",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S05"
+    ],
+    "device": "ledger-accumulation",
+    "viewer_sees": "An excavation trench cut into grey ash layers, rows of small numbered wooden markers in the floor, no bodies [FX COUNT: ABOUT 1,150]",
+    "tags": {
+      "location": "excavation-trench",
+      "time_light": "overcast-day"
+    }
+  },
+  {
+    "sentences": [
+      "S06",
+      "S07",
+      "S08"
+    ],
+    "device": null,
+    "viewer_sees": "A half-open house door, a heap of pumice on the threshold, one oil lamp burning inside [FX TYPED: WHY DID THEY STAY?]",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S09",
+      "S10"
+    ],
+    "device": "animated-map",
+    "viewer_sees": "SCENE map: Italy from above → descent to the Bay of Naples · \"11,500\" → population figure with \"estimates\" · \"people lived\" → POMPEII",
+    "tags": {
+      "location": "bay-of-naples",
+      "time_light": "satellite"
+    },
+    "scene": "bay"
+  },
+  {
+    "sentences": [
+      "S11"
+    ],
+    "device": null,
+    "viewer_sees": "A street counter set with clay jars (thermopolium), steam, people passing, the trade of a working town",
+    "tags": {
+      "location": "pompeii-street",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S12"
+    ],
+    "device": null,
+    "viewer_sees": "A bakery yard: hourglass lava millstones and a domed oven, round loaves on a board [FX COUNT: AT LEAST 31 BAKERIES]",
+    "tags": {
+      "location": "pompeii-bakery",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S13",
+      "S14"
+    ],
+    "device": null,
+    "viewer_sees": "(a) The stone amphitheatre from above, a brawl spilling across the stands and the square outside [FX DATE: AD 59] (b) The same arena empty, gates chained [FX TYPED: GAMES BANNED FOR TEN YEARS]",
+    "tags": {
+      "location": "pompeii-amphitheatre",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S15",
+      "S16"
+    ],
+    "device": null,
+    "viewer_sees": "(a) A painted wall with a fresh crack running through the fresco (b) A temple on the forum leaning, columns tilting, dust in the air [FX DATE + UNDERLINE: 5 FEBRUARY 62]",
+    "tags": {
+      "location": "pompeii-forum",
+      "time_light": "day-dust"
+    }
+  },
+  {
+    "sentences": [
+      "S17"
+    ],
+    "device": null,
+    "viewer_sees": "A flock of sheep lying still in a field, low mist over the grass [FX NAME: SENECA, philosopher]",
+    "tags": {
+      "location": "campania-field",
+      "time_light": "morning-mist"
+    }
+  },
+  {
+    "sentences": [
+      "S18",
+      "S19"
+    ],
+    "device": "before-after",
+    "viewer_sees": "Timber scaffolding against a colonnade, masons resetting stones, one broken column still lying in the foreground",
+    "tags": {
+      "location": "pompeii-forum",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S20",
+      "S21"
+    ],
+    "device": null,
+    "viewer_sees": "Rings spreading in a bowl of water on a terrace table; behind it a young man looks across the bay toward the far mountain",
+    "tags": {
+      "location": "misenum-villa",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S22",
+      "S23"
+    ],
+    "device": null,
+    "viewer_sees": "(a) The young Pliny writing on a wax tablet at a desk [FX NAME: PLINY THE YOUNGER] (b) A hanging oil lamp swinging over a busy shop, nobody looks up",
+    "tags": {
+      "location": "misenum-villa",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S24",
+      "S25"
+    ],
+    "device": null,
+    "viewer_sees": "A mosaic floor with a hairline crack, a cup trembling on a low table, sandaled feet walking past unconcerned",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S26",
+      "S27",
+      "S28"
+    ],
+    "device": null,
+    "viewer_sees": "SCENE board: \"the date\" → Pliny's letter drops onto the board · \"August 24th\" → camera closes on the date · \"many copies\" → two more copies · \"not all copies\" → on one, a question mark instead of the date",
+    "tags": {
+      "location": "evidence-board",
+      "time_light": "board"
+    },
+    "scene": "date-1"
+  },
+  {
+    "sentences": [
+      "S29"
+    ],
+    "device": null,
+    "viewer_sees": "Archaeologists under a protective canopy at a half-plastered wall of an excavated house, ancient plaster tubs on the floor, a charcoal scrawl too small to read [FX DATE + UNDERLINE: 2018]",
+    "tags": {
+      "location": "pompeii-house-renovation",
+      "time_light": "excavation-lamp"
+    }
+  },
+  {
+    "sentences": [
+      "S30",
+      "S31",
+      "S32",
+      "S33",
+      "S34"
+    ],
+    "device": null,
+    "viewer_sees": "SCENE board (continues): \"The writing\" → piece of wall · \"the sixteenth day\" → XVI K NOV is written in charcoal · \"October 17th\" → stamp · \"does not last\" → the charcoal crumbles · \"many experts\" → string to the PROBABLY card · \"October 24th\" → date and circle · \"wrong by two months\" → August struck out, whole board",
+    "tags": {
+      "location": "evidence-board",
+      "time_light": "board"
+    },
+    "scene": "date-2"
+  },
+  {
+    "sentences": [
+      "S35"
+    ],
+    "device": null,
+    "viewer_sees": "Vesuvius over its vineyards, a dark column bursting from the summit",
+    "tags": {
+      "location": "vesuvius-slopes",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S36"
+    ],
+    "device": null,
+    "viewer_sees": "A villa terrace at Misenum, a Roman woman pointing across the bay at a strange cloud [FX PLACE + UNDERLINE: MISENUM]",
+    "tags": {
+      "location": "misenum-villa",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S37",
+      "S38"
+    ],
+    "device": null,
+    "viewer_sees": "(a) The naval harbour at Misenum, war galleys at the quay, a heavy older commander in a toga [FX NAME: PLINY THE ELDER, commander of the fleet] (b) The same man on a hilltop with a scroll case, studying the far cloud",
+    "tags": {
+      "location": "misenum-harbour",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S39"
+    ],
+    "device": null,
+    "viewer_sees": "An umbrella pine on the headland in front, and on the horizon the eruption cloud with the same shape: tall trunk, spreading branches",
+    "tags": {
+      "location": "misenum-headland",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S40"
+    ],
+    "device": null,
+    "viewer_sees": "The wide bay from Misenum, the far coast and its mountains hazy, the base of the cloud hidden",
+    "tags": {
+      "location": "bay-of-naples",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S41",
+      "S42",
+      "S43"
+    ],
+    "device": null,
+    "viewer_sees": "(a) The commander at the quay ordering a fast ship readied, sailors at the lines (b) The nephew at a table with a scroll, his uncle waiting in the doorway, same depth, profiles",
+    "tags": {
+      "location": "misenum-harbour",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S44",
+      "S45",
+      "S46"
+    ],
+    "device": null,
+    "viewer_sees": "(a) A messenger hands the commander a sealed wax tablet [FX TYPED: RECTINA] (b) A seaside villa right under the mountain, the cloud above, a woman on the terrace facing the sea, steep slope behind",
+    "tags": {
+      "location": "misenum-harbour",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S47",
+      "S48"
+    ],
+    "device": "animated-map",
+    "viewer_sees": "SCENE map: start: bay, Misenum, Vesuvius, ash · \"launched the galleys\" → ship · \"sailed toward\" → route to the mountain · \"everyone else\" → arrows the other way",
+    "tags": {
+      "location": "bay-of-naples",
+      "time_light": "satellite"
+    },
+    "scene": "voyage-1"
+  },
+  {
+    "sentences": [
+      "S49"
+    ],
+    "device": null,
+    "viewer_sees": "A Pompeii street, the first pebbles falling, people stopped and looking up",
+    "tags": {
+      "location": "pompeii-street",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S50",
+      "S51",
+      "S52",
+      "S53"
+    ],
+    "device": "process-cutaway",
+    "viewer_sees": "SCENE vox, drawing: \"pumice\" → a stone · \"full of holes\" → pores · \"an inch\" → ruler · \"did not stop\" → the layer grows beside a man · \"nine feet\" → over his head, 9 FT",
+    "tags": {
+      "location": "vox-diagram",
+      "time_light": "vox"
+    },
+    "scene": "pumice"
+  },
+  {
+    "sentences": [
+      "S54",
+      "S55",
+      "S56"
+    ],
+    "device": null,
+    "viewer_sees": "A dark street at midday, pumice up to the ankles, lamps lit in the windows",
+    "tags": {
+      "location": "pompeii-street",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S57",
+      "S58"
+    ],
+    "device": null,
+    "viewer_sees": "From inside a dim atrium: roof beams above, and through the doorway stones falling in grey light",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S59",
+      "S60"
+    ],
+    "device": null,
+    "viewer_sees": "(a) People leave through a gate under falling pumice, two men carrying a wooden strongbox [FX NAME: STEVEN TUCK, historian] (b) A wooden strongbox dumped beside a pumice-covered road, wax tablets spilling out",
+    "tags": {
+      "location": "pompeii-road",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S61",
+      "S62"
+    ],
+    "device": null,
+    "viewer_sees": "A family sitting close in an inner room by lamplight, door shut, dust sifting from the ceiling",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "lamplight"
+    }
+  },
+  {
+    "sentences": [
+      "S63"
+    ],
+    "device": "process-cutaway",
+    "viewer_sees": "Cut-away of a house: a thick pumice heap on the tiled roof, the main beam bowing under it",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S64",
+      "S65"
+    ],
+    "device": "macro-object",
+    "viewer_sees": "(a) A trench wall of layered pumice with a measuring pole [FX LABEL: 6 TO 10 FEET OF PUMICE] (b) A small cloth bag on grey pumice, bronze and silver coins spilling from it [FX COUNT: 20 COINS]",
+    "tags": {
+      "location": "excavation-trench",
+      "time_light": "overcast-day"
+    }
+  },
+  {
+    "sentences": [
+      "S66"
+    ],
+    "device": "ledger-accumulation",
+    "viewer_sees": "SCENE vox, drawing: start: 100 figures · \"a third\" → 38 turn red one by one, until \"recovered\" · \"fallen stone\" → layer of stones · \"inside buildings\" → roof, MOST OF THEM INDOORS",
+    "tags": {
+      "location": "vox-diagram",
+      "time_light": "vox"
+    },
+    "scene": "who-stayed"
+  },
+  {
+    "sentences": [
+      "S67",
+      "S68"
+    ],
+    "device": null,
+    "viewer_sees": "Galleys at sea under falling ash, stones striking the decks, rocks breaking the surface ahead, the shore lost in grey",
+    "tags": {
+      "location": "bay-at-sea",
+      "time_light": "eruption-ash-dusk"
+    }
+  },
+  {
+    "sentences": [
+      "S69",
+      "S70"
+    ],
+    "device": null,
+    "viewer_sees": "On the stern, over the helmsman's shoulder from behind: the commander facing him, standing firm",
+    "tags": {
+      "location": "galley-deck",
+      "time_light": "eruption-ash-dusk"
+    }
+  },
+  {
+    "sentences": [
+      "S71"
+    ],
+    "device": "animated-map",
+    "viewer_sees": "SCENE map (continues): start: route and ship off the coast · \"Fortune favours the bold\" → quote word by word · \"turned for\" → the route turns · \"Stabiae\" → label",
+    "tags": {
+      "location": "bay-of-naples",
+      "time_light": "satellite"
+    },
+    "scene": "voyage-2"
+  },
+  {
+    "sentences": [
+      "S72",
+      "S73"
+    ],
+    "device": null,
+    "viewer_sees": "A merchant ship on the beach at Stabiae loaded with chests, its sail pushed toward the land, Pomponianus on the sand [FX PLACE + UNDERLINE: STABIAE]",
+    "tags": {
+      "location": "stabiae-shore",
+      "time_light": "eruption-ash-dusk"
+    }
+  },
+  {
+    "sentences": [
+      "S74",
+      "S75"
+    ],
+    "device": null,
+    "viewer_sees": "(a) A steaming bath room, nobody in it: a folded toga and sandals on the bench, a servant with towels (b) The commander reclining at dinner, smiling, lamps lit, a red glow in the window",
+    "tags": {
+      "location": "stabiae-villa",
+      "time_light": "lamplight"
+    }
+  },
+  {
+    "sentences": [
+      "S76"
+    ],
+    "device": null,
+    "viewer_sees": "Vesuvius at night across the water, sheets of flame on its slopes",
+    "tags": {
+      "location": "bay-at-sea",
+      "time_light": "night-fire"
+    }
+  },
+  {
+    "sentences": [
+      "S77"
+    ],
+    "device": null,
+    "viewer_sees": "The commander waving it off at the window, the others anxious behind him",
+    "tags": {
+      "location": "stabiae-villa",
+      "time_light": "night-fire"
+    }
+  },
+  {
+    "sentences": [
+      "S78"
+    ],
+    "device": null,
+    "viewer_sees": "A closed bedroom door seen from the corridor, two servants leaning in to listen, lamplight under the door",
+    "tags": {
+      "location": "stabiae-villa",
+      "time_light": "lamplight"
+    }
+  },
+  {
+    "sentences": [
+      "S79"
+    ],
+    "device": null,
+    "viewer_sees": "A courtyard filled with ash and pumice up to the door sill, servants with lamps at the door",
+    "tags": {
+      "location": "stabiae-villa",
+      "time_light": "night-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S80",
+      "S81",
+      "S82"
+    ],
+    "device": null,
+    "viewer_sees": "A room with cracked walls and a swinging hanging lamp, the group around the commander; behind them the doorway onto the dark courtyard, stones falling",
+    "tags": {
+      "location": "stabiae-villa",
+      "time_light": "night-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S83",
+      "S84"
+    ],
+    "device": null,
+    "viewer_sees": "Hands tying a cushion onto a head with a linen strip; behind, others with pillows already tied, torches",
+    "tags": {
+      "location": "stabiae-villa",
+      "time_light": "night-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S85",
+      "S86",
+      "S87"
+    ],
+    "device": null,
+    "viewer_sees": "(a) Years later: the nephew, now a grown man, writing the letter by lamplight (b) The letter on the desk, the lamp beside it [FX QUOTE: a choice between reasons · a choice between fears]",
+    "tags": {
+      "location": "pliny-study",
+      "time_light": "lamplight"
+    }
+  },
+  {
+    "sentences": [
+      "S88"
+    ],
+    "device": null,
+    "viewer_sees": "Pompeii roofs half buried in pumice in pre-dawn darkness, the sky a faint grey",
+    "tags": {
+      "location": "pompeii-roofs",
+      "time_light": "pre-dawn-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S89",
+      "S90"
+    ],
+    "device": "process-cutaway",
+    "viewer_sees": "Cut-away of the volcano: the tall column above the crater, its base beginning to slump",
+    "tags": {
+      "location": "vesuvius-slopes",
+      "time_light": "pre-dawn-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S91"
+    ],
+    "device": null,
+    "viewer_sees": "A glowing grey current rolling down the slopes, over the vineyards, toward the town walls",
+    "tags": {
+      "location": "vesuvius-slopes",
+      "time_light": "pre-dawn-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S92"
+    ],
+    "device": null,
+    "viewer_sees": "The grey cloud pouring over the town wall and down into a street",
+    "tags": {
+      "location": "pompeii-walls",
+      "time_light": "surge-dawn"
+    }
+  },
+  {
+    "sentences": [
+      "S93"
+    ],
+    "device": "silhouette",
+    "viewer_sees": "(a) A later Roman historian writing at a desk [FX NAME: CASSIUS DIO, later Roman historian] (b) Giant shapes forming in the smoke above a dark landscape",
+    "tags": {
+      "location": "campania-dark",
+      "time_light": "night-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S94",
+      "S95"
+    ],
+    "device": null,
+    "viewer_sees": "(a) A crowd kneeling in darkness with torches, the sky ash and fire (b) Rome: the forum under a pale, dimmed sun",
+    "tags": {
+      "location": "campania-dark",
+      "time_light": "night-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S96"
+    ],
+    "device": null,
+    "viewer_sees": "Figures walking along the pumice at roof height, in dim light, lamps in hand",
+    "tags": {
+      "location": "pompeii-roofs",
+      "time_light": "surge-dawn"
+    }
+  },
+  {
+    "sentences": [
+      "S97",
+      "S98"
+    ],
+    "device": "empty-aftermath",
+    "viewer_sees": "(a) A vineyard garden under a deep pumice blanket, a measuring pole beside it, no people [FX LABEL: ABOUT 12 FEET] (b) The Nocera Gate, a stone arch at the edge of town, the road beyond, a grey cloud closing in [FX PLACE: NOCERA GATE]",
+    "tags": {
+      "location": "pompeii-garden",
+      "time_light": "surge-dawn"
+    }
+  },
+  {
+    "sentences": [
+      "S99",
+      "S100"
+    ],
+    "device": null,
+    "viewer_sees": "A room in a house in the middle of town, pumice up to the window sill [FX DATE: 2024]",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "surge-dawn"
+    }
+  },
+  {
+    "sentences": [
+      "S101",
+      "S102"
+    ],
+    "device": null,
+    "viewer_sees": "A wall toppling into a room over the pumice floor, dust bursting, no people visible",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "surge-dawn"
+    }
+  },
+  {
+    "sentences": [
+      "S103",
+      "S104"
+    ],
+    "device": null,
+    "viewer_sees": "(a) Arched stone vaults along the beach at Herculaneum, people crowded inside, the mountain glowing [FX PLACE + UNDERLINE: HERCULANEUM] (b) A small boat far out on the dark sea",
+    "tags": {
+      "location": "herculaneum-beach",
+      "time_light": "night-fire"
+    }
+  },
+  {
+    "sentences": [
+      "S105"
+    ],
+    "device": "empty-aftermath",
+    "viewer_sees": "The same vaults empty, ash on the floor, an overturned oil lamp and a ring",
+    "tags": {
+      "location": "herculaneum-beach",
+      "time_light": "grey-aftermath"
+    }
+  },
+  {
+    "sentences": [
+      "S106",
+      "S107"
+    ],
+    "device": null,
+    "viewer_sees": "(a) The young Pliny reading by lamp, the cup beside him trembling (b) He and his mother on a bench in the courtyard at night, under a dark sky",
+    "tags": {
+      "location": "misenum-villa",
+      "time_light": "night-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S108",
+      "S109"
+    ],
+    "device": "crowd-as-texture",
+    "viewer_sees": "A crowd on the road out of Misenum at grey dawn, a black cloud rolling over the land behind them",
+    "tags": {
+      "location": "misenum-road",
+      "time_light": "dawn-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S110",
+      "S111"
+    ],
+    "device": null,
+    "viewer_sees": "Pliny pulling his mother by the hand along the road, both in profile, the same size",
+    "tags": {
+      "location": "misenum-road",
+      "time_light": "dawn-ash"
+    }
+  },
+  {
+    "sentences": [
+      "S112",
+      "S113"
+    ],
+    "device": "silhouette",
+    "viewer_sees": "(a) Silhouettes in darkness, arms raised, calling out (b) A household shrine knocked over in the ash, its small figures fallen",
+    "tags": {
+      "location": "misenum-road",
+      "time_light": "darkness"
+    }
+  },
+  {
+    "sentences": [
+      "S114",
+      "S115"
+    ],
+    "device": "empty-aftermath",
+    "viewer_sees": "The land under grey ash like snow, a pale sun returning",
+    "tags": {
+      "location": "bay-of-naples",
+      "time_light": "grey-aftermath"
+    }
+  },
+  {
+    "sentences": [
+      "S116",
+      "S117"
+    ],
+    "device": null,
+    "viewer_sees": "The commander lying on a sheet on the beach at Stabiae, a servant bringing a water jug",
+    "tags": {
+      "location": "stabiae-shore",
+      "time_light": "night-fire"
+    }
+  },
+  {
+    "sentences": [
+      "S118",
+      "S119"
+    ],
+    "device": null,
+    "viewer_sees": "Flames on the shore, people running into the dark; he rises, leaning on two slaves",
+    "tags": {
+      "location": "stabiae-shore",
+      "time_light": "night-fire"
+    }
+  },
+  {
+    "sentences": [
+      "S120",
+      "S121"
+    ],
+    "device": null,
+    "viewer_sees": "The beach in grey daylight, his body on the sheet, clothes intact, face turned away, as if asleep",
+    "tags": {
+      "location": "stabiae-shore",
+      "time_light": "grey-aftermath"
+    }
+  },
+  {
+    "sentences": [
+      "S122",
+      "S123"
+    ],
+    "device": null,
+    "viewer_sees": "A road leading away from the bay, people walking with carts, the volcano smoking far behind",
+    "tags": {
+      "location": "campania-road",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S124"
+    ],
+    "device": "animated-map",
+    "viewer_sees": "(a) Paper map of the Bay of Naples from map.mjs [FX PIN + PLACE: POMPEII, HERCULANEUM on \"Pompeii and Herculaneum\"] (b) Paper map of Campania and Latium from map.mjs, the two pins stay [FX LINE + PLACE: NAPLES, CUMAE, OSTIA, each on its word]",
+    "tags": {
+      "location": "bay-of-naples",
+      "time_light": "paper-map"
+    }
+  },
+  {
+    "sentences": [
+      "S125"
+    ],
+    "device": "animated-map",
+    "viewer_sees": "Paper map of Italy from map.mjs, the pins and lines stay [FX LABEL: MOST PROBABLY SURVIVED · STEVEN TUCK, historian]",
+    "tags": {
+      "location": "italy",
+      "time_light": "paper-map"
+    }
+  },
+  {
+    "sentences": [
+      "S126",
+      "S127"
+    ],
+    "device": null,
+    "viewer_sees": "Emperor Titus in a purple-bordered toga on a terrace above builders raising new walls in a town on the bay [FX NAME: TITUS, emperor]",
+    "tags": {
+      "location": "campania-town",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S128"
+    ],
+    "device": null,
+    "viewer_sees": "A lean-to hut among the tops of buried columns, a family living in it",
+    "tags": {
+      "location": "pompeii-ruins",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S129"
+    ],
+    "device": "timeline-seasons",
+    "viewer_sees": "The same field over the buried city through the centuries: vines, grass, one column top showing",
+    "tags": {
+      "location": "pompeii-ruins",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S130",
+      "S131"
+    ],
+    "device": null,
+    "viewer_sees": "(a) Archival photograph, public domain: Temple of Jupiter, A.-N. Normand, 1851 (The Met 785777) [FX LABEL: PHOTOGRAPHED 1851] [FX DATE: 1748] [FX TYPED: WHICH CITY?] (b) Archival photograph, public domain: Tomb of Mamia on the street of tombs, F.-E. Le Dien, c. 1853 (The Met 629811) [FX LABEL: PHOTOGRAPHED c. 1853] [FX DATE: 1763] [FX TYPED: POMPEII]",
+    "tags": {
+      "location": "pompeii-ruins",
+      "time_light": "archive-photo"
+    }
+  },
+  {
+    "sentences": [
+      "S132",
+      "S133"
+    ],
+    "device": null,
+    "viewer_sees": "(a) An 1860s dig: workers carrying baskets of ash (b) A bearded man in a frock coat kneeling with a lantern at a hollow in hardened ash [FX NAME: GIUSEPPE FIORELLI, 1863]",
+    "tags": {
+      "location": "excavation-1860s",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S134",
+      "S135"
+    ],
+    "device": "process-cutaway",
+    "viewer_sees": "SCENE vox, drawing: start: a body in a section of ash · \"rotted away\" → a hollow remains · \"plaster poured\" → it fills with plaster · \"empty spaces\" → a full figure",
+    "tags": {
+      "location": "vox-diagram",
+      "time_light": "vox"
+    },
+    "scene": "hollows"
+  },
+  {
+    "sentences": [
+      "S136",
+      "S137"
+    ],
+    "device": null,
+    "viewer_sees": "Archival photograph, public domain: plaster casts, Giorgio Sommer, c. 1875 (The Met 299472) [FX LABEL: PHOTOGRAPHED c. 1875, on \"real people\"]",
+    "tags": {
+      "location": "pompeii-ruins",
+      "time_light": "archive-photo"
+    }
+  },
+  {
+    "sentences": [
+      "S138",
+      "S139",
+      "S140",
+      "S141",
+      "S142",
+      "S143"
+    ],
+    "device": null,
+    "viewer_sees": "SCENE vox: \"stories\" → marker · \"An adult\" → figure · \"golden bracelet\" → circle · \"holding a child\" → child · \"a mother\" → MOTHER? · \"ancient DNA\" → helix · \"a man\" → MOTHER struck, A MAN · \"not related\" → the child moves apart · \"two sisters\" → pair · \"one was male\" → one figure turns red, MALE",
+    "tags": {
+      "location": "vox-diagram",
+      "time_light": "vox"
+    },
+    "scene": "dna"
+  },
+  {
+    "sentences": [
+      "S144",
+      "S145"
+    ],
+    "device": null,
+    "viewer_sees": "Close on a white plaster hand resting on grey ash, soft side light, no face",
+    "tags": {
+      "location": "pompeii-ruins",
+      "time_light": "grey-aftermath"
+    }
+  },
+  {
+    "sentences": [
+      "S146",
+      "S147",
+      "S148"
+    ],
+    "device": null,
+    "viewer_sees": "The half-open house door from the opening, now at dusk, the pumice heap on the threshold, the lamp out [FX TYPED: SO WHY DID THEY STAY?]",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "dusk"
+    }
+  },
+  {
+    "sentences": [
+      "S149"
+    ],
+    "device": null,
+    "viewer_sees": "The bay coast with its houses and boats, calm, a ripple crossing a basin of water in front",
+    "tags": {
+      "location": "bay-of-naples",
+      "time_light": "day-clear"
+    }
+  },
+  {
+    "sentences": [
+      "S150"
+    ],
+    "device": null,
+    "viewer_sees": "A lone figure on the headland across the bay, looking at the pine-shaped cloud",
+    "tags": {
+      "location": "misenum-headland",
+      "time_light": "eruption-afternoon"
+    }
+  },
+  {
+    "sentences": [
+      "S151"
+    ],
+    "device": null,
+    "viewer_sees": "From under a roof, looking out through the doorway at falling rock",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S152"
+    ],
+    "device": "macro-object",
+    "viewer_sees": "A sundial in a courtyard, pumice piling over its face until the shadow line disappears",
+    "tags": {
+      "location": "pompeii-house",
+      "time_light": "eruption-day-dark"
+    }
+  },
+  {
+    "sentences": [
+      "S153"
+    ],
+    "device": null,
+    "viewer_sees": "The ruins of Pompeii at sunset, Vesuvius quiet behind them",
+    "tags": {
+      "location": "pompeii-ruins",
+      "time_light": "sunset"
+    }
+  },
+  {
+    "sentences": [
+      "S154",
+      "S155"
+    ],
+    "device": null,
+    "viewer_sees": "END CARD: poster of the whole story: the pine cloud over the bay, the galley turning for Stabiae, the town under falling pumice, the open door with the roof overhead; TITLE and SUBSCRIBE in the middle",
+    "tags": {
+      "location": "end-card",
+      "time_light": "poster"
+    }
+  }
+]

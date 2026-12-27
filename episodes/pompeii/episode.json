@@ -3,15 +3,93 @@
   "title": "Pompeii Had Hours to Run. Why Did People Stay?",
   "status": "in-progress",
   "format": "documentary",
-  "protagonists": [["Pompeii"]],
+  "protagonists": [
+    [
+      "Pompeii"
+    ]
+  ],
   "voice": null,
   "narration_file": "narration.mp3",
   "final_file": "final.mp4",
-  "endcard_file": null,
+  "endcard_file": "shots/shot105.jpeg",
   "intro_file": null,
   "intro_volume": 0.2,
-  "characters": [],
-  "locations": [],
-  "key_props": [],
+  "characters": [
+    {
+      "id": "pliny-elder",
+      "name": "Pliny the Elder",
+      "locked_description": "a heavy-set Roman commander of fifty-six, a broad clean-shaven face with heavy jowls, short grey hair combed forward, a white wool tunic with two narrow purple stripes, a deep red wool cloak pinned at the right shoulder"
+    },
+    {
+      "id": "pliny-younger",
+      "name": "Pliny the Younger",
+      "locked_description": "a slim Roman youth of seventeen, a narrow clean-shaven face, thick dark eyebrows, dark brown hair cut short with a straight fringe, a plain off-white wool tunic belted with a thin brown cord"
+    },
+    {
+      "id": "pliny-mother",
+      "name": "Pliny's mother",
+      "locked_description": "a stout Roman woman in her fifties, a round tired face, grey-streaked dark hair parted in the middle and pinned in a low bun, a long dark blue wool dress, a cream wool shawl over her shoulders"
+    },
+    {
+      "id": "pliny-later",
+      "name": "Pliny in later years",
+      "locked_description": "a lean Roman senator in his middle forties, a narrow clean-shaven face, thick dark eyebrows, short dark hair thinning at the temples, a white wool tunic with two broad purple stripes from the shoulders"
+    }
+  ],
+  "locations": [
+    {
+      "id": "vesuvius",
+      "name": "Vesuvius in the year 79",
+      "scale_critical": true,
+      "locked_description": "Mount Vesuvius in the year 79, one broad single cone standing alone above the plain, green vineyards in terraced rows on its lower slopes, dark oak and chestnut woods up to a rounded summit"
+    },
+    {
+      "id": "pompeii-street",
+      "name": "A street in Pompeii",
+      "locked_description": "a narrow Pompeii street paved with big polygonal blocks of grey basalt, high stone kerbs, three raised stepping stones across the roadway, two-storey houses plastered dark red below and white above, wooden shop shutters"
+    },
+    {
+      "id": "pompeii-house",
+      "name": "The house door in Pompeii",
+      "locked_description": "the front door of a Pompeii house, two tall leaves of dark brown planks studded with bronze nails, a threshold of white marble, walls of dark red plaster on both sides of the doorway"
+    },
+    {
+      "id": "misenum-villa",
+      "name": "The villa terrace at Misenum",
+      "locked_description": "a villa terrace on the headland of Misenum, a low parapet of white plaster, a pergola of grapevines on thin wooden posts, clay pots of rosemary, a floor of red brick laid in a herringbone pattern"
+    },
+    {
+      "id": "misenum-harbour",
+      "name": "The naval harbour at Misenum",
+      "locked_description": "the naval harbour of Misenum, a long quay of grey stone blocks with bronze mooring rings, slim Roman war galleys moored side by side with their oars drawn in, a lighthouse tower at the harbour mouth"
+    },
+    {
+      "id": "stabiae-villa",
+      "name": "Pomponianus' villa at Stabiae",
+      "locked_description": "Pomponianus' seaside villa at Stabiae, walls painted deep red above black lower panels, floors of black and white mosaic, bronze oil lamps on tall three-legged stands, a courtyard ringed by white columns"
+    },
+    {
+      "id": "stabiae-shore",
+      "name": "The shore at Stabiae",
+      "locked_description": "the shore at Stabiae, a long gently curving beach of dark grey volcanic sand, a low seawall of rough brown stone, pale wooden fishing boats drawn up on the sand, the villa roofs along the seawall"
+    },
+    {
+      "id": "herculaneum-beach",
+      "name": "The boat sheds at Herculaneum",
+      "locked_description": "the seafront of Herculaneum, a row of tall arched stone boat sheds opening onto a narrow beach, each a deep barrel vault of grey tufa blocks, the town terraces and walls standing on top of the arches"
+    }
+  ],
+  "key_props": [
+    {
+      "id": "strongbox",
+      "name": "The family strongbox",
+      "locked_description": "a wooden strongbox the size of a small trunk, dark walnut planks bound with iron straps at every corner, a heavy iron hasp and padlock on the front, an iron carrying ring at each end"
+    },
+    {
+      "id": "galley",
+      "name": "The Liburnian galley",
+      "locked_description": "a Liburnian galley, a slim fast Roman warship with two banks of oars along each side, a bronze ram at the waterline, a painted eye on the bow, one mast with a square cream linen sail"
+    }
+  ],
   "notes": "Ideja #51 u docs/ideas.md. Drugi dokumentarac samo od slika. Vlasnik (2026-12-20): na ovoj epizodi isprobati pet stilova preko slika: tabla sa dokazima, animirane mape, satelitski snimci, arhivski izgled, Vox objasnjenja (bez detaljnog 2D). Vizuelni plan se radi posle skripte, pre slika. Likovi i lokacije se popunjavaju u storyboard fazi."
 }

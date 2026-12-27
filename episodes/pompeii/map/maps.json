@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "land": { "file": "ne_10m_land.geojson", "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson", "license": "Natural Earth, javno vlasništvo" },
+    "rivers": { "file": "ne_10m_rivers_lake_centerlines.geojson", "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson", "license": "Natural Earth, javno vlasništvo" }
+  },
+  "maps": {
+    "85": {
+      "view": { "lon": 14.36, "lat": 40.755, "km": 58 },
+      "layers": [
+        { "type": "sea", "source": "land" },
+        { "type": "text", "text": "BAY OF NAPLES", "at": [14.23, 40.72], "size": 40 }
+      ],
+      "points": { "POMPEII": [14.487, 40.75], "HERCULANEUM": [14.348, 40.806], "VESUVIUS": [14.426, 40.8214] }
+    },
+    "86": {
+      "view": { "lon": 13.35, "lat": 41.22, "km": 190 },
+      "layers": [
+        { "type": "sea", "source": "land" },
+        { "type": "rivers", "source": "rivers", "where": { "name": ["Tiber", "Tevere", "Volturno", "Garigliano", "Liri"] } },
+        { "type": "text", "text": "TYRRHENIAN SEA", "at": [12.75, 40.85], "size": 40 }
+      ],
+      "points": { "POMPEII": [14.487, 40.75], "HERCULANEUM": [14.348, 40.806], "NAPLES": [14.2525, 40.8517], "CUMAE": [14.0536, 40.8483], "OSTIA": [12.2917, 41.7556] }
+    },
+    "87": {
+      "view": { "lon": 14.40, "lat": 40.79, "km": 72 },
+      "layers": [
+        { "type": "sea", "source": "land" },
+        { "type": "text", "text": "BAY OF NAPLES", "at": [14.2, 40.70], "size": 36 }
+      ],
+      "points": { "POMPEII": [14.487, 40.75], "HERCULANEUM": [14.348, 40.806], "VESUVIUS": [14.426, 40.8214] }
+    }
+  }
+}

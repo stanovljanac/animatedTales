@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "shots": {
+    "02": [ { "kind": "quote", "text": "about eighteen hours", "marks": false, "pos": "upper-left", "size": 110 } ],
+    "04": [ { "kind": "count", "from": 0, "to": 1150, "prefix": "ABOUT ", "sub": "PEOPLE", "cue": "about", "dur": 1.2, "pos": "upper-left", "size": 140 } ],
+    "05": [ { "kind": "quote", "text": "Why did they stay?", "marks": false, "pos": "upper-left", "size": 110 } ],
+    "08": [ { "kind": "count", "from": 0, "to": 31, "prefix": "AT LEAST ", "sub": "BAKERIES", "cue": "at least", "dur": 0.7, "pos": "upper-left", "size": 130 } ],
+    "09": [ { "kind": "date", "year": "AD 59", "cue": "59", "pos": "upper-left" } ],
+    "10": [ { "kind": "list", "at": [0.08, 0.305], "step": [0, 0.08], "size": 50, "color": "cream", "cue": "banned", "every": 0.45, "lines": ["GAMES", "BANNED", "FOR TEN", "YEARS"] } ],
+    "12": [ { "kind": "date", "top": "5 FEBRUARY", "year": "62", "cue": "fifth", "year_cue": "62", "pos": "upper-left", "underline": true } ],
+    "13": [ { "kind": "name", "text": "SENECA", "sub": "philosopher", "cue": "Seneca", "pos": "upper-left" } ],
+    "16": [ { "kind": "name", "text": "PLINY THE YOUNGER", "cue": "Pliny", "pos": "lower-left" } ],
+    "20": [ { "kind": "date", "year": "2018", "cue": "2018", "pos": "upper-left", "underline": true } ],
+    "23": [ { "kind": "place", "text": "MISENUM", "cue": "Misenum", "pos": "lower-right", "underline": true } ],
+    "24": [ { "kind": "name", "text": "PLINY THE ELDER", "sub": "commander of the fleet", "cue": "Pliny", "pos": "lower-right" } ],
+    "30": [
+      { "kind": "label", "text": "RECTINA", "at": [0.503, 0.12], "size": 88, "cue": "Rectina", "color": "cream", "halo": "black" },
+      { "kind": "label", "text": "HER HOUSE LAY BENEATH THE MOUNTAIN", "at": [0.503, 0.2], "size": 28, "spacing": 1, "cue": "whose house", "color": "cream", "halo": "black" }
+    ],
+    "37": [ { "kind": "name", "text": "STEVEN TUCK", "sub": "historian", "cue": "Steven", "pos": "lower-left" } ],
+    "41": [ { "kind": "label", "text": "6 TO 10 FEET\nOF PUMICE", "at": [0.695, 0.5], "cue": "six", "size": 78 } ],
+    "42": [ { "kind": "count", "from": 0, "to": 20, "sub": "COINS", "cue": "twenty", "dur": 0.7, "pos": "upper-right" } ],
+    "47": [ { "kind": "place", "text": "STABIAE", "cue": "Pomponianus", "pos": "upper-left", "underline": true } ],
+    "57": [ { "kind": "quote", "text": "a choice between reasons", "pos": "upper-left", "size": 84 }, { "kind": "quote", "text": "a choice between fears", "pos": "upper-left", "size": 84, "dy": 110 } ],
+    "62": [ { "kind": "name", "text": "CASSIUS DIO", "sub": "later Roman historian", "cue": "Cassius", "pos": "lower-left" } ],
+    "67": [ { "kind": "label", "text": "ABOUT 12 FEET", "at": [0.5, 0.42], "cue": "about", "size": 96, "color": "red" } ],
+    "68": [ { "kind": "place", "text": "NOCERA GATE", "cue": "Nocera", "pos": "upper-left" } ],
+    "69": [ { "kind": "date", "year": "2024", "cue": "2024", "pos": "upper-left" } ],
+    "71": [ { "kind": "place", "text": "HERCULANEUM", "cue": "Herculaneum", "pos": "lower-right", "underline": true } ],
+    "85": [
+      { "kind": "pin", "geo": "85#POMPEII", "cue": "Pompeii" },
+      { "kind": "label", "text": "POMPEII", "at": [0.68, 0.5], "size": 50, "cue": "Pompeii", "delay": 0.15 },
+      { "kind": "pin", "geo": "85#HERCULANEUM", "cue": "Herculaneum" },
+      { "kind": "label", "text": "HERCULANEUM", "at": [0.385, 0.465], "size": 46, "cue": "Herculaneum", "delay": 0.05 }
+    ],
+    "86": [
+      { "kind": "pin", "geo": "86#POMPEII", "start": 0, "size": 62 },
+      { "kind": "pin", "geo": "86#HERCULANEUM", "start": 0, "size": 62 },
+      { "kind": "line", "points": [[0.7487, 0.7398], [0.7247, 0.7135]], "cue": "Naples", "dur": 0.3 },
+      { "kind": "label", "text": "NAPLES", "at": [0.735, 0.61], "size": 46, "cue": "Naples" },
+      { "kind": "line", "points": [[0.7487, 0.7398], [0.6752, 0.7163]], "cue": "Cumae", "dur": 0.4 },
+      { "kind": "label", "text": "CUMAE", "at": [0.605, 0.735], "size": 46, "cue": "Cumae" },
+      { "kind": "line", "points": [[0.7835, 0.7718], [0.2401, 0.1837]], "cue": "and Ostia", "dur": 0.35 },
+      { "kind": "circle", "geo": "86#NAPLES", "rx": 0.007, "ry": 0.007, "cue": "Naples", "dur": 0.25, "width": 6 },
+      { "kind": "circle", "geo": "86#CUMAE", "rx": 0.007, "ry": 0.007, "cue": "Cumae", "dur": 0.25, "width": 6 },
+      { "kind": "label", "text": "OSTIA", "at": [0.165, 0.2], "size": 50, "cue": "Ostia", "delay": -0.1 }
+    ],
+    "87": [
+      { "kind": "pin", "geo": "87#POMPEII", "start": 0 },
+      { "kind": "label", "text": "POMPEII", "at": [0.645, 0.53], "size": 58, "start": 0.1 },
+      { "kind": "pin", "geo": "87#HERCULANEUM", "start": 0 },
+      { "kind": "label", "text": "HERCULANEUM", "at": [0.585, 0.415], "size": 58, "start": 0.1 },
+      { "kind": "label", "text": "MOST PROBABLY SURVIVED", "at": [0.28, 0.12], "size": 84, "cue": "probably" },
+      { "kind": "label", "text": "STEVEN TUCK, HISTORIAN", "at": [0.28, 0.2], "size": 42, "cue": "probably", "delay": 0.25 }
+    ],
+    "88": [ { "kind": "name", "text": "TITUS", "sub": "emperor", "cue": "Titus", "pos": "lower-left" } ],
+    "91": [
+      { "kind": "date", "year": "1748", "cue": "1748", "pos": "upper-left" },
+      { "kind": "label", "text": "PHOTOGRAPHED 1851", "at": [0.845, 0.93], "size": 38, "start": 0.2 },
+      { "kind": "quote", "text": "Which city?", "marks": false, "pos": "lower-left", "size": 110 }
+    ],
+    "92": [
+      { "kind": "date", "year": "1763", "cue": "1763", "pos": "upper-left" },
+      { "kind": "label", "text": "PHOTOGRAPHED c. 1853", "at": [0.83, 0.93], "size": 38, "color": "cream", "halo": "black", "start": 0.2 },
+      { "kind": "name", "text": "POMPEII", "cue": "the name", "pos": "lower-left", "size": 120 }
+    ],
+    "94": [ { "kind": "name", "text": "GIUSEPPE FIORELLI", "sub": "in charge from 1863", "cue": "Fiorelli", "pos": "upper-left" } ],
+    "96": [ { "kind": "label", "text": "PHOTOGRAPHED c. 1875", "at": [0.83, 0.93], "size": 38, "color": "cream", "halo": "black", "cue": "real people" } ],
+    "99": [ { "kind": "quote", "text": "So why did they stay?", "marks": false, "pos": "upper-left", "size": 100 } ]
+  }
+}
