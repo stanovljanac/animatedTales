@@ -79,6 +79,11 @@ datum, navod ili ime** mora imati stavku čiji `script_says` sadrži taj deo dos
 tagova. Ime koje se ponavlja ide u `terms`. `TRADITION` i `INTERPRETATION` nose ogradu u istoj
 rečenici („tradition says", „by one count", „historian X calls").
 
+**Prvih 30 sekundi** (vlasnik, 28. dec 2026) piše se po odeljku „The first 30 seconds" u
+`04-script.md`. Pre koraka 4 izdvoji prvih ~75 izgovorenih reči i proveri ih rečenicu po rečenicu:
+nema objašnjavanja izvora, godine ni porekla; nov događaj na ~12 reči; pitanje ili ulog do ~25. reči;
+najviše jedno novo ime do ~37. reči. Alat ovo ne meri.
+
 ### 4. Provera: mašina
 
 ```
@@ -140,6 +145,8 @@ Izveštaj u tri odvojena dela, pa **stani** (narraciju snima vlasnik):
 - **Pregled smisla:** svaka `E` stavka sa presudom iz koraka 5; šta je ispravljeno i zašto.
 - **Nije provereno:** izvori `not_read` i `summary` i rečenice koje od njih zavise (pravilo 34).
   Reči: N / ~1.160.
+
+Uz izveštaj navedi i prvih ~75 reči skripte, sa presudom za svako od četiri pravila otvaranja.
 
 ## Šta ovaj skil ne radi
 

@@ -1,0 +1,18 @@
+{
+  "slug": "medusa",
+  "title": "Medusa Wasn't Always a Monster",
+  "status": "draft",
+  "voice": null,
+  "narration_file": "narration.mp3",
+  "final_file": null,
+  "endcard_file": null,
+  "intro_file": null,
+  "intro_volume": 0.2,
+  "protagonists": [
+    "Medusa"
+  ],
+  "characters": [],
+  "locations": [],
+  "key_props": [],
+  "notes": "Samostalna epizoda, ideja #25 u docs/ideas.md. Folder otvoren 2026-12-25 na zahtev vlasnika; research i skripta (faze 03-04, skil at-script) nisu poceti. Sledeca grcka tema po planu od 2026-12-22. Protagonists se potvrdjuje posle skripte: ako Persej nosi znacajan deo price, ulazi i on, pa ga naslov mora imenovati. Prva proba pravila za prvih 30 sekundi (vlasnik, 2026-12-28; docs/prompts/04-script.md, The first 30 seconds): cilj je bar 60% gledalaca u 30. sekundi. Zamka ove teme: ugao je razvoj price kroz izvore, pa otvaranje mora da krene od dogadjaja sa Meduzom, a poredjenje izvora (ko je sta i kada zapisao) dolazi tek posle 0:30."
+}

@@ -105,6 +105,13 @@ Zapiši mapu u `episodes/<slug>/beats.json`:
 
 `narration_says` **ne pišeš** — izvodi se iz `timing.json`-a.
 
+**Prvih 30 sekundi: nov kadar na 3–5 s** (vlasnik, 28. dec 2026). Splitter cilja 8 s (5 s uz
+`--still`), pa se brži početak dobija grupisanjem: do 00:30 beat nosi jednu kratku rečenicu ili
+dve vrlo kratke. Rečenica duža od 5 s ostaje ceo kadar; ne seče se usred reči zbog ovog pravila i
+skripta se ne menja. U checkpointu navedi koliko kadrova pada u prvih 30 s i koji su duži od 5 s.
+Razlog: u proseku 79% gledalaca je tu u 10. sekundi, a 54% u 30. Veza sa dužinom kadra je
+pretpostavka koja se proverava, ne izmeren uzrok.
+
 ### 3. ⏸ CHECKPOINT — podrazumevano uključen
 
 ```

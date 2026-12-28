@@ -83,6 +83,10 @@
     nikad preko 15 (vlasnik, 12. dec 2026). ElevenLabs prima najviše 10.000 znakova odjednom: kad je tekst za lepljenje (sa audio
     tagovima, bez komentara i naslova) duži, deli se na granici pasusa, tako da prvi deo bude što bliži 10.000 a ne preko, i na to
     mesto u `script.md` ide zaseban red `--WARNING - 10k characters limit --`. `factcheck.mjs` meri delove (V6); `episode.json` nosi `format: "documentary"`.
+    **Prvih 30 sekundi** (vlasnik, 28. dec 2026; u proseku 79% gledalaca u 10. sekundi, 54% u 30.): (1) bez objašnjavanja izvora,
+    godine i porekla do 0:30, osim kad je to sama udica; (2) nov događaj na ~5 s, vezan sa „ali" ili „zato"; (3) pitanje ili ulog do
+    ~0:10; (4) najviše jedno novo ime u prvih 15 s; (5) nov kadar na 3–5 s. Pravila 1–4 su u `docs/prompts/04-script.md`, 5 u skilu
+    `at-storyboard`. Važe za nove skripte, prva je Meduza; snimljene se ne diraju. Cilj: bar 60% gledalaca u 30. sekundi.
 11. **Istorijski integritet**: svaka tvrdnja je HISTORICAL RECORD / TRADITION / INTERPRETATION; nesigurnost ostaje u tekstu kao jedna kratka ograda.
     Research i skripta se pišu i proveravaju **samo kroz skil `at-script`**: skripta ide vlasniku na snimanje tek sa
     `factcheck.mjs` BLOCKING 0 i pregledom smisla, a BLOCKING 0 se nikad ne predstavlja kao potvrda tačnosti.

@@ -54,6 +54,30 @@ the strongest part of the story — an impossible situation, a dangerous moment,
 a decision, a strange detail. Do not open every episode the same way, and do not manufacture
 drama the story does not contain.
 
+**The first 30 seconds** (owner's rule, 28 Dec 2026). Across 14 long videos 79% of viewers were
+still watching at 0:10 and only 54% at 0:30; after that the loss is much slower. The first line
+mostly works. Viewers leave when an explanation follows it. Thirty seconds is about 75 spoken words,
+so count words while writing:
+
+1. **No explaining before 0:30 (~75 words).** What the source is, when it was written down, who the
+   people were, how the world worked: all of that comes later, unless it *is* the hook. This
+   overrides "context" as the second step of the progression above. The short hedge a legend needs
+   ("the story says") stays; it is a clause, not a sentence about the source.
+2. **A new event about every 5 seconds (~12 words).** Someone does something, or something happens
+   to them. Join events with *but* or *so*, never with *and then*.
+3. **A question or a stake by about 0:10 (~25 words).** The viewer knows what can be lost or what
+   has to be found out. It comes from the events; do not announce it.
+4. **At most one new name in the first 15 seconds (~37 words).** Everyone else is a role: "their
+   father", "the king", "the lords of the underworld".
+
+The fifth rule, a new shot every 3–5 seconds, belongs to the storyboard stage. Short sentences here
+make it possible.
+
+Example, `hero-twins` (83% at 0:10, 61% at 0:20). After *"It was how their father had died"* the
+script turned to the Popol Vuh, the 1550s and the priest who copied it. By these rules the next
+sentence is *"He had played ball so loudly that the lords of the underworld heard it overhead"*, and
+the Popol Vuh waits until after the first minute.
+
 **Momentum.** Avoid *fact → fact → fact*; write *fact → meaning → consequence*. For each piece
 of information ask what it changes; if the answer is nothing, cut it. Connect events causally —
 "X happened, which forced Y, and that created Z" rather than "X, then Y, then Z". The story
@@ -280,9 +304,9 @@ music cues, timestamps, production notes, narrator directions, **no bracketed te
 audio tags**, or commentary outside the narration itself.
 
 Before returning, check the script yourself: it is still the approved story; the central question
-is answered and the conflict is clear; the opening creates curiosity and the viewer keeps gaining
-understanding; someone new to the subject can follow it; nothing unsupported, invented or
-mis-framed has crept in; it reads naturally aloud with varied rhythm; it sits safely inside five
+is answered and the conflict is clear; the opening creates curiosity, the first ~75 words follow the
+four rules of "The first 30 seconds", and the viewer keeps gaining understanding; someone new to the subject can follow it; nothing unsupported, invented or
+mis-framed has crept in; it reads naturally aloud with varied rhythm; it sits safely inside eight
 minutes; any recap of earlier parts stays within 2–4 sentences and ~50 words; the payoff lands
 and the final sentence is earned; the audio tags follow their rules (first sentence tagged,
 roughly one tag every 3–6 sentences, no `[sighs]` in any form, nothing lost when they are
