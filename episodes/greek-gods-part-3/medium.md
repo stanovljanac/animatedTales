@@ -1,7 +1,7 @@
 ---
 tags: Greek Mythology, Mythology, Ancient Greece, Storytelling
 ---
-# Athena, Apollo and Artemis: The Greek Gods Born Against a Prophecy and a Jealous Queen
+# The Greek Gods Born Against All Odds — Athena, Apollo & Artemis
 
 [![Athena, Apollo and Artemis in the 2D animated story of how three Greek gods who were never supposed to be born arrived anyway]({{THUMBNAIL}})]({{VIDEO_URL}})
 
