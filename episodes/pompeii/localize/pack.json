@@ -130,30 +130,30 @@
     }
   },
   "titles_en": {
-    "1": "Pompeii Had Hours to Run. Why Did People Stay?",
-    "2": "Stones Fell on Pompeii for 18 Hours. Many Got Out. Who Were the Bodies Found Later?",
-    "3": "The Eruption of Vesuvius, 79 AD: Who Escaped Pompeii, Who Stayed, and What DNA Revealed",
-    "4": "What Really Happened to the People of Pompeii in Their Last Two Days?",
+    "1": "Pompeii: The 79 AD Eruption of Vesuvius — Who Escaped, Who Stayed & What DNA Revealed",
+    "2": "What Really Happened in Pompeii? The Last Hours of a Roman City Under Mount Vesuvius",
+    "3": "The Destruction of Pompeii: Mount Vesuvius, 79 AD, and the People Who Got Out Alive",
+    "4": "Pompeii Had Hours to Run. Why Did People Stay?",
     "5": "What We Got Wrong About Pompeii: The Date, the Victims and the Plaster Casts"
   },
   "langs": {
     "es": {
       "titles": {
         "1": {
-          "title": "Pompeya tuvo horas para huir. ¿Por qué se quedó la gente?",
-          "back": "Pompeii had hours to flee. Why did the people stay?"
+          "title": "Pompeya: la erupción del Vesubio del 79 d. C. — quién escapó, quién se quedó y qué reveló el ADN",
+          "back": "Pompeii: the eruption of Vesuvius of 79 AD — who escaped, who stayed, and what the DNA revealed"
         },
         "2": {
-          "title": "Llovieron piedras sobre Pompeya 18 horas. Muchos huyeron. ¿De quién eran los cuerpos hallados?",
-          "back": "Stones rained on Pompeii for 18 hours. Many fled. Whose were the bodies that were found?"
+          "title": "¿Qué pasó realmente en Pompeya? Las últimas horas de una ciudad romana bajo el monte Vesubio",
+          "back": "What really happened in Pompeii? The last hours of a Roman city under Mount Vesuvius"
         },
         "3": {
-          "title": "La erupción del Vesubio, 79 d. C.: quién huyó de Pompeya, quién se quedó y qué reveló el ADN",
-          "back": "The eruption of Vesuvius, AD 79: who fled Pompeii, who stayed and what the DNA revealed"
+          "title": "La destrucción de Pompeya: el monte Vesubio, 79 d. C., y la gente que salió con vida",
+          "back": "The destruction of Pompeii: Mount Vesuvius, 79 AD, and the people who got out alive"
         },
         "4": {
-          "title": "¿Qué les pasó realmente a los habitantes de Pompeya en sus últimos 2 días?",
-          "back": "What really happened to the inhabitants of Pompeii in their last 2 days?"
+          "title": "Pompeya tuvo horas para huir. ¿Por qué se quedó la gente?",
+          "back": "Pompeii had hours to flee. Why did the people stay?"
         },
         "5": {
           "title": "Lo que entendimos mal sobre Pompeya: la fecha, las víctimas y los moldes de yeso",
@@ -167,20 +167,20 @@
     "pt": {
       "titles": {
         "1": {
-          "title": "Pompeia teve horas para fugir. Por que as pessoas ficaram?",
-          "back": "Pompeii had hours to flee. Why did the people stay?"
+          "title": "Pompeia: a erupção do Vesúvio em 79 d.C. — quem escapou, quem ficou e o que o DNA revelou",
+          "back": "Pompeii: the eruption of Vesuvius in 79 AD — who escaped, who stayed, and what the DNA revealed"
         },
         "2": {
-          "title": "Choveram pedras sobre Pompeia por 18 horas. Muitos escaparam. De quem eram os corpos achados?",
-          "back": "Stones rained on Pompeii for 18 hours. Many escaped. Whose were the bodies that were found?"
+          "title": "O que realmente aconteceu em Pompeia? As últimas horas de uma cidade romana sob o Monte Vesúvio",
+          "back": "What really happened in Pompeii? The last hours of a Roman city under Mount Vesuvius"
         },
         "3": {
-          "title": "A erupção do Vesúvio, 79 d.C.: quem escapou de Pompeia, quem ficou e o que o DNA revelou",
-          "back": "The eruption of Vesuvius, 79 AD: who escaped from Pompeii, who stayed and what the DNA revealed"
+          "title": "A destruição de Pompeia: o Monte Vesúvio, 79 d.C., e as pessoas que saíram com vida",
+          "back": "The destruction of Pompeii: Mount Vesuvius, 79 AD, and the people who got out alive"
         },
         "4": {
-          "title": "O que realmente aconteceu com o povo de Pompeia em seus últimos 2 dias?",
-          "back": "What really happened to the people of Pompeii in their last 2 days?"
+          "title": "Pompeia teve horas para fugir. Por que as pessoas ficaram?",
+          "back": "Pompeii had hours to flee. Why did the people stay?"
         },
         "5": {
           "title": "O que entendemos errado sobre Pompeia: a data, as vítimas e os moldes de gesso",
@@ -194,20 +194,20 @@
     "hi": {
       "titles": {
         "1": {
-          "title": "पोम्पेई के पास भागने के लिए कई घंटे थे। फिर लोग क्यों रुके रहे?",
-          "back": "Pompeii had many hours to flee. Then why did people stay put?"
+          "title": "पोम्पेई: 79 ईस्वी का वेसुवियस विस्फोट — कौन बच निकला, कौन रुका और DNA ने क्या बताया",
+          "back": "Pompeii: the Vesuvius eruption of 79 AD — who escaped, who stayed, and what DNA told (us)"
         },
         "2": {
-          "title": "पोम्पेई पर 18 घंटे तक पत्थर बरसे। कई लोग बच निकले। बाद में मिले शव किनके थे?",
-          "back": "Stones rained on Pompeii for 18 hours. Many people escaped. Whose were the bodies found later?"
+          "title": "पोम्पेई में असल में क्या हुआ था? माउंट वेसुवियस के नीचे एक रोमन शहर के आखिरी घंटे",
+          "back": "What had actually happened in Pompeii? The last hours of a Roman city beneath Mount Vesuvius"
         },
         "3": {
-          "title": "वेसुवियस का विस्फोट, 79 ईस्वी: पोम्पेई से कौन निकला, कौन रुका और DNA ने क्या बताया",
-          "back": "The eruption of Vesuvius, 79 AD: who got out of Pompeii, who stayed and what DNA told"
+          "title": "पोम्पेई का विनाश: माउंट वेसुवियस, 79 ईस्वी, और वे लोग जो ज़िंदा बच निकले",
+          "back": "The destruction of Pompeii: Mount Vesuvius, 79 AD, and those people who escaped alive"
         },
         "4": {
-          "title": "पोम्पेई के लोगों के साथ उनके आखिरी 2 दिनों में असल में क्या हुआ था?",
-          "back": "What actually happened to the people of Pompeii in their last 2 days?"
+          "title": "पोम्पेई के पास भागने के लिए कई घंटे थे। फिर लोग क्यों रुके रहे?",
+          "back": "Pompeii had many hours to flee. Then why did people stay put?"
         },
         "5": {
           "title": "पोम्पेई के बारे में हमने क्या गलत समझा: तारीख, पीड़ित और प्लास्टर की आकृतियाँ",

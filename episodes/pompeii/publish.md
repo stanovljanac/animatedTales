@@ -5,10 +5,10 @@ Video: `final.mp4` (10:48, narracija 10:47) · titlovi: `subtitles.srt` · thumb
 Glavni lik u `episode.json` je **Pompeja**. Pitanje s početka („So who were they? Why did they stay?") i završetak („So why did they stay?") su o gradu i ljudima u njemu, ne o jednom čoveku: Plinije Stariji i Mlađi nose svedočenje, a Tuck, Fiorelli i DNK pojedine delove. Svih pet naslova imenuje grad.
 
 TITLE OPTIONS:
-1. Pompeii Had Hours to Run. Why Did People Stay? — the question
-2. Stones Fell on Pompeii for 18 Hours. Many Got Out. Who Were the Bodies Found Later? — the numbers
-3. The Eruption of Vesuvius, 79 AD: Who Escaped Pompeii, Who Stayed, and What DNA Revealed — the whole arc
-4. What Really Happened to the People of Pompeii in Their Last Two Days? — the search question
+1. Pompeii: The 79 AD Eruption of Vesuvius — Who Escaped, Who Stayed & What DNA Revealed — the whole arc
+2. What Really Happened in Pompeii? The Last Hours of a Roman City Under Mount Vesuvius — the search question
+3. The Destruction of Pompeii: Mount Vesuvius, 79 AD, and the People Who Got Out Alive — the destruction
+4. Pompeii Had Hours to Run. Why Did People Stay? — the question
 5. What We Got Wrong About Pompeii: The Date, the Victims and the Plaster Casts — the corrections
 
 DESCRIPTION:

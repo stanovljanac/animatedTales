@@ -106,3 +106,21 @@ node tools/flow-images.mjs episodes/<slug> --thumbnails
   Flow-u ni na disku. Stari fajlovi ostaju u `flow/`, a pregled pokazuje samo koncepte iz trenutnog `thumbnails.md`.
 
 **Dopuna 20. dec 2026 (vlasnik, berlin-wall):** kadar je jedan prizor koji priča celu priču, ne slika podeljena na odvojene segmente (dve osobe uz istu ploču čitane su kao ljubavna priča). Kad je tema sukob dve strane, obe dobijaju oznaku koja se čita na prvi pogled (zastave levo i desno).
+
+**Dopuna 30. dec 2026 (pompeii):** vlasnik je doneo sliku „POMPEII / WHY DID THEY STAY?" i ona je bila bolja od svih pet koncepata,
+iako su pravila iznad već postojala. Četiri od pet su bila tamna i siva, a tri natpisa nisu rekla o čemu je video (HE SAILED TOWARD
+IT, WHO WERE THEY?, IT RAINED STONES). Zato se pre slanja u Flow **svaki** koncept proverava po ovome, a koji padne prepisuje se:
+
+1. **Koncept 1 je uvek ime teme + glavno pitanje videa**, istim rečima kojima ga postavlja skripta. Bez imena teme sme najviše jedan
+   koncept u seriji.
+2. **Slika pokazuje obe strane pitanja u jednom prizoru** (porodica stoji, ulica beži), a ne samo jednu epizodu iz priče.
+3. **Lica su velika i gledaju u glavnu stvar**, pa pogled gledaoca ide za njima.
+4. **Dnevno ili zlatno svetlo** je podrazumevano; tamna slika najviše jedna u seriji, i kad je tema katastrofa.
+5. **Ime oko 60% širine kadra**, najdeblja slova, žuto-zlatno; udica ispod, krem na crvenoj traci.
+6. **Radnja u pozadini ima logičan smer**: ko beži, beži od opasnosti. Smer se piše u promptu (`toward the camera, away from the volcano`).
+7. **Natpis bez imena teme sme samo kad sam za sebe pravi pitanje i imenuje stvar**: „HE SAILED TOWARD THE VOLCANO" radi, „HE SAILED
+   TOWARD IT" ne (vlasnik). Zamenica za glavnu stvar (`it`, `this`) se ne piše.
+8. **Lik na brodu, zidu ili krovu: jedna tačka kamere.** Kamera na palubi vidi daske, ogradu do pojasa i druge ljude iste razmere, a ne
+   spoljnu stranu trupa. Kad prompt traži i palubu i trup spolja, lik ispada veći od broda (3B → 7B).
+
+Uzor: `episodes/pompeii/thumbnails.md`, koncepti 6 i 7.

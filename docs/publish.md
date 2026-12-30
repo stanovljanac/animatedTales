@@ -287,7 +287,9 @@ Naming the central event and its key figure is never "revealing the payoff". Hol
 
 Aim for approximately:
 
-45–65 characters when practical.
+70–90 characters (owner, 30 Dec 2026; it was 45–65).
+
+Use the length for real search phrases: the topic's name, the event, the place, the year ("destruction of Pompeii", "what really happened in Pompeii", "79 AD"). Put the main one first, because search results and phones cut the end. Do not stretch toward 100: a word that adds neither a search phrase nor meaning goes out.
 
 Do not force the title into an exact character limit.
 

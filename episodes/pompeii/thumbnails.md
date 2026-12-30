@@ -8,7 +8,7 @@ planinom**, uvek uz jednu veliku osobu koja ga nosi. Najveća udica: imali su ok
 
 **Tačnost (`notes.md`):** Vezuv ima jedan širok zaobljen vrh, ne današnja dva; oblak je kao pinija, visoko stablo i široka krošnja; nema
 lave u gradu; plovućac je bledosiv i sitan; brod je liburna sa okom na pramcu; odlivak je crtež, ne kopija pravog odlivka.
-Natpisi ne ponavljaju frazu naslova uz koji idu. Nema dece ni golog tela.
+Natpisi ne ponavljaju frazu naslova uz koji idu. Nema golog tela; dete je samo u konceptu 6 (obučeno, u naručju), po slici koju je doneo vlasnik.
 
 ## Pregled
 
@@ -19,26 +19,42 @@ Natpisi ne ponavljaju frazu naslova uz koji idu. Nema dece ni golog tela.
 | 3 | Plinije plovi pravo ka planini | HE SAILED TOWARD IT | shot 32, 44, 45 | 1 |
 | 4 | Gipsani odlivak sa zlatnom narukvicom | WHO WERE THEY? | shot 96, scena `dna` | 1 |
 | 5 | Žena pod plaštom, kamenje pada | IT RAINED STONES | shot 02, 35 | 5 |
+| **6** | **Porodica gleda u Vezuv dok drugi beže** | **POMPEII / WHY DID THEY STAY?** | referenca vlasnika, 30. dec 2026 | 2 |
+| **7** | **Plinije na palubi, popravljena razmera koncepta 3** | **HE SAILED TOWARD / THE VOLCANO** | 3B-3, primedba vlasnika 30. dec 2026 | ne koristi se |
 
 ---
 
-## Preporučeni test
+## Izbor vlasnika (30. dec 2026)
 
-Pregledano svih 20 slika, i na 168×94 px. Svi natpisi su tačno napisani. Predlog za „Test & compare" (bira vlasnik):
+Video: https://youtu.be/bCKdt4r6yrw (javan, živi naslov = naslov 1). Koncept 7 je probna popravka razmere; vlasnik je ostao pri 3B-3.
+
+| Fajl | Slika | Naslov (`publish.md`) |
+|---|---|---|
+| `thumb2.jpg` | 6B-3 · POMPEII / WHY DID THEY STAY? | 1 · Pompeii: The 79 AD Eruption of Vesuvius — Who Escaped, Who Stayed & What DNA Revealed |
+| `thumb.jpg` | 2B-2 · POMPEII / 18 HOURS LEFT | 2 · What Really Happened in Pompeii? The Last Hours of a Roman City Under Mount Vesuvius |
+| `thumb3.jpg` | 3B-3 · HE SAILED TOWARD IT | 3 · The Destruction of Pompeii: Mount Vesuvius, 79 AD, and the People Who Got Out Alive |
+
+Brojevi naslova niže u fajlu (Pregled, Preporučeni test, koncepti) odnose se na stari spisak od 27. dec 2026.
+
+## Preporučeni test (pre izbora vlasnika)
+
+Pregledano svih 24 slike, i na 168×94 px. Svi natpisi su tačno napisani. Koncept 6 je dodat 30. dec 2026 i ide prvi. Predlog za „Test & compare" (bira vlasnik):
 
 | Slika | Fajl | Naslov | Zašto |
 |---|---|---|---|
+| **6B-3** | `flow/thumb6B-3.jpeg` | 2 | ceo video u jednom prizoru; jedina od četiri na kojoj glavni begunac trči od planine; kamenje se najbolje vidi |
 | **2B-2** | `flow/thumb2B-2.jpeg` | 1 | ime grada je najveće, lice, grad i planina se čitaju i na telefonu |
-| **1B-4** | `flow/thumb1B-4.jpeg` | 3 | pitanje iz videa, jak kontrast tople kuće i hladne ulice |
 | **4B-1** | `flow/thumb4B-1.jpeg` | 1 | jedina crvena slika, jedna figura; najviše se razlikuje od prve dve |
 
-Rezerve: 5B-4 (naslov 5), 3B-2 (naslov 1).
+Rezerve: 6B-1 (naslov 2, najveći Vezuv, ali čovek sa vrećom trči ka planini), 1B-4 (naslov 3, ista ideja kao 6, tamnija), 5B-4 (naslov 5),
+3B-2 (naslov 1).
 
 **Ne koristiti:** 1B-1 (lava na planini, ulica bez plovućca, vrata na pogrešnoj strani) · 2B-1 i 2B-3 (kosa pokriva „HOURS") ·
 **3B-4** (brod se raspada na dva) · 4B-2 i 4B-3 (dve narukvice, u priči je jedna) · 5B-2 (natpis pokriva planinu).
 
 **Tačnost:** prompt koncepta 3 traži plamen na padini, a generator je na sve četiri slike nacrtao potoke lave. Erupcija iz 79.
-godine je u videu kamenje i oblak, ne lava, pa je koncept 3 samo rezerva.
+godine je u videu kamenje i oblak, ne lava, pa je koncept 3 samo rezerva. I koncept 6 na sve četiri slike ima kratke užarene pruge pri vrhu,
+iako ih prompt zabranjuje; najduže su na 6B-3.
 
 **Community post:** njegova slika je shot 99, ista scena kao koncept 1. Ako vlasnik izabere 1B, u `community.md` ide drugi kadar, na
 primer shot 37.
@@ -189,4 +205,67 @@ LIGHT: hot orange light from the volcano behind her as a bright rim on the cloak
 PALETTE: fiery orange, vivid red cloak, deep blue dress, dark slate cloud, pale stone white.
 DETAIL: pebbles bouncing off the cloth, dust in the lamplight, strands of hair across her forehead, the painted red plaster of the houses.
 NOT IN FRAME: wounds, lava in the street, a second mountain peak, modern objects, cartoon expressions, extra words or letters.
+```
+
+---
+
+## 6. Porodica gleda u Vezuv, drugi beže
+
+**Poenta:** Porodica stoji u zaklonu i gleda u planinu, a ulicom pored nje ljudi već beže: ceo video u jednom prizoru.
+**Natpis (B):** „POMPEII“ / „WHY DID THEY STAY?“ — gore levo, ime zlatno, pitanje na crvenoj traci.
+**Naslov uz njega:** Stones Fell on Pompeii for 18 Hours. Many Got Out. Who Were the Bodies Found Later?
+**Pazi:** naslov 1 ponavlja pitanje iz natpisa, pa ne ide uz ovu sliku; između grada i Vezuva su polja, ne zaliv; bez lave na padini.
+**Izvor:** slika koju je vlasnik doneo 30. dec 2026 kao bolju od koncepata 1–5; kompozicija ista, stil naš.
+
+### 6B — sa natpisom
+
+```text
+STYLE: detailed hand-drawn 2D historical animation illustration, clean dark outlines, expressive stylized characters, layered environments, 16:9.
+THUMBNAIL: a YouTube thumbnail with one big frightened family in the foreground, one erupting volcano they all stare at and one huge title, warm saturated colors, bright golden daylight, strong contrast, the whole idea readable at phone size.
+SHOT: a Pompeii family stands sheltered at the corner of its house and stares up at the erupting Vesuvius, while other townspeople already run away down the street beside them.
+SUBJECT: a family of four pressed close together, very large, seen from the chest up, filling the lower left half of the frame, their heads side by side in one descending row; first at the left edge a man of about thirty-five with thick dark curly hair and a short dark beard, a cream tunic and a heavy bright red cloak, his right hand clutching the cloak at his chest, his mouth open
+SUBJECT 2: next to him a woman of about thirty with wavy dark brown hair pinned up under a thin gold hair band, a cream dress and a deep blue shawl, holding on her arm a small curly-haired boy of about three in a beige tunic, the boy's hand gripping her shawl, his eyes wide
+SUBJECT 3: at the right end of the family an old woman with grey hair under a cream linen headscarf and a dark plum shawl, deep wrinkles, one hand raised to her chest
+SUBJECT 4: in the street at the right, medium size, seen from behind, one man in a red tunic running away from the camera with a big tan sack over his shoulder; farther down the street a dozen small townspeople run in the same direction, and one wooden cart loaded with bundles rolls with them
+SETTING: a wide paved street of Pompeii in the year 79, on the left the shaded stone corner and wooden doorway of the family's house, on the right a row of cream stone houses with terracotta tiled roofs and a portico of white columns; beyond the last roofs green vineyards rise to Mount Vesuvius, one broad single cone with a rounded summit, orange fire bursting from its top and a gigantic billowing dark ash cloud spreading over the upper right sky; pale grey pumice stones of different sizes fall through the whole sky.
+CAMERA: at the height of the family's shoulders, close to them, looking past their faces down the long street to the mountain.
+FRAME LAYOUT: lower left half: the family, all four faces fully visible below the title; right half, middle height: the volcano, clear and unobstructed; right half, lower part: the street with the running people; upper left: the dark shaded wall of the house, smooth and EMPTY, for the title; lower right corner: only paving stones, nothing important.
+TEXT: the title in two lines in the upper left, "POMPEII" on the first line in gigantic extra-thick bold serif capital letters, bright golden yellow with a carved bevel, a thick black outline and a black drop shadow; directly below it "WHY DID THEY STAY?" on one line at about one third of that height, in thick bold cream white serif capital letters with a black outline, on a ragged bright red painted banner; the title block covers about 60 percent of the frame width; spelled exactly like this, nothing else written anywhere, never touching any face.
+FACING: the man, the woman, the boy and the old woman all turn their faces to the right and look up at the volcano; the running people have their backs to the camera.
+LIGHT: bright golden late afternoon light over the street and the mountain, warm orange glow from the eruption on all four faces, soft brown shade on the house wall behind the title.
+PALETTE: golden yellow, bright red, warm cream stone, terracotta, deep blue shawl, charcoal cloud with orange fire.
+DETAIL: raised eyebrows and worry lines, loose curls of hair, folds of the cloaks, the nearest stones large and sharp with small shadows, dust rising behind the runners.
+NOT IN FRAME: lava streams on the mountain, sea between the town and the mountain, a second mountain peak, wounds, modern objects, cartoon expressions, extra words or letters.
+```
+
+---
+
+## 7. Plinije na palubi
+
+**Poenta:** Zapovednik stoji na palubi velikog broda koji ide pravo ka Vezuvu, a mornari oko njega su uplašeni.
+**Natpis (B):** „HE SAILED TOWARD“ / „THE VOLCANO“ — gore desno od glave.
+**Naslov uz njega:** ne koristi se, vlasnik je ostao pri 3B-3 (30. dec 2026)
+**Pazi:** na konceptu 3 je kamera gledala i palubu i brod spolja, pa je Plinije ispao veći od broda. Ovde je kamera **na palubi**: stopala na
+daskama, ograda do pojasa, mornari iste razmere, spoljna strana trupa se ne vidi.
+**Izvor:** 3B-3 (lik, plašt, svetlo).
+
+### 7B — sa natpisom
+
+```text
+STYLE: detailed hand-drawn 2D historical animation illustration, clean dark outlines, expressive stylized characters, layered environments, 16:9.
+THUMBNAIL: a YouTube thumbnail with one determined Roman commander on the deck of a big warship, one giant erupting volcano straight ahead of him and one huge title, saturated colors, strong contrast, the whole idea readable at phone size.
+SHOT: a Roman fleet commander stands on the deck of his large warship and stares at the erupting Vesuvius while the ship sails straight toward it and his sailors shrink back in fear.
+SUBJECT: a heavy-set Roman commander of fifty-six, a broad clean-shaven face with heavy jowls, short grey hair combed forward, a white wool tunic with two narrow purple stripes, a deep red wool cloak pinned at the right shoulder; at the left side of the frame, his full body visible from his head to his leather sandals, both sandals standing flat on the deck planks, as tall as three quarters of the frame height, in three-quarter view turned to the right, his jaw set, his left hand resting on the ship's side rail, the red cloak blowing back toward the left edge
+SUBJECT 2: the ship is a big Roman war galley seen from on board: a wide flat deck of long wooden planks fills the whole lower part of the frame and runs from the commander's feet far forward to a tall curved bow post in the middle distance; the solid side rail reaches exactly to the commander's waist and gets smaller toward the bow
+SUBJECT 3: three sailors in brown tunics on the same deck, human beings of the same real size as the commander, standing halfway to the bow and therefore drawn half as tall as he is; one points at the volcano, one covers his head with both arms against the falling stones, one looks back at the commander with a frightened face
+SUBJECT 4: straight ahead beyond the bow post, filling the right half of the frame, enormous, Mount Vesuvius as one broad single cone with a rounded summit rising from the shore, a gigantic billowing ash column bursting from the top with bright orange fire at its base
+SETTING: the Bay of Naples in the year 79, dark teal waves on both sides of the ship, a burning orange reflection on the water between the bow and the mountain, small pale grey pumice stones falling and lying scattered on the deck.
+CAMERA: standing on the same deck a few steps behind the commander, at the height of his chest, one single consistent perspective, all deck planks and the rail converging toward the volcano.
+FRAME LAYOUT: left third: the commander from head to feet; center, lower half: the deck, the three sailors and the bow post; right half, middle height: the volcano; upper center and upper right: dark smooth ash cloud, EMPTY, for the title; lower right corner: only the rail and the sea, nothing important.
+TEXT: the title in two lines in the upper center and upper right, "HE SAILED TOWARD" on the first line in thick bold cream white serif capital letters, and directly below it "THE VOLCANO" about twice as tall in gigantic extra-thick bold serif capital letters, bright golden yellow with a carved bevel; both lines with a thick black outline and a black drop shadow; the title block covers about 60 percent of the frame width; spelled exactly like this, nothing else written anywhere, never touching the commander's head.
+FACING: the commander looks to the right and ahead at the volcano; the bow points at the volcano.
+LIGHT: fierce orange light from the volcano on the commander's face, chest and on the wet deck planks, a strip of golden daylight low on the horizon at the left edge.
+PALETTE: blazing orange, golden yellow, bright crimson cloak, white tunic, dark teal sea, charcoal cloud.
+DETAIL: wood grain and wet shine on the planks, ropes coiled on the deck, grey dust on his shoulders, his long shadow falling on the deck behind him.
+NOT IN FRAME: the outer side of the hull, oars, a painted eye, a small boat under the commander, legs passing through wood, lava streams on the mountain, a second mountain peak, cartoon expressions, extra words or letters.
 ```
