@@ -31,10 +31,10 @@ import { fileURLToPath } from 'node:url';
 
 import { parseScript } from './align.mjs';
 import { findBannedAudioTags } from './audio-tags.mjs';
-import { EPISODE_FORMATS, SCRIPT_LIMITS, claimsErrors, countWords, narrationParts, plural } from './contract.mjs';
+import { EPISODE_FORMATS, SCRIPT_LIMITS, claimsErrors, countWords, isSplitMark, narrationParts, plural } from './contract.mjs';
 
 export const CHECKS = ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
-export const ADVISORY = ['A1', 'A2', 'A3', 'A4', 'A5'];
+export const ADVISORY = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'];
 
 const slash = (p) => p.split(path.sep).join('/');
 
@@ -164,6 +164,42 @@ export function findElements(sentence) {
   return out;
 }
 
+// ---------------------------------------------------------------- A6: zamenica bez imena
+
+// Vlasnik, 2026-12-31: skripte deluju apstraktno jer piše „he", „it", „her enemies" tamo gde slušalac ne
+// zna na koga se misli. Pisac zna, jer mu je research pred očima. Meri se samo ono što je jednoznačno:
+// rečenica koja počinje zamenicom i nema nijedno ime. Uzrok i vezu između rečenica alat ne vidi.
+const PRONOUN_START = /^"?(?:He|She|They|It|His|Her|Their|This|These|Those)\b/;
+const VAGUE_RUN = 3;
+
+/**
+ * Mesta u telu skripte gde slušalac nema na koga da osloni zamenicu: prva rečenica pasusa
+ * (`paragraph`) i tri ili više takvih rečenica zaredom (`run`, jedan nalaz po nizu).
+ * @param {string} md
+ * @returns {Array<{n: number, kind: 'paragraph'|'run', length: number, text: string}>} n = redni broj rečenice
+ */
+export function vagueSentences(md) {
+  const text = String(md).replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/).filter((l) => !isSplitMark(l)).join('\n');
+  const out = [];
+  let n = 0;
+  for (const block of text.split(/^## OUTRO/m)[0].split(/\n\s*\n/)) {
+    if (!block.trim() || /^\s*#/.test(block)) continue;
+    const list = parseScript(`## BODY\n\n${block.trim()}`).sentences.map((s) => canon(s.text));
+    const vague = list.map((s) => PRONOUN_START.test(s) && !findElements(s).some((e) => e.kind === 'name'));
+    for (let i = 0; i < list.length; i++) {
+      if (!vague[i]) continue;
+      let j = i;
+      while (vague[j + 1]) j += 1;
+      const length = j - i + 1;
+      if (length >= VAGUE_RUN) out.push({ n: n + i + 1, kind: 'run', length, text: list[i] });
+      else if (i === 0) out.push({ n: n + 1, kind: 'paragraph', length, text: list[0] });
+      i = j;
+    }
+    n += list.length;
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- rečnici ADVISORY sloja
 
 // A1: ograda u glasu za TRADITION / INTERPRETATION (channel-bible §3, 04-script.md l.62–69).
@@ -271,6 +307,11 @@ export function checkEpisode(dir) {
     if (result.stats.words > limit) {
       advise('A5', 'script.md', `${result.stats.words} reči (telo + outro) preko ~${limit} — ` +
         `procena ${limit === SCRIPT_LIMITS.scriptWords ? 8 : 15} minuta; meri se trajanje snimka (pravilo 10)`);
+    }
+    for (const v of vagueSentences(md)) {
+      advise('A6', sentenceTag(v.n), (v.kind === 'run'
+        ? `${v.length} rečenice zaredom počinju zamenicom bez imena`
+        : 'pasus počinje zamenicom bez imena') + ` — „${snippet(v.text)}“ (04-script.md, „Say who, what and why“)`);
     }
     result.stats.parts = narrationParts(md).map((p) => p.length);
     result.stats.parts.forEach((n, i) => {
@@ -524,7 +565,7 @@ const USAGE = `node tools/factcheck.mjs <folder-epizode> [opcije]
 
   Strukturna provera skripte pre snimanja (skil at-script, korak 4). Piše
   <folder>/factcheck-report.md: BLOCKING (V1–V6, exit 1 ako ima ijedan nalaz)
-  i ADVISORY (A1–A5, nikad ne menja exit code).
+  i ADVISORY (A1–A6, nikad ne menja exit code).
 
   BLOCKING 0 nije potvrda tačnosti — smisao proverava korak 5 skila.
 

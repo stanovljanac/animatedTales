@@ -1506,6 +1506,10 @@ lepi: sa audio tagovima, bez HTML komentara i naslova (`narrationParts`).
 Snimljeni delovi su `narrationPart1.mp3`, `narrationPart2.mp3`, … pored `narration.mp3`; `narration.mp3` iz njih pravi
 `tools/join-narration.mjs` (nosi `comment=at-join-narration`, pa ga alat prepoznaje i sme da ga prepiše), a svi ostali alati čitaju samo njega.
 
+**9. A6: zamenica bez imena (vlasnik, 2026-12-31).** ADVISORY za prvu rečenicu pasusa i za tri ili više rečenica zaredom koje
+počinju zamenicom (`He`, `She`, `They`, `It`, `This`…) a nemaju nijedno ime (`vagueSentences`). Outro je izuzet. Uzrok koji
+fali između dva događaja alat ne vidi; to je čitanje iz koraka 3 skila.
+
 ---
 
 ## 7. `youtube.json` i `localize/` — upload i prevodi (od 2026-12-06)

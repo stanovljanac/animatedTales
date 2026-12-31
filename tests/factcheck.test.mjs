@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  ADVISORY, CHECKS, canon, checkEpisode, findElements, foldSource, main, renderReport,
+  ADVISORY, CHECKS, canon, checkEpisode, findElements, foldSource, main, renderReport, vagueSentences,
 } from '../tools/factcheck.mjs';
 import { NARRATION_SPLIT_MARK, claimsErrors, narrationParts } from '../tools/contract.mjs';
 
@@ -348,4 +348,27 @@ test('A5: format documentary ima plafon 15 minuta, ne 8', () => {
   };
   assert.ok(!asDocumentary(1300).signals.some((s) => s.code === 'A5'));
   assert.ok(asDocumentary(2400).signals.some((s) => s.code === 'A5'));
+});
+
+// ---------------------------------------------------------------- A6: zamenica bez imena (31. dec 2026)
+
+test('A6: pasus koji počinje zamenicom bez imena u rečenici je signal; sa imenom nije', () => {
+  const md = (p) => `## COMPLETE NARRATION SCRIPT\n\n[serious] Mary wrote a letter.\n\n${p}\n\n## OUTRO\n\nHe left. He ran. He fell.\n`;
+  assert.deepEqual(vagueSentences(md('[somber] They read out the letters. Mary listened.')).map((v) => [v.n, v.kind]),
+    [[2, 'paragraph']]);
+  assert.deepEqual(vagueSentences(md('They read out the letters to Mary.')), []);
+  assert.deepEqual(vagueSentences(md('The judges read out the letters.')), []);
+});
+
+test('A6: tri rečenice zaredom na zamenicu bez imena su jedan signal; ime prekida niz; outro je izuzet', () => {
+  const md = (p) => `## COMPLETE NARRATION SCRIPT\n\n${p}\n\n## OUTRO\n\nHe left. He ran. He fell.\n`;
+  const run = vagueSentences(md('Phelippes took the letter. He opened it. He read it. He copied it. He sealed it.'));
+  assert.deepEqual(run.map((v) => [v.n, v.kind, v.length]), [[2, 'run', 4]]);
+  assert.deepEqual(vagueSentences(md('Phelippes took the letter. He opened it. He sent Walsingham a copy. He sealed it.')), []);
+});
+
+test('A6 je ADVISORY: ne menja BLOCKING', () => {
+  const r = checkEpisode(variant({ script: (md) => md.replace('## OUTRO', 'They left the field.\n\n## OUTRO') }));
+  assert.deepEqual(r.findings, []);
+  assert.ok(r.signals.some((s) => s.code === 'A6' && /They left/.test(s.message)));
 });

@@ -95,6 +95,11 @@
     **„Lame" nikad ne stoji samo** (skripta, naslov, opis, Short): danas ga mnogi čitaju kao sleng za „glup". Piše se telesno
     („born with a limp", „a bad leg") ili se objasni u istoj rečenici („born lame, unable to walk without a limp"). Gotovi
     videi se ne menjaju (vlasnik, 12. dec 2026; komentar na Short „Svih dvanaest").
+    **Ko, šta, zašto** (vlasnik, 31. dec 2026): skripta je konkretna, ne apstraktna. Ime ili stvar umesto zamenice i zamene
+    („Mary", ne „she" ili „a captive queen"), a uzrok izgovoren vezivnom rečju (*because, so, after*) umesto zareza ili tačke:
+    kad neko umre, ode ili bude uhapšen, čuje se zbog čega. Te reči nisu višak. Kad je tekst predug, izbacuje se cela sporedna
+    epizoda, a ne spojnice. Pravilo i primeri: „Say who, what and why" u `docs/prompts/04-script.md`; A6 meri zamenice.
+    Važi za nove skripte; snimljene se ne diraju.
 12. **Mitski registar**: bog je veći od pejzaža, oružje gori, nebo odgovara. Kadar u kome bog stoji kao čovek u ogrtaču je promašen registar.
     Natprirodno je u razmeri/svetlu/sili, nikad u anahronom dizajnu.
 13. **Hard reset**: svaki klip od novog zasebnog startnog frejma; nikad `extend`/`continue` ni zadnji frejm kao startni.

@@ -84,6 +84,12 @@ rečenici („tradition says", „by one count", „historian X calls").
 nema objašnjavanja izvora, godine ni porekla; nov događaj na ~12 reči; pitanje ili ulog do ~25. reči;
 najviše jedno novo ime do ~37. reči. Alat ovo ne meri.
 
+**Ko, šta, zašto** (vlasnik, 31. dec 2026) piše se po odeljku „Say who, what and why“ u `04-script.md`. Skripte su
+ispadale apstraktne jer pisac gleda u research i zna na koga se misli, a slušalac čuje rečenicu jednom. Pre koraka 4
+pročitaj celu skriptu kao neko ko o temi ne zna ništa i za svaku rečenicu pitaj *ko? šta tačno? zbog čega?* Gde tekst ne
+odgovara, dopiši ime, stvar ili uzrok (uzrok samo ako ga izvor nosi, uz stavku). Preko plafona: izbaci **celu sporednu
+epizodu**, nikad spojnice i imena.
+
 ### 4. Provera: mašina
 
 ```
@@ -104,10 +110,11 @@ Alat piše `factcheck-report.md` (DO-NOT-EDIT) i vraća exit 1 kad postoji BLOCK
 | A2 | izvori se razilaze (`variants`), a rečenica daje jedan broj | raspon ili „by one count" |
 | A3 | `RECORD` sa `weight: E` na jednom pročitanom izvoru ili samo `tertiary`; `TRADITION` samo kroz sažetak | `RECORD`: otvori izvor na koji fusnota vodi (`sources.mjs fetch`, sme i u koraku 5); ne ide → „Nije provereno“. `TRADITION`: samo u „Nije provereno“ |
 | A4 | superlativ (first, only, largest, never…) | obavezno u koraku 5.2 |
-| A5 | telo i outro preko ~1.160 reči (dokumentarac od slika, `format: "documentary"`: ~2.340) | procena; meri se trajanje snimka (pravilo 10) |
+| A5 | telo i outro preko ~1.160 reči (dokumentarac od slika, `format: "documentary"`: ~2.340) | procena; meri se trajanje snimka (pravilo 10). Izbaci celu sporednu epizodu, ne sabijaj rečenice |
+| A6 | pasus ili tri rečenice zaredom počinju zamenicom bez ijednog imena | upiši ko ili šta; ostaje samo kad je jasno iz prethodne rečenice |
 
 **Alat ne vidi:** ime na početku rečenice, ime malim slovom, naziv događaja kao opštu imenicu
-(„the mutiny"), i smisao. Outro (formula kanala) je izuzet od V1, V4 i A4.
+(„the mutiny"), uzrok koji fali između dva događaja, i smisao. Outro (formula kanala) je izuzet od V1, V4 i A4.
 
 ### 5. Provera: protivnik
 

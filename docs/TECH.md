@@ -101,7 +101,7 @@ Svi alati imaju `--help`. **Ulaz** je uvek folder epizode (`episodes/<slug>`, il
 | `contract.mjs` | rečnici + helperi ugovora (`countWords`, `normalize`, `q`, `GEN_TIERS`, `LIMITS`, `GEN_COST`, …) | ceo |
 | `audio-tags.mjs` | `[tag]` u skripti: skidanje, zabranjeni oblici (`sigh*`) | ceo |
 | `sources.mjs` | URL ili fajl → doslovan tekst u `.cache/sources/Sn.txt` + izvor u `claims.json` (`fetch`, `add`, `mark`, `list`); 403 → `curl`, PDF → pypdf | `htmlToText`, `toText`, `upsertSource` |
-| `factcheck.mjs` | `script.md` + `claims.json` + `.cache/sources/` → `factcheck-report.md`, exit 1 na BLOCKING (V1–V6); ADVISORY A1–A5. Meri vezu, ne smisao (schemas.md §6) | `checkEpisode`, `findElements`, `renderReport` |
+| `factcheck.mjs` | `script.md` + `claims.json` + `.cache/sources/` → `factcheck-report.md`, exit 1 na BLOCKING (V1–V6); ADVISORY A1–A6. Meri vezu, ne smisao (schemas.md §6) | `checkEpisode`, `findElements`, `renderReport` |
 | `join-narration.mjs` | `narrationPart1.mp3` + `narrationPart2.mp3` + … → `narration.mp3` (šav = razmak između pasusa, 0,7 s); `narration.mp3` koji nije njegov izlaz čuva kao prvi deo | `findParts`, `edgeSilence`, `seamPads` |
 | `align.mjs` | `narration.mp3` + `script.md` → `timing.json` | `parseScript`, `needlemanWunsch`, `buildTiming` |
 | `timeline.mjs` | beat mapa → shotovi (`sliceBeat`, `planTimeline`) | ceo (bez CLI) |

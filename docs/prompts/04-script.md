@@ -33,8 +33,11 @@ A target duration may be supplied. It is a planning aid only — the real Eleven
 becomes authoritative later, and the eight-minute ceiling (about 1,160 words of narration, outro
 included) always overrides the target. The length is chosen by the story, not by the ceiling: use
 the room the research's essential and supporting material needs, and no more. If the story is
-complete at 4:00, stop at 4:00. Never repeat information, pad transitions, over-explain or add
-facts to reach a number.
+complete at 4:00, stop at 4:00. Never add facts or filler to reach a number. A name, a reason or the
+sentence that links two events is not filler: see "Say who, what and why".
+
+**Too long? Cut a whole side episode, never the words between events.** Squeezing every sentence to
+save thirty words each is how names and reasons disappear.
 
 ---
 
@@ -67,8 +70,9 @@ so count words while writing:
    to them. Join events with *but* or *so*, never with *and then*.
 3. **A question or a stake by about 0:10 (~25 words).** The viewer knows what can be lost or what
    has to be found out. It comes from the events; do not announce it.
-4. **At most one new name in the first 15 seconds (~37 words).** Everyone else is a role: "their
-   father", "the king", "the lords of the underworld".
+4. **At most one new name in the first 15 seconds (~37 words).** Everyone else is a role that says
+   who they are in this story: "their father", "the king", "English spies". Never "they", "her enemies" or "a man"
+   when a clearer word exists. The main character is that one name: use it, do not hide it behind "a captive queen".
 
 The fifth rule, a new shot every 3–5 seconds, belongs to the storyboard stage. Short sentences here
 make it possible.
@@ -77,6 +81,35 @@ Example, `hero-twins` (83% at 0:10, 61% at 0:20). After *"It was how their fathe
 script turned to the Popol Vuh, the 1550s and the priest who copied it. By these rules the next
 sentence is *"He had played ball so loudly that the lords of the underworld heard it overhead"*, and
 the Popol Vuh waits until after the first minute.
+
+**Say who, what and why** (owner's rule, 31 Dec 2026). Scripts kept coming out abstract. The writer has the
+research open and knows who "she" is and why she died; the listener hears each sentence once and cannot
+look back. So write for the listener:
+
+1. **Name the person or the thing.** Use the name again in the first sentence of every paragraph, whenever two
+   people are in play, and after a quotation. Repeating a name aloud is not a style mistake. A pronoun is fine only
+   when the sentence just before it names the same person and nobody else fits.
+2. **Name what is meant, not a stand-in.** "Another way", "the trap", "such things", "the work" get their content:
+   what way, which trap.
+3. **Say the reason out loud.** Every death, arrest, verdict, war, flight or change of mind has its cause in the same
+   sentence or the one before, joined with *because, so, so that, after, which meant*. Prefer a joining word to a
+   comma or a full stop. The cause must be in the sources; when it is not, say that nobody knows.
+4. **Do not skip a step.** If the listener has to work out how the story got from one event to the next, write that
+   sentence.
+5. **Explain old or indirect words.** After a quotation in old English, or a hint such as *"that tragical
+   execution"*, one plain sentence says what it meant.
+
+| Abstract | Said in full |
+|---|---|
+| A captive queen had sent it in secret code. | Mary, Queen of Scots, was a prisoner in England, and she had sent it in secret code to a man who was planning to set her free. |
+| Less than seven months later, she was led to the block. | Less than seven months later, because of what was in that letter, Mary was led to the block and beheaded. |
+| They read out the letters. | The letters between Mary and Babington were read out, to prove that Mary had known about the plan to kill Elizabeth. |
+| In the end her own lords rose against her. | Mary married the man most people blamed for her husband's murder. That marriage was so unpopular that Scottish lords raised an army against her. |
+| He understood. (after a scene with two men) | Paulet understood. |
+
+This does not license padding: no sentence that only repeats the last one, no comment on how dramatic it is.
+Before returning the script, read it once as a stranger, sentence by sentence, asking *who? what exactly? why?*
+Every question the text does not answer is a missing word. `factcheck.mjs` signal A6 finds only the pronouns.
 
 **Momentum.** Avoid *fact → fact → fact*; write *fact → meaning → consequence*. For each piece
 of information ask what it changes; if the answer is nothing, cut it. Connect events causally —
@@ -117,7 +150,7 @@ instead of generating them again. The series file (`docs/series/<series>.md`) sa
 shots the recap can lean on.
 
 **Pacing.** Write for the ear, not the page. Vary sentence length, rhythm and intensity — short
-sentences for impact, longer ones where explanation demands it. Avoid a run of identical
+sentences for impact, longer ones where explanation demands it. A short sentence still says who and what. Avoid a run of identical
 constructions unless the repetition is deliberate. Do not make every sentence cinematic; strength
 comes from structure, contrast and payoff, not from inflated wording. Let the story breathe:
 calm, build, intensify, release, build, payoff. Contrast is what makes the big moments land.
@@ -305,7 +338,8 @@ audio tags**, or commentary outside the narration itself.
 
 Before returning, check the script yourself: it is still the approved story; the central question
 is answered and the conflict is clear; the opening creates curiosity, the first ~75 words follow the
-four rules of "The first 30 seconds", and the viewer keeps gaining understanding; someone new to the subject can follow it; nothing unsupported, invented or
+four rules of "The first 30 seconds", and the viewer keeps gaining understanding; someone new to the subject can follow it, and every
+sentence passes *who? what exactly? why?* ("Say who, what and why"); nothing unsupported, invented or
 mis-framed has crept in; it reads naturally aloud with varied rhythm; it sits safely inside eight
 minutes; any recap of earlier parts stays within 2–4 sentences and ~50 words; the payoff lands
 and the final sentence is earned; the audio tags follow their rules (first sentence tagged,
