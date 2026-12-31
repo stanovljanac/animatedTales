@@ -30,7 +30,9 @@ Less than seven months later, because of what was in that letter, Mary was led t
 
 [short pause] Mary now had a way to write to the world outside, and she believed that it was safe. But follow one of her letters, and see where it really went.
 
-[serious] First, Mary's secretary turns the letter into code. Then the brewer carries the letter out of the house, and hands it straight to Paulet, Mary's jailer.
+[serious] First, Mary's secretary turns the letter into code. Then the brewer carries the letter out of the house, and hands it straight to Paulet, Mary's jailer. Paulet looks at the letter and gives it back to the brewer. The brewer then passes it to Gifford's man, and Gifford's man brings the same letter to Paulet again.
+
+[chuckles] Why did Paulet need to see the same letter twice? Because he did not trust the brewer. If the same letter came back to Paulet the second time, he knew that the brewer was cheating only Mary, and not him too.
 
 The brewer was paid by Mary to carry her letters, and he was paid by Paulet to betray her. We do not know the brewer's real name. In Paulet's letters, he is called "the honest man." [chuckles] And once the honest man saw that Paulet could not do without him, he raised the price of his beer.
 
@@ -80,9 +82,9 @@ Then Mary turned to Walsingham, who was in the same room. "It is easy to imitate
 
 [short pause] But Walsingham did not mention the lines that had been added at the bottom of Mary's letter. The copies used against Mary at the trial left those lines out.
 
-[curious] So did Mary agree to the murder of Elizabeth, or not? Mary's secretaries confirmed that the letter was hers, and so did Babington, but all three men were prisoners when they said it. The man who published the documents of the case in 1922 believed that the added lines were the only forgery, and that the rest of the letter was Mary's. Others have argued that more was changed.
-
 --WARNING - 10k characters limit --
+
+[curious] So did Mary agree to the murder of Elizabeth, or not? Mary's secretaries confirmed that the letter was hers, and so did Babington, but all three men were prisoners when they said it. The man who published the documents of the case in 1922 believed that the added lines were the only forgery, and that the rest of the letter was Mary's. Others have argued that more was changed.
 
 [somber] The original letter could tell us how much of it was changed. But the original is gone, because Babington seems to have burned it, just as Mary had asked him to.
 

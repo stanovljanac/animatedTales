@@ -1,7 +1,7 @@
 # Research — Mary, Queen of Scots Wrote a Secret Letter. It Got Her Executed (stage 03)
 
 TOPIC
-Idea **#52** in `docs/ideas.md`. Third documentary made only of still images (10 to 15 minutes). The owner asked on
+Idea **#52** in `docs/ideas.md`. Third documentary made only of still images. The owner asked on
 2026-12-31 for a subject with secrecy, codes or a spy agency that is thinly covered on YouTube.
 
 RECOMMENDED STORY
@@ -76,7 +76,7 @@ The brewer; Phelippes at Chartley; Paulet's refusal; the 2023 letters.
 
 OPTIONAL MATERIAL (cut on 2026-12-31 so that the rest could be told in full sentences)
 The thirty carts; the beggars at the gate; Walsingham's illness and Elizabeth's joke; the trunk with the axe; Elizabeth and
-the ambassador; the smile and the Latin verse; the second check on the brewer; the last letter to France.
+the ambassador; the smile and the Latin verse; the last letter to France.
 
 STORY STRUCTURE
 The intercepted letter → who she was → the spymaster and his route → follow one letter → the plot → her answer and the

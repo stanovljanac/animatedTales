@@ -79,8 +79,10 @@
 ### Sadržaj
 
 10. **Plafon 8 minuta** (~1.160 reči) je tvrd; dužinu bira tema. Meri se izmereno trajanje narracije, nikad broj reči.
-    **Izuzetak: istorijski dokumentarci samo od slika** (podkategorija u probi, prva tema Berlinski zid) traju **10 do 15 minuta**,
-    nikad preko 15 (vlasnik, 12. dec 2026). ElevenLabs prima najviše 10.000 znakova odjednom: kad je tekst za lepljenje (sa audio
+    **Izuzetak: istorijski dokumentarci samo od slika** (podkategorija u probi, prva tema Berlinski zid) **nemaju granicu dužine**,
+    ni u minutima ni u rečima (vlasnik, 31. dec 2026; ranije „10 do 15, nikad preko 15"). Ispod 15 minuta je želja, ne pravilo:
+    15:30 ili 16:30 je u redu, i bitan deo priče se ne izbacuje zbog minuta. Izbacuje se samo ono što priči ne treba.
+    ElevenLabs prima najviše 10.000 znakova odjednom: kad je tekst za lepljenje (sa audio
     tagovima, bez komentara i naslova) duži, deli se na granici pasusa, tako da prvi deo bude što bliži 10.000 a ne preko, i na to
     mesto u `script.md` ide zaseban red `--WARNING - 10k characters limit --`. `factcheck.mjs` meri delove (V6); `episode.json` nosi `format: "documentary"`.
     **Prvih 30 sekundi** (vlasnik, 28. dec 2026; u proseku 79% gledalaca u 10. sekundi, 54% u 30.): (1) bez objašnjavanja izvora,
@@ -97,7 +99,7 @@
     videi se ne menjaju (vlasnik, 12. dec 2026; komentar na Short „Svih dvanaest").
     **Ko, šta, zašto** (vlasnik, 31. dec 2026): skripta je konkretna, ne apstraktna. Ime ili stvar umesto zamenice i zamene
     („Mary", ne „she" ili „a captive queen"), a uzrok izgovoren vezivnom rečju (*because, so, after*) umesto zareza ili tačke:
-    kad neko umre, ode ili bude uhapšen, čuje se zbog čega. Te reči nisu višak. Kad je tekst predug, izbacuje se cela sporedna
+    kad neko umre, ode ili bude uhapšen, čuje se zbog čega. Te reči nisu višak. Kad se skraćuje, izbacuje se cela sporedna
     epizoda, a ne spojnice. Pravilo i primeri: „Say who, what and why" u `docs/prompts/04-script.md`; A6 meri zamenice.
     Važi za nove skripte; snimljene se ne diraju.
 12. **Mitski registar**: bog je veći od pejzaža, oružje gori, nebo odgovara. Kadar u kome bog stoji kao čovek u ogrtaču je promašen registar.

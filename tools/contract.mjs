@@ -688,14 +688,13 @@ export const SOURCE_CACHE_DIR = '.cache/sources/';
 export const SCRIPT_LIMITS = {
   outroWords: { min: 30, max: 42 },
   scriptWords: 1160,
-  // Istorijski dokumentarac samo od slika traje 10–15 minuta, nikad preko 15 (vlasnik, 2026-12-12).
-  // 2.340 = 15 min × 156 reči/min, izmereno na 17 snimljenih epizoda.
-  documentaryWords: 2340,
+  // Dokumentarac samo od slika nema granicu reči (vlasnik, 2026-12-31): 2.340 (15 min) je terala na
+  // izbacivanje bitnih delova priče, a tu nema klipova čija bi cena rasla sa dužinom.
   // ElevenLabs prima najviše 10.000 znakova u jednom lepljenju (vlasnik, 2026-12-12).
   partChars: 10000,
 };
 
-/** Opciono `episode.json.format`: menja samo plafon dužine. Bez polja važi plafon od 8 minuta. */
+/** Opciono `episode.json.format`: `documentary` nema granicu dužine. Bez polja važi plafon od 8 minuta. */
 export const EPISODE_FORMATS = ['documentary'];
 
 /**

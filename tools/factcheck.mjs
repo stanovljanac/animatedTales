@@ -274,7 +274,7 @@ export function checkEpisode(dir) {
     if (format !== undefined && !EPISODE_FORMATS.includes(format)) {
       blocking('V6', 'episode.json', `format "${format}" van ${EPISODE_FORMATS.join('|')} (schemas.md 1.1)`);
     }
-    if (format === 'documentary') result.stats.wordLimit = SCRIPT_LIMITS.documentaryWords;
+    if (format === 'documentary') result.stats.wordLimit = null; // bez granice (vlasnik, 2026-12-31)
   }
 
   // ---- skripta: oblik (V6) ----
@@ -304,9 +304,9 @@ export function checkEpisode(dir) {
     }
     result.stats.words = sentences.reduce((a, s) => a + countWords(s.text), 0);
     const limit = result.stats.wordLimit;
-    if (result.stats.words > limit) {
+    if (limit !== null && result.stats.words > limit) {
       advise('A5', 'script.md', `${result.stats.words} reči (telo + outro) preko ~${limit} — ` +
-        `procena ${limit === SCRIPT_LIMITS.scriptWords ? 8 : 15} minuta; meri se trajanje snimka (pravilo 10)`);
+        `procena 8 minuta; meri se trajanje snimka (pravilo 10)`);
     }
     for (const v of vagueSentences(md)) {
       advise('A6', sentenceTag(v.n), (v.kind === 'run'
@@ -516,7 +516,7 @@ export function renderReport(r) {
 
   L.push('## Brojke', '');
   if (r.stats.script) {
-    L.push(`- skripta: ${r.sentences.length} rečenica · ${r.stats.words} reči (telo + outro) / ~${r.stats.wordLimit}`);
+    L.push(`- skripta: ${r.sentences.length} rečenica · ${r.stats.words} reči (telo + outro)` + (r.stats.wordLimit === null ? '' : ` / ~${r.stats.wordLimit}`));
     // samo kad je podeljena: izveštaji starih epizoda ostaju isti
     if (r.stats.parts.length > 1) L.push(`- delovi za ElevenLabs: ${r.stats.parts.join(' + ')} znakova / ${SCRIPT_LIMITS.partChars}`);
   } else {

@@ -158,7 +158,7 @@ redizajnira između shotova.
 | `title` | string | da | Ljudski naslov epizode. |
 | `protagonists` | array\<string \| array\<string\>\> | pre `publish.md` | Likovi o kojima je **ceo** video (svi, kad ih je dvoje-troje), tačno kako ih naslovi pišu; nepoznat lik je niz ravnopravnih oblika (`["Erra-imitti", "Gardener"]`). Iz njega `tools/publish.mjs` proverava naslove — `docs/publish.md` → WHOLE VIDEO, WHOLE CAST. |
 | `status` | enum | da | `draft` \| `in-progress` \| `done` |
-| `format` | enum | ne | `documentary` = istorijski dokumentarac samo od slika, 10–15 minuta (`EPISODE_FORMATS`, od 2026-12-12). Menja samo plafon dužine u `factcheck.mjs` (A5). Bez polja važi plafon od 8 minuta. |
+| `format` | enum | ne | `documentary` = istorijski dokumentarac samo od slika (`EPISODE_FORMATS`, od 2026-12-12). Nema granicu dužine, pa `factcheck.mjs` za njega ne daje A5 (od 2026-12-31). Bez polja važi plafon od 8 minuta. |
 | `voice` | string \| null | da | ElevenLabs glas, npr. `"Nathaniel - Engaging, British and Calm"`. `null` kad nije zabeležen. |
 | `narration_file` | string \| null | da | Relativna putanja, obično `"narration.mp3"`. |
 | `final_file` | string \| null | da | Relativna putanja gotovog videa; `null` dok ne postoji. |
@@ -1490,7 +1490,7 @@ Outro je izuzet od V1, V4 i A4 (formula kanala); meri ga samo V6.
 
 **6. Outro 30–42 reči (5.10) postaje mašinska provera** (`SCRIPT_LIMITS.outroWords`, V6).
 ~1.160 reči je samo ADVISORY (A5): meri se trajanje snimka, nikad broj reči (pravilo 10). Za
-`episode.json.format = "documentary"` plafon je ~2.340 reči (`SCRIPT_LIMITS.documentaryWords`, 15 minuta).
+`episode.json.format = "documentary"` granice nema (vlasnik, 2026-12-31; ranije ~2.340 reči): A5 se ne javlja.
 
 **7. Predanje se ne dokazuje (vlasnik, 2026-12-06).** Mit, legenda i usmena priča nemaju zvaničan
 zapis, samo prepričavanje. Zato za `TRADITION`: A3 ne važi (jedno prepričavanje je normalno), a

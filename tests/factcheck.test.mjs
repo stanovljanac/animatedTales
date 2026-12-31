@@ -339,7 +339,7 @@ test('V6: deo naracije preko 10.000 znakova bez oznake podele', () => {
   assert.match(renderReport(good), /delovi za ElevenLabs/);
 });
 
-test('A5: format documentary ima plafon 15 minuta, ne 8', () => {
+test('A5: format documentary nema granicu reči (vlasnik, 31. dec 2026)', () => {
   const words = (n) => (md) => md.replace('Tradition says', `${'word '.repeat(n).trim()}. Tradition says`);
   const asDocumentary = (n) => {
     const dir = variant({ script: words(n) });
@@ -347,7 +347,9 @@ test('A5: format documentary ima plafon 15 minuta, ne 8', () => {
     return checkEpisode(dir);
   };
   assert.ok(!asDocumentary(1300).signals.some((s) => s.code === 'A5'));
-  assert.ok(asDocumentary(2400).signals.some((s) => s.code === 'A5'));
+  const long = asDocumentary(3000);
+  assert.ok(!long.signals.some((s) => s.code === 'A5'));
+  assert.doesNotMatch(renderReport(long), /reči \(telo \+ outro\) \/ ~/);
 });
 
 // ---------------------------------------------------------------- A6: zamenica bez imena (31. dec 2026)

@@ -36,6 +36,10 @@ the room the research's essential and supporting material needs, and no more. If
 complete at 4:00, stop at 4:00. Never add facts or filler to reach a number. A name, a reason or the
 sentence that links two events is not filler: see "Say who, what and why".
 
+**Documentaries made only of still images have no length limit** (owner, 31 Dec 2026), in minutes or in words.
+Under fifteen minutes is a wish, not a rule. Never drop an important part of the story to save a minute; drop
+only what the story does not need. The eight-minute ceiling here and below applies to all other episodes.
+
 **Too long? Cut a whole side episode, never the words between events.** Squeezing every sentence to
 save thirty words each is how names and reasons disappear.
 
