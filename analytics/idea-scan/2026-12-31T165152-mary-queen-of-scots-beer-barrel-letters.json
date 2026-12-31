@@ -1,0 +1,457 @@
+{
+  "fetched_at": "2026-12-31T15:51:52.378Z",
+  "query": "Mary Queen of Scots beer barrel letters",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "Mary Queen of Scots beer barrel letters"
+  },
+  "idea": null,
+  "idea_title": null,
+  "videos": [
+    {
+      "rank": 1,
+      "id": "2skcNGZobP0",
+      "title": "Beer Barrel Betrayal: Mary's Fatal Coded Letter\r\r",
+      "channel_id": "UCtJLeqDJC5-n7svvaxPkSCw",
+      "channel_title": "BOOKWORM",
+      "published_at": "2026-12-15T20:00:38Z",
+      "views": 4,
+      "likes": 1,
+      "comments": 0,
+      "duration_s": 604
+    },
+    {
+      "rank": 2,
+      "id": "oHQz4sMlTGk",
+      "title": "The Beer Barrel Letters That Sent Mary, Queen of Scots to Her Death",
+      "channel_id": "UC4WmEgbiga8gbmJepdTh_tg",
+      "channel_title": "here_all_night",
+      "published_at": "2026-12-18T02:02:37Z",
+      "views": 9,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 72
+    },
+    {
+      "rank": 3,
+      "id": "mva8XRQKa-A",
+      "title": "How a Beer Barrel Got a Queen Beheaded",
+      "channel_id": "UCG1dFSzokISLwMrisq_vzCA",
+      "channel_title": "History Unmasked",
+      "published_at": "2026-12-21T16:35:10Z",
+      "views": 32,
+      "likes": 1,
+      "comments": 1,
+      "duration_s": 76
+    },
+    {
+      "rank": 4,
+      "id": "C57OSZCt4GI",
+      "title": "Her Secret Mail Came in a Beer Barrel",
+      "channel_id": "UCZTDdsAtjYOKjbZa_fD2Afg",
+      "channel_title": "DARK CROWN",
+      "published_at": "2026-12-23T19:06:50Z",
+      "views": 1025,
+      "likes": 5,
+      "comments": 0,
+      "duration_s": 49
+    },
+    {
+      "rank": 5,
+      "id": "cteJd9MEXcE",
+      "title": "The Beer Barrel Letters That Sent Mary Queen of Scots to Her Death",
+      "channel_id": "UC8GmD6LuBXfPulwj6-Rhxaw",
+      "channel_title": "Time Decoded ",
+      "published_at": "2026-10-16T07:17:31Z",
+      "views": 1444,
+      "likes": 40,
+      "comments": 0,
+      "duration_s": 65
+    },
+    {
+      "rank": 6,
+      "id": "-LFWMD9drpM",
+      "title": "The Beer Barrel Letters That Sent a Queen to Her Death",
+      "channel_id": "UCI-Bptv1XMLbtXMTIw8zHmQ",
+      "channel_title": "Legends of Time",
+      "published_at": "2026-12-06T16:23:43Z",
+      "views": 1121,
+      "likes": 25,
+      "comments": 0,
+      "duration_s": 38
+    },
+    {
+      "rank": 7,
+      "id": "Z7JWYTWkfdw",
+      "title": "She Hid a Secret Letter in a Beer Barrel. It Killed Her. (1586)",
+      "channel_id": "UC6Mypkr3B02MHqL7wFLM_JA",
+      "channel_title": "History Crave",
+      "published_at": "2026-12-24T20:15:15Z",
+      "views": 1740,
+      "likes": 35,
+      "comments": 1,
+      "duration_s": 59
+    },
+    {
+      "rank": 8,
+      "id": "G2DVZgfkzm0",
+      "title": "A Queen Hid Secret Letters in a Beer Barrel",
+      "channel_id": "UCkIOzKYgVGKy92gGUpe5itQ",
+      "channel_title": "The Corrupt Vault",
+      "published_at": "2026-12-18T19:38:15Z",
+      "views": 24,
+      "likes": 1,
+      "comments": 0,
+      "duration_s": 33
+    },
+    {
+      "rank": 9,
+      "id": "pjk1q8g2ZRU",
+      "title": "Mary, Queen of Scots, Hid Letters in Beer",
+      "channel_id": "UCkMN4a1ge3Gk8zv5Y4GZt7Q",
+      "channel_title": "The Mouse Was There",
+      "published_at": "2026-12-29T12:30:29Z",
+      "views": 1410,
+      "likes": 24,
+      "comments": 0,
+      "duration_s": 37
+    },
+    {
+      "rank": 10,
+      "id": "iyR78Ea-3g8",
+      "title": "The Beer Barrel Letters That Got Mary, Queen of Scots Killed",
+      "channel_id": "UCzFZK_6AV8YL7DUc059ET0w",
+      "channel_title": "History Without the Homework",
+      "published_at": "2026-12-25T09:09:09Z",
+      "views": 3,
+      "likes": 1,
+      "comments": 0,
+      "duration_s": 32
+    },
+    {
+      "rank": 11,
+      "id": "ROb09Xlphds",
+      "title": "The Beer Barrel Letters That Sent Mary, Queen of Scots, to the Block",
+      "channel_id": "UCSEoIzHVP0BSfCmz064N8WQ",
+      "channel_title": "Hamid Basheer",
+      "published_at": "2026-11-15T14:11:25Z",
+      "views": 646,
+      "likes": 33,
+      "comments": 1,
+      "duration_s": 70
+    },
+    {
+      "rank": 12,
+      "id": "g7vRNgZOi-g",
+      "title": "The Secret Letters in a Beer Barrel That Got a Queen Beheaded",
+      "channel_id": "UCBYFKoPg_OReFNmWMjL9VCw",
+      "channel_title": "SpyCraft Epics",
+      "published_at": "2026-11-04T00:00:19Z",
+      "views": 9,
+      "likes": 0,
+      "comments": 1,
+      "duration_s": 658
+    },
+    {
+      "rank": 13,
+      "id": "d1AS9evIuis",
+      "title": "Her Secret Letters Hid in Beer. Her Enemy Read Them All.",
+      "channel_id": "UC4axXNJPf4k2IhZ2NyhAtPA",
+      "channel_title": "Almost Perfect",
+      "published_at": "2026-12-09T06:00:22Z",
+      "views": 62,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 49
+    },
+    {
+      "rank": 14,
+      "id": "p9W26tQFAPo",
+      "title": "The Queen Who Trusted a Beer Barrel | Mary, Queen of Scots",
+      "channel_id": "UC34XlH-x-Z1YJj693DEdudA",
+      "channel_title": "Mustajab Clips",
+      "published_at": "2026-12-22T16:54:40Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 211
+    },
+    {
+      "rank": 15,
+      "id": "Lsdrf1Cxw2I",
+      "title": "The Secret Beer Barrel Letters That Doomed Mary, Queen of Scots",
+      "channel_id": "UC9rZgdIRdyl8lS5gKu3HPZw",
+      "channel_title": "Quick History",
+      "published_at": "2026-11-11T15:11:39Z",
+      "views": 1261,
+      "likes": 26,
+      "comments": 0,
+      "duration_s": 76
+    },
+    {
+      "rank": 16,
+      "id": "PBoQmWqPXNo",
+      "title": "The Secret Beer Barrel Letters That Doomed Mary Queen of Scots",
+      "channel_id": "UCDiluCpz4GBr0R7boWBHhgQ",
+      "channel_title": "TimeBiteHistory",
+      "published_at": "2026-12-25T18:11:35Z",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 70
+    },
+    {
+      "rank": 17,
+      "id": "EVdu2jPpzSo",
+      "title": "The Beer Barrel Letters That Got Mary, Queen of Scots Executed",
+      "channel_id": "UCSyUGKC4b4k0yKdZ1wUT0AA",
+      "channel_title": "Topgreel",
+      "published_at": "2026-11-09T16:47:04Z",
+      "views": 34,
+      "likes": 1,
+      "comments": 0,
+      "duration_s": 74
+    },
+    {
+      "rank": 18,
+      "id": "PYlC0yYMtyg",
+      "title": "The Beer Barrel Letters That Got Mary, Queen of Scots Killed",
+      "channel_id": "UCgZQv4TkrlFzmVuVCfF9AIw",
+      "channel_title": "Mythoz",
+      "published_at": "2026-11-14T14:05:18Z",
+      "views": 1297,
+      "likes": 32,
+      "comments": 1,
+      "duration_s": 41
+    },
+    {
+      "rank": 19,
+      "id": "ah_vAIO-5wE",
+      "title": "The Beer Barrel Letters That Doomed Mary, Queen of Scots",
+      "channel_id": "UCxaoTX658rk1BlfaHPEUM2A",
+      "channel_title": "Matthew Rios",
+      "published_at": "2026-11-26T14:02:11Z",
+      "views": 244,
+      "likes": 4,
+      "comments": 0,
+      "duration_s": 34
+    },
+    {
+      "rank": 20,
+      "id": "hwc1fbKKIG4",
+      "title": "Beer-Barrel Letters: The Code That Doomed Mary, Queen of Scots | Ancient Secrets",
+      "channel_id": "UC-P4iWer3_uA4MqUunTqv9A",
+      "channel_title": "Sean Blogsky",
+      "published_at": "2026-12-05T23:30:09Z",
+      "views": 78,
+      "likes": 1,
+      "comments": 0,
+      "duration_s": 51
+    },
+    {
+      "rank": 21,
+      "id": "4el4pV22Wd4",
+      "title": "The Beer Barrel Letters That Sent a Queen to the Block",
+      "channel_id": "UCulh-MlRWqi6YTDtJOQ8UdQ",
+      "channel_title": "Tarnished Crowns",
+      "published_at": "2026-12-01T23:54:31Z",
+      "views": 12,
+      "likes": 0,
+      "comments": 1,
+      "duration_s": 1702
+    },
+    {
+      "rank": 22,
+      "id": "bKlnJ90sh2k",
+      "title": "Her Secret Code Got a Queen Executed",
+      "channel_id": "UCCdLk9tresYuODgHtz75Jug",
+      "channel_title": "Inked Fates ",
+      "published_at": "2026-12-25T14:30:20Z",
+      "views": 17,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 15
+    },
+    {
+      "rank": 23,
+      "id": "6Ctwmb6_EnM",
+      "title": "The Beer Barrel Letters That Doomed Mary, Queen of Scots",
+      "channel_id": "UCl5ftVPqVePmZmxsNcaDsQg",
+      "channel_title": "Events Horizon Archives",
+      "published_at": "2026-12-20T00:07:22Z",
+      "views": 6,
+      "likes": 1,
+      "comments": 0,
+      "duration_s": 72
+    },
+    {
+      "rank": 24,
+      "id": "olOx2ec7HnU",
+      "title": "Mary Queen of Scots' Beer Barrel Letters: The Babington Plot",
+      "channel_id": "UCxepDjZGLY6D3vS1_5PvMZg",
+      "channel_title": "Monsieur Meursault",
+      "published_at": "2026-12-28T08:30:14Z",
+      "views": 129,
+      "likes": 5,
+      "comments": 0,
+      "duration_s": 55
+    },
+    {
+      "rank": 25,
+      "id": "IjC0EFHrB7s",
+      "title": "One Coded Letter in a Beer Barrel Doomed a Queen",
+      "channel_id": "UCYfrxTWrZ9zYRj8KmxhgoKg",
+      "channel_title": "NIVOS HISTORY ",
+      "published_at": "2026-12-29T12:00:18Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 1169
+    }
+  ],
+  "channels": {
+    "UC34XlH-x-Z1YJj693DEdudA": {
+      "title": "Mustajab Clips",
+      "subscribers": 13
+    },
+    "UCulh-MlRWqi6YTDtJOQ8UdQ": {
+      "title": "Tarnished Crowns",
+      "subscribers": 33
+    },
+    "UCkIOzKYgVGKy92gGUpe5itQ": {
+      "title": "The Corrupt Vault",
+      "subscribers": 97
+    },
+    "UC4axXNJPf4k2IhZ2NyhAtPA": {
+      "title": "Almost Perfect",
+      "subscribers": 15
+    },
+    "UCCdLk9tresYuODgHtz75Jug": {
+      "title": "Inked Fates ",
+      "subscribers": 9
+    },
+    "UCZTDdsAtjYOKjbZa_fD2Afg": {
+      "title": "DARK CROWN",
+      "subscribers": 24
+    },
+    "UCl5ftVPqVePmZmxsNcaDsQg": {
+      "title": "Events Horizon Archives",
+      "subscribers": 599
+    },
+    "UCYfrxTWrZ9zYRj8KmxhgoKg": {
+      "title": "NIVOS HISTORY ",
+      "subscribers": 3
+    },
+    "UCxaoTX658rk1BlfaHPEUM2A": {
+      "title": "Matthew Rios",
+      "subscribers": 32
+    },
+    "UCtJLeqDJC5-n7svvaxPkSCw": {
+      "title": "BOOKWORM",
+      "subscribers": 7
+    },
+    "UCSEoIzHVP0BSfCmz064N8WQ": {
+      "title": "Hamid Basheer",
+      "subscribers": 79
+    },
+    "UC4WmEgbiga8gbmJepdTh_tg": {
+      "title": "here_all_night",
+      "subscribers": 190
+    },
+    "UCI-Bptv1XMLbtXMTIw8zHmQ": {
+      "title": "Legends of Time",
+      "subscribers": 228
+    },
+    "UCDiluCpz4GBr0R7boWBHhgQ": {
+      "title": "TimeBiteHistory",
+      "subscribers": 54
+    },
+    "UC6Mypkr3B02MHqL7wFLM_JA": {
+      "title": "History Crave",
+      "subscribers": 9
+    },
+    "UCG1dFSzokISLwMrisq_vzCA": {
+      "title": "History Unmasked",
+      "subscribers": 129
+    },
+    "UC8GmD6LuBXfPulwj6-Rhxaw": {
+      "title": "Time Decoded ",
+      "subscribers": 3540
+    },
+    "UCgZQv4TkrlFzmVuVCfF9AIw": {
+      "title": "Mythoz",
+      "subscribers": 83
+    },
+    "UCSyUGKC4b4k0yKdZ1wUT0AA": {
+      "title": "Topgreel",
+      "subscribers": 1100
+    },
+    "UC-P4iWer3_uA4MqUunTqv9A": {
+      "title": "Sean Blogsky",
+      "subscribers": 57
+    },
+    "UCzFZK_6AV8YL7DUc059ET0w": {
+      "title": "History Without the Homework",
+      "subscribers": 138
+    },
+    "UCBYFKoPg_OReFNmWMjL9VCw": {
+      "title": "SpyCraft Epics",
+      "subscribers": 5
+    },
+    "UCxepDjZGLY6D3vS1_5PvMZg": {
+      "title": "Monsieur Meursault",
+      "subscribers": 13
+    },
+    "UCkMN4a1ge3Gk8zv5Y4GZt7Q": {
+      "title": "The Mouse Was There",
+      "subscribers": 90
+    },
+    "UC9rZgdIRdyl8lS5gKu3HPZw": {
+      "title": "Quick History",
+      "subscribers": 39
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 0,
+    "medianTop10": 528.5,
+    "newestTop10Days": 2,
+    "bigChannels": {
+      "big": 0,
+      "known": 25,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 2,
+        "title": "The Beer Barrel Letters That Sent Mary, Queen of Scots to Her Death",
+        "score": 6
+      },
+      {
+        "rank": 5,
+        "title": "The Beer Barrel Letters That Sent Mary Queen of Scots to Her Death",
+        "score": 6
+      },
+      {
+        "rank": 10,
+        "title": "The Beer Barrel Letters That Got Mary, Queen of Scots Killed",
+        "score": 6
+      },
+      {
+        "rank": 11,
+        "title": "The Beer Barrel Letters That Sent Mary, Queen of Scots, to the Block",
+        "score": 6
+      },
+      {
+        "rank": 15,
+        "title": "The Secret Beer Barrel Letters That Doomed Mary, Queen of Scots",
+        "score": 6
+      }
+    ]
+  }
+}

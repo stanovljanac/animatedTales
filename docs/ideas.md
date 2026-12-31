@@ -66,6 +66,8 @@ postojeće (Severna Amerika za ravnice); odlučuje se pri objavi, kao i za `#33`
 
 **Dopuna 2026-12-12:** vlasnik je uveo podkategoriju u probi, istorijske dokumentarce samo od slika (10 do 15 minuta, AGENTS §3/10). Prva je `#50 berlin-wall` (Berlin, 1944–1990, Moderno doba; faza 01→04, `done`, naraciju snima vlasnik). Sledeće dve koje su pomenute, Pompeja i Francuska revolucija, još nisu bodovane. (20. dec 2026: Pompeja je `#51`, faza 01→04.)
 
+**Dopuna 2026-12-31:** treći dokumentarac samo od slika je `#52 mary-queen-of-scots` (Engleska, 1586–1587, uz pisma dešifrovana 2023; na sajtu Moderno doba). Faza 01→04; naraciju snima vlasnik.
+
 **Stanje 2026-12-05 — cilj je zatvoren.** Sve četiri epizode iz tabele su javne: `hero-twins` 15. nov, `el-dorado`
 26. nov, `mansa-musa` 29. nov, `emu-war` 4. dec. Obe prazne epohe su popunjene (Srednji vek: Mansa Musa 1324; Moderno
 doba: El Dorado c. 1537 i Emu War 1932). Karta sajta ima 14 pinova u 8 regija: Americas 2 (sajt spaja Severnu i Južnu:
@@ -142,6 +144,7 @@ Legenda kolona: **M1** snaga hooka (×3) · **M2** naslov + tambnejl (×3) · **
 | 6 | The Emperor Who Was Killed by His Own Guards | 5 | 5 | 5 | 4 | 4 | 4 | 3 | 4 | 4 | 4 | **86.8** | radi odmah | `scored` |
 | 3 | The King Who Accidentally Started a War by Losing His Sandals | 5 | 4 | 5 | 5 | 4 | 4 | 4 | 4 | 3 | 3 | **85.3** | radi odmah | `done` |
 | 25 | Medusa Wasn't Always a Monster | 5 | 5 | 4 | 5 | 4 | 4 | 2 | 4 | 3 | 4 | **84.2** | radi odmah | `scored` |
+| 52 | Mary, Queen of Scots Wrote a Secret Letter. It Got Her Executed | 4 | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 5 | 3 | **84.2** | radi odmah | `done` |
 | 46 | The Monkey King Bet He Could Escape the Buddha's Hand | 5 | 5 | 4 | 4 | 3 | 5 | 3 | 4 | 4 | 3 | **83.7** | radi odmah | `scored` |
 | 21 | ~~Why Zeus Was Terrified of His Own Children~~ → Titanomahija (preusmerena) | 5 | 5 | 5 | 4 | 4 | 4 | 2 | 3 | 4 | 4 | **83.7** | — | `re-aim` |
 | 41 | Thor Wore a Wedding Veil to Get His Hammer Back | 5 | 5 | 5 | 4 | 3 | 4 | 3 | 4 | 4 | 3 | **83.7** | radi odmah | `scored` |
@@ -909,6 +912,20 @@ Hook: “Vesuvius did not bury Pompeii in a single moment. First it rained stone
 Zašto ovaj skor: Ime koje svi znaju, ličan svedok i ugao istrage (ko je ostao i zašto); spuštaju je zasićenost (M7 = 2) i mase u kadru (M10 = 2).
 
 M7 po pretrazi 2026-12-20 (`analytics/idea-scan/2026-12-20T153805-pompeii-documentary.json`, `…-last-day-of-pompeii.json`, `…-why-did-people-stay-in-pompeii.json`, top 25 po relevantnosti): 20/25, 8/25 i 14/25 videa > 100k pregleda · medijana top 10 366k, 68k i 2,5 M. Ugao „why did they stay“ već nose mali kanali sa vrlo malo pregleda.
+
+#### #52 — Mary, Queen of Scots Wrote a Secret Letter. It Got Her Executed
+
+`status: done` · **84.2** · radi odmah · izvorna oznaka: dodata 2026-12-31 na zahtev vlasnika · `episodes/mary-queen-of-scots`
+
+Ocene M1–M10: 4 / 4 / 5 / 4 / 5 / 4 / 4 / 4 / 5 / 3 — sirovo 80.0 / 95.
+
+Story: In 1586 the captive Mary, Queen of Scots believes she has a safe line to the outside: coded letters hidden in beer barrels. Elizabeth's spymaster Walsingham runs that line. Her answer to a murder plot is opened, copied and given a forged postscript, and it sends her to the block. In 2023 codebreakers publish 57 of her other letters, unrecognized until then in a Paris library.
+
+Hook: “The letter was hidden in a beer barrel. Mary, Queen of Scots, was a prisoner in England, and she had sent it in secret code to a man who was planning to set her free.”
+
+Zašto ovaj skor: Poznato ime uz ugao koji se retko priča, sa ličnim i nepovratnim ulogom i dokumentima iz prve ruke; spuštaju ga mnogo imena (M8 = 4) i dvorske scene sa više likova (M10 = 3).
+
+M7 po pretrazi 2026-12-31 (`analytics/idea-scan/2026-12-31T1651*` i `…T1652*`, top 25 po relevantnosti): „mary queen of scots execution" 16/25 videa > 100k pregleda, medijana top 10 510k; „babington plot cipher mary queen of scots" 1/25, medijana 53; „mary queen of scots beer barrel letters" 0/25, medijana 528,5; „francis walsingham spymaster documentary" 3/25, medijana 10k. Ime se traži, a ugao presretnutog pisma drže samo mali kanali; zato naslov nosi ime, a ne bure. U istoj pretrazi odbačeni zbog slabe potražnje: Azef, Cimermanov telegram, tajni govor Hruščova, sovjetska buba u grbu, špijun Ciceron, Afera otrova i operacija Bernhard.
 
 ---
 

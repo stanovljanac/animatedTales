@@ -1,0 +1,1505 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Babington Plot - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Babington_Plot",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S1.txt"
+    },
+    {
+      "id": "S2",
+      "title": "Mary, Queen of Scots - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mary,_Queen_of_Scots",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S2.txt"
+    },
+    {
+      "id": "S4",
+      "title": "J. H. Pollen (ed.), Mary Queen of Scots and the Babington Plot, 1922 (original documents)",
+      "url": "https://archive.org/details/maryqueenofscots00polluoft",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S4.txt"
+    },
+    {
+      "id": "S5",
+      "title": "J. Morris (ed.), The Letter-Books of Sir Amias Poulet, 1874",
+      "url": "https://archive.org/details/letterbooksofsir00pouluoft",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S5.txt"
+    },
+    {
+      "id": "S6",
+      "title": "M. Maxwell-Scott, The Tragedy of Fotheringay, 1895 (journal of Bourgoing)",
+      "url": "https://archive.org/details/tragedyoffotheri00maxwuoft",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S6.txt"
+    },
+    {
+      "id": "S7",
+      "title": "N. H. Nicolas, Life of William Davison, 1823",
+      "url": "https://archive.org/details/lifeofwilliamdav00nico",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S7.txt"
+    },
+    {
+      "id": "S8",
+      "title": "C. Read (ed.), The Bardon Papers, 1909",
+      "url": "https://archive.org/details/BardonPapers",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S8.txt"
+    },
+    {
+      "id": "S9",
+      "title": "R. Wynkfielde, letter to Burghley on the execution, February 1587 (Luminarium)",
+      "url": "https://luminarium.org/encyclopedia/maryscotsexecution.htm",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S9.txt"
+    },
+    {
+      "id": "S11",
+      "title": "The National Archives (UK), Ciphers used by Mary Queen of Scots",
+      "url": "https://www.nationalarchives.gov.uk/education/resources/elizabeth-monarchy/ciphers-used-by-mary-queen-of-scots/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S11.txt"
+    },
+    {
+      "id": "S12",
+      "title": "British Library, The gallows letter",
+      "url": "https://www.bl.uk/stories/blogs/posts/the-gallows-letter",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S12.txt"
+    },
+    {
+      "id": "S13",
+      "title": "Wikipedia, Execution of Mary, Queen of Scots",
+      "url": "https://en.wikipedia.org/wiki/Execution_of_Mary,_Queen_of_Scots",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S13.txt"
+    },
+    {
+      "id": "S14",
+      "title": "Wikipedia, Thomas Phelippes",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Phelippes",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S14.txt"
+    },
+    {
+      "id": "S17",
+      "title": "Wikipedia, Francis Walsingham",
+      "url": "https://en.wikipedia.org/wiki/Francis_Walsingham",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S17.txt"
+    },
+    {
+      "id": "S18",
+      "title": "Wikipedia, Gilbert Gifford",
+      "url": "https://en.wikipedia.org/wiki/Gilbert_Gifford",
+      "kind": "tertiary",
+      "status": "full",
+      "cache": ".cache/sources/S18.txt"
+    },
+    {
+      "id": "S19",
+      "title": "Scientific American, Scientists Decipher 57 Letters That Mary, Queen of Scots Wrote before Her Beheading, 2023",
+      "url": "https://www.scientificamerican.com/article/scientists-decipher-50-letters-from-mary-queen-of-scotts-before-her-beheading1/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S19.txt"
+    },
+    {
+      "id": "S20",
+      "title": "Archaeology Magazine, Lost Letters of Mary Queen of Scots, 2023",
+      "url": "https://archaeology.org/news/2023/02/13/230214-mary-cipher-letters/",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S20.txt"
+    },
+    {
+      "id": "S21",
+      "title": "S. Tomokiyo, Ciphers of Mary, Queen of Scots (Cryptiana)",
+      "url": "https://cryptiana.web.fc2.com/code/mary.htm",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S21.txt"
+    },
+    {
+      "id": "S22",
+      "title": "Northeastern Global News, Mary Queen of Scots letters, 2024",
+      "url": "https://news.northeastern.edu/2024/08/21/mary-queen-of-scots-letters",
+      "kind": "secondary",
+      "status": "full",
+      "cache": ".cache/sources/S22.txt"
+    },
+    {
+      "id": "S23",
+      "title": "Lasry, Biermann, Tomokiyo, Deciphering Mary Stuart's lost letters, Cryptologia 2023 (abstract only, via OpenAlex)",
+      "url": "https://doi.org/10.1080/01611194.2022.2160677",
+      "kind": "primary",
+      "status": "full",
+      "cache": ".cache/sources/S23.txt"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Mary's letter to Babington was in cipher, smuggled in a beer barrel, intercepted, deciphered and copied; she ordered it burned",
+      "support": [
+        {
+          "source": "S12",
+          "quote": "using ciphered letters hidden in beer barrels. These letters were intercepted, unsealed, and deciphered by Phelippes"
+        },
+        {
+          "source": "S4",
+          "quote": "ffaile not to burne this prefent quickly"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "she had sent it in secret code to a man who was planning to set her free",
+        "She told him to burn the letter quickly",
+        "English spies got to the letter before he did",
+        "\"Fail not to burn this present quickly,\""
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Phelippes drew a gallows on the outside of the copy he sent to Walsingham",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "Phelippes had sent up the copy of Mary's fatal letter"
+        },
+        {
+          "source": "S5",
+          "quote": "put a gallows on the outside"
+        },
+        {
+          "source": "S12",
+          "quote": "Phelippes drew a gallows on the address leaf"
+        },
+        {
+          "source": "S12",
+          "quote": "indicating that its content would condemn Mary to death"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "drew a little gallows on the outside of the copy, as a sign that this letter would cost Mary her life",
+        "on the copy for Walsingham, he drew the gallows"
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "A forged postscript was added before the letter went on to Babington",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "We know that he forged a postscript"
+        },
+        {
+          "source": "S12",
+          "quote": "a postscript added, asking Babington to name the six assassins"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Lines that Mary had never written",
+        "a few lines were added to the end of Mary's letter"
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "From the letter (17 July 1586) to the execution (8 February 1587) is under seven months",
+      "support": [
+        {
+          "source": "S12",
+          "quote": "On 17 July 1586, Mary, Queen of Scots, wrote from captivity at Chartley Hall"
+        },
+        {
+          "source": "S13",
+          "quote": "took place on 8 February 1587 at Fotheringhay Castle"
+        },
+        {
+          "source": "S19",
+          "quote": "intercepted one supporting Elizabeth’s assassination. As a result, Mary would be beheaded for treason in 1587"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Less than seven months later, because of what was in that letter, Mary was led to the block and beheaded"
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Mary Stuart inherited the Scottish throne at six days old",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "Mary was six days old when her father died, and she inherited the throne"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Mary Stuart was six days old when she became Queen of Scots",
+        "Mary, Queen of Scots"
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Sent to France, married Francis, queen consort until his death",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "Mary married Francis in 1558, becoming queen consort of France from his accession in 1559 until his death in December 1560"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "As a child she was sent to France, where she married the king's son and later became queen there too",
+        "her husband died young, and Mary went home to Scotland"
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Imprisoned in Lochleven Castle on an island and forced to abdicate for her one-year-old son",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "she was imprisoned in Lochleven Castle on an island in the middle of Loch Leven"
+        },
+        {
+          "source": "S2",
+          "quote": "she was forced to abdicate in favour of her one-year-old son James"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "They locked Mary in a castle on an island, and they made her give up the crown to her one-year-old son"
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Escaped in May 1568 and crossed the Solway by fishing boat; expected Elizabeth's help",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "On 2 May 1568, Mary escaped from Lochleven Castle"
+        },
+        {
+          "source": "S2",
+          "quote": "she crossed the Solway Firth into England by fishing boat on 16 May"
+        },
+        {
+          "source": "S2",
+          "quote": "Mary apparently expected Elizabeth to help her regain her throne"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In May 1568, Mary escaped from the island and crossed into England in a fishing boat",
+        "Queen Elizabeth of England was her cousin, and Mary expected Elizabeth to help her win back the Scottish throne"
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Great-granddaughter of Henry VII; many English Catholics considered her the rightful queen",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "As a great-granddaughter of Henry VII of England, Mary had once claimed Elizabeth's throne as her own and was considered the legitimate sovereign of England by many English Catholics"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Mary was the great-granddaughter of an English king",
+        "many Catholics believed that Mary, and not the Protestant Elizabeth, was the rightful queen of England"
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Thirty carts for her belongings",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "She needed 30 carts to transport her belongings from house to house"
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    },
+    {
+      "id": "C11",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Mary used more than a hundred ciphers; the Babington one was among the simplest",
+      "support": [
+        {
+          "source": "S21",
+          "quote": "Mary used more than a hundred ciphers at various times and with various correspondents, and this Babington cipher is merely one of the simplest among them"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "she wrote those letters in secret code"
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Walsingham, secretary and spymaster, saw Mary as the greatest threat to Elizabeth",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Francis Walsingham, Queen Elizabeth's Secretary of State and spymaster"
+        },
+        {
+          "source": "S1",
+          "quote": "So long as that devilish woman lives, neither Her Majesty must make account to continue in quiet possession of her crown"
+        },
+        {
+          "source": "S12",
+          "quote": "Walsingham had long regarded Mary as Elizabeth’s greatest threat"
+        },
+        {
+          "source": "S12",
+          "quote": "Elizabeth I’s principal secretary, Sir Francis Walsingham"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Sir Francis Walsingham was Elizabeth's secretary and the head of her spies",
+        "Mary was the greatest danger to Elizabeth"
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "The 1585 Act set up a process for trying a claimant implicated in plots",
+      "support": [
+        {
+          "source": "S17",
+          "quote": "passed by Parliament in March 1585, set up a legal process for trying any claimant to the throne implicated in plots against the Queen"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In 1585, a new law set up a way to put someone like Mary on trial if she was tied to a plot against Elizabeth"
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Moved to the moated house at Chartley at Christmas 1585; Paulet stricter keeper",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "At Christmas, she was moved to a moated manor house at Chartley"
+        },
+        {
+          "source": "S12",
+          "quote": "Paulet took a harder line, keeping her more closely guarded and restricting her correspondence severely"
+        },
+        {
+          "source": "S1",
+          "quote": "Puritan Paulet was chosen by Queen Elizabeth"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "By Christmas of that year, Mary was being held in a manor house with a moat, called Chartley",
+        "Her new jailer, Sir Amias Paulet, had stopped her secret letters"
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Paulet could not imagine how a paper as big as his finger could get out",
+      "support": [
+        {
+          "source": "S5",
+          "quote": "imagine how it may be possible for them to convey a piece of paper as big as my finger"
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    },
+    {
+      "id": "C16",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Gifford, from a Catholic family, came with Morgan's introduction and worked for Walsingham",
+      "support": [
+        {
+          "source": "S18",
+          "quote": "Gifford was the son of a recusant Catholic landowner"
+        },
+        {
+          "source": "S1",
+          "quote": "Gifford obtained a letter of introduction to Queen Mary from a confidant and spy for her, Thomas Morgan"
+        },
+        {
+          "source": "S18",
+          "quote": "Gifford agreed to act as double agent"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "a young man named Gilbert Gifford",
+        "Gifford came from a Catholic family, and he carried a letter of introduction from one of Mary's own agents in Paris",
+        "What Gifford did not tell Mary was that he was working for Walsingham"
+      ]
+    },
+    {
+      "id": "C17",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Letters in the barrel in a corked tube (Chateauneuf); Camden has a brick in a wall",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "fitting them, it would seem, into a corked tube which would slip through the bung-hole"
+        },
+        {
+          "source": "S4",
+          "quote": "This is Chateauneuf 's contemporary account"
+        },
+        {
+          "source": "S4",
+          "quote": "writes as though the letters were left behind a brick in the wall"
+        },
+        {
+          "source": "S4",
+          "quote": "a brewer who lived at Burton, and brought in his beer in barrels, which he fetched away again when empty"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "A brewer from the town of Burton brought full barrels to the house, and he took the empty barrels away again",
+        "According to a French ambassador of the time, a letter from Mary was probably put into a tube with a cork in it"
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Brewer showed the packet to Paulet, gave it to the substitute, who brought it to Paulet again, as a check",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "he first showed them to Poulet"
+        },
+        {
+          "source": "S4",
+          "quote": "who gave it to c the substitute,' who again brought it to Sir Amias"
+        },
+        {
+          "source": "S4",
+          "quote": "real object in inspecting the packet at once was to keep a check on"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "the brewer carries the letter out of the house, and hands it straight to Paulet, Mary's jailer"
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The brewer: name unknown, called \"the honest man\", paid by both, raised the price of his beer",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "(we do not know his real name)"
+        },
+        {
+          "source": "S5",
+          "quote": "It seemeth that the honest man is persuaded that I cannot spare his service, having of late required an increase of price for his beer"
+        },
+        {
+          "source": "S4",
+          "quote": "a handsome bribe to be paid by Mary"
+        },
+        {
+          "source": "S4",
+          "quote": "for which he was also well rewarded"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In Paulet's letters, he is called \"the honest man.\"",
+        "he raised the price of his beer",
+        "The brewer was paid by Mary to carry her letters, and he was paid by Paulet to betray her"
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Phelippes: described by Mary, linguist, decipherer",
+      "support": [
+        {
+          "source": "S14",
+          "quote": "a man of low stature, slender in every way, dark yellow-haired on the head and clear yellow bearded"
+        },
+        {
+          "source": "S14",
+          "quote": "Phelippes was a linguist who could speak French, Italian, Spanish, Latin and German"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "a codebreaker named Thomas Phelippes"
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Arthur Gregory resealed opened packets",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "special expert for resealing opened packets"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Then another expert sealed the letter again"
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Elizabeth to the French ambassador, April 1586",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "No sooner was the new post going regularly, and in appearance safely, than Elizabeth made a mysterious speech to the French ambassador (April 1586)"
+        },
+        {
+          "source": "S4",
+          "quote": "you have much secret intelligence with the Queen of Scotland. But, believe me, / know everything that is done in my kingdom"
+        },
+        {
+          "source": "S4",
+          "quote": "It was a pity he did not tell Mary"
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    },
+    {
+      "id": "C23",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Babington's letter: ten gentlemen, a hundred followers, six for the \"tragical execution\"",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "he persuaded a member of the Catholic gentry, Anthony Babington"
+        },
+        {
+          "source": "S1",
+          "quote": "Myself with ten gentlemen and a hundred of our followers will undertake the delivery of your royal person"
+        },
+        {
+          "source": "S1",
+          "quote": "there be six noble gentlemen, all my private friends, who for the zeal they bear to the Catholic cause and your Majesty's service will undertake that tragical execution"
+        },
+        {
+          "source": "S4",
+          "quote": "My felf with tenne gentlemen and a hundred or followers"
+        },
+        {
+          "source": "S4",
+          "quote": "putting Mary on the throne"
+        },
+        {
+          "source": "S12",
+          "quote": "Mary would be crowned in her place"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Anthony Babington, a young Catholic gentleman who wanted to put Mary on the throne of England",
+        "In July, Babington wrote to Mary that he would come with ten gentlemen and a hundred followers and set her free",
+        "Six noble gentlemen, he said, would \"undertake that tragical execution.\"",
+        "these six men would kill Elizabeth, so that Mary could become queen in her place",
+        "The six gentlemen were the men who were going to kill Elizabeth",
+        "in the summer of 1586, a plot arrived"
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Phelippes at Chartley: smile, Latin verse, \"We attend her very heart at the next\"",
+      "support": [
+        {
+          "source": "S5",
+          "quote": "We attend her very heart at the next. She begins to recover health and strength and did ride abroad in her coach yesterday. I had a smiling countenance but I thought of the .verse, Cum tibi dicit Ave, sicut ab hoste cave"
+        },
+        {
+          "source": "S5",
+          "quote": "which thus came to her straight from Walsingham"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Phelippes rode to Chartley, so that he could be there when Mary sent her answer"
+      ]
+    },
+    {
+      "id": "C25",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Mary's answer of 17 July: forces, ports, carts, spies, \"set the six gentlemen to work\"",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "Mary's letter to Babington, of 17 July 1586"
+        },
+        {
+          "source": "S4",
+          "quote": "Then shall it be time to set the six gentlemen to work"
+        },
+        {
+          "source": "S4",
+          "quote": "middeft of the great gate ye Carts might fall downe"
+        },
+        {
+          "source": "S4",
+          "quote": "Take heed of fpies and falfe brethren that are amongeft you"
+        },
+        {
+          "source": "S4",
+          "quote": "of what townes portes and havens you maie affaire yorfelves"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Her letter is dated the seventeenth of July",
+        "Mary asked Babington how many men he could raise, and which ports they could use",
+        "Mary even warned Babington to watch out for spies",
+        "in the text of Mary's letter that has come down to us, there is one more line. When everything was ready, it would be \"time to set the six gentlemen to work.\""
+      ]
+    },
+    {
+      "id": "C26",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The brewer brought it back the same night; Phelippes deciphered it immediately",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "was brought back by ' the honest man ' that same night, and given to Phelippes, who immediately deciphered it"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "that same night, the letter was in the hands of Phelippes"
+      ]
+    },
+    {
+      "id": "C27",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Text of the postscript",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "I wold be glad to know the names and qualities of the sixe gentlemen"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "He wanted the names of the six men who were going to kill Elizabeth",
+        "\"I would be glad to know the names and qualities of the six gentlemen,\" the added lines said"
+      ]
+    },
+    {
+      "id": "C28",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Babington received the letter on 29 July from a serving man in a blue coat",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "At night on this same Friday the 29th, Babington received Mary's answer"
+        },
+        {
+          "source": "S4",
+          "quote": "which was a homely serving man in a blue coat"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the twenty-ninth of July, the letter reached Babington"
+      ]
+    },
+    {
+      "id": "C29",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Walsingham feared the postscript had raised suspicion",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "I fear the addition of the postscript hath"
+        },
+        {
+          "source": "S12",
+          "quote": "feared that this postscript had tipped him off"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "\"I fear the addition of the postscript,\" he wrote to Phelippes, had made Babington suspicious"
+      ]
+    },
+    {
+      "id": "C30",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Babington slips away from dinner; St John's Wood; caught; executed in September",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "leaving his rich cloak and sword on the back of his chair, he stepped towards the bar, saying he would ' pay the shot.'"
+        },
+        {
+          "source": "S4",
+          "quote": "lay hidden there nearly ten days, until at last hunger forced them"
+        },
+        {
+          "source": "S12",
+          "quote": "Babington himself was hanged, drawn and quartered on 20 September 1586"
+        },
+        {
+          "source": "S12",
+          "quote": "on 3 August he ordered Babington’s arrest"
+        },
+        {
+          "source": "S4",
+          "quote": "during the meal a note had come to Scudamore from the court"
+        },
+        {
+          "source": "S4",
+          "quote": "detected that it gave orders for his arrest"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "So in August, Walsingham stopped waiting and ordered the arrests",
+        "Babington was having dinner with one of Walsingham's men when a note arrived, and Babington saw that it was an order for his own arrest",
+        "Babington hid in the woods outside London for more than a week, until hunger drove him out",
+        "in September he was put to death as a traitor"
+      ]
+    },
+    {
+      "id": "C31",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The buck hunt and the arrest (Bourgoing)",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "to see a Buck hunt"
+        },
+        {
+          "source": "S6",
+          "quote": "saying she feared that, as he was in bad health, he could not go so fast"
+        },
+        {
+          "source": "S6",
+          "quote": "habited in green serge"
+        },
+        {
+          "source": "S6",
+          "quote": "she had never even thought of such things"
+        },
+        {
+          "source": "S6",
+          "quote": "They never saw Mary again"
+        },
+        {
+          "source": "S6",
+          "quote": "dismounted from her horse and seated her"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In August, Paulet had offered to take her to a buck hunt",
+        "a rider in green came up to Mary with a message from Elizabeth",
+        "The two secretaries who had written her letters for her were led away, and Mary never saw them again"
+      ]
+    },
+    {
+      "id": "C32",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Papers taken in three coffers; the beggars at the gate",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "the three coffers of papers of all sorts that were carried ofF"
+        },
+        {
+          "source": "S6",
+          "quote": "have nothing to give you,\" she said ; \" I am a beggar as well as you"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "her papers were carried off in three chests"
+      ]
+    },
+    {
+      "id": "C33",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Trial at Fotheringhay in October: empty throne, lower seat, no counsel",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "an empty throne represented Queen Elizabeth and Mary was seated in a subordinate position"
+        },
+        {
+          "source": "S6",
+          "quote": "here are many counsellors, but not one for me"
+        },
+        {
+          "source": "S2",
+          "quote": "In October, she was put on trial for treason"
+        },
+        {
+          "source": "S13",
+          "quote": "put on trial for treason under the Act for the Queen's Safety"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "In October, Mary was put on trial at Fotheringhay Castle, under the new law",
+        "At the end of the room stood an empty throne, for Elizabeth",
+        "\"Here are many counsellors,\" Mary said, \"but not one for me.\""
+      ]
+    },
+    {
+      "id": "C34",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "She demanded originals; only copies were produced",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "demanded to see the originals of the letters"
+        },
+        {
+          "source": "S6",
+          "quote": "is a single original document produced"
+        },
+        {
+          "source": "S6",
+          "quote": "she utterly denied"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Mary denied that she had written to Babington, and she demanded to see the original letters",
+        "No originals were produced"
+      ]
+    },
+    {
+      "id": "C35",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Mary accuses Walsingham; his reply",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "It is easy to imitate ciphers and handwriting"
+        },
+        {
+          "source": "S6",
+          "quote": "I fear that all this is the work of Monsieur de Walsingham for my destruction"
+        },
+        {
+          "source": "S6",
+          "quote": "as a private person, I have done nothing unworthy of an honest man"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Then Mary turned to Walsingham, who was in the same room. \"It is easy to imitate ciphers and handwriting,\" she said, and she told the room that she feared all this was his work",
+        "\"As a private person,\" he answered, \"I have done nothing unworthy of an honest man.\"",
+        "That made two honest men in this story"
+      ]
+    },
+    {
+      "id": "C36",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The postscript was not used against Mary; no known copy has it",
+      "support": [
+        {
+          "source": "S21",
+          "quote": "the forged postscript was not brought against Mary in her trial"
+        },
+        {
+          "source": "S4",
+          "quote": "Of the many extant copies of Mary's letter any derived from the authentic text should give the postscript. But no known copy contains it"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The copies used against Mary at the trial left those lines out"
+      ]
+    },
+    {
+      "id": "C37",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Secretaries and Babington attested the letter as prisoners",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "Next he is asked to attest Phelippes's copy entire, and he does so. Nau, seeing this, follows suit. Finally Curll does the same"
+        },
+        {
+          "source": "S1",
+          "quote": "Mary's two secretaries, Claude Nau and Gilbert Curle, and a clerk Jérôme Pasquier were likewise taken into custody and interrogated"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Mary's secretaries confirmed that the letter was hers, and so did Babington, but all three men were prisoners when they said it"
+      ]
+    },
+    {
+      "id": "C38",
+      "category": "INTERPRETATION",
+      "weight": "E",
+      "text": "Pollen: only the postscript was forged; others suspected more",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "I believe that the postscript was the only forgery which Phelippes was allowed"
+        },
+        {
+          "source": "S4",
+          "quote": "if not some other things also"
+        },
+        {
+          "source": "S12",
+          "quote": "several passages to the ‘Gallows Letter’ amended"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The man who published the documents of the case in 1922 believed that the added lines were the only forgery, and that the rest of the letter was Mary's",
+        "Others have argued that more was changed"
+      ]
+    },
+    {
+      "id": "C39",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Babington appears to have destroyed the original",
+      "support": [
+        {
+          "source": "S4",
+          "quote": "made away with the cipher and the decipher as soon as he and a sufficient number of witnesses had seen it"
+        },
+        {
+          "source": "S12",
+          "quote": "He burned the ‘Gallows Letter’ after reading it"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Babington seems to have burned it, just as Mary had asked him to"
+      ]
+    },
+    {
+      "id": "C40",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Convicted 25 October; Elizabeth hesitated and signed on 1 February 1587",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "She was concerned that the killing of a queen set a discreditable precedent"
+        },
+        {
+          "source": "S13",
+          "quote": "on 1 February 1587, Elizabeth signed the death warrant"
+        },
+        {
+          "source": "S7",
+          "quote": "ill at his house in London"
+        },
+        {
+          "source": "S7",
+          "quote": "the grief he would feel on learning it would nearly kill him outright"
+        },
+        {
+          "source": "S13",
+          "quote": "She was convicted on 25 October and sentenced to death"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Elizabeth hesitated for three months, because Mary was a queen",
+        "Only on the first of February, 1587, did Elizabeth sign the order for Mary's execution"
+      ]
+    },
+    {
+      "id": "C41",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Letter to Paulet of 1 February; his refusal the next day within about an hour",
+      "support": [
+        {
+          "source": "S5",
+          "quote": "found out some way to shorten the life of that Queen"
+        },
+        {
+          "source": "S5",
+          "quote": "of the 2nd of February, 1586, at six in the afternoon"
+        },
+        {
+          "source": "S5",
+          "quote": "received at Fotheringay the 2nd day of February, at five in the afternoon"
+        },
+        {
+          "source": "S5",
+          "quote": "God forbid that I should make so foul a shipwreck of my conscience, or leave so great a blot to my poor posterity, to shed blood without law or warrant"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "That same day, a letter went to Paulet",
+        "Paulet had not \"found out some way to shorten the life\" of Mary himself",
+        "He wrote his answer about an hour after the letter reached him. \"God forbid that I should make so foul a shipwreck of my conscience,\" Paulet wrote, as \"to shed blood without law or warrant.\""
+      ]
+    },
+    {
+      "id": "C42",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Paulet told her she was only a dead woman",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "you are now only a dead woman, without the dignity or honours of a queen"
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    },
+    {
+      "id": "C43",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "The executioner came as a serving-man with the axe in a trunk",
+      "support": [
+        {
+          "source": "S6",
+          "quote": "His instrument is put in a trunk, and he passeth as a serving-man"
+        }
+      ],
+      "variants": [],
+      "script_says": []
+    },
+    {
+      "id": "C44",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Told on 7 February she would die at eight; letter to the king of France; hammering",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "On the evening of 7 February 1587, Mary was told she was to be executed the next morning"
+        },
+        {
+          "source": "S6",
+          "quote": "morning at eight o'clock"
+        },
+        {
+          "source": "S6",
+          "quote": "Mary remarked that the time was very short"
+        },
+        {
+          "source": "S13",
+          "quote": "two hours after midnight, a letter to Henry III of France"
+        },
+        {
+          "source": "S6",
+          "quote": "From the great hall came ominous sounds of hammering"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "On the evening of the seventh of February, Mary was told that she would die at eight the next morning",
+        "the sound of hammering came from the great hall"
+      ]
+    },
+    {
+      "id": "C45",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The execution, from Wynkfielde",
+      "support": [
+        {
+          "source": "S9",
+          "quote": "wth so merry and cheerfull a countenance"
+        },
+        {
+          "source": "S9",
+          "quote": "I forgive yow wth all my harte"
+        },
+        {
+          "source": "S9",
+          "quote": "her borrowed haire auborne"
+        },
+        {
+          "source": "S9",
+          "quote": "the other gave twoe strokes wth an ax"
+        },
+        {
+          "source": "S9",
+          "quote": "powled very short"
+        },
+        {
+          "source": "S9",
+          "quote": "espied her litle dogge, wch was crepte under her clothes"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "An eyewitness wrote that she seemed almost cheerful",
+        "\"I forgive you with all my heart.\"",
+        "The executioner needed more than one stroke of the axe",
+        "one of the executioners found Mary's little dog"
+      ]
+    },
+    {
+      "id": "C46",
+      "category": "RECORD",
+      "weight": "O",
+      "text": "Born 8 December 1542, so forty-four",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "Mary was born on 8 December 1542"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Mary was forty-four years old"
+      ]
+    },
+    {
+      "id": "C47",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Elizabeth denied it; Davison fined and sent to the Tower",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "asserted that William Davison had disobeyed her instructions not to part with the warrant"
+        },
+        {
+          "source": "S7",
+          "quote": "pay a fine of ten thousand marks, and be imprisoned in the Tower"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "she insisted that she had never meant the warrant to be used"
+      ]
+    },
+    {
+      "id": "C48",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Gifford died in prison in Paris in November 1590; Walsingham on 6 April 1590",
+      "support": [
+        {
+          "source": "S18",
+          "quote": "Gifford died a few months later, in November 1590"
+        },
+        {
+          "source": "S18",
+          "quote": "While in prison his health deteriorated"
+        },
+        {
+          "source": "S17",
+          "quote": "He died on 6 April 1590"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "died in a Paris prison in 1590",
+        "Walsingham died the same year"
+      ]
+    },
+    {
+      "id": "C49",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Reburied at Westminster Abbey opposite Elizabeth",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "King James had a marble tomb commissioned for her in the south aisle of the Lady Chapel, opposite the tomb of Elizabeth I"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "After Elizabeth's death, Mary's son became king of England as well",
+        "He had his mother's body moved to Westminster Abbey, and Mary lies there today, across from Elizabeth"
+      ]
+    },
+    {
+      "id": "C50",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The three codebreakers and the French library",
+      "support": [
+        {
+          "source": "S22",
+          "quote": "George Lasry, a computer scientist and cryptographer, Norbert Biermann, a pianist and music professor, and Satoshi Tomokiyo, a physicist and patents expert"
+        },
+        {
+          "source": "S19",
+          "quote": "combing through the archives at BnF when they came across pages of ciphers mixed in with documents from Italy dating to the early 1500s. The ciphered letters were believed to be Italian"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "three codebreakers were searching the archives of the National Library of France",
+        "mixed in with papers from Italy in the early 1500s. So the pages were thought to be Italian too"
+      ]
+    },
+    {
+      "id": "C51",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "The words came out French, then the name Walsingham; \"ma liberté\"",
+      "support": [
+        {
+          "source": "S19",
+          "quote": "Then came the discovery of French phrases such as “ma liberté,” which suggested that the writer desired freedom. Finally, out popped a telltale name: Walsingham"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "But the words that came out were not Italian. They were French. Then a name appeared in the text. Walsingham",
+        "among the first words that the codebreakers could read were two that could stand for",
+        "Ma liberté. My freedom"
+      ]
+    },
+    {
+      "id": "C52",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "57 letters 1578–1584, seven already held by Walsingham's network, about 50,000 words, published 2023",
+      "support": [
+        {
+          "source": "S19",
+          "quote": "wrote these 57 ciphered letters between 1578 and 1584. They were mostly addressed to Michel de Castelnau, French ambassador to England"
+        },
+        {
+          "source": "S19",
+          "quote": "seven of them had been intercepted and decoded by Walsingham’s network"
+        },
+        {
+          "source": "S19",
+          "quote": "There are about 50,000 words worth of new material"
+        },
+        {
+          "source": "S19",
+          "quote": "Most of the 57 letters had never been seen before"
+        },
+        {
+          "source": "S22",
+          "quote": "published in the Cryptologia journal in February 2023"
+        },
+        {
+          "source": "S23",
+          "quote": "unexpectedly turned out to be letters from Mary Stuart, addressed mostly to Michel de Castelnau Mauvissière, the French ambassador to England"
+        },
+        {
+          "source": "S23",
+          "quote": "Written between 1578 and 1584"
+        },
+        {
+          "source": "S23",
+          "quote": "about 50,000 words in total"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "The codebreakers read fifty-seven of them, written years before the letters in the beer barrels, and most of them were addressed to an earlier French ambassador",
+        "The work was published in 2023, more than four hundred years after Mary's death, and it gave us about 50,000 words"
+      ]
+    },
+    {
+      "id": "C53",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Nearly nineteen years in captivity",
+      "support": [
+        {
+          "source": "S13",
+          "quote": "Over the course of almost nineteen years, she was moved from castle to castle"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "all of Mary's nearly nineteen years as a prisoner",
+        "Mary was moved from one English castle to another"
+      ]
+    },
+    {
+      "id": "C54",
+      "category": "RECORD",
+      "weight": "S",
+      "text": "Darnley murdered in February 1567; Mary married Bothwell, generally blamed, in May; the marriage was unpopular and the lords raised an army",
+      "support": [
+        {
+          "source": "S2",
+          "quote": "In February 1567, Darnley's residence was destroyed by an explosion, and he was found murdered in the nearby garden"
+        },
+        {
+          "source": "S2",
+          "quote": "Bothwell was generally believed to be guilty of Darnley's assassination"
+        },
+        {
+          "source": "S2",
+          "quote": "On 15 May, they were married at Holyrood Palace"
+        },
+        {
+          "source": "S2",
+          "quote": "the marriage proved to be deeply unpopular"
+        },
+        {
+          "source": "S2",
+          "quote": "turned against Mary and Bothwell and raised their own army"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "her second husband was murdered. Three months after the murder, Mary married the man most people blamed for it",
+        "That marriage was so unpopular that Scottish lords raised an army against her"
+      ]
+    },
+    {
+      "id": "C55",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Elizabeth held Mary because she feared Mary would be installed as queen of England",
+      "support": [
+        {
+          "source": "S19",
+          "quote": "imprisoned because Queen Elizabeth I feared Mary and her supporters intended to install her as queen of England"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "Elizabeth kept Mary as a prisoner, because she was afraid that Mary would take the throne of England from her"
+      ]
+    },
+    {
+      "id": "C56",
+      "category": "RECORD",
+      "weight": "E",
+      "text": "Walsingham opened the barrel channel himself, because the ban on her letters also kept him from getting evidence",
+      "support": [
+        {
+          "source": "S1",
+          "quote": "Thus Walsingham established a new line of communication, one which he could carefully control"
+        },
+        {
+          "source": "S12",
+          "quote": "opened a channel of communication between Mary and Babington, using ciphered letters hidden in beer barrels"
+        },
+        {
+          "source": "S19",
+          "quote": "tricked Mary into believing her letters were secure"
+        }
+      ],
+      "variants": [],
+      "script_says": [
+        "So he decided to give Mary a new secret way to send her letters, a way that he controlled himself",
+        "she believed that it was safe"
+      ]
+    }
+  ],
+  "terms": {
+    "Mary": "C05",
+    "Mary's": "C05",
+    "Babington's": "C23",
+    "Scotland": "C05",
+    "Scots": "C05",
+    "Elizabeth": "C08",
+    "Walsingham": "C12",
+    "Paulet": "C14",
+    "Chartley": "C14",
+    "Gifford": "C16",
+    "Phelippes": "C20",
+    "Babington": "C23",
+    "England": "C09",
+    "France": "C06",
+    "French": "C22",
+    "Fotheringhay": "C33",
+    "London": "C12",
+    "August": "C30",
+    "English": "C09",
+    "Scottish": "C05",
+    "Elizabeth's": "C08",
+    "Gifford's": "C16",
+    "Catholic": "C23"
+  }
+}

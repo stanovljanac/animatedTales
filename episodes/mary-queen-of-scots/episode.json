@@ -1,0 +1,17 @@
+{
+  "slug": "mary-queen-of-scots",
+  "title": "Mary, Queen of Scots Wrote a Secret Letter. It Got Her Executed",
+  "status": "in-progress",
+  "format": "documentary",
+  "protagonists": [["Mary", "Queen of Scots"]],
+  "voice": null,
+  "narration_file": "narration.mp3",
+  "final_file": "final.mp4",
+  "endcard_file": null,
+  "intro_file": null,
+  "intro_volume": 0.2,
+  "characters": [],
+  "locations": [],
+  "key_props": [],
+  "notes": "Ideja #52 u docs/ideas.md. Treci dokumentarac samo od slika. Predlog custom figura i crteza je u notes.md (31. dec 2026)."
+}

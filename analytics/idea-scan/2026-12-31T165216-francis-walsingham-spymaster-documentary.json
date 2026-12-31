@@ -1,0 +1,441 @@
+{
+  "fetched_at": "2026-12-31T15:52:16.098Z",
+  "query": "Francis Walsingham spymaster documentary",
+  "params": {
+    "part": "snippet",
+    "type": "video",
+    "order": "relevance",
+    "relevanceLanguage": "en",
+    "regionCode": "US",
+    "maxResults": 25,
+    "q": "Francis Walsingham spymaster documentary"
+  },
+  "idea": null,
+  "idea_title": null,
+  "videos": [
+    {
+      "rank": 1,
+      "id": "pQMXqmuj2Zw",
+      "title": "Francis Walsingham - Elizabethan Spymaster - European History - Extra History",
+      "channel_id": "UCCODtTcd5M1JavPCOr_Uydg",
+      "channel_title": "Extra History",
+      "published_at": "2020-12-19T18:29:51Z",
+      "views": 571026,
+      "likes": 17243,
+      "comments": 681,
+      "duration_s": 586
+    },
+    {
+      "rank": 2,
+      "id": "wR3G5xdHsCw",
+      "title": "Francis Walsingham Elizabeths Greatest Spymaster",
+      "channel_id": "UCb7xZQi7F3RW7BNtR57cNnA",
+      "channel_title": "Banijay History",
+      "published_at": "2025-10-15T17:01:31Z",
+      "views": 4428,
+      "likes": 93,
+      "comments": 1,
+      "duration_s": 15679
+    },
+    {
+      "rank": 3,
+      "id": "ws2fklEne5U",
+      "title": "Sir Francis Walsingham - Elizabeth I's Most Dangerous Servant Documentary",
+      "channel_id": "UCD6TPU-PvTMvqgzC_AM7_uA",
+      "channel_title": "The People Profiles",
+      "published_at": "2024-05-03T21:30:05Z",
+      "views": 234401,
+      "likes": 4157,
+      "comments": 207,
+      "duration_s": 4198
+    },
+    {
+      "rank": 4,
+      "id": "OakdaxhFJ3o",
+      "title": "The Tragic End of Francis Walsingham: Elizabeth I’s Ruthless Spymaster",
+      "channel_id": "UClat9jYf-8qug1bjhB-sYZQ",
+      "channel_title": "Brutal Verdicts",
+      "published_at": "2026-08-20T18:00:11Z",
+      "views": 3029,
+      "likes": 56,
+      "comments": 1,
+      "duration_s": 3817
+    },
+    {
+      "rank": 5,
+      "id": "B77sGP49d9M",
+      "title": "Francis Walsingham Elizabeth I Greatest Spymaster",
+      "channel_id": "UCb7xZQi7F3RW7BNtR57cNnA",
+      "channel_title": "Banijay History",
+      "published_at": "2025-10-10T17:00:24Z",
+      "views": 11783,
+      "likes": 206,
+      "comments": 19,
+      "duration_s": 15679
+    },
+    {
+      "rank": 6,
+      "id": "iUv8w4DI2d0",
+      "title": "How the Walsinghams Built a Ruthless Spy Network That Changed the Fate of Tudor England",
+      "channel_id": "UCC82JaVclxxqSCYlDk0tc4A",
+      "channel_title": "Sleepy Nobles",
+      "published_at": "2026-12-25T22:19:13Z",
+      "views": 5666,
+      "likes": 53,
+      "comments": 2,
+      "duration_s": 8504
+    },
+    {
+      "rank": 7,
+      "id": "5bU4NRPeM6I",
+      "title": "Walsingham The Spymaster Who Saved Elizabeth I | Treason: Codes, Spies and Conspiracies",
+      "channel_id": "UCb7xZQi7F3RW7BNtR57cNnA",
+      "channel_title": "Banijay History",
+      "published_at": "2026-01-28T17:00:20Z",
+      "views": 12182,
+      "likes": 167,
+      "comments": 3,
+      "duration_s": 15679
+    },
+    {
+      "rank": 8,
+      "id": "8QodbVi02EM",
+      "title": "Elizabeth I vs. Mary Queen of Scots: The Secret Spy War That Saved Tudor England",
+      "channel_id": "UCkr56dbz1QIuobBPqKSROPw",
+      "channel_title": "History & Civilizations",
+      "published_at": "2026-09-30T12:00:09Z",
+      "views": 8685,
+      "likes": 58,
+      "comments": 2,
+      "duration_s": 2879
+    },
+    {
+      "rank": 9,
+      "id": "Tz6V-iUoX5Y",
+      "title": "The Spy Network That Kept Queen Elizabeth A live Walsingham, secret codes and the plots against her.",
+      "channel_id": "UCaUeten56m9VEoh8CJaBQ3Q",
+      "channel_title": "Crown and Cinder",
+      "published_at": "2026-12-20T00:13:44Z",
+      "views": 3,
+      "likes": 1,
+      "comments": 0,
+      "duration_s": 1033
+    },
+    {
+      "rank": 10,
+      "id": "X0cvSP5JzZQ",
+      "title": "The Man Who Saved Elizabeth I's Life | Sir Francis Walsingham",
+      "channel_id": "UCXVVSpIqBXVFoO4Sv1Dkfzw",
+      "channel_title": "Famous Faces, Hidden Lives",
+      "published_at": "2024-08-18T18:00:15Z",
+      "views": 71992,
+      "likes": 1576,
+      "comments": 151,
+      "duration_s": 2679
+    },
+    {
+      "rank": 11,
+      "id": "bXkhiGaAkIA",
+      "title": "The Merciless Power of Francis Walsingham: Inside the Torture Network That Terrorized Tudor England",
+      "channel_id": "UCJ6AEtnrzxiCoWy8H1kSpCw",
+      "channel_title": "ROYAL EXECUTIONERS",
+      "published_at": "2026-03-21T18:00:34Z",
+      "views": 3258,
+      "likes": 59,
+      "comments": 0,
+      "duration_s": 3948
+    },
+    {
+      "rank": 12,
+      "id": "iwKFnhN7EDc",
+      "title": "The 16th Century Spymaster Who Saved Queen Elizabeth",
+      "channel_id": "UCCez3KSCE5Fn9Ny7tKGkE1w",
+      "channel_title": "Macabre Mysteries Archives",
+      "published_at": "2025-08-03T12:37:30Z",
+      "views": 1581,
+      "likes": 43,
+      "comments": 0,
+      "duration_s": 60
+    },
+    {
+      "rank": 13,
+      "id": "8NDo8hm3oWs",
+      "title": "The Tudor Spy Network: How Elizabeth I Survived An Assassination Plot",
+      "channel_id": "UCO7E9XfJ3_sb8GNiaP563fQ",
+      "channel_title": "Real Royalty",
+      "published_at": "2025-08-08T21:00:07Z",
+      "views": 37004,
+      "likes": 606,
+      "comments": 31,
+      "duration_s": 2873
+    },
+    {
+      "rank": 14,
+      "id": "X5bOcKPnkyo",
+      "title": "The First Spymaster: The Man Who Built Modern Espionage | Full Documentary",
+      "channel_id": "UC_c3P3a9cWbN0Va2Av8Q9CA",
+      "channel_title": "Sunless History",
+      "published_at": "2026-12-03T19:00:02Z",
+      "views": 8,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 401
+    },
+    {
+      "rank": 15,
+      "id": "COIa35rgzLc",
+      "title": "Sir Francis Walsingham the 1st Court Spymaster for Elizabeth I & the Inspiration for GoT's Varys",
+      "channel_id": "UCkSjya_xW-7158jlf8wZi_g",
+      "channel_title": "Grim Histories",
+      "published_at": "2023-10-03T18:05:29Z",
+      "views": 935,
+      "likes": 55,
+      "comments": 5,
+      "duration_s": 701
+    },
+    {
+      "rank": 16,
+      "id": "1M0Xk9Nt7Ig",
+      "title": "The Spy Who Brought Down a Queen | Treason: Codes, Spies & Conspiracies",
+      "channel_id": "UCb7xZQi7F3RW7BNtR57cNnA",
+      "channel_title": "Banijay History",
+      "published_at": "2026-10-31T17:00:20Z",
+      "views": 9407,
+      "likes": 54,
+      "comments": 0,
+      "duration_s": 2614
+    },
+    {
+      "rank": 17,
+      "id": "HORWJjCkcjI",
+      "title": "The Dark Politics of the Tudor Golden Age | Elizabeth I vs The Catholics (Part 1)",
+      "channel_id": "UCUYK0BJZF3yNb2fw1EdAXUQ",
+      "channel_title": "The Rest Is History",
+      "published_at": "2026-07-27T19:33:14Z",
+      "views": 468364,
+      "likes": 4920,
+      "comments": 507,
+      "duration_s": 7589
+    },
+    {
+      "rank": 18,
+      "id": "sUhz0RRMvIs",
+      "title": "Elizabeth I and the Deadly Catholic Conspiracy | Documentary Historical - OTF",
+      "channel_id": "UCNDM0eq9WmBDr5UwMQFeFew",
+      "channel_title": "World View - Documentary",
+      "published_at": "2026-11-19T18:00:33Z",
+      "views": 1921,
+      "likes": 8,
+      "comments": 0,
+      "duration_s": 2879
+    },
+    {
+      "rank": 19,
+      "id": "X8tBbTlBRe8",
+      "title": "The Spymaster Who Read a Queen's Secret Mail #shorts",
+      "channel_id": "UCBYFKoPg_OReFNmWMjL9VCw",
+      "channel_title": "SpyCraft Epics",
+      "published_at": "2026-11-04T18:00:38Z",
+      "views": 137,
+      "likes": 5,
+      "comments": 2,
+      "duration_s": 52
+    },
+    {
+      "rank": 20,
+      "id": "L9RqLc3VxCs",
+      "title": "The Spymaster Who Saved England: Sir Francis Walsingham",
+      "channel_id": "UCVyepE2TOfckGbgwO4_o7fw",
+      "channel_title": "EraCanvas ",
+      "published_at": "2026-07-13T20:00:08Z",
+      "views": 120,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 585
+    },
+    {
+      "rank": 21,
+      "id": "BiAy_q-vkhY",
+      "title": "The Spymaster Who Broke the Secret Code of Mary Queen of Scots",
+      "channel_id": "UCUH3Ou1Ie9c4Y-X-Ab4cLOA",
+      "channel_title": "Agent 1600",
+      "published_at": "2026-08-19T20:00:00Z",
+      "views": 14,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 1280
+    },
+    {
+      "rank": 22,
+      "id": "kLuPypLLVac",
+      "title": "Secrets of Elizabethan Codebreaking - Treason: Codes, Spies and Conspiracies",
+      "channel_id": "UCb7xZQi7F3RW7BNtR57cNnA",
+      "channel_title": "Banijay History",
+      "published_at": "2025-01-22T13:00:58Z",
+      "views": 11792,
+      "likes": 239,
+      "comments": 6,
+      "duration_s": 2614
+    },
+    {
+      "rank": 23,
+      "id": "dmADtGWcFAk",
+      "title": "Francis Walsingham - Spymaster of Elizabeth I Documentary",
+      "channel_id": "UCYfU2UcLqNXqDiOlHSf_9uQ",
+      "channel_title": "Genius Unveiled",
+      "published_at": "2025-01-11T00:00:22Z",
+      "views": 628,
+      "likes": 9,
+      "comments": 0,
+      "duration_s": 4051
+    },
+    {
+      "rank": 24,
+      "id": "Roo6AMYgRbo",
+      "title": "The Espionage Story They Never Taught You | Elizabeth I War On Terror | Full Documentary",
+      "channel_id": "UCpp3MGSLrylnl0qL9SPMTuA",
+      "channel_title": "Historical Docs",
+      "published_at": "2025-12-06T17:00:45Z",
+      "views": 14204,
+      "likes": 175,
+      "comments": 14,
+      "duration_s": 2879
+    },
+    {
+      "rank": 25,
+      "id": "mKD6pLKFDys",
+      "title": "Mary Stuart’s Secret Letter — Justice or a Trap?",
+      "channel_id": "UCRY0g9lYpQN0QY2bUy0bYJw",
+      "channel_title": "History, Maybe",
+      "published_at": "2026-11-19T17:18:41Z",
+      "views": 36,
+      "likes": 0,
+      "comments": 0,
+      "duration_s": 54
+    }
+  ],
+  "channels": {
+    "UCO7E9XfJ3_sb8GNiaP563fQ": {
+      "title": "Real Royalty",
+      "subscribers": 1330000
+    },
+    "UCNDM0eq9WmBDr5UwMQFeFew": {
+      "title": "World View - Documentary",
+      "subscribers": 52400
+    },
+    "UCpp3MGSLrylnl0qL9SPMTuA": {
+      "title": "Historical Docs",
+      "subscribers": 59100
+    },
+    "UCRY0g9lYpQN0QY2bUy0bYJw": {
+      "title": "History, Maybe",
+      "subscribers": 0
+    },
+    "UCYfU2UcLqNXqDiOlHSf_9uQ": {
+      "title": "Genius Unveiled",
+      "subscribers": 37
+    },
+    "UCJ6AEtnrzxiCoWy8H1kSpCw": {
+      "title": "ROYAL EXECUTIONERS",
+      "subscribers": 2110
+    },
+    "UCD6TPU-PvTMvqgzC_AM7_uA": {
+      "title": "The People Profiles",
+      "subscribers": 1690000
+    },
+    "UCUYK0BJZF3yNb2fw1EdAXUQ": {
+      "title": "The Rest Is History",
+      "subscribers": 635000
+    },
+    "UCkSjya_xW-7158jlf8wZi_g": {
+      "title": "Grim Histories",
+      "subscribers": 2960
+    },
+    "UCBYFKoPg_OReFNmWMjL9VCw": {
+      "title": "SpyCraft Epics",
+      "subscribers": 5
+    },
+    "UCC82JaVclxxqSCYlDk0tc4A": {
+      "title": "Sleepy Nobles",
+      "subscribers": 2830
+    },
+    "UCVyepE2TOfckGbgwO4_o7fw": {
+      "title": "EraCanvas ",
+      "subscribers": 1
+    },
+    "UCb7xZQi7F3RW7BNtR57cNnA": {
+      "title": "Banijay History",
+      "subscribers": 1050000
+    },
+    "UCXVVSpIqBXVFoO4Sv1Dkfzw": {
+      "title": "Famous Faces, Hidden Lives",
+      "subscribers": 74300
+    },
+    "UCaUeten56m9VEoh8CJaBQ3Q": {
+      "title": "Crown and Cinder",
+      "subscribers": 1
+    },
+    "UClat9jYf-8qug1bjhB-sYZQ": {
+      "title": "Brutal Verdicts",
+      "subscribers": 4520
+    },
+    "UCCODtTcd5M1JavPCOr_Uydg": {
+      "title": "Extra History",
+      "subscribers": 4640000
+    },
+    "UCUH3Ou1Ie9c4Y-X-Ab4cLOA": {
+      "title": "Agent 1600",
+      "subscribers": 1
+    },
+    "UC_c3P3a9cWbN0Va2Av8Q9CA": {
+      "title": "Sunless History",
+      "subscribers": 27
+    },
+    "UCkr56dbz1QIuobBPqKSROPw": {
+      "title": "History & Civilizations",
+      "subscribers": 516000
+    },
+    "UCCez3KSCE5Fn9Ny7tKGkE1w": {
+      "title": "Macabre Mysteries Archives",
+      "subscribers": 1640
+    }
+  },
+  "summary": {
+    "sample": 25,
+    "over100k": 3,
+    "medianTop10": 10234,
+    "newestTop10Days": 6,
+    "bigChannels": {
+      "big": 4,
+      "known": 21,
+      "hidden": 0
+    },
+    "similar": [
+      {
+        "rank": 23,
+        "title": "Francis Walsingham - Spymaster of Elizabeth I Documentary",
+        "score": 4
+      },
+      {
+        "rank": 1,
+        "title": "Francis Walsingham - Elizabethan Spymaster - European History - Extra History",
+        "score": 3
+      },
+      {
+        "rank": 2,
+        "title": "Francis Walsingham Elizabeths Greatest Spymaster",
+        "score": 3
+      },
+      {
+        "rank": 3,
+        "title": "Sir Francis Walsingham - Elizabeth I's Most Dangerous Servant Documentary",
+        "score": 3
+      },
+      {
+        "rank": 4,
+        "title": "The Tragic End of Francis Walsingham: Elizabeth I’s Ruthless Spymaster",
+        "score": 3
+      }
+    ]
+  }
+}
