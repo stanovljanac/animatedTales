@@ -171,9 +171,8 @@
       ],
       "variants": [],
       "script_says": [
-        "she had sent it in secret code to a man who was planning to set her free",
-        "She told him to burn the letter quickly",
-        "English spies got to the letter before he did",
+        "had sent it in secret code to a man who was planning to free her from prison in England",
+        "She told him to burn it. But English spies got to it first",
         "\"Fail not to burn this present quickly,\""
       ]
     },
@@ -1213,6 +1212,10 @@
         {
           "source": "S9",
           "quote": "espied her litle dogge, wch was crepte under her clothes"
+        },
+        {
+          "source": "S13",
+          "quote": "the auburn tresses in his hand turned out to be a wig"
         }
       ],
       "variants": [],
@@ -1220,7 +1223,8 @@
         "An eyewitness wrote that she seemed almost cheerful",
         "\"I forgive you with all my heart.\"",
         "The executioner needed more than one stroke of the axe",
-        "one of the executioners found Mary's little dog"
+        "one of the executioners found Mary's little dog",
+        "When he lifted Mary's head, her auburn hair fell away. It was a wig. Under the wig, Mary's own hair was grey, and cut very short"
       ]
     },
     {
@@ -1236,7 +1240,7 @@
       ],
       "variants": [],
       "script_says": [
-        "Mary was forty-four years old"
+        "She was forty-four years old"
       ]
     },
     {
@@ -1336,7 +1340,7 @@
       "variants": [],
       "script_says": [
         "But the words that came out were not Italian. They were French. Then a name appeared in the text. Walsingham",
-        "among the first words that the codebreakers could read were two that could stand for",
+        "among the words that the codebreakers uncovered were two that could stand for",
         "Ma liberté. My freedom"
       ]
     },

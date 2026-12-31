@@ -76,7 +76,7 @@ The brewer; Phelippes at Chartley; Paulet's refusal; the 2023 letters.
 
 OPTIONAL MATERIAL (cut on 2026-12-31 so that the rest could be told in full sentences)
 The thirty carts; the beggars at the gate; Walsingham's illness and Elizabeth's joke; the trunk with the axe; Elizabeth and
-the ambassador; the smile and the Latin verse; the second check on the brewer; the wig; the last letter to France.
+the ambassador; the smile and the Latin verse; the second check on the brewer; the last letter to France.
 
 STORY STRUCTURE
 The intercepted letter → who she was → the spymaster and his route → follow one letter → the plot → her answer and the

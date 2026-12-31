@@ -101,13 +101,14 @@ look back. So write for the listener:
 
 | Abstract | Said in full |
 |---|---|
-| A captive queen had sent it in secret code. | Mary, Queen of Scots, was a prisoner in England, and she had sent it in secret code to a man who was planning to set her free. |
+| A captive queen had sent it in secret code. | Mary, Queen of Scots, had sent it in secret code to a man who was planning to free her from prison in England. |
 | Less than seven months later, she was led to the block. | Less than seven months later, because of what was in that letter, Mary was led to the block and beheaded. |
 | They read out the letters. | The letters between Mary and Babington were read out, to prove that Mary had known about the plan to kill Elizabeth. |
 | In the end her own lords rose against her. | Mary married the man most people blamed for her husband's murder. That marriage was so unpopular that Scottish lords raised an army against her. |
 | He understood. (after a scene with two men) | Paulet understood. |
 
-This does not license padding: no sentence that only repeats the last one, no comment on how dramatic it is.
+This does not license padding: no sentence that only repeats the last one, no comment on how dramatic it is, and no
+word that adds nothing (*"she told him to burn the letter quickly"*: "quickly" goes, burning it already says that).
 Before returning the script, read it once as a stranger, sentence by sentence, asking *who? what exactly? why?*
 Every question the text does not answer is a missing word. `factcheck.mjs` signal A6 finds only the pronouns.
 

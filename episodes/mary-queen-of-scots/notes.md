@@ -25,7 +25,11 @@ Marija, sekretar, pivar, Paulet, Phelippes. Tačni promptovi idu u `scenes/cutou
 
 Oznaka uz svako novo lice pri prvom pojavljivanju (vlasnik, 31. dec 2026), jer imena ima mnogo: Walsingham „THE SPYMASTER" ·
 Paulet „THE JAILER" · Gifford „THE DOUBLE AGENT" · Phelippes „THE CODEBREAKER" · Babington „THE CONSPIRATOR". Na sredini
-(od bureta do Babingtonovog pisma) slika prati pismo, ne niz portreta.
+(od bureta do Babingtonovog pisma) slika prati pismo, ne niz portreta. Presretanje je radnja u šest koraka, svaki svoj kadar ili scena:
+1. pismo izlazi iz bureta · 2. pivar ga daje Pauletu · 3. od Pauleta stiže kod Phelippesa · 4. šifra se pretvara u čitljiv
+tekst · 5. pečat se vraća na pismo · 6. pismo ide dalje, a primalac ne zna da je pročitano.
+
+Perika: kadar je riđa kosa u dželatovoj ruci ili na podu, bez lica i bez krvi.
 
 Thumbnail: misterija presretnutog pisma (Marija sa šifrovanim pismom i špijun u senci; ili pismo prelazi u ruku izdajnika),
 ne portret sa zamkom.

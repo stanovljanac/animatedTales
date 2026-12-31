@@ -2,7 +2,7 @@
 
 ## COMPLETE NARRATION SCRIPT
 
-[serious] The letter was hidden in a beer barrel. Mary, Queen of Scots, was a prisoner in England, and she had sent it in secret code to a man who was planning to set her free. She told him to burn the letter quickly. But English spies got to the letter before he did. They opened it, read the code, and copied every word.
+[serious] The letter was hidden in a beer barrel. Mary, Queen of Scots, had sent it in secret code to a man who was planning to free her from prison in England. She told him to burn it. But English spies got to it first. They opened it, read the code, and copied every word.
 
 [short pause] Then one of the spies drew a little gallows on the outside of the copy, as a sign that this letter would cost Mary her life. And before the real letter was sent on, a few lines were added at the bottom, in the same secret code. [somber] Lines that Mary had never written.
 
@@ -84,7 +84,7 @@ Then Mary turned to Walsingham, who was in the same room. "It is easy to imitate
 
 --WARNING - 10k characters limit --
 
-[somber] The original letter could settle this question. But the original is gone, because Babington seems to have burned it, just as Mary had asked him to.
+[somber] The original letter could tell us how much of it was changed. But the original is gone, because Babington seems to have burned it, just as Mary had asked him to.
 
 [serious] The court found Mary guilty, and she was sentenced to death. But Elizabeth hesitated for three months, because Mary was a queen, and Elizabeth was afraid of what could follow if one queen killed another. Only on the first of February, 1587, did Elizabeth sign the order for Mary's execution.
 
@@ -96,7 +96,7 @@ Then Mary turned to Walsingham, who was in the same room. "It is easy to imitate
 
 [short pause] In the morning, Mary walked into that hall. An eyewitness wrote that she seemed almost cheerful. When the executioners knelt and asked Mary to forgive them for her death, she said, "I forgive you with all my heart."
 
-[somber] The executioner needed more than one stroke of the axe. Mary was forty-four years old. And when it was over, one of the executioners found Mary's little dog. The dog had crept under her clothes, and it would not leave her body.
+[somber] The executioner needed more than one stroke of the axe. When he lifted Mary's head, her auburn hair fell away. It was a wig. Under the wig, Mary's own hair was grey, and cut very short. She was forty-four years old. And when it was over, one of the executioners found Mary's little dog. The dog had crept under her clothes, and it would not leave her body.
 
 [short pause] When the news reached Elizabeth, she insisted that she had never meant the warrant to be used. Gifford, the double agent who had carried Mary's letters, died in a Paris prison in 1590. Walsingham died the same year.
 
@@ -110,7 +110,7 @@ In our own time, three codebreakers were searching the archives of the National 
 
 [thoughtful] The letters were Mary's. The codebreakers read fifty-seven of them, written years before the letters in the beer barrels, and most of them were addressed to an earlier French ambassador. The work was published in 2023, more than four hundred years after Mary's death, and it gave us about 50,000 words from a woman whose enemies had taken all her papers.
 
-[long pause] [thoughtful] And among the first words that the codebreakers could read were two that could stand for all of Mary's nearly nineteen years as a prisoner. Ma liberté. My freedom.
+[long pause] [thoughtful] And among the words that the codebreakers uncovered were two that could stand for all of Mary's nearly nineteen years as a prisoner. Ma liberté. My freedom.
 
 ## OUTRO
 

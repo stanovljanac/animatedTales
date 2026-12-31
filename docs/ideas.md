@@ -921,7 +921,7 @@ Ocene M1–M10: 4 / 4 / 5 / 4 / 5 / 4 / 4 / 4 / 5 / 3 — sirovo 80.0 / 95.
 
 Story: In 1586 the captive Mary, Queen of Scots believes she has a safe line to the outside: coded letters hidden in beer barrels. Elizabeth's spymaster Walsingham runs that line. Her answer to a murder plot is opened, copied and given a forged postscript, and it sends her to the block. In 2023 codebreakers publish 57 of her other letters, unrecognized until then in a Paris library.
 
-Hook: “The letter was hidden in a beer barrel. Mary, Queen of Scots, was a prisoner in England, and she had sent it in secret code to a man who was planning to set her free.”
+Hook: “The letter was hidden in a beer barrel. Mary, Queen of Scots, had sent it in secret code to a man who was planning to free her from prison in England.”
 
 Zašto ovaj skor: Poznato ime uz ugao koji se retko priča, sa ličnim i nepovratnim ulogom i dokumentima iz prve ruke; spuštaju ga mnogo imena (M8 = 4) i dvorske scene sa više likova (M10 = 3).
 
