@@ -1,0 +1,162 @@
+{
+  "content_hash": "b112ecde060e8fe6331ae615e8bffe6a1be34490dd62f8ac0df29ac9732b70f9",
+  "model": "claude-opus-5-6",
+  "prompt_version": 3,
+  "glossary": {
+    "Ashoka": {
+      "es": "Ashoka",
+      "pt": "Ashoka",
+      "hi": "अशोक"
+    },
+    "Kalinga": {
+      "es": "Kalinga",
+      "pt": "Kalinga",
+      "hi": "कलिंग"
+    },
+    "Kalinga War": {
+      "es": "guerra de Kalinga",
+      "pt": "Guerra de Kalinga",
+      "hi": "कलिंग युद्ध"
+    },
+    "Ashoka the Fierce": {
+      "es": "Ashoka el Feroz",
+      "pt": "Ashoka, o Feroz",
+      "hi": "चंड अशोक"
+    },
+    "Ashoka the Great": {
+      "es": "Ashoka el Grande",
+      "pt": "Ashoka, o Grande",
+      "hi": "अशोक महान"
+    },
+    "Pataliputra": {
+      "es": "Pataliputra",
+      "pt": "Pataliputra",
+      "hi": "पाटलिपुत्र"
+    },
+    "Rock Edict": {
+      "es": "Edicto en Roca",
+      "pt": "Édito em Rocha",
+      "hi": "शिलालेख"
+    },
+    "Dhamma": {
+      "es": "Dhamma",
+      "pt": "Dhamma",
+      "hi": "धम्म"
+    },
+    "Brahmi": {
+      "es": "brahmi",
+      "pt": "brahmi",
+      "hi": "ब्राह्मी"
+    },
+    "Odisha": {
+      "es": "Odisha",
+      "pt": "Odisha",
+      "hi": "ओडिशा"
+    },
+    "Firuz Shah Tughlaq": {
+      "es": "Firuz Shah Tughlaq",
+      "pt": "Firuz Shah Tughlaq",
+      "hi": "फ़िरोज़ शाह तुग़लक़"
+    },
+    "James Prinsep": {
+      "es": "James Prinsep",
+      "pt": "James Prinsep",
+      "hi": "जेम्स प्रिंसेप"
+    },
+    "Beloved of the Gods": {
+      "es": "Amado de los Dioses",
+      "pt": "Amado dos Deuses",
+      "hi": "देवताओं का प्रिय"
+    }
+  },
+  "titles_en": {
+    "1": "Ashoka and the Kalinga War: The Emperor Who Won, Then Carved His Regret in Stone",
+    "2": "100,000 Dead, 150,000 Deported: Why Emperor Ashoka Regretted Winning the Kalinga War",
+    "3": "Why Did Ashoka Give Up Conquest After the Kalinga War? His Own Words, Carved in Rock",
+    "4": "Emperor Ashoka Confessed to the Kalinga War. Then Nobody Could Read It for 2,000 Years",
+    "5": "Ashoka the Great Conquered Kalinga, Then Told His Sons Not to Start New Wars"
+  },
+  "langs": {
+    "es": {
+      "titles": {
+        "1": {
+          "title": "Ashoka y la guerra de Kalinga: el emperador que venció y grabó su remordimiento en piedra",
+          "back": "Ashoka and the Kalinga war: the emperor who won and engraved his remorse in stone"
+        },
+        "2": {
+          "title": "100 000 muertos, 150 000 deportados: por qué el emperador Ashoka lamentó ganar la guerra de Kalinga",
+          "back": "100,000 dead, 150,000 deported: why the emperor Ashoka regretted winning the Kalinga war"
+        },
+        "3": {
+          "title": "¿Por qué Ashoka renunció a conquistar tras la guerra de Kalinga? Sus palabras, talladas en roca",
+          "back": "Why did Ashoka give up conquering after the Kalinga war? His words, carved in rock"
+        },
+        "4": {
+          "title": "El emperador Ashoka confesó la guerra de Kalinga. Luego nadie pudo leer su confesión en 2000 años",
+          "back": "The emperor Ashoka confessed the Kalinga war. Then nobody could read his confession in 2000 years"
+        },
+        "5": {
+          "title": "Ashoka el Grande conquistó Kalinga y luego pidió a sus hijos que no iniciaran nuevas guerras",
+          "back": "Ashoka the Great conquered Kalinga and then asked his sons/children not to start new wars"
+        }
+      },
+      "description": "Hacia el año 261 a. C., el emperador Ashoka ganó la guerra de Kalinga. Después hizo grabar en roca el número de muertos y su propio remordimiento.\n\nAshoka gobernaba la mayor parte del subcontinente indio desde la ciudad de Pataliputra, y Kalinga, en la costa oriental, seguía siendo independiente. No se ha conservado ningún relato de las batallas. Lo que se ha conservado es su propio texto, el 13.º Edicto en Roca: 150 000 personas deportadas, 100 000 muertas y un rey que dice que incluso una milésima parte de aquello le dolería ahora.\n\nPero conservó su ejército, y hay un lugar donde sus palabras de arrepentimiento nunca se han encontrado. Después se olvidó la propia escritura, y durante unos 2000 años nadie pudo leer lo que él había escrito.\n\nSuscríbete a Animated Tales para ver más historias animadas de la historia, la mitología, las leyendas y el mundo antiguo.\n\nChapters:\n0:00 Remordimiento grabado en roca\n0:16 La leyenda de Ashoka el Feroz\n0:35 El reino de Kalinga\n0:51 El costo en sus propias palabras\n1:18 El remordimiento del vencedor\n2:00 Dos pavos reales y un ciervo\n2:44 Ashoka conservó su ejército\n3:32 Dónde falta el edicto\n4:15 La escritura que nadie podía leer\n4:46 Un rey vuelve a hablar",
+      "back_description": "Around the year 261 BC, the emperor Ashoka won the Kalinga war. Afterwards he had the number of dead and his own remorse engraved in rock.\n\nAshoka governed most of the Indian subcontinent from the city of Pataliputra, and Kalinga, on the eastern coast, was still independent. No account of the battles has been preserved. What has been preserved is his own text, the 13th Rock Edict: 150,000 people deported, 100,000 dead/killed and a king who says that even a thousandth part of that would pain him now.\n\nBut he kept his army, and there is a place where his words of repentance have never been found. Afterwards the writing itself was forgotten, and for some 2000 years nobody could read what he had written.\n\nSubscribe to Animated Tales to see more animated stories from history, mythology, legends and the ancient world.\n\nChapters:\n0:00 Remorse engraved in rock\n0:16 The legend of Ashoka the Fierce\n0:35 The kingdom of Kalinga\n0:51 The cost in his own words\n1:18 The remorse of the victor\n2:00 Two peacocks and a deer\n2:44 Ashoka kept his army\n3:32 Where the edict is missing\n4:15 The writing that nobody could read\n4:46 A king speaks again",
+      "cues": 88
+    },
+    "pt": {
+      "titles": {
+        "1": {
+          "title": "Ashoka e a Guerra de Kalinga: o imperador que venceu e gravou seu remorso na pedra",
+          "back": "Ashoka and the Kalinga War: the emperor who won and engraved his remorse in stone"
+        },
+        "2": {
+          "title": "100.000 mortos, 150.000 deportados: por que o imperador Ashoka lamentou vencer a Guerra de Kalinga",
+          "back": "100,000 dead, 150,000 deported: why Emperor Ashoka regretted winning the Kalinga War"
+        },
+        "3": {
+          "title": "Por que Ashoka desistiu de conquistar após a Guerra de Kalinga? Suas palavras, gravadas na rocha",
+          "back": "Why did Ashoka give up conquering after the Kalinga War? His words, engraved in the rock"
+        },
+        "4": {
+          "title": "O imperador Ashoka confessou a Guerra de Kalinga. Por 2.000 anos, ninguém conseguiu ler a confissão",
+          "back": "Emperor Ashoka confessed the Kalinga War. For 2,000 years, nobody managed to read the confession"
+        },
+        "5": {
+          "title": "Ashoka, o Grande, conquistou Kalinga e depois disse aos filhos para não iniciarem novas guerras",
+          "back": "Ashoka the Great conquered Kalinga and then told his sons not to start new wars"
+        }
+      },
+      "description": "Por volta de 261 a.C., o imperador Ashoka venceu a Guerra de Kalinga. Depois, mandou gravar na rocha o número de mortos e o seu próprio remorso.\n\nAshoka governava a maior parte do subcontinente indiano a partir da cidade de Pataliputra, e Kalinga, na costa leste, ainda era independente. Nenhum relato das batalhas sobreviveu. O que sobreviveu foi o texto do próprio Ashoka, o 13º Édito em Rocha: 150.000 pessoas deportadas, 100.000 mortas e um rei que diz que até uma milésima parte daquilo agora lhe causaria dor.\n\nMas ele manteve o seu exército, e há um lugar onde as suas palavras de arrependimento nunca foram encontradas. Depois, a própria escrita foi esquecida, e por cerca de 2.000 anos ninguém conseguiu ler o que ele havia escrito.\n\nInscreva-se no Animated Tales para ver mais histórias animadas da história, da mitologia, das lendas e do mundo antigo.\n\nChapters:\n0:00 Remorso gravado na rocha\n0:16 A lenda de Ashoka, o Feroz\n0:35 O reino de Kalinga\n0:51 O custo nas palavras dele\n1:18 O remorso do vencedor\n2:00 Dois pavões e um cervo\n2:44 Ashoka manteve o seu exército\n3:32 Onde falta o édito\n4:15 A escrita que ninguém conseguia ler\n4:46 Um rei volta a falar",
+      "back_description": "Around 261 BCE, Emperor Ashoka won the Kalinga War. Afterwards, he had the number of dead and his own remorse engraved in the rock.\n\nAshoka governed most of the Indian subcontinent from the city of Pataliputra, and Kalinga, on the east coast, was still independent. No account of the battles survived. What survived was the text of Ashoka himself, the 13th Rock Edict: 150,000 people deported, 100,000 killed and a king who says that even a thousandth part of that would now cause him pain.\n\nBut he kept his army, and there is a place where his words of repentance were never found. Afterwards, the writing itself was forgotten, and for about 2,000 years nobody managed to read what he had written.\n\nSubscribe to Animated Tales to see more animated stories from history, mythology, legends and the ancient world.\n\nChapters:\n0:00 Remorse engraved in the rock\n0:16 The legend of Ashoka the Fierce\n0:35 The kingdom of Kalinga\n0:51 The cost in his words\n1:18 The remorse of the victor\n2:00 Two peacocks and a deer\n2:44 Ashoka kept his army\n3:32 Where the edict is missing\n4:15 The writing that nobody could read\n4:46 A king speaks again",
+      "cues": 88
+    },
+    "hi": {
+      "titles": {
+        "1": {
+          "title": "अशोक और कलिंग युद्ध: वह सम्राट जिसने जीतकर अपना पछतावा पत्थर पर खुदवाया",
+          "back": "Ashoka and the Kalinga War: the emperor who, having won, had his regret carved on stone"
+        },
+        "2": {
+          "title": "100,000 मृत, 150,000 निर्वासित: सम्राट अशोक को कलिंग युद्ध जीतने का पछतावा क्यों हुआ",
+          "back": "100,000 dead, 150,000 deported: why Emperor Ashoka felt regret at winning the Kalinga War"
+        },
+        "3": {
+          "title": "कलिंग युद्ध के बाद अशोक ने विजय का रास्ता क्यों छोड़ा? चट्टान पर खुदे उनके अपने शब्द",
+          "back": "Why did Ashoka leave the path of conquest after the Kalinga War? His own words, carved on rock"
+        },
+        "4": {
+          "title": "सम्राट अशोक ने कलिंग युद्ध का पछतावा कबूल किया। फिर 2,000 साल तक यह स्वीकारोक्ति कोई पढ़ न सका",
+          "back": "Emperor Ashoka confessed regret for the Kalinga War. Then for 2,000 years no one could read this confession"
+        },
+        "5": {
+          "title": "अशोक महान ने कलिंग जीता, फिर अपने बेटों से कहा कि नए युद्ध शुरू न करें",
+          "back": "Ashoka the Great conquered Kalinga, then told his sons not to start new wars"
+        }
+      },
+      "description": "लगभग 261 ईसा पूर्व में सम्राट अशोक ने कलिंग युद्ध जीता। फिर उन्होंने मरने वालों की संख्या और अपना पछतावा चट्टान पर खुदवाया।\n\nअशोक पाटलिपुत्र शहर से भारतीय उपमहाद्वीप के अधिकांश भाग पर राज करते थे, और पूर्वी तट पर कलिंग अब भी स्वतंत्र था। लड़ाइयों का कोई विवरण नहीं बचा। जो बचा है वह उनका अपना लेख है, 13वाँ शिलालेख: 150,000 लोग निर्वासित, 100,000 मारे गए, और एक राजा जो कहता है कि इस सबका हज़ारवाँ हिस्सा भी अब उसे दुख देगा।\n\nलेकिन उन्होंने अपनी सेना बनाए रखी, और एक जगह ऐसी है जहाँ उनके पछतावे के शब्द कभी नहीं मिले। फिर वह लिपि ही भुला दी गई, और लगभग 2,000 साल तक कोई नहीं पढ़ सका कि उन्होंने क्या लिखा था।\n\nइतिहास, पौराणिक कथाओं, किंवदंतियों और प्राचीन दुनिया की और एनिमेटेड कहानियों के लिए Animated Tales को सब्सक्राइब करें।\n\nChapters:\n0:00 चट्टान पर खुदा पछतावा\n0:16 चंड अशोक की किंवदंती\n0:35 कलिंग का राज्य\n0:51 कीमत, उनके अपने शब्दों में\n1:18 विजेता का पछतावा\n2:00 दो मोर और एक हिरण\n2:44 अशोक ने अपनी सेना बनाए रखी\n3:32 जहाँ वह शिलालेख नहीं है\n4:15 वह लिपि जिसे कोई पढ़ न सका\n4:46 एक राजा फिर बोलता है",
+      "back_description": "In about 261 BCE Emperor Ashoka won the Kalinga War. Then he had the number of those who died and his own regret carved on rock.\n\nAshoka ruled over most of the Indian subcontinent from the city of Pataliputra, and on the eastern coast Kalinga was still independent. No account of the battles has survived. What has survived is his own writing, the 13th Rock Edict: 150,000 people deported, 100,000 killed, and a king who says that even a thousandth part of all this will now give him pain.\n\nBut he kept his army, and there is one place where the words of his regret have never been found. Then the script itself was forgotten, and for about 2,000 years no one could read what he had written.\n\nSubscribe to Animated Tales for more animated stories of history, mythology, legends and the ancient world.\n\nChapters:\n0:00 Regret carved on rock\n0:16 The legend of Ashoka the Fierce\n0:35 The kingdom of Kalinga\n0:51 The cost, in his own words\n1:18 The victor's regret\n2:00 Two peacocks and a deer\n2:44 Ashoka kept his army\n3:32 Where that edict is not\n4:15 The script no one could read\n4:46 A king speaks again",
+      "cues": 88
+    }
+  }
+}
